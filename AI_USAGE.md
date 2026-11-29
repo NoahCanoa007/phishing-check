@@ -31,3 +31,30 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Erkenntnis: Die Lese-Werkzeuge der KI sehen keine Bilder. Aussagen über Webseiten-Inhalte selbst im Browser prüfen.
 
 **Dateien:** `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`, `privat/` (nicht öffentlich)
+
+---
+
+## 2026-11-29 – Projekt-Umzug, erster Commit und GitHub-Repo
+
+**Tool:** Claude Code (Claude Opus 5.5), Output-Stil: Learning; Claude im Browser-Chat (claude.ai)
+**Dauer:** ca. 0,5 h
+
+**Was die KI gemacht hat:**
+- Browser-Chat: Umzug Schritt für Schritt angeleitet (`Test-Path`, Zielordner mit `[Environment]::GetFolderPath` geprüft, `Move-Item`, `Get-ChildItem`, Ordner in VS Code vertrauen)
+- Claude Code: Git-Befehle Schritt für Schritt vorgegeben und erklärt (`git status --ignored`, `git check-ignore -v`, `git add`, `git commit`)
+- Claude Code: alle Dateien vor dem ersten Commit auf API-Keys, persönliche Daten und Rohdaten durchsucht (Ergebnis: sauber), Commit-E-Mail geprüft
+- Claude Code: Einstellungen für das neue GitHub-Repo erklärt (ohne README/.gitignore/Lizenz, damit der Push nicht abgelehnt wird)
+- Browser-Chat: Befehle für Remote und Push angeleitet (`git log --oneline` als Vorab-Check, `git remote add origin`, `git push -u origin main`) und erklärt, dass ich nur den unteren Block auf der GitHub-Seite nehmen soll
+- Browser-Chat: das Anmeldefenster „Authorize Git Credential Manager" mit mir geprüft (echte github.com-Adresse, Weiterleitung an 127.0.0.1)
+- Claude Code: Push nachgeprüft (Remote und Commit auf GitHub), Übergabe-Notiz für die nächste Session aktualisiert
+
+**Meine Eigenleistung:**
+- Alle Befehle selbst ausgeführt und die Ausgaben geprüft
+- Bewusst entschieden, dass mein Name in den Commits öffentlich sichtbar ist
+- GitHub-Repo selbst angelegt, Remote eingetragen und gepusht (mit Anleitung, siehe oben)
+- Die OAuth-Freigabe selbst geprüft und bestätigt
+
+**Geprüft / korrigiert:**
+- Fehler (Claude Code): nannte die Stichproben in der Prüftabelle noch als offen, obwohl ich alle 20 Einträge schon verglichen hatte (steht im letzten Eintrag). Von mir korrigiert.
+
+**Dateien:** `AI_USAGE.md`, `privat/` (nicht öffentlich)
