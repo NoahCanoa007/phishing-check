@@ -1,0 +1,14 @@
+# Persönliche Infos und Geheimnisse – nie committen
+privat/
+.env
+.claude/settings.local.json
+
+# Rohdaten (Urheberrecht/Datenschutz)
+data/raw/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
