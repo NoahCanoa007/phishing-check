@@ -58,3 +58,31 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Fehler (Claude Code): nannte die Stichproben in der Prüftabelle noch als offen, obwohl ich alle 20 Einträge schon verglichen hatte (steht im letzten Eintrag). Von mir korrigiert.
 
 **Dateien:** `AI_USAGE.md`, `privat/` (nicht öffentlich)
+
+---
+
+## 2026-11-30 – Vergleichsnachrichten festgelegt, Python-Umgebung eingerichtet
+
+**Tool:** Claude Code (Claude Opus 5.5), Output-Stil: Learning; Claude im Browser-Chat (claude.ai)
+**Dauer:** ca. 1,5 h
+
+**Was die KI gemacht hat:**
+- Browser-Chat: Gmail-Posteingang mit meiner Erlaubnis durchsucht und gezählt (nur Absender und Betreff), Optionen A/B/C für die Vergleichsnachrichten erklärt
+- Claude Code: ebenfalls Optionen A/B/C mit Vor- und Nachteilen erklärt und B + A empfohlen
+- Browser-Chat: Feedback zu meiner Auswahlregel gegeben (fehlende Paketdienste, keine Link-Domains in den Paaren, Labels pro Warnsignal, einheitliches Format, SPF/DKIM, einheitliche Platzhalter)
+- Browser-Chat: Absatz "Bestandsaufnahme Posteingang" formuliert; der enthielt Bank und Broker, das hat Claude Code vor dem Commit als Datenschutzproblem erkannt
+- Claude Code: meinen Entscheidungstext unverändert in `ENTSCHEIDUNGEN.md` eingetragen, Absatz nach meinen Vorgaben ersetzt, genaue Zählung in `privat/` gespeichert
+- Browser-Chat: Schritt-für-Schritt-Anleitung für Git-Befehle, Python-Erweiterung, Execution Policy und requirements.txt
+- Claude Code: Schritte für Python-Erweiterung, `.venv`, `pip install pytest` und `requirements.txt` vorgegeben und erklärt; Ergebnisse jeweils nachgeprüft (venv ignoriert, pytest-Version, Kodierung der Datei)
+
+**Meine Eigenleistung:**
+- Entscheidung B + A, Begründung, Auswahlregeln und Aufteilung Entwicklung/Test selbst geschrieben (nur Formatierung mit KI)
+- Echte Python-Erweiterung anhand von Herausgeber und Häkchen von Nachahmern unterschieden
+- Zwischen zwei Lösungen für die Execution Policy entschieden (RemoteSigned für CurrentUser)
+- Entschieden, den Absatz allgemein zu formulieren und die Details nur in privat/ zu speichern (Ersatztext vom Browser-Chat vorgeschlagen, von mir übernommen)
+- Alle Befehle selbst ausgeführt, `requirements.txt` selbst angelegt
+
+**Geprüft / korrigiert:**
+- Datenschutzproblem im öffentlichen Text vor dem Commit entfernt; Details nur in privat/
+
+**Dateien:** `ENTSCHEIDUNGEN.md`, `requirements.txt`, `AI_USAGE.md`, `privat/` (nicht öffentlich)
