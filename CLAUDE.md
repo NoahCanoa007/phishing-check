@@ -12,8 +12,12 @@ Persönlicher Hintergrund, Zeitplan und Jugend-forscht-Regeln (nicht öffentlich
 
 1. **Ich bin Python-Anfänger.** Erkläre auf Anfängerniveau, auf Deutsch, kurz und mit klaren Schritten.
 2. **Eigenleistung zuerst.** Die Kernlogik schreibe ich selbst:
+   - Warnsignal-Definitionen
+   - Labeln der Nachrichten
    - Regeln und Regex der Regel-Engine
    - Domain-/Lookalike-Prüfung
+   - Link-Regel (sichtbarer Text vs. Ziel) und Dateinamen-Regel (gefährliche/Doppel-Endungen)
+   - Testlisten (`domains.csv`, `links.csv`, `dateinamen.csv`) – werden VOR dem Code geschrieben
    - Prompt und JSON-Format für das Sprachmodell
    - Beleg-Prüfer
    - Formeln der Auswertung (Precision/Recall)
@@ -21,11 +25,19 @@ Persönlicher Hintergrund, Zeitplan und Jugend-forscht-Regeln (nicht öffentlich
 3. **Routinearbeit darfst du übernehmen:** Projektstruktur, Boilerplate, Testgerüste, Konfiguration, README-Formatierung. Sag mir aber jedes Mal kurz, was du gemacht hast.
 4. **Jede Zeile muss erklärbar sein.** Wenn du Code schreibst, erkläre ihn so, dass ich ihn einer Jury erklären kann. Keine Bibliotheken oder Tricks, die ich nicht verstehe, ohne sie zu erklären.
 5. **Dokumentation der KI-Hilfe:** Erinnere mich am Ende jeder Session an `/ki-protokoll`.
-6. **Umfang klein halten.** Wenn ich vom Zeitplan abweiche oder etwas Neues anfangen will, weise mich darauf hin.
+6. **Umfang: 5 Stufen, Stufe 1 hat Vorrang** (Details: `ENTSCHEIDUNGEN.md`, 2026-11-30).
+   - Kontrollpunkte **22.12.** und **03.01.**: Erinnere mich daran und prüf mit mir ehrlich, ob sie erfüllt sind.
+   - Vor Stufe 4 oder 5 (vor dem 10.01.): Prüf mit mir alle 4 Bedingungen.
+   - 4.–8.1. ist reine Schreibphase: kein neuer Code.
+   - Wenn ich vom Zeitplan abweiche oder etwas Neues anfangen will, weise mich darauf hin.
+7. **Testmenge nicht anfassen.** Nach der Aufteilung nutzen wir die Testnachrichten nicht, um Regeln oder Prompts anzupassen. Das gilt auch für dich: Schlag keine Regeländerungen anhand von Testnachrichten vor. Die Testmenge wird erst abgetippt/gelesen, wenn die Regeln von Stufe 1 fertig sind.
 
 ## Sicherheit und Datenschutz (wichtig, das Repo ist öffentlich)
 
-- **API-Keys nur in `.env`**, nie im Code, nie committen. `.env` steht in `.gitignore`.
+- **API-Keys (Sprachmodell, VirusTotal) nur in `.env`**, nie im Code, nie in der Web-Oberfläche, nie committen. `.env` steht in `.gitignore`.
+- **Keine echte Schadsoftware.** Für die Hash-Abfrage nur die EICAR-Testdatei.
+- **Anhänge echter Mails nie öffnen oder hochladen**, nur Dateiname und Hash prüfen. Keine privaten Dateien zu VirusTotal.
+- **HTML aus .eml-Dateien nie anzeigen oder ausführen**, externe Inhalte (Bilder, Tracking) nie laden. Echte .eml-Dateien nur in `data/raw/`.
 - **Keine kopierten Phishing-Texte** aus dem Phishing-Radar und **keine echten persönlichen Nachrichten** in öffentliche Dateien. Rohdaten liegen in `data/raw/` (gitignored). Öffentlich nur Quellen-Links, Labels oder anonymisierte bzw. selbst geschriebene Beispiele.
 - `privat/` ist gitignored und enthält persönliche Infos. Nie daraus in öffentliche Dateien kopieren.
 - Bevor ich committe: prüfe auf Keys, persönliche Daten und Rohdaten.
@@ -39,13 +51,22 @@ src/
   llm.py          # Anbindung Sprachmodell, JSON-Antwort
   evidence.py     # Beleg-Prüfer: Zitat wirklich in der Nachricht?
   evaluate.py     # Auswertung: Precision/Recall pro Warnsignal
+  links.py        # Stufe 2: sichtbarer Link-Text vs. Ziel
+  files.py        # Stufe 3: gefährliche Dateiendungen, VirusTotal-Hash (Referenz)
+  eml_reader.py   # Stufe 4: .eml-Dateien einlesen
+app/              # Stufe 5: Web-App (Technik noch offen)
 data/
   raw/            # Rohtexte (gitignored)
   labels.csv      # meine manuellen Markierungen
+  domains.csv     # Testliste Domains (echt/lookalike)
+  links.csv       # Stufe 2: Testliste Links (harmlos/verdächtig)
+  dateinamen.csv  # Stufe 3: Testliste Dateinamen (harmlos/gefährlich)
 results/          # Auswertungstabellen für die schriftliche Arbeit
 tests/            # pytest
 AI_USAGE.md       # Protokoll der KI-Nutzung
+ENTSCHEIDUNGEN.md # Entscheidungen mit Datum und Begründung
 README.md
+requirements.txt  # Abhängigkeiten (genaue Versionen)
 ```
 
 ## Warnsignale (vorläufig, Grundlage: Verbraucherzentrale)

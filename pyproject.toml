@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+# Projektordner zum Suchpfad hinzufügen, damit "from src.evidence import ..." funktioniert
+pythonpath = ["."]
+testpaths = ["tests"]

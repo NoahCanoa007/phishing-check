@@ -65,3 +65,58 @@ Ich verwende in allen Nachrichten dieselben Ersetzungsregeln: Namen werden durch
 
 ### Bestandsaufnahme Posteingang (Grundlage der Entscheidung)
 Mit KI-Hilfe gezählt (nur Absender und Betreff): ausreichend deutschsprachige Mails von Banken und Zahlungsdiensten (ca. 40 verschiedene Arten), keine Paketdienst-Mails, wenige Shop-Mails, viele Newsletter. Mails in anderen Sprachen werden nicht verwendet. Die genaue Zählung liegt nur lokal vor.
+
+## 2026-11-30 – Entscheidung: Projekt in 5 Stufen
+
+Mein Projekt soll nicht nur Text-Warnsignale prüfen, sondern auch verdächtige Links und gefährliche Dateianhänge erkennen, echte E-Mail-Dateien einlesen und eine Web-App bekommen. Damit Stufe 1 auf keinen Fall gefährdet wird, baue ich in Stufen mit festen Kontrollpunkten.
+
+### Stufe 1 – Pflicht (bisheriger Plan, unverändert)
+Regel-Engine (Text), Sprachmodell mit JSON-Antwort, Beleg-Prüfer, Domain-Prüfung mit data/domains.csv, Auswertung (Precision/Recall pro Warnsignal), Tests, README, AI_USAGE.md.
+
+### Stufe 2 – Links (bis 10.01.)
+- Eigene Regel: Sichtbarer Link-Text und tatsächliches Link-Ziel passen nicht zusammen (z. B. sichtbar "paypal.de", Ziel "paypa1-login.com"). Dazu wird die Lookalike-Prüfung aus domains.py wiederverwendet.
+- Testdaten: data/links.csv mit ca. 30 selbst erstellten Paaren (sichtbarer Text, Ziel, Label harmlos/verdächtig). Die Liste schreibe ich VOR dem Code.
+- Neue Datei: src/links.py
+
+### Stufe 3 – Dateien (bis 10.01.)
+- Eigene Regel: gefährliche Dateiendungen und Doppel-Endungen (z. B. "Rechnung.pdf.exe", "Foto.jpg.scr").
+- Testdaten: data/dateinamen.csv mit ca. 30 selbst erstellten Dateinamen (Label harmlos/gefährlich). Die Liste schreibe ich VOR dem Code.
+- Zusätzlich, nur als Referenz: Hash-Abfrage bei VirusTotal (kostenlose Public API, nur Hash, kein Datei-Upload).
+- Neue Datei: src/files.py
+
+### Stufe 4 – E-Mail-Dateien (.eml) einlesen
+- Eine echte .eml-Datei wird eingelesen: Betreff, Text, Links (sichtbarer Text + Ziel) und Anhang-Namen werden herausgeholt und an Stufe 1–3 weitergegeben.
+- Neue Datei: src/eml_reader.py
+- Echte .eml-Dateien liegen nur in data/raw/ (gitignored), nie im Repo.
+
+### Stufe 5 – Web-App
+- Oberfläche zum Einfügen von Text oder Hochladen einer .eml-Datei, Ergebnis mit markierten Warnsignalen, Links und Anhängen.
+- Für den Stand beim Regionalwettbewerb (Live-Demo); später ausbaubar fürs Handy.
+
+### Zeitplan und Kontrollpunkte (verbindlich)
+
+- 22.12.: Sind Regel-Engine, Tests und 50 markierte Nachrichten fertig? Wenn NEIN: Stufe 2 und 3 werden auf nach dem 10.01. verschoben.
+- 03.01.: Ist die Auswertung von Stufe 1 fertig? Wenn NEIN: keine Erweiterungen mehr vor der Abgabe, alles Restliche kommt in den Ausblick der schriftlichen Arbeit.
+- Stufe 4 und 5 sind für die Zeit zwischen 11.01. und 17.02. geplant (Live-Demo beim Regionalwettbewerb 18.–20.02.).
+- Ich darf schon VOR dem 10.01. mit Stufe 4 und 5 anfangen, wenn ALLE diese Punkte erfüllt sind:
+  1. Stufe 1–3 sind fertig und getestet (pytest läuft durch).
+  2. Die Auswertung ist fertig (Tabellen in results/).
+  3. Die schriftliche Arbeit ist als vollständiger erster Entwurf fertig (alle Kapitel, max. 15 Seiten).
+  4. README.md und AI_USAGE.md sind aktuell.
+- Wenn ich vor dem 10.01. an Stufe 4 oder 5 arbeite und dabei etwas an Stufe 1–3 oder der Arbeit auffällt, hat die Korrektur Vorrang.
+
+### Sicherheitsregeln
+
+- Keine echte Schadsoftware. Zum Testen der Hash-Abfrage nur die harmlose EICAR-Testdatei.
+- Keine Anhänge aus echten Mails öffnen oder hochladen, nur Dateiname und Hash prüfen.
+- Keine privaten Dateien zu VirusTotal hochladen.
+- HTML aus .eml-Dateien wird nie angezeigt oder ausgeführt, externe Inhalte (Bilder, Tracking) werden nie geladen.
+- Alle API-Schlüssel (Sprachmodell, VirusTotal) nur in .env, nie im Code, nie in der Web-Oberfläche, nie committen.
+
+### Forschungsfrage und schriftliche Arbeit
+
+- Die Forschungsfrage bleibt gleich (Regeln vs. Sprachmodell bei Text-Warnsignalen, Belege prüfen).
+- Links und Dateien werden ein zusätzliches Kapitel ("Erweiterung: Links und Anhänge") mit eigener Messung.
+- Die Erkennung schreibe ich selbst; VirusTotal dient nur als Vergleich, nicht als meine Leistung.
+- Stufe 4 und 5 stehen im Ausblick, falls sie bis zur Abgabe nicht fertig sind.
+- Die Anmeldung bei Jugend forscht bleibt unverändert; die Erweiterung erscheint in der Kurzfassung der Arbeit.
