@@ -86,3 +86,32 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Datenschutzproblem im öffentlichen Text vor dem Commit entfernt; Details nur in privat/
 
 **Dateien:** `ENTSCHEIDUNGEN.md`, `requirements.txt`, `AI_USAGE.md`, `privat/` (nicht öffentlich)
+
+---
+
+## 2026-12-01 – 5-Stufen-Plan, Zeitplan, Beleg-Prüfer
+
+**Tool:** Claude Code (Claude Opus 5.5), Output-Stil: Learning; Claude im Browser-Chat (claude.ai)
+**Dauer:** ca. 2 h Projektarbeit; zusätzlich ca. 6 h CS50x Week 6 (Vorlesung, Shorts, Problem Set mit Verstehen und Notizen)
+
+**Was die KI gemacht hat:**
+- Browser-Chat: 5-Stufen-Plan (Links, Dateien, .eml, Web-App) mit mir ausgearbeitet; Begründung für „Zitat nur aus Leerzeichen = kein Beleg“ mit formuliert
+- Browser-Chat: Zeitplan, CLAUDE.md-Ergänzungen und Antworten an Claude Code mit mir besprochen und Formulierungen vorgeschlagen; bei der Übung evidence.py Schritt für Schritt angeleitet (den Code habe ich selbst geschrieben).
+- Claude Code: auf das Zeitrisiko der Erweiterung hingewiesen, 5-Stufen-Plan wörtlich in `ENTSCHEIDUNGEN.md` eingetragen (nur Überschriften-Ebenen angepasst)
+- Claude Code: Gerüst für den Beleg-Prüfer angelegt (leere Funktion, 2 Starttests, `pyproject.toml`), auf den Sonderfall „leeres Zitat ist immer enthalten“ hingewiesen, 3 Tests für Leerraum geschrieben
+- Claude Code: Zeitplan-Vorschlag mit Arbeitstagen und Realitätscheck für Dezember (ca. 25–28 h verfügbar vs. 28–37 h benötigt), Vorschlag für `CLAUDE.md`; beides nach meiner Freigabe eingetragen
+
+**Meine Eigenleistung:**
+- Entscheidung für die Erweiterung in 5 Stufen mit Kontrollpunkten (22.12., 03.01.) und 4 Bedingungen für Stufe 4/5
+- `beleg_vorhanden` selbst geschrieben (`in`, frühes `return False`, Leerraum mit `" ".join(text.split())` vereinheitlicht) und 2 Tests selbst geschrieben
+- Entschieden: Groß-/Kleinschreibung zählt (wörtliches Zitat), Zitat nur aus Leerzeichen = kein Beleg; Problem mit Zeilenumbrüchen/doppelten Leerzeichen selbst erkannt
+- Zeitplan geändert: Stufe 2/3 erst nach Kontrollpunkt 22.12., 4.–8.1. nur Schreiben, `/jury-check` ab 11.1.; Aufteilung Entwicklung/Test mit festem Seed festgelegt. Text zum Dezember-Zeitplan von mir, auf Grundlage der Besprechung im Browser-Chat
+- `CLAUDE.md`-Vorschlag ergänzt (Warnsignal-Definitionen und Labeln als Eigenleistung, Regel zur Testmenge)
+- CS50x Week 6 (Lecture + Problem Set)
+
+**Geprüft / korrigiert:**
+- Vorschlag von Claude Code abgelehnt, Testnachrichten schon im Dezember abzutippen: Ich hätte sie dabei gelesen (Data Leakage). Stattdessen Zeit des fertigen Beleg-Prüfers freigegeben
+- Überschriften-Vorschlag korrigiert (### statt ####, damit keine Ebene übersprungen wird) und Statushaken aus `CLAUDE.md` gestrichen
+- Fehler (Claude Code): ein Leerzeichen-Test war zuerst zu schwach (grün ohne passenden Code); von Claude Code selbst bemerkt und verschärft
+
+**Dateien:** `ENTSCHEIDUNGEN.md`, `CLAUDE.md`, `src/evidence.py`, `src/__init__.py`, `tests/test_evidence.py`, `pyproject.toml`, `AI_USAGE.md`, `privat/` (nicht öffentlich)
