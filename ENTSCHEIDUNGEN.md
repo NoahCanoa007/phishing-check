@@ -120,3 +120,19 @@ Regel-Engine (Text), Sprachmodell mit JSON-Antwort, Beleg-Prüfer, Domain-Prüfu
 - Die Erkennung schreibe ich selbst; VirusTotal dient nur als Vergleich, nicht als meine Leistung.
 - Stufe 4 und 5 stehen im Ausblick, falls sie bis zur Abgabe nicht fertig sind.
 - Die Anmeldung bei Jugend forscht bleibt unverändert; die Erweiterung erscheint in der Kurzfassung der Arbeit.
+
+## 2026-12-01 – Warnsignale für den Textvergleich: 6 + 2
+
+Ich übernehme die Aufteilung 6 + 2. Für den Vergleich zwischen Regeln und Sprachmodell nehme ich:
+
+1. Zeitdruck
+2. Drohung oder negative Konsequenzen
+3. Aufforderung zur Dateneingabe oder zum Login
+4. Unpersönliche Anrede
+5. Gewinn- oder Belohnungsversprechen
+6. Rechtschreib- oder Grammatikfehler
+
+Begründung: Diese sechs Merkmale lassen sich anhand des Nachrichtentextes beurteilen, sodass beide Ansätze dieselben Informationen bekommen.
+Verdächtige Links/Domains und ungewöhnliche Absender bleiben separate Prüfpunkte für die Erweiterungen. Im reinen Textvergleich sind sie nicht beurteilbar und werden nicht in die Kennzahlen einbezogen.
+Zeitdruck und Drohung bleiben getrennt: Eine Nachricht kann eine kurze Frist nennen, ohne eine negative Konsequenz anzudrohen.
+Gewinn-/Belohnungsversprechen behalte ich, obwohl es selten vorkommt, weil legitime Werbemails mit Gewinnspielen gut zeigen, ob die Ansätze Fehlalarme machen. Bei der Definition kläre ich, ob auch Rückerstattungen dazugehören.

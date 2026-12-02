@@ -115,3 +115,27 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Fehler (Claude Code): ein Leerzeichen-Test war zuerst zu schwach (grün ohne passenden Code); von Claude Code selbst bemerkt und verschärft
 
 **Dateien:** `ENTSCHEIDUNGEN.md`, `CLAUDE.md`, `src/evidence.py`, `src/__init__.py`, `tests/test_evidence.py`, `pyproject.toml`, `AI_USAGE.md`, `privat/` (nicht öffentlich)
+
+---
+
+## 2026-12-02 – Warnsignal-Auswahl, Definitionen Zeitdruck und Drohung
+
+**Tool:** Claude Code (Claude Opus 5.5), Output-Stil: Learning; Claude im Browser-Chat (claude.ai)
+**Dauer:** ca. 1,5–2 h (01.12. abends und 02.12.)
+
+**Was die KI gemacht hat:**
+- Claude Code: Aufteilung 6 + 2 vorgeschlagen (Link/Domain und Absender sind im Textvergleich nicht beurteilbar), Vorlage `WARNSIGNALE.md` angelegt (allgemeine Regeln, vier Felder pro Warnsignal)
+- Claude Code: Leitfragen zu beiden Definitionen gestellt und meine Entwürfe geprüft; Hinweise: Widerspruch „warum“ vs. „wenn“, „dringend empfehlen“ in echten Sicherheitsmails, unbestimmte Folgen und Risiko durch Dritte bei der Drohung
+- Claude Code: meine Begründung zur Auswahl 6 + 2 wörtlich in `ENTSCHEIDUNGEN.md` eingetragen
+- Browser-Chat: Leitfragen und Grenzfälle zu Zeitdruck und Drohung gestellt (u. a. Beispiele aus meiner Radar-Stichprobe), einzelne Formulierungen vorgeschlagen und meine Entscheidungen in die Vorlage eingefügt.
+
+**Meine Eigenleistung:**
+- Auswahl der 6 Warnsignale mit Begründung (Zeitdruck und Drohung getrennt, Gewinn/Belohnung trotz Seltenheit wegen möglicher Fehlalarme)
+- Definition Zeitdruck: Grenze 48 Stunden, feste Wortliste (vor der Testmenge eingefroren), Abgrenzungen (z. B. „Jetzt“ allein, feste Daten, Verneinung, „Letzte Erinnerung“), eigene Beispiele
+- Definition Drohung: feste Liste von Nachteilen, Regel für bereits eingetretene Nachteile, Abgrenzungen (z. B. Statusmeldungen, allgemeine Regeln, Wartung), eigene Beispiele
+- Entschieden: „dringend empfehlen“ ist kein Zeitdruck; unbestimmte Folgen und Risiko durch Dritte sind keine Drohung
+
+**Geprüft / korrigiert:**
+- Hinweise von Claude Code geprüft: „warum“ → „dass“ übernommen; bei unbestimmten Folgen und Risiko durch Dritte bewusst die engere Definition gewählt (Labels reproduzierbar, Grenze in der Arbeit nennen)
+
+**Dateien:** `WARNSIGNALE.md`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`, `privat/` (nicht öffentlich)
