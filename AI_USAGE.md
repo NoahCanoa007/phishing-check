@@ -139,3 +139,26 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Hinweise von Claude Code geprüft: „warum“ → „dass“ übernommen; bei unbestimmten Folgen und Risiko durch Dritte bewusst die engere Definition gewählt (Labels reproduzierbar, Grenze in der Arbeit nennen)
 
 **Dateien:** `WARNSIGNALE.md`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`, `privat/` (nicht öffentlich)
+
+---
+
+## 2026-12-02 – Codebuch fertig: Definitionen 3–6, Prüfung der Beispiele
+
+**Tool:** Claude Code (Claude Opus 5.5), Output-Stil: Learning; Claude im Browser-Chat (claude.ai)
+**Dauer:** ca. 1,5 h
+
+**Was die KI gemacht hat:**
+- Browser-Chat: Grenzfälle zu Signal 3–6 als Fragen gestellt (bei Signal 6 nur mit erfundenen Beispielen) und meine Entscheidungen in die Vorlage eingefügt; Datei gegen Radar-Screenshots, Archiv-Betreffe und Postfach-Betreffe geprüft; Ersatzbeispiele vorgeschlagen; bei der Nachprüfung zwei weitere Stellen gefunden (Radar #3, eine Formulierung nah an Radar #4).
+- Claude Code: Leitfragen zu jedem Signal gestellt und meine Entwürfe geprüft; Hinweise u. a.: fehlender Satz zum Einfrieren der Liste (Signal 3), Darstellung von Buttons beim Abtippen, Wirkung der Anonymisierung auf Signal 4, Groß-/Kleinschreibung (Signal 6)
+- Claude Code: Beispiele mit meiner Radar-Prüftabelle abgeglichen und Überschneidungen gefunden (#6, #7, #11); [EMAIL]-Regel als neuen Eintrag in `ENTSCHEIDUNGEN.md` eingetragen; `CLAUDE.md` nach meiner Freigabe angepasst (Verweis auf das Codebuch, Regel „Beispiele nie aus Untersuchungsdaten“)
+
+**Meine Eigenleistung:**
+- Definitionen 3–6 entschieden und formuliert: Dateneingabe/Login, unpersönliche Anrede, Gewinn/Belohnung (Rückerstattung als eigener Fall), Rechtschreib-/Grammatikfehler (Maßstab Amtliches Regelwerk/Duden, ein Fehler reicht)
+- Button-Regel (Option B: Buttons als normaler Text), Abtipp-Regel und Anonymisierung mit [EMAIL] festgelegt
+- Ersatzbeispiele geprüft und drei davon durch eigene Fassungen verbessert (Passwortwechsel, Mitgliedszugang, 18-Euro-Rückerstattung); Austausch des Grammatik-Beispiels entschieden.
+
+**Geprüft / korrigiert:**
+- Beim Formulieren des Codebuchs übernahm der Browser-Chat Beispiele aus den Untersuchungsdaten. Claude Code wies auf Überschneidungen hin. Bei der anschließenden Prüfung fanden wir auch Formulierungen aus legitimen Vergleichsmails und wählten mit KI-Unterstützung neue Beispiele aus. Die betroffenen Beispiele wurden in WARNSIGNALE.md ersetzt.
+- Das Beispiel „Verzögerungen bei der Bearbeitung“ (Radar #3) war schon gepusht und bleibt in der Git-Historie (Commit `8df8c42`); in der aktuellen Datei ist es ersetzt.
+
+**Dateien:** `WARNSIGNALE.md`, `ENTSCHEIDUNGEN.md`, `CLAUDE.md`, `AI_USAGE.md`, `privat/` (nicht öffentlich)

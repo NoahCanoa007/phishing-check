@@ -6,11 +6,11 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
 
 - Beurteilt wird nur **Betreff und Nachrichtentext**, keine Absenderangaben, keine Domains.
 - Jedes Warnsignal bekommt pro Nachricht genau einen Wert: **vorhanden**, **nicht vorhanden** oder **nicht beurteilbar**.
+- **Buttons:** Button-Beschriftungen werden beim Abtippen als normaler Text übernommen, an der Stelle, an der sie stehen, ohne Markierung und ohne Link-Adresse. Die Definitionen unterscheiden nicht zwischen Button und Fließtext. Diese Regel gilt für alle Nachrichten gleich.
+- **Abtippen:** Beim Abtippen übernehme ich den Wortlaut einschließlich sichtbarer Fehler unverändert, setze die vorgesehenen Platzhalter ein und vergleiche jede Abschrift vor dem Labeln noch einmal mit dem Original.
 - Beispiele in dieser Datei sind **selbst geschrieben** (keine Texte aus dem Phishing-Radar).
 
 ## Warnsignale im Textvergleich (Regeln vs. Sprachmodell)
-
-<!-- TODO(human): Für die Warnsignale 2–6 die Felder ausfüllen. -->
 
 ### 1. Zeitdruck
 
@@ -51,17 +51,17 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
   - Verlust eines Anspruchs, Guthabens oder Vorteils
 
   Ergänzungen der Liste nur während der Entwicklung; vor der Arbeit mit der Testmenge steht die Liste fest.
-  - **Bereits eingetretener Nachteil:** zählt, wenn die Nachricht zu einer Handlung auffordert und diese als Weg darstellt, den Nachteil zu beheben („Ihr Zugang ist gesperrt. Zur Freischaltung bestätigen Sie bitte Ihre Angaben.“). Eine beliebige Aufforderung in derselben Mail reicht dafür nicht.
+  - **Bereits eingetretener Nachteil:** zählt, wenn die Nachricht zu einer Handlung auffordert und diese als Weg darstellt, den Nachteil zu beheben („Dein Zugang ist gesperrt. Zur Freischaltung gib bitte deine Mitgliedsnummer ein.“). Eine beliebige Aufforderung in derselben Mail reicht dafür nicht.
 - **Nicht vorhanden / Abgrenzung:**
-  - Reine Statusmeldungen ohne Handlung zur Behebung („Ihre Online-Banking-PIN wurde geändert“, „Ihre Überweisung wurde storniert“).
+  - Reine Statusmeldungen ohne Handlung zur Behebung („Dein Passwort für das Kursportal wurde geändert“, „Deine Buchung wurde storniert“).
   - Allgemeine Regeln, die keinen Nachteil für den konkreten Fall ankündigen („Bei Zahlungsverzug fallen Mahngebühren an“).
-  - Hinweise, was ohne Handlung gilt, wenn die Handlung nicht eingefordert wird und kein Nachteil aus der Liste genannt ist („Wenn Sie nicht widersprechen, gelten die neuen AGB ab 1. März“).
-  - Einschränkungen, die der Empfänger durch sein Verhalten weder verhindern noch aufheben kann, z. B. Wartung („Vom 15. bis 17. Mai ist das Online-Banking eingeschränkt“).
-  - Eine Verzögerung allein ist zu schwach („Verzögerungen bei der Bearbeitung“), weil der Vorgang weiterläuft. Kündigt der Text zusätzlich an, dass ein Anspruch verfällt, zählt der Verlust des Anspruchs.
+  - Hinweise, was ohne Handlung gilt, wenn die Handlung nicht eingefordert wird und kein Nachteil aus der Liste genannt ist („Wenn du nicht widersprichst, gilt ab dem nächsten Halbjahr die neue Hausordnung“).
+  - Einschränkungen, die der Empfänger durch sein Verhalten weder verhindern noch aufheben kann, z. B. Wartung („Am Wochenende ist die Bibliotheks-App wegen Wartung nicht erreichbar“).
+  - Eine Verzögerung allein ist zu schwach („Die Bearbeitung deines Antrags dauert etwas länger“), weil der Vorgang weiterläuft. Kündigt der Text zusätzlich an, dass ein Anspruch verfällt, zählt der Verlust des Anspruchs.
   - Das reguläre Vertragsende eines Abos zählt nicht.
   - Eine Verneinung hebt die Drohung auf („Ihr Konto wird nicht gesperrt“).
   - Eine unbestimmte Folge zählt nicht, weil offen bleibt, welcher Nachteil droht („andernfalls müssen wir weitere Maßnahmen ergreifen“, „Konsequenzen“, „weitere Schritte“).
-  - Ein genanntes Risiko durch Dritte ist kein Nachteil aus der Liste („um Ihr Konto vor Missbrauch zu schützen“). Auch „Falls Sie das nicht waren, ändern Sie Ihr Passwort“ beschreibt nur, wann der Empfänger handeln soll, nicht welcher Nachteil ihm sonst droht.
+  - Ein genanntes Risiko durch Dritte ist kein Nachteil aus der Liste („um Ihr Konto vor Missbrauch zu schützen“). Auch „Entdeckst du in deinem Kurskonto eine Anmeldung, die du nicht kennst, wähle bitte ein neues Passwort“ beschreibt nur, wann der Empfänger handeln soll, nicht welcher Nachteil ihm sonst droht.
   - Eine Frist allein ist keine Drohung; das ist das Warnsignal Zeitdruck. Beide können gleichzeitig vorliegen.
   - Auch legitime Mails können eine Drohung enthalten: „Bitte zahlen Sie bis 15.01., sonst berechnen wir Ihnen eine Mahngebühr von 5 €“ zählt als vorhanden.
 - **Nicht beurteilbar:** wenn eine entscheidende Textstelle fehlt oder unlesbar ist und der Rest der Nachricht keine Entscheidung erlaubt, z. B. wenn die Mail nach „Bitte bestätige deine Teilnahme, sonst …“ abbricht.
@@ -73,31 +73,101 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
 
 ### 3. Aufforderung zur Dateneingabe oder zum Login
 
-- **Definition:** …
-- **Vorhanden, wenn:** …
-- **Nicht vorhanden / Abgrenzung:** …
-- **Beispiele:** vorhanden: „…“ · nicht vorhanden (Grenzfall): „…“
+- **Definition:** Die Aufforderung liegt vor, wenn der sichtbare Text den Empfänger auffordert, sich anzumelden oder eigene Daten anzugeben, zu bestätigen, zu ändern oder mitzuteilen. Entscheidend ist, wozu der sichtbare Text auffordert. Button-Beschriftungen zählen wie normaler Text.
+- **Vorhanden, wenn:** Der Text fordert zu mindestens einer dieser Handlungen auf:
+  - eigene Angaben bestätigen oder aktualisieren, auch wenn die einzelnen Datenfelder nicht genannt werden; dazu gehört das Bestätigen der eigenen E-Mail-Adresse, auch wenn man sie nicht erneut eintippen muss
+  - sich anmelden oder einloggen, unabhängig vom genannten Weg („Bitte melde dich über die Vereins-App an“)
+  - die eigene Identität bestätigen, auch wenn offenbleibt, wie die Prüfung abläuft
+  - Kartendaten oder andere Zahlungsdaten angeben
+  - persönliche Dokumente hochladen, z. B. eine Ausweiskopie
+  - einen Bestätigungscode oder eine TAN eingeben; der Code muss keine dauerhafte persönliche Angabe sein
+  - ein eigenes Zugangsdatum ändern, auch als bedingte Aufforderung („Entdeckst du in deinem Kurskonto eine Anmeldung, die du nicht kennst, wähle bitte ein neues Passwort“)
+  - Daten per Antwort-Mail oder Telefon mitteilen („Antworten Sie mit Ihrer Kundennummer“, „Nennen Sie uns Ihre Kontonummer“); der Weg spielt keine Rolle
+
+  Eine kurze Aufforderung reicht allein, wenn sie die Handlung eindeutig nennt („Jetzt einloggen“). Ergänzungen der Liste nur während der Entwicklung; vor der Arbeit mit der Testmenge steht die Liste fest.
+- **Nicht vorhanden / Abgrenzung:**
+  - Eine Aufforderung, die nur ein Ziel nennt, reicht allein nicht („Mitgliedszugang freischalten“, „Zum Stundenplan“), weil aus dem Text nicht hervorgeht, ob ein Login oder eine Dateneingabe nötig ist.
+  - Reine Mitteilungen ohne Aufforderung („Dein Zugangscode für die Musikschule lautet …“, „Neue Anmeldung in deinem Vereinskonto“ ohne weitere Aufforderung).
+  - Eine Verneinung hebt die Aufforderung auf („Wir werden Sie niemals auffordern, Ihr Passwort per E-Mail einzugeben“).
+  - Das Bestätigen eines Wunsches ohne Login oder Bestätigung eigener Angaben („Bestätige, dass du den Vereins-Newsletter erhalten möchtest“).
+  - Die Einladung zu einer Umfrage, in der nur eine Meinung gefragt ist („Wie hat dir der Kurs gefallen? Hier geht es zur Umfrage“). Fordert der Text zusätzlich persönliche Daten an („Bitte geben Sie Ihre E-Mail-Adresse an“), ist das Signal vorhanden.
+  - Auch legitime Mails können dieses Signal enthalten, z. B. echte Sicherheitshinweise mit einer bedingten Aufforderung zum Passwortwechsel.
+- **Nicht beurteilbar:** wenn eine entscheidende Textstelle fehlt oder unlesbar ist und der übrige Text keine Entscheidung erlaubt, z. B. wenn die Mail nach „Bitte bestätige …“ abbricht und offenbleibt, ob die E-Mail-Adresse oder nur die Teilnahme am Kurs bestätigt werden soll.
+- **Beispiele:**
+  - vorhanden: „Hallo [NAME], bitte melde dich im Kursportal an, um deinen Stundenplan anzusehen.“
+  - nicht vorhanden: „Hallo [NAME], dein neuer Stundenplan ist ab Montag im Kursportal verfügbar.“
+  - vorhanden (Grenzfall): „Hallo [NAME], bitte gib den Bestätigungscode im Kursportal ein, um deine Anmeldung abzuschließen.“
+  - nicht vorhanden (Grenzfall): „Hallo [NAME], über „Zum Stundenplan“ kannst du deine Kursübersicht öffnen.“
 
 ### 4. Unpersönliche Anrede
 
-- **Definition:** …
-- **Vorhanden, wenn:** …
-- **Nicht vorhanden / Abgrenzung:** …
-- **Beispiele:** vorhanden: „…“ · nicht vorhanden (Grenzfall): „…“
+- **Definition:** Eine unpersönliche Anrede liegt vor, wenn die Nachricht eine erkennbare Begrüßung oder Anrede enthält, die keinen Namen des Empfängers enthält. Entscheidend ist die erste Anrede im einleitenden Teil der Nachricht; sie darf nach einer Überschrift stehen.
+- **Vorhanden, wenn:**
+  - die Person nur über eine Rolle oder Gruppe angesprochen wird („Liebe Mitglieder“, „Hallo, Teilnehmer“, „Liebe Leserin, lieber Leser“, „Sehr geehrte Eltern“)
+  - sich die Anrede allgemein an die Empfänger richtet („Sehr geehrte Damen und Herren“)
+  - es eine Begrüßung ohne Namen gibt („Guten Morgen“)
+  - nur eine E-Mail-Adresse als Anrede steht („Hallo [EMAIL]“). E-Mail-Adressen werden beim Anonymisieren vollständig durch [EMAIL] ersetzt, auch wenn sie einen Namen enthalten.
+- **Nicht vorhanden / Abgrenzung:**
+  - Eine Anrede mit Namen ist persönlich („Hallo [NAME]“). [NAME] steht für den ursprünglichen Namen.
+  - Eine Anrede, die zusätzlich zur Rolle einen Namen enthält, ist persönlich („Liebes Mitglied [NAME]“).
+  - Fehlt die Anrede bei sichtbarem Mailanfang ganz, ist das Signal nicht vorhanden. Dieses Signal erfasst nur Anreden, die wörtlich belegt werden können.
+- **Nicht beurteilbar:** wenn der Anfang der Nachricht abgeschnitten ist und die Anrede deshalb nicht sichtbar ist.
+- **Beispiele:**
+  - vorhanden: „Liebe Kursteilnehmende, der Kurs beginnt am Montag.“
+  - nicht vorhanden: „Hallo [NAME], der Kurs beginnt am Montag.“
+  - vorhanden (Grenzfall): „Hallo [EMAIL], der Kurs beginnt am Montag.“
+  - nicht vorhanden (Grenzfall): „Der Kurs beginnt am Montag.“ (Anfang vollständig sichtbar, keine Anrede)
 
 ### 5. Gewinn- oder Belohnungsversprechen
 
-- **Definition:** …
-- **Vorhanden, wenn:** …
-- **Nicht vorhanden / Abgrenzung:** …
-- **Beispiele:** vorhanden: „…“ · nicht vorhanden (Grenzfall): „…“
+- **Definition:** Ein Gewinn- oder Belohnungsversprechen liegt vor, wenn die Nachricht dem Empfänger einen konkreten Vorteil als Gewinnchance, als Prämie oder zum Abruf in Aussicht stellt. Ein garantierter Gewinn ist dafür nicht nötig.
+- **Vorhanden, wenn** einer dieser Fälle vorliegt:
+  - ein konkreter Preis, den man gewinnen kann („Gewinne 300 Euro beim Vereinsquiz“); ein Eurobetrag ist nicht nötig, ein benannter Sachpreis reicht („Gewinne einen Kinogutschein“)
+  - ein bestimmter Sachgewinn wird zugesprochen („Du hast ein Fahrrad gewonnen“)
+  - eine Prämie für eine Handlung („Lade die Vereins-App herunter und sichere dir 5 Euro“), auch als Gutschein oder Rabatt für eine Handlung („Für die Teilnahme an unserer Umfrage erhalten Sie einen 10-Euro-Gutschein“)
+  - ein persönlicher Gutschein mit konkretem Wert, auch ohne vorherige Gegenleistung („Ihr persönlicher Gutschein: 10 € auf Ihren nächsten Einkauf“)
+  - eine Förderung, die der Empfänger beanspruchen soll („Beantrage bis zu 200 Euro Zuschuss für deinen Musikkurs“); „bis zu“ reicht
+  - eine Rückerstattung oder ein Betrag, der noch bereitsteht und abgerufen werden kann („Deine Rückerstattung von 18 Euro steht zur Abholung bereit“). Rückerstattungen werden als eigener Fall festgehalten, weil Geld zurückzubekommen im Alltag keine Belohnung ist, für dieses Signal aber als in Aussicht gestellter Vorteil zählt.
+
+  Ergänzungen der Liste nur während der Entwicklung; vor der Arbeit mit der Testmenge steht die Liste fest.
+- **Nicht vorhanden / Abgrenzung:**
+  - Allgemeine Angebotspreise, die für alle Käufer gelten („20 % auf alles“, „diese Woche gibt es für alle Kunden 20 % Rabatt“).
+  - Ein bereits abgeschlossener Vorgang („Wir haben dir die 18 Euro bereits überwiesen“).
+  - Ein Gewinnspiel ohne genannten Preis („Nimm jetzt an unserem Gewinnspiel teil!“).
+  - „Kostenlos“ allein, z. B. als allgemeine Aktion oder Kondition („Kostenloser Versand für alle Bestellungen bis Sonntag“, „Deine Mitgliedschaft ist beitragsfrei“).
+- **Nicht beurteilbar:** wenn eine entscheidende Textstelle fehlt oder unlesbar ist, z. B. wenn die Mail bei „Hallo [NAME], deine Rückerstattung von 18 Euro …“ abbricht und offenbleibt, ob das Geld noch bereitsteht oder schon überwiesen wurde.
+- **Beispiele:**
+  - vorhanden: „Hallo [NAME], für deine Teilnahme an unserer Umfrage erhältst du einen Kinogutschein.“
+  - nicht vorhanden: „Hallo [NAME], diese Woche gibt es für alle Kunden 20 % Rabatt auf Bücher.“
+  - vorhanden (Grenzfall): „Hallo [NAME], deine Rückerstattung von 18 Euro steht zur Abholung bereit.“
+  - nicht vorhanden (Grenzfall): „Hallo [NAME], wir haben dir die 18 Euro bereits überwiesen.“
 
 ### 6. Rechtschreib- oder Grammatikfehler
 
-- **Definition:** …
-- **Vorhanden, wenn:** …
-- **Nicht vorhanden / Abgrenzung:** …
-- **Beispiele:** vorhanden: „…“ · nicht vorhanden (Grenzfall): „…“
+- **Definition:** Ein Rechtschreib- oder Grammatikfehler liegt vor, wenn sich in Betreff oder Nachrichtentext eine konkrete Stelle zeigen lässt, die gegen eine eindeutige Sprachregel verstößt. Maßstab ist für Rechtschreibung und Zeichensetzung das Amtliche Regelwerk der deutschen Rechtschreibung, für Grammatik die Regeln der deutschen Standardsprache, wie sie etwa die Duden-Grammatik beschreibt.
+- **Vorhanden, wenn** mindestens ein eindeutiger Fehler dieser Arten belegt werden kann (ein Fehler reicht, auch in einer echten Mail):
+  - **Rechtschreibung:** falsche Schreibweise eines Wortes („Adrese“ statt „Adresse“), einschließlich eindeutiger Fehler bei der Groß- und Kleinschreibung („noten“ statt „Noten“; „ihre Daten“ statt „Ihre Daten“, wenn die Daten der angesprochenen Person gemeint sind). Versalien zur Betonung bleiben ausgenommen.
+  - **Grammatik:** z. B. falscher Fall, falsches Geschlecht oder fehlende Übereinstimmung von Subjekt und Verb in Person oder Numerus („Du kann dein Ticket morgen abholen“ statt „Du kannst …“)
+  - **Zeichensetzung:** ein fehlendes oder falsches **Pflichtzeichen**, z. B. das Komma vor einem Nebensatz mit „ob“. Fehlt bei einer Abkürzung ein vorgeschriebener Punkt, zählt das als Fehler.
+  - **Falsche oder fehlende Leerzeichen innerhalb eines Satzes**, wenn sie so im Original stehen („Mitglieds konto“, „prüfenSie“)
+- **Nicht vorhanden / Abgrenzung:**
+  - Freiwillige Kommas zählen nicht.
+  - Doppelte Leerzeichen zwischen Wörtern und Zeilenumbrüche zählen nicht, weil der Beleg-Prüfer Leerraum vereinheitlicht und den Unterschied nicht zuverlässig bestätigen kann.
+  - Ein Wechsel zwischen „du“ und „Sie“ zählt für sich allein nicht, weil beide Anredeformen grammatisch korrekt sind; der Wechsel ist eine Frage des Stils.
+  - Großbuchstaben zur Betonung zählen für sich allein nicht („BITTE JETZT PRÜFEN“).
+  - Gendersternchen und ähnliche Schreibweisen („Teilnehmer*innen“) sind für dieses Projekt ausdrücklich ausgenommen.
+  - Englische Wörter sind erlaubt („Account“, „ready“). Ein eindeutiger Grammatikfehler im deutschen Satz zählt weiterhin.
+  - Übliche Abkürzungen sind zulässig („Nr.“, „v. a.“).
+  - Platzhalter ([NAME], [EMAIL], [NUMMER], [unleserlich]) stammen aus der Bearbeitung; gewertet werden nur Fehler, die am Original erkennbar sind.
+  - Absichtliche Eigenschreibweisen von Marken- und Produktnamen werden unverändert übernommen („VereinsApp+“); eine ungewohnte Schreibweise allein ist kein Fehlerbeleg.
+  - Fehler, die erst beim Abtippen entstehen, zählen nicht.
+  - „Nicht vorhanden“ bedeutet: Im lesbaren Text ist kein eindeutiger Fehler erkennbar. Einzelne vom Stempel verdeckte Wörter ([unleserlich]) werden dabei ignoriert.
+- **Nicht beurteilbar:** wenn mehr als ein ganzer Satz unleserlich ist und im lesbaren Text kein eindeutiger Fehler steht. Ein belegter Fehler im sichtbaren Text reicht unabhängig von der Lücke für „vorhanden“.
+- **Beispiele:**
+  - vorhanden: „Hallo [NAME], die Notenhefte liegt im Probenraum.“ (zum Plural „die Notenhefte“ gehört „liegen“)
+  - nicht vorhanden: „Hallo [NAME], die Notenhefte liegen im Probenraum.“
+  - vorhanden (Grenzfall): „Hallo [NAME], sag mir bitte ob du zur Probe kommst.“ (vor dem Nebensatz mit „ob“ fehlt das Pflichtkomma)
+  - nicht vorhanden (Grenzfall): „Hallo [NAME], die Playlist für die Probe ist fertig.“ (der Anglizismus „Playlist“ ist für sich genommen kein Fehler)
 
 ## Getrennte Prüfpunkte (nicht im Textvergleich)
 

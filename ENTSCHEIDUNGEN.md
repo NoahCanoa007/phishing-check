@@ -136,3 +136,7 @@ Begründung: Diese sechs Merkmale lassen sich anhand des Nachrichtentextes beurt
 Verdächtige Links/Domains und ungewöhnliche Absender bleiben separate Prüfpunkte für die Erweiterungen. Im reinen Textvergleich sind sie nicht beurteilbar und werden nicht in die Kennzahlen einbezogen.
 Zeitdruck und Drohung bleiben getrennt: Eine Nachricht kann eine kurze Frist nennen, ohne eine negative Konsequenz anzudrohen.
 Gewinn-/Belohnungsversprechen behalte ich, obwohl es selten vorkommt, weil legitime Werbemails mit Gewinnspielen gut zeigen, ob die Ansätze Fehlalarme machen. Bei der Definition kläre ich, ob auch Rückerstattungen dazugehören.
+
+## 2026-12-02 – Ergänzung der Anonymisierung: [EMAIL]
+
+Ergänzung zu „5. Einheitliche Anonymisierung“ (Eintrag 2026-11-30): Jede E-Mail-Adresse wird vollständig durch [EMAIL] ersetzt, für Phishing-Mails und echte Vergleichsmails gleichermaßen.

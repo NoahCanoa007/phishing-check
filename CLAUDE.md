@@ -65,12 +65,16 @@ results/          # Auswertungstabellen für die schriftliche Arbeit
 tests/            # pytest
 AI_USAGE.md       # Protokoll der KI-Nutzung
 ENTSCHEIDUNGEN.md # Entscheidungen mit Datum und Begründung
+WARNSIGNALE.md    # Codebuch: Definitionen der Warnsignale
 README.md
 requirements.txt  # Abhängigkeiten (genaue Versionen)
 ```
 
-## Warnsignale (vorläufig, Grundlage: Verbraucherzentrale)
+## Warnsignale (Codebuch: `WARNSIGNALE.md`)
 
-Zeitdruck · Drohung/Konsequenz · Aufforderung zur Dateneingabe/Login · Unpersönliche Anrede · Verdächtiger Link/Domain · Ungewöhnlicher Absender · Gewinn/Belohnung · Rechtschreib-/Grammatikfehler
+Die Definitionen in `WARNSIGNALE.md` gelten gleichermaßen für meine Labels, die Regel-Engine und den Prompt des Sprachmodells.
 
-Die Liste wird mit mir zusammen festgelegt. Jedes Warnsignal bekommt eine kurze, eindeutige Definition, damit meine Labels einheitlich sind.
+- **Textvergleich (6):** Zeitdruck · Drohung oder negative Konsequenzen · Aufforderung zur Dateneingabe oder zum Login · Unpersönliche Anrede · Gewinn- oder Belohnungsversprechen · Rechtschreib- oder Grammatikfehler
+- **Getrennt geprüft (2):** Verdächtiger Link/Domain · Ungewöhnlicher Absender. Im Textvergleich immer „nicht beurteilbar“.
+- Definitionen und feste Listen dürfen nur während der Entwicklung geändert werden; vor der Arbeit mit der Testmenge stehen sie fest.
+- **Beispiele im Codebuch sind selbst geschrieben.** Schlag mir nie Beispiele vor, die aus dem Phishing-Radar, meinem Postfach oder anderen Untersuchungsdaten stammen oder ihnen nachgebildet sind.
