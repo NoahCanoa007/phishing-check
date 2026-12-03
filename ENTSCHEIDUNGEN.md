@@ -140,3 +140,29 @@ Gewinn-/Belohnungsversprechen behalte ich, obwohl es selten vorkommt, weil legit
 ## 2026-12-02 – Ergänzung der Anonymisierung: [EMAIL]
 
 Ergänzung zu „5. Einheitliche Anonymisierung“ (Eintrag 2026-11-30): Jede E-Mail-Adresse wird vollständig durch [EMAIL] ersetzt, für Phishing-Mails und echte Vergleichsmails gleichermaßen.
+
+## 2026-12-03 – Aufteilung Entwicklung/Test: bereits bekannte Mails nur in der Entwicklung
+
+Ich entscheide mich für Option A, weil alle 20 Radar-Mails bereits bekannt sind und mehrere davon das Codebuch mitgeprägt haben.
+
+**Phishing-Mails:** Die 20 Radar-Mails aus November gehören zur Entwicklung. Die 20 Testmails werden zufällig aus den geeigneten, bisher ungenutzten Archivmails von September und Oktober gezogen. Das weicht vom Plan vom 30.11. (zufällige Aufteilung) ab und ist damit ein rückblickender Test an Mails aus einem anderen Zeitraum. Wie gut die Regeln künftige Kampagnen erkennen, bleibt offen.
+
+**Legitime Mails:** Zwölf Mail-Arten werden vorsorglich für die Entwicklung reserviert, weil ihre Betreffe beim Entwurf des Codebuchs besprochen wurden. Die zwölfte reservierte Art ist der Anmeldecode, der vorsorglich in die Entwicklung gelegt wurde, damit er vor der Ziehung nicht gelesen werden muss. Pro Art wird eine nachweislich legitime Mail aufgenommen. Alle zwölf Arten bleiben vom Test ausgeschlossen. Die restlichen Mail-Arten werden zufällig und ohne Zurücklegen gezogen. Sind alle zwölf reservierten Arten vertreten, gehen die ersten acht gezogenen Arten in die Entwicklung und die nächsten 20 in den Test. Fehlen reservierte Arten, wird die Entwicklung entsprechend auf 20 aufgefüllt. Auch hier wird genau eine nachweislich legitime Mail pro Art verwendet.
+
+**Für beide Gruppen:** Identische oder nahezu identische Vorlagen bleiben in derselben Menge. Vor der Ziehung wird ein fester Startwert (Seed) festgelegt. Zufallsverfahren und Reihenfolge der Kandidaten werden festgehalten, damit sich die Auswahl wiederholen lässt. Kandidatenliste und konkrete Zuordnung liegen nur lokal (nicht öffentlich).
+
+## 2026-12-03 – Ergänzung der Anonymisierung: weitere Platzhalter
+
+Ergänzung zu „5. Einheitliche Anonymisierung“ (Eintrag 2026-11-30) und zu [EMAIL] (Eintrag 2026-12-02). Die Regeln gelten für Phishing-Mails und echte Vergleichsmails gleichermaßen.
+
+- Kaufdetails: Produkt, Preis und Händler werden durch [PRODUKT], [BETRAG] und [HÄNDLER] ersetzt.
+- Adressen und Kontodaten werden vollständig durch [ADRESSE] bzw. [KONTODATEN] ersetzt, auch sichtbare Endziffern.
+- Namen anderer Personen werden durch [NAME] ersetzt. Private Zahlungsmitteilungen werden entfernt.
+- Codes werden überall in der Mail durch [NUMMER] ersetzt. Gültigkeitsdauer und Warnhinweise bleiben erhalten.
+- Bleiben sensible Angaben erkennbar oder verändert die Anonymisierung ein untersuchtes Warnsignal, wird die Mail nicht aufgenommen.
+
+## 2026-12-03 – Ausschlüsse und Ersatz bei der Auswahl
+
+Ausgeschlossen werden Nachrichten zu Führerschein, Studium und Bewerbung, fremdsprachige Nachrichten sowie Mails, deren sensible Angaben sich nicht entfernen lassen, ohne ein untersuchtes Warnsignal zu verändern.
+
+Abweichend vom bisherigen Plan schätzen wir die Sprache vor der Ziehung anhand von Betreff und Absender nur vorläufig ein. Beim Übertragen prüfen wir, ob der Haupttext deutsch ist. Fällt eine ausgewählte Mail aus, rückt die nächste geeignete, noch ungenutzte Art aus der vorab festgelegten Zufallsreihenfolge in dieselbe Menge nach. Für die Entwicklung reservierte Arten bleiben vom Test ausgeschlossen. Jeden Ersatz und seinen Grund dokumentieren wir privat.

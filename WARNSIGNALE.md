@@ -158,7 +158,7 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
   - Gendersternchen und ähnliche Schreibweisen („Teilnehmer*innen“) sind für dieses Projekt ausdrücklich ausgenommen.
   - Englische Wörter sind erlaubt („Account“, „ready“). Ein eindeutiger Grammatikfehler im deutschen Satz zählt weiterhin.
   - Übliche Abkürzungen sind zulässig („Nr.“, „v. a.“).
-  - Platzhalter ([NAME], [EMAIL], [NUMMER], [unleserlich]) stammen aus der Bearbeitung; gewertet werden nur Fehler, die am Original erkennbar sind.
+  - Platzhalter ([NAME], [EMAIL], [NUMMER], [PRODUKT], [BETRAG], [HÄNDLER], [ADRESSE], [KONTODATEN], [unleserlich]) stammen aus der Bearbeitung; gewertet werden nur Fehler, die am Original erkennbar sind.
   - Absichtliche Eigenschreibweisen von Marken- und Produktnamen werden unverändert übernommen („VereinsApp+“); eine ungewohnte Schreibweise allein ist kein Fehlerbeleg.
   - Fehler, die erst beim Abtippen entstehen, zählen nicht.
   - „Nicht vorhanden“ bedeutet: Im lesbaren Text ist kein eindeutiger Fehler erkennbar. Einzelne vom Stempel verdeckte Wörter ([unleserlich]) werden dabei ignoriert.

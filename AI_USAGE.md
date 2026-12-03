@@ -162,3 +162,29 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Das Beispiel „Verzögerungen bei der Bearbeitung“ (Radar #3) war schon gepusht und bleibt in der Git-Historie (Commit `8df8c42`); in der aktuellen Datei ist es ersetzt.
 
 **Dateien:** `WARNSIGNALE.md`, `ENTSCHEIDUNGEN.md`, `CLAUDE.md`, `AI_USAGE.md`, `privat/` (nicht öffentlich)
+
+## 2026-12-03 – Aufteilung Entwicklung/Test, Anonymisierung, Kandidatenliste
+
+**Tool:** Claude Code (Claude Opus 5.5), Output-Stil: Learning; Claude im Browser-Chat (mit Gmail-Verbindung)
+**Dauer:** ca. 1,5 h
+
+**Was die KI gemacht hat:**
+- Claude Code hat meine Entscheidung zur Aufteilung (Option A) in Aussageform umgeschrieben und in `ENTSCHEIDUNGEN.md` eingetragen. Vorher hat es geprüft, dass Git `privat/` ignoriert.
+- Der Browser-Chat hat die Tabelle der Mail-Arten aus Gmail-Suchergebnissen zusammengestellt und das Vorhandensein der reservierten Arten bestätigt.
+- Der Browser-Chat hat Hinweise zu meinen Entscheidungen gegeben (Testmenge als anderer Zeitraum statt künftige Kampagnen, Sprachprüfung ohne Lesen vor der Ziehung, Anmeldecode vorsorglich reservieren, Zählung 12/28, Klärung der Zahl 45) und eine Ersatzregel vorformuliert. Den endgültigen Text für ENTSCHEIDUNGEN.md habe ich selbst geschrieben.
+- Claude Code hat mit meiner Erlaubnis Gmail nur lesend nach Absendern und Betreffen durchsucht, ohne Mails zu öffnen. Es hat weitere Mail-Arten vorgeschlagen und die private Kandidatenliste angelegt.
+- Claude Code hat die Lücke bei der Anzahl der Arten aufgezeigt, die Gruppierung der Bestellmails (Optionen A/B) vorgeschlagen und Entwürfe für die neuen Platzhalter in `ENTSCHEIDUNGEN.md` und `WARNSIGNALE.md` geschrieben.
+
+**Meine Eigenleistung:**
+- Option A entschieden und das Verfahren selbst formuliert: Radar-Mails aus November nur in der Entwicklung, Testmails aus dem Archiv September/Oktober, reservierte Arten, Ziehung ohne Zurücklegen mit Startwert.
+- Ausschluss- und Anonymisierungsregeln festgelegt: neue Platzhalter, persönliche Vorgänge, Fremdsprachen, Ersatzregel bei Ausfall.
+- Entschieden, die Bestellmails als eine Gruppe zu zählen, ähnliche Vorlagen vorsorglich zusammenzufassen und den Anmeldecode zu reservieren. Außerdem das Ziel „45 Arten inklusive Reserve“ festgelegt.
+- Den Text zu Ausschlüssen und Ersatz in `ENTSCHEIDUNGEN.md` selbst geschrieben.
+
+**Geprüft / korrigiert:**
+- Die Herkunft der Gmail-Suche war falsch als ChatGPT angegeben; korrigiert: Sie lief über Claude im Browser-Chat.
+- Eine geschätzte Anzahl von Newslettern ersetzt, weil sie nicht durch die gesichteten Treffer belegt war.
+- Die Behauptung „gehören zur selben Bestellung“ als noch ungeprüft markieren lassen.
+- Die Zahlen in der Aufteilungsregel an den zwölften reservierten Typ angepasst (elf → zwölf, neun → acht).
+
+**Dateien:** `ENTSCHEIDUNGEN.md`, `WARNSIGNALE.md` (privat, nicht im Repo: Tabelle der Mail-Arten, Kandidatenliste)
