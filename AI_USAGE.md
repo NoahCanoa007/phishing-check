@@ -188,3 +188,17 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Die Zahlen in der Aufteilungsregel an den zwölften reservierten Typ angepasst (elf → zwölf, neun → acht).
 
 **Dateien:** `ENTSCHEIDUNGEN.md`, `WARNSIGNALE.md` (privat, nicht im Repo: Tabelle der Mail-Arten, Kandidatenliste)
+
+## 2026-12-04 – README
+
+**Tool:** Claude im Browser-Chat; Claude Code (Claude Opus 5.5), Output-Stil: Learning
+**Dauer:** ca. 0,5 h
+
+**Was die KI gemacht hat:**
+- Der Browser-Chat hat den Entwurf der README geschrieben und in den Projektordner gelegt.
+- Claude Code hat die README vor dem Commit auf private Daten und Radar-Texte geprüft und eine überholte Aussage zur Aufteilung gefunden.
+
+**Meine Eigenleistung:**
+- README gelesen und zur Veröffentlichung freigegeben.
+
+**Dateien:** `README.md`, `AI_USAGE.md`
