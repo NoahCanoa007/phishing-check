@@ -202,3 +202,26 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - README gelesen und zur Veröffentlichung freigegeben.
 
 **Dateien:** `README.md`, `AI_USAGE.md`
+
+## 2026-12-05 – Vorbereitung der Ziehung: Bestellgruppe, Radar-Archiv, Sicherung
+
+**Tool:** Claude Code (Claude Opus 5.5), Output-Stil: Learning; Claude im Browser-Chat (claude.ai)
+**Dauer:** ca. 1 h
+
+**Was die KI gemacht hat:**
+- Claude Code hat mit meiner Erlaubnis in Gmail nur Betreffe und Daten geprüft, ohne Mails zu öffnen, und bestätigt, dass die Mails einer Bestellgruppe zu einem einzigen Vorgang gehören.
+- Ein Hilfsagent von Claude Code hat das Phishing-Radar-Archiv abgerufen und nur Datum und Marke zurückgegeben. Er sah wegen einer unbemerkten Kürzung nur einen Teil der Einträge. Claude Code hat daraus zunächst falsch auf ein „rollendes Archiv“ geschlossen.
+- Browser-Chat: vermutet, dass das Archiv nur gekürzt gelesen wurde (statt rollend) – das hat sich bestätigt; empfohlen, den betroffenen Eintrag auszuschließen und ähnliche Mail-Arten vorsorglich zusammenzufassen; die Übertragung der Ersatzregel auf Phishing-Mails formuliert; auf den ungenauen Satz 'nicht gelesen' hingewiesen.
+- Claude Code hat die vollständige Seite heruntergeladen und per Skript nur Datum und Marke der Einträge aus September und Oktober ausgelesen. Dabei wurde einmal versehentlich ein Satzanfang aus dem Kommentar der Verbraucherzentrale zu einem Eintrag sichtbar. Claude Code hat das selbst gemeldet.
+- Claude Code hat die Seite ungeöffnet in den gitignorierten Rohdaten-Ordner verschoben, eine Prüfsumme berechnet, Entwürfe für `ENTSCHEIDUNGEN.md` geschrieben und die private Übergabe aktualisiert.
+
+**Meine Eigenleistung:**
+- Die Vermutung des Browser-Chats zum gekürzten Abruf an Claude Code weitergegeben und eine vollständige Prüfung verlangt.
+- Entschieden: zwei ähnliche Mail-Arten vorsorglich zu einer Gruppe zusammenfassen, den betroffenen Radar-Eintrag ausschließen, Einträge ohne erkannte Marke drin lassen und die Seite ungeöffnet sichern.
+- Die Ersatzregel nach dem Prinzip meiner Regel für legitime Mails (03.12.) auch für Phishing-Mails festgelegt.
+
+**Geprüft / korrigiert:**
+- Die Annahme „nur 9 Kandidaten, rollendes Archiv“ wurde nach meinem Hinweis widerlegt. Es sind 44 Einträge.
+- Formulierungen im Eintrag vom 05.12. angepasst („Ausschnitt nicht gesehen, Merkmale aus der Beschreibung bekannt“; „trotzdem vorsorglich“ → „deshalb“).
+
+**Dateien:** `ENTSCHEIDUNGEN.md` (privat, nicht im Repo: Kandidatenlisten, Übergabe, gesicherte Archivseite)

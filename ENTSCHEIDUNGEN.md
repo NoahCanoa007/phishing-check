@@ -166,3 +166,11 @@ Ergänzung zu „5. Einheitliche Anonymisierung“ (Eintrag 2026-11-30) und zu [
 Ausgeschlossen werden Nachrichten zu Führerschein, Studium und Bewerbung, fremdsprachige Nachrichten sowie Mails, deren sensible Angaben sich nicht entfernen lassen, ohne ein untersuchtes Warnsignal zu verändern.
 
 Abweichend vom bisherigen Plan schätzen wir die Sprache vor der Ziehung anhand von Betreff und Absender nur vorläufig ein. Beim Übertragen prüfen wir, ob der Haupttext deutsch ist. Fällt eine ausgewählte Mail aus, rückt die nächste geeignete, noch ungenutzte Art aus der vorab festgelegten Zufallsreihenfolge in dieselbe Menge nach. Für die Entwicklung reservierte Arten bleiben vom Test ausgeschlossen. Jeden Ersatz und seinen Grund dokumentieren wir privat.
+
+## 2026-12-05 – Phishing-Testkandidaten: Sicherung, Ausschluss, Ersatzregel
+
+**Sicherung des Archivs:** Das Archiv des Phishing-Radars liegt vollständig auf einer einzigen Seite und reicht über September und Oktober hinaus zurück. Ein erster Abruf mit einem Web-Werkzeug hatte die Seite unbemerkt gekürzt und deshalb nur einen Teil der Einträge gezeigt. Am 05.12. wurde die vollständige Seite lokal gesichert (nicht öffentlich, mit Prüfsumme). Aus der Sicherung wurden per Skript nur Datum und Marke der Einträge ausgelesen, keine Texte.
+
+**Ausschluss eines Kandidaten:** Beim Untersuchen des Seitenaufbaus hat Claude Code versehentlich einen Satzanfang aus dem Kommentar der Verbraucherzentrale zu einem Eintrag gesehen, der zwei Merkmale dieser Nachricht nannte. Den Ausschnitt selbst habe ich nicht gesehen; die zwei Merkmale kenne ich aber aus der Beschreibung von Claude Code. Der Eintrag wird deshalb von der Testmenge ausgeschlossen.
+
+**Ersatzregel bei Phishing-Mails:** Stellt sich beim Abtippen heraus, dass eine Test-Mail nahezu dieselbe Vorlage wie eine Mail aus der Entwicklungsmenge nutzt, wird sie durch den nächsten geeigneten Kandidaten aus der festgelegten Zufallsreihenfolge (gleicher Startwert) ersetzt. Jeden Ersatz und seinen Grund dokumentiere ich privat.
