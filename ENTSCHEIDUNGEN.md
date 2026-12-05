@@ -174,3 +174,17 @@ Abweichend vom bisherigen Plan schätzen wir die Sprache vor der Ziehung anhand 
 **Ausschluss eines Kandidaten:** Beim Untersuchen des Seitenaufbaus hat Claude Code versehentlich einen Satzanfang aus dem Kommentar der Verbraucherzentrale zu einem Eintrag gesehen, der zwei Merkmale dieser Nachricht nannte. Den Ausschnitt selbst habe ich nicht gesehen; die zwei Merkmale kenne ich aber aus der Beschreibung von Claude Code. Der Eintrag wird deshalb von der Testmenge ausgeschlossen.
 
 **Ersatzregel bei Phishing-Mails:** Stellt sich beim Abtippen heraus, dass eine Test-Mail nahezu dieselbe Vorlage wie eine Mail aus der Entwicklungsmenge nutzt, wird sie durch den nächsten geeigneten Kandidaten aus der festgelegten Zufallsreihenfolge (gleicher Startwert) ersetzt. Jeden Ersatz und seinen Grund dokumentiere ich privat.
+
+## 2026-12-05 – Startwert und Verfahren der Ziehung
+
+Festgelegt vor der Ziehung. Der Commit dieses Eintrags dokumentiert, dass der Startwert feststand, bevor eine Zuordnung existierte.
+
+- **Startwert:** 1000492. Er wird nicht geändert, auch nicht, wenn das Ergebnis ungünstig erscheint.
+- **Werkzeug:** Python 3.12.10, Standardmodul `random`. Das Skript `src/ziehung.py` ist öffentlich.
+- **Reihenfolge der Kandidaten:** Die Kandidaten werden vor der Ziehung nach ihrer Kennung sortiert eingelesen, damit dieselbe Eingabe immer dieselbe Ausgangsreihenfolge hat.
+- **Fest in der Entwicklung (nicht gezogen):** die 12 reservierten legitimen Mail-Arten und die 20 November-Mails aus dem Radar.
+- **Legitime Mails:** Kandidaten sind 34 offene Mail-Arten; Gruppen zählen je als ein Kandidat. Aus ihnen wird eine zufällige Reihenfolge ohne Zurücklegen erzeugt. Die ersten 8 gehen in die Entwicklung, die nächsten 20 in den Test. Die übrigen bilden in dieser Reihenfolge die Reserve für Ersatzfälle.
+- **Phishing-Mails:** Kandidaten sind die 43 Archiv-Einträge P01–P44 ohne P12 (September/Oktober). Aus ihnen wird ebenso eine zufällige Reihenfolge erzeugt. Die ersten 20 gehen in den Test, die übrigen bilden die Reserve.
+- **Arten und Gruppen mit mehreren Mails:** Wird eine Art oder Gruppe gezogen, zu der mehrere Mails gehören, werden ihre Mails, die die Auswahlregeln erfüllen, nach Datum und Uhrzeit sortiert, und mit dem Startwert wird eine davon gezogen. Welche Mails zu welcher Gruppe gehören, steht vor diesem zweiten Schritt in der privaten Kandidatenliste fest. Die Liste ist vollständig: Sie enthält alle Mails der gezogenen Art bzw. Gruppe, die die Auswahlregeln erfüllen, ohne Ausnahme.
+- **Ablauf:** Erst wird dieser Eintrag committet und gepusht, dann schreibe ich das Skript, dann wird das fertige Skript committet und gepusht, und erst danach wird es ausgeführt. Am Skript wird nach dem Ausführen nichts mehr geändert.
+- Kandidatenlisten und Zuordnung liegen nur lokal (nicht öffentlich).
