@@ -242,3 +242,27 @@ Für die 12 für die Entwicklung reservierten legitimen Mail-Arten wird keine Zu
 - Die konkrete Auswahl wird ausschließlich in den privaten Projektdateien dokumentiert.
 
 Begründung: Die reservierten Arten dienen ausschließlich der Entwicklung und nicht der abschließenden Leistungsmessung. Eine deterministische, vorab festgelegte Auswahlregel verhindert eine nachträgliche subjektive Auswahl und gewährleistet die Reproduzierbarkeit ohne eine zusätzliche Zufallsziehung.
+
+## 2026-12-06 – Mögliche vorgangsbezogene Abhängigkeiten zwischen Entwicklung und Test (methodische Einschränkung)
+
+Die Auswahlregel für die reservierten Arten (älteste Mail) wird ohne Ausnahme angewendet. Dabei und beim Abgleich mit der Zuordnung aus Schritt 2 zeigte sich, dass einige Mails der Entwicklung zeitlich nah an Mails des Tests liegen und vermutlich zum selben Vorgang gehören. Geprüft wurde systematisch jede legitime Mail der Entwicklung gegen jede legitime Mail des Tests auf: gleicher Anbieter und gleicher oder folgender Kalendertag (MEZ); mit deutscher Ortszeit einschließlich Sommerzeit ergibt sich dasselbe Ergebnis. Grundlage waren nur Absender und Empfangszeitpunkte; keine Mail wurde geöffnet. Unterschieden wird:
+
+- **Zeitliche Nähe:** festgestellt (anhand der Empfangszeitpunkte).
+- **Gemeinsamer Vorgang:** Annahme, nicht belegt.
+- **Gemeinsame Angaben im Text:** nicht geprüft und nicht prüfbar, da die Testmails ungelesen bleiben.
+
+| Entwicklung | Test | Zeitliche Nähe (festgestellt) | Vermuteter Vorgang (Annahme) |
+|---|---|---|---|
+| R01, R02, R03 | K10 | gleicher Tag, ca. 2 Stunden Abstand | Kontoeröffnung bei einem Zahlungsdienst |
+| R05 | K19 | gleicher Tag, ca. 15 Minuten Abstand | Einrichtung des Online-Bankings |
+| R07 (schwächer) | K19 | folgender Tag | Umfrage nach der Kontoeinrichtung |
+| K11, K12, K14 | K10 | gleicher Tag, ca. 1,5–2 Stunden Abstand | Kontoeröffnung bei einem Zahlungsdienst |
+| K18 | K16, K17 | gleicher Tag, wenige Minuten Abstand | Neueinrichtung eines Geräts beim Online-Banking |
+| K34 | K35 | folgender Tag | kein gemeinsamer Vorgang erkennbar (verschiedene Benachrichtigungsarten) |
+| R11 (bedingt) | – | gleicher Tag wie die Bestellgruppe G3 | nur relevant, falls G3 aus der Reserve in den Test nachrückt |
+
+Die Zeilen mit K11, K12, K14, K18 und K34 entstehen nicht durch die reservierten Arten, sondern durch die Zufallsziehung: Arten desselben Anbieters, die zeitnah verschickt wurden, sind unterschiedlichen Mengen zugeteilt worden. Die Regel „nahezu identische Vorlagen bleiben in derselben Menge“ erfasst nur gleiche Vorlagen, nicht verschiedene Vorlagen desselben Vorgangs.
+
+Ob dadurch Informationen aus der Entwicklung in den Test gelangen (Data Leakage), ist weder nachgewiesen noch ausgeschlossen. Ich halte das als methodische Einschränkung für die schriftliche Arbeit fest.
+
+**Sensitivitätsanalyse (vorab festgelegt):** Bei der Auswertung werden die Ergebnisse zusätzlich ohne die betroffenen Testmails (K10, K16, K17, K19, K35) berechnet. Beide Ergebnisse werden berichtet.
