@@ -32,6 +32,19 @@ Persönlicher Hintergrund, Zeitplan und Jugend-forscht-Regeln (nicht öffentlich
    - Wenn ich vom Zeitplan abweiche oder etwas Neues anfangen will, weise mich darauf hin.
 7. **Testmenge nicht anfassen.** Nach der Aufteilung nutzen wir die Testnachrichten nicht, um Regeln oder Prompts anzupassen. Das gilt auch für dich: Schlag keine Regeländerungen anhand von Testnachrichten vor. Die Testmenge wird erst abgetippt/gelesen, wenn die Regeln von Stufe 1 fertig sind.
 
+## Aufgabenverteilung (Subagenten in `.claude/agents/`)
+
+Claude Code delegiert selbstständig und nennt mir danach kurz, welches Modell welche Aufgabe übernommen hat (für das KI-Protokoll).
+
+| Agent | Modell | Aufgabe |
+|---|---|---|
+| `repo-suche` | haiku | Einfache Suchen nur im Repo (nicht in Gmail, nicht in `privat/`), längere Testausgaben zusammenfassen |
+| `geruest-bauer` | sonnet | Gerüste, Tests, Ein-/Ausgabe, Dokumentation. Kernlogik (Regeln, Prüfungen, Auswertung) schreibe ich selbst; dort nur `TODO(human)` mit Hinweisen |
+| `pruefer` | opus | Schwierige Fehler untersuchen; unabhängig prüfen, ob Ziehung, Gruppenregeln und Trennung von Entwicklung und Test korrekt umgesetzt sind. Darf Kennungen und Zuordnungen in `privat/` lesen, keine Mail-Texte; gibt nur Kennungen und Prüfergebnisse aus |
+| `methodik-berater` | fable | Berater bei widersprüchlichen Regeln oder grundlegenden methodischen Fragen. Nennt Optionen mit Vor- und Nachteilen, ändert keine Regeln |
+
+Für alle Agenten gilt: keine Testmails öffnen; Gmail nur mit meiner ausdrücklichen Erlaubnis und nur Absender/Betreff (die Agenten haben keine Gmail-Werkzeuge); keine Inhalte aus `privat/` ausgeben (Ausnahme: `pruefer` darf Kennungen und Prüfergebnisse nennen); keine Secrets; Studienregeln entscheide ich selbst.
+
 ## Sicherheit und Datenschutz (wichtig, das Repo ist öffentlich)
 
 - **API-Keys (Sprachmodell, VirusTotal) nur in `.env`**, nie im Code, nie in der Web-Oberfläche, nie committen. `.env` steht in `.gitignore`.
