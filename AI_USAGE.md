@@ -248,6 +248,7 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 **Was die KI gemacht hat:**
 - Claude Code: Mail-Liste für Schritt 2 per Gmail-Suche erstellt (nur Absender, Betreff, Datum und Uhrzeit, keine Mail geöffnet), Prüfsummen berechnet und geprüft, Einträge für `ENTSCHEIDUNGEN.md` entworfen.
 - Browser-Chat: Einträge und Abläufe geprüft und Formulierungen vorgeschlagen; Hinweis, die Prüfsumme der Mail-Liste vor der Ziehung zu veröffentlichen.
+- Claude Code hat vier Subagenten-Dateien und den Abschnitt Aufgabenverteilung in CLAUDE.md nach meinen Vorgaben geschrieben (nicht delegiert); Aufgabenverteilung, Regeln und Bash beim Prüfer habe ich festgelegt.
 
 **Meine Eigenleistung:**
 - Beide Ziehungen selbst ausgeführt.
@@ -256,4 +257,4 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 **Geprüft / korrigiert:**
 - Einen Rechenfehler von Claude Code bei der Newsletter-Abgrenzung korrigieren lassen (81 statt 79; im Browser-Chat bemerkt).
 
-**Dateien:** `ENTSCHEIDUNGEN.md`, `AI_USAGE.md` (privat, nicht im Repo: Zuordnungen, Mail-Liste, Ersatz-Protokoll)
+**Dateien:** `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`, `CLAUDE.md`, `.claude/agents/` (privat, nicht im Repo: Zuordnungen, Mail-Liste, Ersatz-Protokoll)
