@@ -211,3 +211,13 @@ Diese beiden Regeln habe ich nach Schritt 1 (Artenziehung) und vor Schritt 2 (Au
 ## 2026-12-06 – Nachtrag zu Schritt 2: Abgrenzung der Werbe-Newsletter
 
 Unter den Mails des Newsletter-Absenders einer bereits gezogenen Art (Werbe-Newsletter, Entwicklung) befinden sich drei Mails mit Bezug zu einer Bestellung: zwei Bestell-Mails und eine Nachfrage zum Einkauf. Sie gehören inhaltlich zur Gruppe „Bestellvorgang“ (G3) desselben Händlers und zählen deshalb nicht zur Art Werbe-Newsletter. Sie werden auch G3 nicht zugerechnet, weil die Gruppe in der eingefrorenen Kandidatenliste festgelegt ist. So können Angaben aus derselben Bestellung nicht über die Werbe-Newsletter in die Entwicklung gelangen, falls die Bestellgruppe später aus der Reserve in den Test nachrückt. Begrüßung und Gewinnspiel-Ankündigung bleiben als Werbung desselben Absenders in der Art. Festgelegt vor der Mail-Auswahl; die Testmails bleiben ungeöffnet.
+
+## 2026-12-06 – Mail-Liste für Schritt 2 erstellt
+
+Die private Mail-Liste für Schritt 2 enthält 127 Mails zu den 28 gezogenen legitimen Arten bzw. Gruppen. Stichtag und Regeln wie beschlossen (Einträge 2026-12-06: Regeln für die Mail-Auswahl, Nachtrag Abgrenzung der Werbe-Newsletter). Erfasst wurden nur Absender, Betreff, Datum und Uhrzeit; keine Mail wurde geöffnet.
+
+Zeitpunkte stehen im Format JJJJ-MM-TT HH:MM:SS. Die Sekunden wurden ergänzt, weil bei einer Gruppe zwei Mails in derselben Minute ankamen und ihre Reihenfolge sonst nicht eindeutig gewesen wäre. Der Kommentar im Skript nennt noch HH:MM; das Skript bleibt unverändert, da es die Zeitpunkte als Text sortiert und das längere Format dieselbe Ordnung ergibt.
+
+SHA-256 der Mail-Liste: `3ef62430cce2b74faaae5aa156716f6d937302686a554430b96f4463d6dae22b`
+
+Die Mail-Liste wird ab jetzt nicht mehr verändert.
