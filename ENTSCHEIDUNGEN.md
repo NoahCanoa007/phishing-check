@@ -229,3 +229,16 @@ Ich habe Schritt 2 der Ziehung (eine Mail pro gezogener Art bzw. Gruppe) mit dem
 SHA-256 der Zuordnung Schritt 2: `b5b926d95983fc81e34370e2fc0a850c252e12be79ff18e4d8a3bee73a0a9c8e`
 
 Die Datei wird ab jetzt nicht mehr verändert.
+
+## 2026-12-06 – Auswahl der Mail bei den reservierten Arten
+
+Für die 12 für die Entwicklung reservierten legitimen Mail-Arten wird keine Zufallsziehung durchgeführt. Stattdessen gilt eine feste, vorab festgelegte Regel:
+
+- Für jede der 12 reservierten Arten wird die chronologisch älteste zulässige Mail aus dem Bestand zum Stichtag 03.12.2026 (deutsche Zeit, MEZ) ausgewählt.
+- Die bereits festgelegten Ein- und Ausschlusskriterien gelten weiterhin.
+- Bei identischem Empfangszeitpunkt (auf die Sekunde) entscheidet die kleinere Gmail-Nachrichtenkennung (als Hexadezimalzahl verglichen). Sie ist stabil und wird privat dokumentiert.
+- Diese Regel wird vor der Auswahl dokumentiert und committet.
+- Die eingefrorenen Listen, Zuordnungen, Prüfsummen und Skripte bleiben unverändert. Die Testmenge bleibt vollständig unberührt.
+- Die konkrete Auswahl wird ausschließlich in den privaten Projektdateien dokumentiert.
+
+Begründung: Die reservierten Arten dienen ausschließlich der Entwicklung und nicht der abschließenden Leistungsmessung. Eine deterministische, vorab festgelegte Auswahlregel verhindert eine nachträgliche subjektive Auswahl und gewährleistet die Reproduzierbarkeit ohne eine zusätzliche Zufallsziehung.
