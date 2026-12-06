@@ -188,3 +188,15 @@ Festgelegt vor der Ziehung. Der Commit dieses Eintrags dokumentiert, dass der St
 - **Arten und Gruppen mit mehreren Mails:** Wird eine Art oder Gruppe gezogen, zu der mehrere Mails gehören, werden ihre Mails, die die Auswahlregeln erfüllen, nach Datum und Uhrzeit sortiert, und mit dem Startwert wird eine davon gezogen. Welche Mails zu welcher Gruppe gehören, steht vor diesem zweiten Schritt in der privaten Kandidatenliste fest. Die Liste ist vollständig: Sie enthält alle Mails der gezogenen Art bzw. Gruppe, die die Auswahlregeln erfüllen, ohne Ausnahme.
 - **Ablauf:** Erst wird dieser Eintrag committet und gepusht, dann schreibe ich das Skript, dann wird das fertige Skript committet und gepusht, und erst danach wird es ausgeführt. Am Skript wird nach dem Ausführen nichts mehr geändert.
 - Kandidatenlisten und Zuordnung liegen nur lokal (nicht öffentlich).
+
+## 2026-12-06 – Ziehung Schritt 1 durchgeführt
+
+Ich habe Schritt 1 der Ziehung (Arten/Gruppen und Phishing-Einträge) mit dem Skript aus Commit `9d1baa3` und dem Startwert 1000492 ausgeführt. Eingelesen wurden 34 legitime und 43 Phishing-Kandidaten. Die Dateien liegen nur lokal; ihre SHA-256-Prüfsummen:
+
+| Datei | SHA-256 |
+|---|---|
+| Kandidatenliste legitim | `c851c40061ed3cac6290625ddaf181bd703b8c21e3536cf0f0afa269d9fa4c5c` |
+| Kandidatenliste Phishing | `e03c8bc2e38c63e2c6692e49dd37a0e1d880d6c2935a3075b04a4a639a992c7c` |
+| Zuordnung Schritt 1 | `b6c7f411d0f0360ce707a374c7559964fbc69be20f4fd18e29959375e3e78942` |
+
+Diese drei Dateien werden ab jetzt nicht mehr verändert. Die Mail-Liste für Schritt 2 kommt in eine eigene Datei, Ersatzfälle werden in einem eigenen privaten Ersatz-Protokoll dokumentiert.
