@@ -225,3 +225,17 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Formulierungen im Eintrag vom 05.12. angepasst („Ausschnitt nicht gesehen, Merkmale aus der Beschreibung bekannt“; „trotzdem vorsorglich“ → „deshalb“).
 
 **Dateien:** `ENTSCHEIDUNGEN.md` (privat, nicht im Repo: Kandidatenlisten, Übergabe, gesicherte Archivseite)
+
+**Nachtrag zum 05.12. – Vorbereitung der Ziehung**
+
+**Was die KI gemacht hat:**
+- Browser-Chat (Claude): die Übertragung meiner Ersatzregel (vom 03.12.) auf Phishing-Mails formuliert; Hinweise zum Ablauf der Ziehung gegeben (Startwert vor der Ziehung committen, Kandidaten sortieren, Python-Version notieren, Skript vor dem Ausführen committen, Vollständigkeits-Regel für die Mail-Liste); in meiner Funktion `zufaellige_reihenfolge` nur Namen angepasst.
+- Claude Code: Gerüst von `src/ziehung.py` und `tests/test_ziehung.py` angelegt, Einlesen der Kandidaten geprüft (34 legitime, 43 Phishing).
+
+**Meine Eigenleistung:**
+- Startwert 1000492 gewählt.
+- Gruppen-Regel festgelegt: zufällige Auswahl innerhalb einer Art oder Gruppe.
+- Mich für einen eigenen Generator pro Ziehung entschieden, mit Begründung.
+- Funktion `zufaellige_reihenfolge` nach Hinweisen selbst geschrieben.
+
+**Dateien:** `ENTSCHEIDUNGEN.md`, `src/ziehung.py`, `tests/test_ziehung.py`
