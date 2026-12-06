@@ -200,3 +200,10 @@ Ich habe Schritt 1 der Ziehung (Arten/Gruppen und Phishing-Einträge) mit dem Sk
 | Zuordnung Schritt 1 | `b6c7f411d0f0360ce707a374c7559964fbc69be20f4fd18e29959375e3e78942` |
 
 Diese drei Dateien werden ab jetzt nicht mehr verändert. Die Mail-Liste für Schritt 2 kommt in eine eigene Datei, Ersatzfälle werden in einem eigenen privaten Ersatz-Protokoll dokumentiert.
+
+## 2026-12-06 – Regeln für die Mail-Auswahl (Schritt 2), festgelegt nach der Artenziehung
+
+Diese beiden Regeln habe ich nach Schritt 1 (Artenziehung) und vor Schritt 2 (Auswahl einer Mail pro Art bzw. Gruppe) festgelegt. Sie betreffen nur, welche Mails in die Liste für Schritt 2 kommen, nicht die bereits gezogenen Arten.
+
+- **Stichtag:** Für die Mail-Auswahl zählen nur Mails, die bis einschließlich 03.12.2026 (deutsche Zeit, MEZ) angekommen sind, also derselbe Stand wie die eingefrorene Kandidatenliste. Neue Mail-Arten nach dem 03.12. werden nicht aufgenommen. Grund: Das Postfach wächst weiter; ohne Stichtag wäre die Liste nicht wiederholbar.
+- **Datenschutz:** Quittungen, bei denen schon Absender oder Betreff auf Glücksspiel schließen lassen, werden ausgeschlossen. Die betroffene Testmail bleibt ungeöffnet. Ob der Platzhalter [HÄNDLER] allein gereicht hätte, ist ungeprüft. Anlass war eine solche Quittung in einer bereits gezogenen Art; die Regel gilt aber allgemein für alle Kandidaten und ändert nichts an den gezogenen Arten.
