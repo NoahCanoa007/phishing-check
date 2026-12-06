@@ -221,3 +221,11 @@ Zeitpunkte stehen im Format JJJJ-MM-TT HH:MM:SS. Die Sekunden wurden ergänzt, w
 SHA-256 der Mail-Liste: `3ef62430cce2b74faaae5aa156716f6d937302686a554430b96f4463d6dae22b`
 
 Die Mail-Liste wird ab jetzt nicht mehr verändert.
+
+## 2026-12-06 – Ziehung Schritt 2 durchgeführt
+
+Ich habe Schritt 2 der Ziehung (eine Mail pro gezogener Art bzw. Gruppe) mit dem Skript aus Commit `9d1baa3` und dem Startwert 1000492 ausgeführt, auf Grundlage der Mail-Liste mit der oben genannten Prüfsumme.
+
+SHA-256 der Zuordnung Schritt 2: `b5b926d95983fc81e34370e2fc0a850c252e12be79ff18e4d8a3bee73a0a9c8e`
+
+Die Datei wird ab jetzt nicht mehr verändert.

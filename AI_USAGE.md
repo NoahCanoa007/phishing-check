@@ -239,3 +239,21 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Funktion `zufaellige_reihenfolge` nach Hinweisen selbst geschrieben.
 
 **Dateien:** `ENTSCHEIDUNGEN.md`, `src/ziehung.py`, `tests/test_ziehung.py`
+
+## 2026-12-06 – Ziehung durchgeführt (Schritt 1 und 2)
+
+**Tool:** Claude Code (Claude Opus 5.5), Output-Stil: Learning; Claude im Browser-Chat (claude.ai)
+**Dauer:** ca. 1,5 h
+
+**Was die KI gemacht hat:**
+- Claude Code: Mail-Liste für Schritt 2 per Gmail-Suche erstellt (nur Absender, Betreff, Datum und Uhrzeit, keine Mail geöffnet), Prüfsummen berechnet und geprüft, Einträge für `ENTSCHEIDUNGEN.md` entworfen.
+- Browser-Chat: Einträge und Abläufe geprüft und Formulierungen vorgeschlagen; Hinweis, die Prüfsumme der Mail-Liste vor der Ziehung zu veröffentlichen.
+
+**Meine Eigenleistung:**
+- Beide Ziehungen selbst ausgeführt.
+- Entschieden: Stichtag 03.12. für die Mail-Auswahl, Ausschluss von Glücksspiel-Quittungen, Abgrenzung der Werbe-Newsletter (Bestell-Mails gehören nicht dazu) und keine Zurechnung dieser Mails zur Bestellgruppe.
+
+**Geprüft / korrigiert:**
+- Einen Rechenfehler von Claude Code bei der Newsletter-Abgrenzung korrigieren lassen (81 statt 79; im Browser-Chat bemerkt).
+
+**Dateien:** `ENTSCHEIDUNGEN.md`, `AI_USAGE.md` (privat, nicht im Repo: Zuordnungen, Mail-Liste, Ersatz-Protokoll)
