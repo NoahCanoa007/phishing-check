@@ -266,3 +266,5 @@ Die Zeilen mit K11, K12, K14, K18 und K34 entstehen nicht durch die reservierten
 Ob dadurch Informationen aus der Entwicklung in den Test gelangen (Data Leakage), ist weder nachgewiesen noch ausgeschlossen. Ich halte das als methodische Einschränkung für die schriftliche Arbeit fest.
 
 **Sensitivitätsanalyse (vorab festgelegt):** Bei der Auswertung werden die Ergebnisse zusätzlich ohne die betroffenen Testmails (K10, K16, K17, K19, K35) berechnet. Beide Ergebnisse werden berichtet.
+
+Die Auswahl der 12 Mails bei den reservierten Arten ist privat dokumentiert (SHA-256: `359d41de2247f48f0a05a82856ddbb0a91b41a1121125218df81653a4f75021f`); die Datei wird ab jetzt nicht mehr verändert.

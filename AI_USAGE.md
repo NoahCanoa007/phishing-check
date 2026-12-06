@@ -249,10 +249,14 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Claude Code: Mail-Liste für Schritt 2 per Gmail-Suche erstellt (nur Absender, Betreff, Datum und Uhrzeit, keine Mail geöffnet), Prüfsummen berechnet und geprüft, Einträge für `ENTSCHEIDUNGEN.md` entworfen.
 - Browser-Chat: Einträge und Abläufe geprüft und Formulierungen vorgeschlagen; Hinweis, die Prüfsumme der Mail-Liste vor der Ziehung zu veröffentlichen.
 - Claude Code hat vier Subagenten-Dateien und den Abschnitt Aufgabenverteilung in CLAUDE.md nach meinen Vorgaben geschrieben (nicht delegiert); Aufgabenverteilung, Regeln und Bash beim Prüfer habe ich festgelegt.
+- Hauptsitzung (Claude Code, opus): systematischer Abgleich Entwicklung/Test, Auswahl der 12 Mails bei den reservierten Arten per Gmail-Suche (nur Absender, Betreff, Zeitpunkt), Entwürfe der Einträge.
+- Prüfer-Agent (Subagent, opus): unabhängige Abschlussprüfung (7 Punkte: Prüfsummen, Skript unverändert, Nachrechnung beider Ziehungen, Trennung, Auswahl der reservierten Arten, Git-Verfolgung) – ohne Abweichung.
+- Browser-Chat: Prüfkriterium und systematische Prüfung angeregt, Sensitivitätsanalyse vorgeschlagen.
 
 **Meine Eigenleistung:**
 - Beide Ziehungen selbst ausgeführt.
 - Entschieden: Stichtag 03.12. für die Mail-Auswahl, Ausschluss von Glücksspiel-Quittungen, Abgrenzung der Werbe-Newsletter (Bestell-Mails gehören nicht dazu) und keine Zurechnung dieser Mails zur Bestellgruppe.
+- Entschieden: Auswahlregel „älteste Mail“ mit Gleichstandsregel für die reservierten Arten, Option C (Einschränkung durch zeitnahe Mails desselben Vorgangs offen dokumentieren), Übernahme der Sensitivitätsanalyse, Aufgabenverteilung der Agenten.
 
 **Geprüft / korrigiert:**
 - Einen Rechenfehler von Claude Code bei der Newsletter-Abgrenzung korrigieren lassen (81 statt 79; im Browser-Chat bemerkt).
