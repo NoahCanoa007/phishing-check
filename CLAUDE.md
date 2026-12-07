@@ -91,3 +91,6 @@ Die Definitionen in `WARNSIGNALE.md` gelten gleichermaßen für meine Labels, di
 - **Getrennt geprüft (2):** Verdächtiger Link/Domain · Ungewöhnlicher Absender. Im Textvergleich immer „nicht beurteilbar“.
 - Definitionen und feste Listen dürfen nur während der Entwicklung geändert werden; vor der Arbeit mit der Testmenge stehen sie fest.
 - **Beispiele im Codebuch sind selbst geschrieben.** Schlag mir nie Beispiele vor, die aus dem Phishing-Radar, meinem Postfach oder anderen Untersuchungsdaten stammen oder ihnen nachgebildet sind.
+
+## Subagents
+In this project, use only the project subagents (repo-suche, geruest-bauer, pruefer, methodik-berater). Never use the global scout, coder or advisor here.
