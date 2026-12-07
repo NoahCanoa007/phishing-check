@@ -8,6 +8,9 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
 - Jedes Warnsignal bekommt pro Nachricht genau einen Wert: **vorhanden**, **nicht vorhanden** oder **nicht beurteilbar**.
 - **Buttons:** Button-Beschriftungen werden beim Abtippen als normaler Text übernommen, an der Stelle, an der sie stehen, ohne Markierung und ohne Link-Adresse. Die Definitionen unterscheiden nicht zwischen Button und Fließtext. Diese Regel gilt für alle Nachrichten gleich.
 - **Abtippen:** Beim Abtippen übernehme ich den Wortlaut einschließlich sichtbarer Fehler unverändert, setze die vorgesehenen Platzhalter ein und vergleiche jede Abschrift vor dem Labeln noch einmal mit dem Original.
+- **Webadressen:** Sichtbare Webadressen in Betreff und Nachrichtentext werden durch [LINK] ersetzt, mit oder ohne Protokoll (z. B. „https://…“, „www.beispiel.de“, „beispiel.de/hilfe“). Satzzeichen außerhalb der Adresse bleiben erhalten. Bei verlinkten Wörtern und Buttons wird nur die sichtbare Beschriftung übernommen.
+- **Fehlender Betreff:** Ist der Betreff im Screenshot nicht abgebildet, steht im Betrefffeld [nicht sichtbar]. Die Labels beschreiben die sichtbare Eingabe, die auch Regeln und Sprachmodell erhalten. Ist im sichtbaren Text kein Signal erkennbar, ist „nicht vorhanden“ zulässig; der fehlende Betreff allein führt nicht zu „nicht beurteilbar“. Die Sonderregeln der einzelnen Signale (z. B. abgeschnittener Anfang bei der Anrede, Sprachfehler) gelten weiter.
+- **Marker aus der Bearbeitung:** [LINK] und [nicht sichtbar] zählen für sich allein nicht als Warnsignal.
 - Beispiele in dieser Datei sind **selbst geschrieben** (keine Texte aus dem Phishing-Radar).
 
 ## Warnsignale im Textvergleich (Regeln vs. Sprachmodell)
@@ -158,7 +161,7 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
   - Gendersternchen und ähnliche Schreibweisen („Teilnehmer*innen“) sind für dieses Projekt ausdrücklich ausgenommen.
   - Englische Wörter sind erlaubt („Account“, „ready“). Ein eindeutiger Grammatikfehler im deutschen Satz zählt weiterhin.
   - Übliche Abkürzungen sind zulässig („Nr.“, „v. a.“).
-  - Platzhalter ([NAME], [EMAIL], [NUMMER], [PRODUKT], [BETRAG], [HÄNDLER], [ADRESSE], [KONTODATEN], [unleserlich]) stammen aus der Bearbeitung; gewertet werden nur Fehler, die am Original erkennbar sind.
+  - Platzhalter ([NAME], [EMAIL], [NUMMER], [PRODUKT], [BETRAG], [HÄNDLER], [ADRESSE], [KONTODATEN], [LINK], [unleserlich], [nicht sichtbar]) stammen aus der Bearbeitung; gewertet werden nur Fehler, die am Original erkennbar sind.
   - Absichtliche Eigenschreibweisen von Marken- und Produktnamen werden unverändert übernommen („VereinsApp+“); eine ungewohnte Schreibweise allein ist kein Fehlerbeleg.
   - Fehler, die erst beim Abtippen entstehen, zählen nicht.
   - „Nicht vorhanden“ bedeutet: Im lesbaren Text ist kein eindeutiger Fehler erkennbar. Einzelne vom Stempel verdeckte Wörter ([unleserlich]) werden dabei ignoriert.

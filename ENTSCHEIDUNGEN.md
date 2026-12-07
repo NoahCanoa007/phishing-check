@@ -268,3 +268,15 @@ Ob dadurch Informationen aus der Entwicklung in den Test gelangen (Data Leakage)
 **Sensitivitätsanalyse (vorab festgelegt):** Bei der Auswertung werden die Ergebnisse zusätzlich ohne die betroffenen Testmails (K10, K16, K17, K19, K35) berechnet. Beide Ergebnisse werden berichtet.
 
 Die Auswahl der 12 Mails bei den reservierten Arten ist privat dokumentiert (SHA-256: `359d41de2247f48f0a05a82856ddbb0a91b41a1121125218df81653a4f75021f`); die Datei wird ab jetzt nicht mehr verändert.
+
+## 2026-12-07 – Abschrift: Webadressen, Anschriften, fehlender Betreff
+
+Ergänzung zu „5. Einheitliche Anonymisierung“ (2026-11-30) und den Ergänzungen vom 02.12. und 03.12. Gilt für Phishing-Mails und echte Vergleichsmails gleichermaßen.
+
+- **Webadressen:** Sichtbare Webadressen in Betreff und Nachrichtentext werden durch [LINK] ersetzt, mit oder ohne Protokoll (https://, http://, www.…, beispiel.de/hilfe). Satzzeichen außerhalb der Adresse bleiben erhalten. E-Mail-Adressen werden weiterhin vollständig durch [EMAIL] ersetzt. Bei verlinkten Wörtern und Buttons wird nur die sichtbare Beschriftung übernommen.
+- **Postanschriften:** Alle Postanschriften, auch Firmenanschriften im Impressum, werden durch [ADRESSE] ersetzt. Die übrige sichtbare Fußzeile bleibt erhalten. Verändert eine Ersetzung ein Warnsignal, gilt die bestehende Ausschluss- und Ersatzregel.
+- **Fußzeile und Layout:** Die sichtbare Fußzeile wird vollständig übernommen (Impressum, Signatur, Abmeldehinweis) und nach denselben Regeln anonymisiert. Rein visuelle Zeilenumbrüche entfallen. Echte Absätze und erkennbare Fehler bleiben erhalten. Spalten werden von links nach rechts gelesen, jede von oben nach unten.
+- **Fehlender Betreff:** Ist der Betreff im Screenshot nicht abgebildet, steht im Betrefffeld [nicht sichtbar]. Er wird nie durch den Radar-Titel ersetzt. Die Labels beschreiben die sichtbare Eingabe, die auch Regeln und Sprachmodell erhalten. Ist im sichtbaren Text kein Signal erkennbar, ist „nicht vorhanden“ zulässig. Der fehlende Betreff allein führt nicht zu „nicht beurteilbar“. Die Sonderregeln des Codebuchs gelten weiter. Fehlende Betreffe und abgeschnittene Texte werden getrennt nach Herkunft gezählt.
+- [LINK] und [nicht sichtbar] stammen aus der Bearbeitung und zählen für sich allein nicht als Warnsignal. Beide stehen in der Platzhalterliste von `WARNSIGNALE.md`.
+
+Diese Festlegungen sind neu und gelten vor dem Abtippen der Entwicklungsmenge. Sie sind keine frühere Präregistrierung. Eine vorläufige Regel vom 06.12. (fehlender Betreff je Signal prüfen, sonst „nicht beurteilbar“) wird damit ersetzt, bevor ein Label vergeben wurde.
