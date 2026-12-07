@@ -280,3 +280,14 @@ Ergänzung zu „5. Einheitliche Anonymisierung“ (2026-11-30) und den Ergänzu
 - [LINK] und [nicht sichtbar] stammen aus der Bearbeitung und zählen für sich allein nicht als Warnsignal. Beide stehen in der Platzhalterliste von `WARNSIGNALE.md`.
 
 Diese Festlegungen sind neu und gelten vor dem Abtippen der Entwicklungsmenge. Sie sind keine frühere Präregistrierung. Eine vorläufige Regel vom 06.12. (fehlender Betreff je Signal prüfen, sonst „nicht beurteilbar“) wird damit ersetzt, bevor ein Label vergeben wurde.
+
+## 2026-12-07 – Ergänzung der Anonymisierung: [ORT] und [ZEITPUNKT]
+
+Ergänzung zu „5. Einheitliche Anonymisierung“ (2026-11-30) und den späteren Ergänzungen. Gilt für Phishing-Mails und echte Vergleichsmails gleichermaßen.
+
+- **[ORT]:** Persönliche Ortsangaben, z. B. der Ort einer Anmeldung, werden durch [ORT] ersetzt.
+- **[ZEITPUNKT]:** Zeitpunkte von Ereignissen, z. B. wann eine Anmeldung stattfand, werden durch [ZEITPUNKT] ersetzt. [ZEITPUNKT] nur für bereits eingetretene Ereignisse; künftige Zeitpunkte bleiben stehen.
+- **Fristen bleiben erhalten:** Fristen für den Empfänger werden nicht ersetzt, weil sie für das Warnsignal Zeitdruck relevant sind.
+- Beide Platzhalter stammen aus der Bearbeitung und zählen für sich allein nicht als Warnsignal. Verändert eine Ersetzung ein Warnsignal, gilt die bestehende Ausschluss- und Ersatzregel.
+
+Die beiden Platzhalter wurden beim Probelauf am 07.12. eingeführt, vor der Vergabe von Labels.
