@@ -291,3 +291,9 @@ Ergänzung zu „5. Einheitliche Anonymisierung“ (2026-11-30) und den spätere
 - Beide Platzhalter stammen aus der Bearbeitung und zählen für sich allein nicht als Warnsignal. Verändert eine Ersetzung ein Warnsignal, gilt die bestehende Ausschluss- und Ersatzregel.
 
 Die beiden Platzhalter wurden beim Probelauf am 07.12. eingeführt, vor der Vergabe von Labels.
+
+**Nachtrag 2026-12-08 – engere Regel für [ZEITPUNKT]:** [ZEITPUNKT] ersetzt nur noch Geburtsdaten sowie Reise- und Abwesenheitsdaten. Ablaufdaten von Karten fallen unter [KONTODATEN]. Alle anderen Zeitangaben bleiben originalgetreu stehen, z. B. Anmeldungen, Bestellungen, Lieferungen, Fristen und Aktionen. Das Beispiel „wann eine Anmeldung stattfand“ aus dem Eintrag vom 07.12. gilt damit nicht mehr.
+
+**Begründung:** Geburtsdaten und Abwesenheitsdaten sind die Zeitangaben, die tatsächlich etwas über mich verraten (Identität bzw. wann ich nicht zu Hause bin). Andere Zeitangaben sind ohne Namen und Ort nicht persönlich. Sie bleiben, damit die Abschrift möglichst nah am Original ist und keine Information verloren geht, die für ein Warnsignal wichtig sein könnte.
+
+**Zeitpunkt und Folgen:** Die Änderung erfolgte beim Abtippen der Entwicklungsmenge, vor der Vergabe von Labels. Die 4 bisherigen Ersetzungen in 4 Entwicklungsmails (Login- bzw. Bestellzeiten) wurden rückgängig gemacht und die Abschriften neu mit dem Original abgeglichen.
