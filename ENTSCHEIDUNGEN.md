@@ -297,3 +297,19 @@ Die beiden Platzhalter wurden beim Probelauf am 07.12. eingeführt, vor der Verg
 **Begründung:** Geburtsdaten und Abwesenheitsdaten sind die Zeitangaben, die tatsächlich etwas über mich verraten (Identität bzw. wann ich nicht zu Hause bin). Andere Zeitangaben sind ohne Namen und Ort nicht persönlich. Sie bleiben, damit die Abschrift möglichst nah am Original ist und keine Information verloren geht, die für ein Warnsignal wichtig sein könnte.
 
 **Zeitpunkt und Folgen:** Die Änderung erfolgte beim Abtippen der Entwicklungsmenge, vor der Vergabe von Labels. Die 4 bisherigen Ersetzungen in 4 Entwicklungsmails (Login- bzw. Bestellzeiten) wurden rückgängig gemacht und die Abschriften neu mit dem Original abgeglichen.
+
+## 2026-12-09 – Vergleichspaare: Zielsignale, Speicherort und Aufteilung (vor dem Schreiben)
+
+**Zielsignale:** Grundlage sind die endgültigen Labels der 40 echten Entwicklungsmails (Stand 09.12.). Die vier seltensten Signale nach Anzahl „vorhanden“ erhalten je zwei Paare, die übrigen zwei je eines: Gewinn (5), Zeitdruck (14), Drohung (16), Anrede (20) je zwei Paare; Rechtschreibung (21) und Dateneingabe/Login (23) je ein Paar. „Nicht beurteilbar“ kam bei keinem Signal vor. Bei Gleichstand hätte die Reihenfolge der Signale im Codebuch entschieden; es gab keinen.
+
+**Paar-IDs:** V01–V10, Varianten VxxA (ohne Zielsignal) und VxxB (mit Zielsignal). Zuordnung in der Reihenfolge des Codebuchs: V01–V02 Zeitdruck, V03–V04 Drohung, V05 Dateneingabe/Login, V06–V07 Anrede, V08–V09 Gewinn, V10 Rechtschreibung.
+
+**Regeln für die Paare:** A ist eine frei erfundene, harmlose Nachricht. B entsteht durch genau eine gezielte Änderung, mit der das Zielsignal von „nicht vorhanden“ auf „vorhanden“ wechselt. Die anderen fünf Labels bleiben gleich. Keine Formulierungen aus echten Mails oder dem Phishing-Radar. B erhält keine automatische Klasse. Alle 10 Paare werden vor dem Regel-Code geschrieben und gelabelt und zunächst in einer privaten Datei gespeichert (`privat/paare.xlsx`, nicht öffentlich).
+
+**Aufteilung:** Von jedem doppelt vertretenen Zielsignal kommt ein Paar in die Entwicklung und eines in den Test. Von den zwei Einzelpaaren (V05, V10) kommt ebenfalls eines in jede Menge. A und B eines Paares bleiben immer zusammen. Jede Menge enthält damit 5 Paare mit 5 verschiedenen Zielsignalen.
+
+**Losverfahren:** Python 3.12.10, ein einziger Zufallsgenerator `random.Random(1000492)` für alle fünf Losentscheide, ohne Neustart dazwischen. Reihenfolge der Losentscheide: Zeitdruck (V01, V02), Drohung (V03, V04), Anrede (V06, V07), Gewinn (V08, V09), danach die Einzelpaare (V05, V10). Bei jedem Losentscheid werden die beiden IDs aufsteigend sortiert; `generator.choice(…)` bestimmt die ID für die Entwicklung, die andere kommt in den Test. Die Kernfunktion des Ziehungsskripts schreibe ich selbst.
+
+**Ablauf:** Vor der Ziehung werden die SHA-256 der fertigen Paardatei und das Ziehungsskript veröffentlicht. Die Ziehung wird genau einmal ausgeführt und nicht wegen eines unerwünschten Ergebnisses wiederholt. Die Prüfsumme des Ergebnisses wird dokumentiert. Nur die 5 Entwicklungspaare kommen auf Platz 41–50 der Arbeitsmappe. Die Testpaare bleiben bis zur Auswertung getrennt.
+
+**Grenze:** Mit fünf Paaren je Menge können nicht alle sechs Signale in beiden Mengen vorkommen. Rechtschreibung und Dateneingabe/Login sind jeweils nur in einer Menge vertreten.
