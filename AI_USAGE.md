@@ -262,3 +262,30 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Einen Rechenfehler von Claude Code bei der Newsletter-Abgrenzung korrigieren lassen (81 statt 79; im Browser-Chat bemerkt).
 
 **Dateien:** `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`, `CLAUDE.md`, `.claude/agents/` (privat, nicht im Repo: Zuordnungen, Mail-Liste, Ersatz-Protokoll)
+
+## 2026-12-07 bis 2026-12-10 – Abschrift, Labels und Vergleichspaare der Entwicklungsmenge
+
+**Tool:** Claude Code (Claude Opus 5.5), Output-Stil: Learning; Browser-Chat (Claude); ChatGPT (Excel-Vorlage)
+**Dauer:** ca. 14 h
+
+**Was die KI gemacht hat:**
+- Claude Code: lokale Prüfskripte außerhalb des Repos (Pflichtfelder, Positivliste der Kennungen, Platzhalter, Hinweise auf private Daten, Labels/Belege mit `beleg_vorhanden`, Paarprüfung); Ausgabe nur Platz, Problemart und Zahlen, keine Inhalte
+- Claude Code: Entwürfe für ENTSCHEIDUNGEN.md und WARNSIGNALE.md formuliert, Gerüst von `src/paarziehung.py` mit TODO(human) und 6 Tests mit erfundenen IDs, leeres Gerüst der Paardatei, Prüfsummen berechnet
+- Claude Code: Claude Code aktualisiert, fachfremde Plugins/Skills nur in diesem Projekt abgeschaltet
+- Claude Code (vermutlich frühere Sitzung oder Setup): Abschnitt „Subagents“ in `CLAUDE.md` (nur Projekt-Subagenten verwenden)
+- Browser-Chat (Claude): Schritt-für-Schritt-Anleitungen fürs Abtippen und Labeln, Kurz-Checkliste zu den Signalen, Hinweise zu Platzhalter-Regeln, Positivliste, Excel-AutoKorrektur, Hinweis auf möglichen Klassen-Verrat durch [nicht sichtbar], Anleitung zu Skills/Agents/Plugins, Prüf-Hinweise zu V01/V05/V09 und zur Kernfunktion (ohne fertige Lösung)
+- ChatGPT: Excel-Vorlage, ihre Formeln, Anhang-Test und Formulierung der Dezember-Anleitung
+
+**Meine Eigenleistung:**
+- 40 Mails selbst abgetippt, anonymisiert und mit dem Original abgeglichen
+- Alle 240 Labels und Belege selbst vergeben. Erste Label-Fassung verworfen, alle Labels neu und selbst vergeben (236/240 stimmen mit der alten Fassung überein).
+- 10 Vergleichspaare selbst geschrieben und gelabelt; Kernfunktion `paare_auslosen` selbst geschrieben
+- Regeln entschieden: [LINK], [ADRESSE] auch im Impressum, [ORT], [ZEITPUNKT] (am Ende eng gefasst: nur Geburts- und Abwesenheitsdaten), fehlender Betreff, Platzbelegung und Kennungen N01–N20, Paar-IDs V01–V10, Paarplanung
+- Abschnitt „Subagents“ in `CLAUDE.md` geprüft und entschieden, ihn zu behalten (nicht selbst geschrieben)
+
+**Geprüft / korrigiert:**
+- Alle Hinweise der Prüfskripte von Hand geprüft (Fehlalarme bei Namen, Telefonnummern, Datum); [ZEITPUNKT]-Regel zweimal präzisiert und 4 Ersetzungen rückgängig gemacht
+- Claude-Vorschlag korrigiert: Kennungen nur gegen die Positivliste prüfen, nicht gegen das Muster [RKN]\d{2} (hätte Test-Kennungen durchgelassen)
+- Fehlende Sicherung der alten Labels und versehentlich in Downloads gespeicherte Mappe entdeckt und behoben; Auto-Modus abgelehnt; Plugins nur projektweit statt global abgeschaltet
+
+**Dateien:** `ENTSCHEIDUNGEN.md`, `WARNSIGNALE.md`, `CLAUDE.md`, `src/paarziehung.py`, `tests/test_paarziehung.py` (private Dateien in `privat/` nicht im Repo)
