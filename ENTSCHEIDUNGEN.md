@@ -313,3 +313,13 @@ Die beiden Platzhalter wurden beim Probelauf am 07.12. eingeführt, vor der Verg
 **Ablauf:** Vor der Ziehung werden die SHA-256 der fertigen Paardatei und das Ziehungsskript veröffentlicht. Die Ziehung wird genau einmal ausgeführt und nicht wegen eines unerwünschten Ergebnisses wiederholt. Die Prüfsumme des Ergebnisses wird dokumentiert. Nur die 5 Entwicklungspaare kommen auf Platz 41–50 der Arbeitsmappe. Die Testpaare bleiben bis zur Auswertung getrennt.
 
 **Grenze:** Mit fünf Paaren je Menge können nicht alle sechs Signale in beiden Mengen vorkommen. Rechtschreibung und Dateneingabe/Login sind jeweils nur in einer Menge vertreten.
+
+## 2026-12-10 – Vergleichspaare fertig: Prüfsumme vor der Ziehung
+
+Alle 10 Paare (V01–V10, je Variante A und B) sind geschrieben, gelabelt und inhaltlich geprüft. Lokale Prüfung: Bei allen Paaren wechselt nur das Zielsignal von „nicht vorhanden“ (A) auf „vorhanden“ (B), die anderen fünf Labels sind gleich, alle Belege stehen wörtlich im Betreff oder Text, A und B unterscheiden sich an genau einer Stelle (1–5 Wörter). Kein Betreff und kein Satz mit mindestens vier Wörtern stimmt mit den 40 echten Abschriften überein; übereinstimmend sind nur kurze Anreden mit [NAME]. Sinngemäße Überschneidungen habe ich selbst geprüft.
+
+Die Paardatei liegt nur privat (`privat/paare.xlsx`) und wird ab jetzt bis nach der Ziehung nicht mehr verändert.
+
+SHA-256 der Paardatei: `7ab838c4e091b34b93e9b25d60e7b195b5f2ebf59e0524fe9b58d1f3421f895f`
+
+Als Nächstes wird das Ziehungsskript veröffentlicht; erst danach wird die Ziehung einmal ausgeführt (Verfahren: Eintrag vom 09.12.).
