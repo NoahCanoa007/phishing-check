@@ -323,3 +323,25 @@ Die Paardatei liegt nur privat (`privat/paare.xlsx`) und wird ab jetzt bis nach 
 SHA-256 der Paardatei: `7ab838c4e091b34b93e9b25d60e7b195b5f2ebf59e0524fe9b58d1f3421f895f`
 
 Als Nächstes wird das Ziehungsskript veröffentlicht; erst danach wird die Ziehung einmal ausgeführt (Verfahren: Eintrag vom 09.12.).
+
+## 2026-12-12 – Präregistrierung der Paar-Ziehung
+
+Vor der Ziehung festgehalten. Das Verfahren steht im Eintrag vom 09.12., die Paardatei im Eintrag vom 10.12.
+
+| Angabe | Wert |
+|---|---|
+| Ziehungsskript | `src/paarziehung.py` |
+| Skript-Commit | `d6a198874c5d34c542be51833ac712eccb96d593` (d6a1988, 10.12.2026) |
+| SHA-256 des Skripts | `c93c23bbb1bc2c6d251361771f7c14844a80d2391464f3757d0ab4e6c83b5cf3` |
+| Paardatei | `privat/paare.xlsx`: SHA-256 `7ab838c4e091b34b93e9b25d60e7b195b5f2ebf59e0524fe9b58d1f3421f895f`, stimmt mit der Prüfsumme im Skript und im Eintrag vom 10.12. überein |
+| Startwert | `1000492` |
+| Python-Version | 3.12.10 |
+| Ausgabedatei | `privat/zuordnung-paare.md`: existiert vor der Ziehung noch nicht (geprüft am 12.12.) |
+
+Geprüft am 12.12.: Das Skript ist seit Commit d6a1988 unverändert (keine lokalen Änderungen, keine späteren Commits).
+
+**Die Ziehung wird genau einmal ausgeführt.** Das Ergebnis wird nicht verworfen und nicht wiederholt, auch nicht bei einer unerwünschten Zuordnung.
+
+Technischer Abbruch: Bricht das Skript mit einer Fehlermeldung ab, bevor `privat/zuordnung-paare.md` geschrieben wurde, zählt das nicht als Ziehung. Dann wird nur die Ursache behoben (z. B. falscher Ordner oder fehlendes Paket). Skript, Paardatei und Startwert bleiben unverändert. Danach wird neu gestartet und der Abbruch hier dokumentiert.
+
+Stimmt die Prüfsumme der Paardatei nicht oder bleibt eine unvollständige `privat/zuordnung-paare.md` zurück, gilt die Ziehung als nicht durchgeführt. Der Vorfall wird dokumentiert und die Ziehung neu präregistriert.
