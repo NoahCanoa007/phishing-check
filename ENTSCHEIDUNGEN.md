@@ -345,3 +345,14 @@ Geprüft am 12.12.: Das Skript ist seit Commit d6a1988 unverändert (keine lokal
 Technischer Abbruch: Bricht das Skript mit einer Fehlermeldung ab, bevor `privat/zuordnung-paare.md` geschrieben wurde, zählt das nicht als Ziehung. Dann wird nur die Ursache behoben (z. B. falscher Ordner oder fehlendes Paket). Skript, Paardatei und Startwert bleiben unverändert. Danach wird neu gestartet und der Abbruch hier dokumentiert.
 
 Stimmt die Prüfsumme der Paardatei nicht oder bleibt eine unvollständige `privat/zuordnung-paare.md` zurück, gilt die Ziehung als nicht durchgeführt. Der Vorfall wird dokumentiert und die Ziehung neu präregistriert.
+
+### Nachtrag 12.12.2026: Ziehung durchgeführt
+
+| Angabe | Wert |
+|---|---|
+| Zeitpunkt | 12.12.2026, ca. 19:52 |
+| Befehl | `python -m src.paarziehung` (im Projektordner, .venv aktiv, Python 3.12.10) |
+| Verlauf | einmal ausgeführt, ohne Abbruch; Ausgabe „Prüfsumme der Paardatei bestätigt“ und „Gespeichert: privat\zuordnung-paare.md“ |
+| SHA-256 der Ausgabedatei | `e96c020cb62c7580e6bed86fec5133b6e0be99156a7481700b243c5b1d2c2155` |
+
+`privat/zuordnung-paare.md` ist ab jetzt eingefroren: Sie wird nur noch gelesen, nicht mehr verändert.
