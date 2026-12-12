@@ -289,3 +289,27 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Fehlende Sicherung der alten Labels und versehentlich in Downloads gespeicherte Mappe entdeckt und behoben; Auto-Modus abgelehnt; Plugins nur projektweit statt global abgeschaltet
 
 **Dateien:** `ENTSCHEIDUNGEN.md`, `WARNSIGNALE.md`, `CLAUDE.md`, `src/paarziehung.py`, `tests/test_paarziehung.py` (private Dateien in `privat/` nicht im Repo)
+
+## 2026-12-12 – Präregistrierung und Durchführung der Paar-Ziehung
+
+**Tool:** Claude Code (Claude Opus 5.5), Output-Stil: Learning; Browser-Chat (Claude)
+**Dauer:** ca. 2–3 h
+
+**Was die KI gemacht hat:**
+- Claude Code: Prüfungen vor der Ziehung: Skript seit d6a1988 unverändert, SHA-256 von Skript und Paardatei (nur „gleich“/„verschieden“), Ausgabedatei noch nicht vorhanden, Python-Version
+- Claude Code: Entwürfe für Präregistrierung und Nachtrag in ENTSCHEIDUNGEN.md formuliert, SHA-256 der Ausgabedatei berechnet, zwei Commits angelegt und gepusht
+- Claude Code: Startbefehl geklärt (`python -m src.paarziehung` laut Docstring; Skript hat keine Importe aus `src`)
+- Claude Code: Abgleich E48:G57 (Blatt Nachrichten) mit Ziehung und Paardatei per Skript im Nur-Lese-Modus; Ausgabe nur Ergebnis, keine Inhalte
+- Browser-Chat (Claude): Schritt-für-Schritt-Anleitung und Prompts für Claude Code; Optionen mit Vor- und Nachteilen zu Zusatzsatz, Abbruch-Regel und Veröffentlichung der Zuordnung; Wortlaut der Abbruch-Regel und des Satzes zu falscher Prüfsumme/unvollständiger Datei vorformuliert; Hinweis auf abweichenden Startbefehl; Zuordnung der Spalten von paare.xlsx zum Blatt Nachrichten; Hinweis auf schreibgeschütztes Öffnen
+
+**Meine Eigenleistung:**
+- Ziehung selbst und genau einmal ausgeführt (.venv aktiv, Python 3.12.10)
+- Regeln entschieden: Ergebnis wird nicht verworfen oder wiederholt (Vorschlag von Claude Code); Abbruch-Regel und Regel für falsche Prüfsumme/unvollständige Datei aus vorgeschlagenen Optionen ausgewählt (Wortlaut vom Browser-Chat)
+- Die 10 Entwicklungsvarianten (Platz 41–50) selbst aus paare.xlsx (schreibgeschützt geöffnet) in Entwicklung_Dezember.xlsx übertragen; Zuordnung vorher selbst mit der Paarplanung abgeglichen
+
+**Geprüft / korrigiert:**
+- Prüfsumme aus Commit bdcbdfd selbst mit der Präregistrierung verglichen; gekürzte Prüfsumme durch die vollständige ersetzen lassen
+- Unterschied beim Startbefehl (Hinweis vom Browser-Chat) von Claude Code im Docstring prüfen lassen, dann python -m src.paarziehung gewählt
+- Abgleich E48:G57 durch Claude Code: Prüfung meiner eigenen Übertragung, 0 Abweichungen
+
+**Dateien:** `ENTSCHEIDUNGEN.md` (private Dateien in `privat/` nicht im Repo)
