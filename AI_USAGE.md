@@ -313,3 +313,30 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Abgleich E48:G57 durch Claude Code: Prüfung meiner eigenen Übertragung, 0 Abweichungen
 
 **Dateien:** `ENTSCHEIDUNGEN.md` (private Dateien in `privat/` nicht im Repo)
+
+## 2026-12-13 – Labels der Entwicklungsvarianten, Domainliste und Abschlussprüfung
+
+**Tool:** Claude Code (Claude Opus 5.5), Output-Stil: Learning; Browser-Chat (Claude Opus 5.5); ChatGPT (Codex)
+**Dauer:** ca. 2,5 h
+
+**Was die KI gemacht hat:**
+- ChatGPT (Codex): vorhandene Labels und Belege aus `paare.xlsx` in das Blatt `Labels` der Hauptmappe übertragen und mit der Quelle abgeglichen; aus meinen Entscheidungen die Final-Mappe `Entwicklung_Dezember_final.xlsx` und `data/domains.csv` erstellt; Webprüfung der 15 echten Domains (13 direkt auf den offiziellen Websites, 2 anhand anderer Quellen)
+- Claude Code: Abschlussprüfung der Schritte 1–6 per Skript im Nur-Lese-Modus (Plätze/Kennungen, 30 Zellen E/F/G, 120 Label-/Belegzellen, 5 Belege wörtlich gefunden, Formeln und Formel-Cache, 30 Domains und Art der Veränderung, CSV-Bytes und 60 Felder, Git-Stand); Ausgabe ohne Inhalte
+- Claude Code: fehlende Domain-Entscheidungen in `ENTSCHEIDUNGEN.md` und unversionierte CSV als offene Punkte gemeldet; Eintrag nach meinem Wortlaut eingefügt, CSV und Eintrag committet und gepusht (`7c7c1be`)
+- Claude Code: `.gitattributes` (CSV immer mit LF) angelegt, Wirkung in einem frischen Checkout geprüft, committet und gepusht (`734b521`)
+- Claude Code: Tag `testliste-v1` auf `7c7c1be` gesetzt und gepusht; die von mir erstellte `data/domains.csv.ots` geprüft (gestempelter Hash = CSV-Hash), committet und gepusht (`84402f2`)
+- Browser-Chat: Commit-Bericht eingeordnet (ohne Repo-Zugriff, nicht selbst nachgeprüft); Behebung der CRLF-Warnung per `.gitattributes` empfohlen und die Zeile vorgegeben; darauf hingewiesen, dass die Git-Historie die Reihenfolge nicht fälschungssicher belegt; externen Zeitnachweis per OpenTimestamps und GitHub-Release vorgeschlagen
+
+**Meine Eigenleistung:**
+- Vorhandene Liste der 15 echten Domains inhaltlich geprüft und einschließlich der Subdomains bestätigt
+- Lookalikes: Fragen von ChatGPT beantwortet, Änderungen vorgegeben, Vorschläge bestätigt oder korrigiert (u. a. „lerning“ → „learning“, Entscheidung für `.example`)
+- Entscheidungen zur Domainliste getroffen: 15 direkte Paare, Subdomains erlaubt, UTF-8 ohne BOM, CSV vor `domains.py` einchecken
+- OpenTimestamps-Stempel für `data/domains.csv` selbst über opentimestamps.org erstellt; GitHub-Release `testliste-v1` selbst angelegt
+
+**Geprüft / korrigiert:**
+- Berichtigung zum Eintrag vom 12.12.: Ich habe das von ChatGPT geschriebene Skript `uebertrage_paare.py` am 12.12. lokal ausgeführt. Das Skript hat Kennung, Betreff und Nachrichtentext der zehn Entwicklungsvarianten nach `Nachrichten!E48:G57` übertragen und alle 30 Zellen mit der Quelle abgeglichen. Der spätere Nur-Lese-Abgleich durch Claude Code war eine unabhängige Kontrolle. Am 13.12. übertrug ChatGPT die Labels und Belege in das Blatt `Labels`.
+- Final-Mappe und CSV von ChatGPT unabhängig von Claude Code lokal prüfen lassen statt die Sollwerte zu übernehmen; 0 echte Abweichungen (ein gemeldeter Treffer bei `open.spoitfy.com` war ein Tippfehler im Prüfskript von Claude Code, nicht in der Mappe)
+- Abweichender SHA-256 der Hauptmappe als reine Dateiabweichung eingeordnet (alle Zellen, Formeln und Cache-Werte gleich)
+- Externer Zeitnachweis für `data/domains.csv` (SHA-256 `1245c66fdd1e5938bebfa8bc4578285e0a90989fc86a536fe6d6769b84b780fd`): OpenTimestamps (vorläufig, Upgrade folgt) und GitHub-Release `testliste-v1` auf `7c7c1be`
+
+**Dateien:** `ENTSCHEIDUNGEN.md`, `data/domains.csv`, `.gitattributes`, `data/domains.csv.ots` (private Dateien in `privat/` nicht im Repo)
