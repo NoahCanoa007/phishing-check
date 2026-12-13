@@ -356,3 +356,11 @@ Stimmt die Prüfsumme der Paardatei nicht oder bleibt eine unvollständige `priv
 | SHA-256 der Ausgabedatei | `e96c020cb62c7580e6bed86fec5133b6e0be99156a7481700b243c5b1d2c2155` |
 
 `privat/zuordnung-paare.md` ist ab jetzt eingefroren: Sie wird nur noch gelesen, nicht mehr verändert.
+
+## 2026-12-13 – Entscheidungen zur Domainliste
+
+- Ich verwende 15 direkte Paare. Zu jeder der 15 echten Domains gehört genau ein Lookalike. Die gewählten Veränderungen sind fünf Buchstabendreher, fünf Zusatzwörter und fünf andere Endungen.
+- Bei den echten Domains sind Subdomains erlaubt. Ich behalte die 15 ausgewählten Domains einschließlich ihrer Subdomains in der festgelegten Reihenfolge bei.
+- Für alle fünf Lookalikes der Kategorie „andere Endung“ verwende ich `.example`. Dabei ändere ich ausschließlich die letzte Endung.
+- Die Datei `data/domains.csv` enthält nur die Spalten `domain` und `label`. Sie verwendet ein Semikolon als Trennzeichen und wird als UTF-8 ohne BOM gespeichert.
+- Ich checke die geprüfte CSV vor Beginn der Implementierung von `domains.py` ein. Dieser Eintrag hält die Entscheidungen fest, die bei der Erstellung der vorliegenden Liste umgesetzt wurden.
