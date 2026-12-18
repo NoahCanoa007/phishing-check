@@ -10,6 +10,7 @@ zurück.
 Die Definitionen stehen in WARNSIGNALE.md, die Festlegung von Eingabe,
 Ausgabe und Reihenfolge in ENTSCHEIDUNGEN.md (2026-12-18).
 """
+import re
 
 # Die drei möglichen Labels (genau so geschrieben wie im Codebuch)
 VORHANDEN = "vorhanden"
@@ -43,4 +44,14 @@ def zeitdruck(betreff, text):
     #   ("nicht sofort")? Wie schließt du Fristen für den Absender aus
     #   ("Wir antworten ...")? Schreibe zuerst die Testfälle durch, die
     #   in tests/test_rules.py stehen.
-    raise NotImplementedError
+    felder = []
+    if betreff != BETREFF_NICHT_SICHTBAR:
+        felder.append(betreff)
+    felder.append(text)
+
+    for feld in felder:
+        treffer = re.search(r"\b(sofort|umgehend|unverzüglich|dringend|letzte Chance|letzte Erinnerung)\b", feld, re.IGNORECASE)
+        if treffer:
+            return VORHANDEN, treffer.group()
+
+    return NICHT_VORHANDEN, ""
