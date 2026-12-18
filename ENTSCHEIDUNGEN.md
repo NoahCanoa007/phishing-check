@@ -364,3 +364,34 @@ Stimmt die Prüfsumme der Paardatei nicht oder bleibt eine unvollständige `priv
 - Für alle fünf Lookalikes der Kategorie „andere Endung“ verwende ich `.example`. Dabei ändere ich ausschließlich die letzte Endung.
 - Die Datei `data/domains.csv` enthält nur die Spalten `domain` und `label`. Sie verwendet ein Semikolon als Trennzeichen und wird als UTF-8 ohne BOM gespeichert.
 - Ich checke die geprüfte CSV vor Beginn der Implementierung von `domains.py` ein. Dieser Eintrag hält die Entscheidungen fest, die bei der Erstellung der vorliegenden Liste umgesetzt wurden.
+
+## 2026-12-18 – Regel-Engine: Ein- und Ausgabe jeder Regel
+
+Festgelegt vor dem ersten Regel-Code.
+
+- **Eingabe:** Jede Regel erhält Betreff und Nachrichtentext als zwei getrennte Werte.
+- **Ausgabe:** Jede Regel gibt ein Paar (Label, Beleg) zurück. Das Label ist einer der drei Werte aus `WARNSIGNALE.md` (Option C): „vorhanden“, „nicht vorhanden“ oder „nicht beurteilbar“.
+- **Beleg bei „vorhanden“:** ein möglichst kurzes, zusammenhängendes Zitat aus genau einem Feld (Betreff oder Text), das das Signal begründet. Gesucht wird ohne Beachtung der Groß- und Kleinschreibung. Das Zitat wird aber in der Schreibweise des Originals übernommen, weil `beleg_vorhanden` die Groß- und Kleinschreibung beachtet.
+- **Beleg bei „nicht vorhanden“ und „nicht beurteilbar“:** leer.
+- **Betreff [nicht sichtbar]:** Besteht der Betreff nur aus [nicht sichtbar], wird er übersprungen. Geprüft wird dann nur der Text.
+- **Reihenfolge:** 1. Wird ein Beleg gefunden, ist das Label „vorhanden“. 2. Erst ohne Beleg wird geprüft, ob das Kriterium für „nicht beurteilbar“ erfüllt ist. 3. Sonst ist das Label „nicht vorhanden“.
+- **Kriterium für „nicht beurteilbar“:** Für jedes Signal lege ich ein mechanisches Kriterium fest und dokumentiere es hier, bevor ich die Kernfunktion dieses Signals schreibe.
+
+**Begründung:**
+- Regeln und Sprachmodell liefern dasselbe Format (Label + Beleg). So lassen sich beide gleich auswerten, und der Beleg-Prüfer gilt für beide.
+- Ein Beleg aus genau einem Feld lässt sich wörtlich wiederfinden. Ein Zitat über die Grenze zwischen Betreff und Text stünde in keinem Feld.
+- Ein Beleg im sichtbaren Text reicht für „vorhanden“, auch wenn an anderer Stelle etwas fehlt. Das entspricht der Regel im Codebuch (z. B. Signal 6: „Ein belegter Fehler im sichtbaren Text reicht unabhängig von der Lücke“).
+- [nicht sichtbar] ist ein Marker aus der Bearbeitung und zählt laut Codebuch für sich allein nicht als Warnsignal. Die offene Frage, ob der Marker dem Sprachmodell die Klasse verrät, bleibt davon unberührt.
+
+### Zeitdruck: „nicht beurteilbar“ und Wahl des Belegs (jeweils Option A)
+
+Festgelegt vor der Kernfunktion `zeitdruck`.
+
+**1. Kriterium für „nicht beurteilbar“:** „Nicht beurteilbar“ gilt, wenn eine Aufforderung an den Empfänger erkennbar ist, die zugehörige Frist aber offenbleibt. Konkret: Direkt nach einem Frist-Anfang wie „innerhalb von“, „bis“ oder „spätestens“ folgt [unleserlich] oder das Textende. Als Textende gilt auch, wenn nach dem Frist-Anfang nur noch Leerzeichen, Zeilenumbrüche oder Satzzeichen (. , ! ? : … und drei Punkte) folgen.
+- Zuerst werden Betreff und Nachrichtentext vollständig geprüft. Ergibt sich an anderer Stelle ein eindeutiger Beleg für Zeitdruck, lautet das Ergebnis „vorhanden“.
+- Eine unleserliche Stelle ohne Bezug zur Aufforderung löst „nicht beurteilbar“ nicht aus.
+- Im Code gilt der Frist-Anfang selbst als Hinweis auf die Aufforderung. Eine eigene Erkennung von Aufforderungen gibt es für dieses Kriterium nicht.
+
+**2. Wahl des Belegs bei mehreren gültigen Belegen:** Verwendet wird der erste Beleg im Betreff. Gibt es dort keinen, wird der erste Beleg im Nachrichtentext verwendet. „Erster“ meint die Position im Originaltext. Der Beleg bleibt ein kurzes, zusammenhängendes Originalzitat. Ein bloßer Worttreffer zählt nicht als gültiger Beleg, z. B. „sofort“ in „Sie müssen nicht sofort antworten“.
+
+**Begründung:** Beide Kriterien sind mechanisch und damit wiederholbar: Dieselbe Eingabe ergibt immer dasselbe Label und denselben Beleg, unabhängig von der Reihenfolge der Prüfungen im Code.

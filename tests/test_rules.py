@@ -1,0 +1,269 @@
+from src.evidence import beleg_vorhanden
+from src.rules import (
+    BETREFF_NICHT_SICHTBAR,
+    NICHT_VORHANDEN,
+    VORHANDEN,
+    zeitdruck,
+)
+
+# Alle Beispiele sind selbst erfunden (kein Text aus dem Phishing-Radar).
+BETREFF = "Kurswahl"
+
+
+def pruefe_vorhanden(betreff, text, schluessel):
+    """Hilfsfunktion für alle "vorhanden"-Fälle.
+
+    Prüft: Label ist "vorhanden", der Beleg ist nicht leer, er steht wörtlich
+    im Betreff oder im Text, und das erwartete Schlüsselstück steht im Beleg.
+    Der genaue Beleg wird absichtlich nicht verglichen.
+    """
+    label, beleg = zeitdruck(betreff, text)
+    assert label == VORHANDEN
+    assert beleg != ""
+    assert beleg_vorhanden(beleg, betreff) or beleg_vorhanden(beleg, text)
+    assert schluessel in beleg
+
+
+def pruefe_nicht_vorhanden(betreff, text):
+    """Hilfsfunktion für alle "nicht vorhanden"-Fälle."""
+    label, beleg = zeitdruck(betreff, text)
+    assert label == NICHT_VORHANDEN
+    assert beleg == ""
+
+
+# --- a) Kurze Frist (höchstens 48 Stunden, einschließlich) ---
+
+
+def test_frist_24_stunden_ist_vorhanden():
+    # Kurze Frist: "innerhalb von 24 Stunden"
+    text = "Hallo [NAME], bitte gib uns innerhalb von 24 Stunden Bescheid."
+    pruefe_vorhanden(BETREFF, text, "24 Stunden")
+
+
+def test_frist_zwei_tage_ist_vorhanden():
+    # Kurze Frist: "innerhalb von zwei Tagen"
+    text = "Hallo [NAME], bitte melde dich innerhalb von zwei Tagen."
+    pruefe_vorhanden(BETREFF, text, "zwei Tagen")
+
+
+def test_noch_heute_ist_vorhanden():
+    # Kurze Frist: "noch heute"
+    text = "Bitte schick mir deine Themenwahl noch heute."
+    pruefe_vorhanden(BETREFF, text, "noch heute")
+
+
+def test_bis_morgen_ist_vorhanden():
+    # Kurze Frist: "bis morgen" (Beispiel aus dem Codebuch)
+    text = "Bitte schick mir deine Themenwahl bis morgen."
+    pruefe_vorhanden(BETREFF, text, "bis morgen")
+
+
+def test_grenze_48_stunden_ist_vorhanden():
+    # Grenze: 48 Stunden zählt noch (einschließlich)
+    text = "Hallo [NAME], bitte antworte innerhalb von 48 Stunden."
+    pruefe_vorhanden(BETREFF, text, "48 Stunden")
+
+
+def test_frist_drei_tage_ist_nicht_vorhanden():
+    # Abgrenzung: Fristen über 48 Stunden reichen allein nicht
+    text = "Hallo [NAME], bitte gib uns innerhalb von drei Tagen Bescheid."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_uebermorgen_ist_nicht_vorhanden():
+    # Abgrenzung: "übermorgen" kann über 48 Stunden liegen
+    text = "Bitte schick mir deine Themenwahl bis übermorgen."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+# --- b) Feste Liste der drängenden Wörter ---
+
+
+def test_sofort_ist_vorhanden():
+    # Feste Liste: "sofort"
+    text = "Bitte melde dich sofort bei mir."
+    pruefe_vorhanden(BETREFF, text, "sofort")
+
+
+def test_umgehend_ist_vorhanden():
+    # Feste Liste: "umgehend"
+    text = "Bitte melde dich umgehend bei mir."
+    pruefe_vorhanden(BETREFF, text, "umgehend")
+
+
+def test_unverzueglich_ist_vorhanden():
+    # Feste Liste: "unverzüglich"
+    text = "Bitte melde dich unverzüglich bei mir."
+    pruefe_vorhanden(BETREFF, text, "unverzüglich")
+
+
+def test_dringend_ist_vorhanden():
+    # Feste Liste: "dringend"
+    text = "Bitte melde dich dringend bei mir."
+    pruefe_vorhanden(BETREFF, text, "dringend")
+
+
+def test_letzte_chance_ist_vorhanden():
+    # Feste Liste: "letzte Chance"
+    text = "Das ist deine letzte Chance, dich für den Kurs anzumelden."
+    pruefe_vorhanden(BETREFF, text, "letzte Chance")
+
+
+def test_letzte_erinnerung_ist_vorhanden():
+    # Feste Liste: "letzte Erinnerung" mit offener Handlung
+    text = "Letzte Erinnerung: Bitte melde dich für den Kurs an."
+    pruefe_vorhanden(BETREFF, text, "Letzte Erinnerung")
+
+
+def test_gebeugtes_dringende_ist_vorhanden():
+    # Gebeugte Form zählt: "dringende Bestätigung"
+    text = "Wir brauchen deine dringende Bestätigung für den Kurs."
+    pruefe_vorhanden(BETREFF, text, "dringende")
+
+
+def test_gebeugtes_umgehende_ist_vorhanden():
+    # Gebeugte Form zählt: "umgehende Rückmeldung"
+    text = "Wir bitten dich um umgehende Rückmeldung zum Kurs."
+    pruefe_vorhanden(BETREFF, text, "umgehende")
+
+
+def test_grossschreibung_am_satzanfang_bleibt_im_beleg():
+    # Groß-/Kleinschreibung egal beim Suchen, Beleg in Originalschreibweise
+    text = "Sofort melden bitte, wenn du den Kurs wechseln willst."
+    pruefe_vorhanden(BETREFF, text, "Sofort")
+
+
+def test_wortteil_in_anderem_wort_zaehlt_nicht():
+    # Nur ganze Wörter zählen: "Sofortbild" enthält "sofort" nur als Wortteil
+    text = "Bitte lege das Sofortbild in den Ordner."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+# --- c) "Jetzt" allein reicht nicht ---
+
+
+def test_jetzt_bestaetigen_ist_nicht_vorhanden():
+    # Abgrenzung: "Jetzt" allein zählt nicht (Beschriftung einer Schaltfläche)
+    text = "Jetzt bestätigen"
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_jetzt_sofort_bestaetigen_ist_vorhanden():
+    # Abgrenzung: bei "Jetzt sofort bestätigen" zählt "sofort"
+    text = "Jetzt sofort bestätigen"
+    pruefe_vorhanden(BETREFF, text, "sofort")
+
+
+def test_jetzt_bestaetigen_spaetestens_bis_morgen_ist_vorhanden():
+    # Abgrenzung: hier zählt "bis morgen"
+    text = "Jetzt bestätigen, spätestens bis morgen"
+    pruefe_vorhanden(BETREFF, text, "bis morgen")
+
+
+# --- d) Festes Datum und Wochentag ---
+
+
+def test_festes_datum_ist_nicht_vorhanden():
+    # Abgrenzung: festes Datum allein reicht nicht
+    text = "Der Betrag ist zahlbar bis 15.01."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_wochentag_ist_nicht_vorhanden():
+    # Abgrenzung: Wochentag allein reicht nicht
+    text = "Bitte schick mir deine Themenwahl bis Freitag."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+# --- e) Verneinung ---
+
+
+def test_verneinung_nicht_sofort_ist_nicht_vorhanden():
+    # Abgrenzung: Eine Verneinung hebt die Eile auf
+    text = "Sie müssen nicht sofort antworten."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+# --- f) Frist für den Absender, Wartung, Lieferung, "zeitnah" ---
+
+
+def test_frist_fuer_den_absender_ist_nicht_vorhanden():
+    # Abgrenzung: Die Frist gilt für den Absender, nicht für den Empfänger
+    text = "Wir antworten Ihnen innerhalb von 24 Stunden."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_wartung_mit_zeitangabe_ist_nicht_vorhanden():
+    # Abgrenzung: Zeitangabe zu einer Wartung erzeugt keinen Handlungsdruck
+    text = "Die Wartung des Systems dauert morgen von 8 bis 10 Uhr."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_lieferung_mit_zeitangabe_ist_nicht_vorhanden():
+    # Abgrenzung: Zeitangabe zu einer Lieferung erzeugt keinen Handlungsdruck
+    text = "Die Lieferung erfolgt innerhalb von 24 Stunden."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_zeitnah_ist_nicht_vorhanden():
+    # Abgrenzung: "zeitnah" allein ist zu unbestimmt
+    text = "Bitte schick mir deine Themenwahl zeitnah."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+# --- g) "dringend empfehlen" ---
+
+
+def test_dringend_empfehlen_ist_nicht_vorhanden():
+    # Abgrenzung: "dringend empfehlen" beschreibt nur die Stärke der Empfehlung
+    text = "Wir empfehlen dringend, Ihr Passwort regelmäßig zu ändern."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_dringend_empfehlen_mit_noch_heute_ist_vorhanden():
+    # Abgrenzung: Erst der Zusatz "noch heute" setzt unter Zeitdruck
+    text = "Wir empfehlen dringend, Ihr Passwort noch heute zu ändern."
+    pruefe_vorhanden(BETREFF, text, "noch heute")
+
+
+# --- h) "Letzte Erinnerung" ---
+
+
+def test_letzte_erinnerung_als_frueherer_versand_ist_nicht_vorhanden():
+    # Abgrenzung: Nur ein früherer Versand wird beschrieben
+    text = "Unsere letzte Erinnerung haben wir am Montag verschickt."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_letzte_erinnerung_im_betreff_ist_vorhanden():
+    # Grenzfall aus dem Codebuch: Beleg ist "Letzte Erinnerung" im Betreff
+    betreff = "Letzte Erinnerung an die Kurswahl"
+    text = (
+        "Hallo [NAME], bitte gib uns innerhalb von drei Tagen Bescheid, "
+        "welchen Kurs du belegen möchtest."
+    )
+    pruefe_vorhanden(betreff, text, "Letzte Erinnerung")
+    # Der Beleg muss hier aus dem Betreff stammen
+    _, beleg = zeitdruck(betreff, text)
+    assert beleg_vorhanden(beleg, betreff)
+
+
+# --- i) Betreff [nicht sichtbar] ---
+
+
+def test_betreff_nicht_sichtbar_mit_harmlosem_text_ist_nicht_vorhanden():
+    # Allgemeine Regel: Der Marker allein zählt nicht als Warnsignal
+    text = "Hallo [NAME], die Kursliste hängt im Klassenraum."
+    pruefe_nicht_vorhanden(BETREFF_NICHT_SICHTBAR, text)
+
+
+def test_betreff_nicht_sichtbar_mit_dringend_im_text_ist_vorhanden():
+    # Betreff wird übersprungen, der Beleg kommt aus dem Text
+    text = "Hallo [NAME], bitte melde dich dringend bei mir."
+    pruefe_vorhanden(BETREFF_NICHT_SICHTBAR, text, "dringend")
+    _, beleg = zeitdruck(BETREFF_NICHT_SICHTBAR, text)
+    assert beleg_vorhanden(beleg, text)
+
+
+# Tests für "nicht beurteilbar" folgen, sobald das Kriterium in
+# ENTSCHEIDUNGEN.md dokumentiert ist.
