@@ -362,3 +362,28 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Vom Browser-Chat vorgeschlagene Präzisierung zum Textende geprüft und übernommen.
 
 **Dateien:** `ENTSCHEIDUNGEN.md`, `src/rules.py`, `tests/test_rules.py`
+
+## 2026-12-19 – Methodik-Review, Integritätsprüfung, Gerüste für Signale 2–6
+
+**Tool:** Claude Code (Claude Opus 5.5; Subagenten `methodik-berater`: erst Fable, dann Opus; `pruefer`: Opus; `geruest-bauer`: Sonnet), Output-Stil: Learning; Claude im Browser-Chat
+**Dauer:** ca. 1 h
+
+**Was die KI gemacht hat:**
+- Claude im Browser-Chat: Prompts für Methodik-Review, Prüfsummen-Prüfung und Gerüste formuliert; vorgeschlagen, die Methodik vor dem Einfrieren prüfen zu lassen, Fable wegen Usage-Credits durch Opus zu ersetzen und REGELAENDERUNGEN.md einzuführen (aus Schwäche 5B des Reviews); auf die ablaufende Anmeldung hingewiesen.
+- `methodik-berater`: Erster Lauf mit Fable. Claude Code hatte ihn versehentlich angewiesen, eine Datei in `privat/` zu lesen, was seiner Rolle widerspricht. Ob er die Datei in privat/ vor dem Abbruch schon gelesen hatte, ist unklar. Der Lauf wurde abgebrochen, das Ergebnis nicht verwendet. Zweiter Lauf mit Opus, nur mit öffentlichen Dateien (`ENTSCHEIDUNGEN.md`, `WARNSIGNALE.md`, `README.md`, `src/`, `tests/`). Die Frage zu [nicht sichtbar] bekam er von Claude Code als Text, nur mit Zählungen. Ergebnis: Kritik der Methodik mit 5 Schwächen, jeweils mit Optionen und Empfehlung (privat gespeichert).
+- `pruefer` (Opus): SHA-256-Liste für den Umzug auf den Laptop erstellt. Unabhängig geprüft: alle 9 eingefrorenen Dateien stimmen mit `ENTSCHEIDUNGEN.md` überein, nichts aus `privat/` oder `data/raw/` ist in Git (auch nicht in der Historie), alle Tests außer den 12 erwarteten roten in `test_rules.py` sind grün.
+- `geruest-bauer` (Sonnet): Gerüste für 5 Signale in `src/rules.py` angelegt (`TODO(human)` mit Hinweisen, keine Regex, keine Wortlisten). Dazu 105 Tests in 5 Testdateien: Beispiele aus `WARNSIGNALE.md` und 41 markierte, selbst erfundene Sätze aus dem Umfeld Schule/Verein, keine Tests für „nicht beurteilbar“. 13 Auslegungsfragen gemeldet.
+- Claude Code (Opus): Modell des `methodik-berater` in Agent-Datei und `CLAUDE.md` umgestellt. Gerüste und Tests nachgeprüft (Diff gelesen, nach Bank-/PayPal-/Shop-Formulierungen gesucht). Nachtrag zum 29.11. und `REGELAENDERUNGEN.md` formuliert, dabei die Regel „Eintrag vor dem Commit“ vorgeschlagen. Commit-Befehle erklärt.
+
+**Meine Eigenleistung:**
+- Entschieden, die Methodik prüfen zu lassen (Vorschlag Browser-Chat), mit welchen Grenzen und mit Opus statt Fable.
+- Erklärung für '10/20 mit Betreff' (Vermutung des Methodik-Beraters) geprüft anhand privat/radar-check.md.
+- Entschieden, REGELAENDERUNGEN.md einzuführen (Vorschlag Browser-Chat), und den Aufbau festgelegt; '19 von 20' öffentlich zu nennen und die Regel 'Eintrag vor dem Commit' zu behalten.
+- Umfang der Gerüste festgelegt: nur Beispiele aus dem Codebuch oder selbst erfunden, noch keine Tests für „nicht beurteilbar“, die Kriterien lege ich pro Signal selbst fest. Die Kernlogik der Signale 2–6 schreibe ich selbst (noch offen)
+
+**Geprüft / korrigiert:**
+- Den Widerspruch zur Agent-Rolle (Zugriff auf `privat/`) hat Claude Code selbst gemeldet. Ich habe entschieden, den Lauf abzubrechen und ohne `privat/` neu zu starten
+- Nachtrag und `REGELAENDERUNGEN.md` vor dem Commit gelesen und freigegeben
+- Noch offen: die 105 neuen Tests (vor allem die 13 Auslegungsfragen) selbst prüfen, bevor ich die Regeln schreibe. Über die Empfehlungen aus dem Methodik-Review habe ich noch nicht entschieden
+
+**Dateien:** `.claude/agents/methodik-berater.md`, `CLAUDE.md`, `src/rules.py`, `tests/test_drohung.py`, `tests/test_dateneingabe_login.py`, `tests/test_anrede.py`, `tests/test_gewinn.py`, `tests/test_rechtschreibung.py`, `ENTSCHEIDUNGEN.md`, `REGELAENDERUNGEN.md` (private Dateien in `privat/` nicht im Repo)
