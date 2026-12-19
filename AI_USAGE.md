@@ -340,3 +340,25 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Externer Zeitnachweis für `data/domains.csv` (SHA-256 `1245c66fdd1e5938bebfa8bc4578285e0a90989fc86a536fe6d6769b84b780fd`): OpenTimestamps (vorläufig, Upgrade folgt) und GitHub-Release `testliste-v1` auf `7c7c1be`
 
 **Dateien:** `ENTSCHEIDUNGEN.md`, `data/domains.csv`, `.gitattributes`, `data/domains.csv.ots` (private Dateien in `privat/` nicht im Repo)
+
+## 2026-12-18 – Regel-Engine: Festlegungen und Beginn der Zeitdruck-Regel
+
+**Tool:** Claude Code (Claude Opus 5.5; Subagent `geruest-bauer`: Claude Sonnet), Output-Stil: Learning; Claude im Browser-Chat
+**Dauer:** ca. 2 h
+
+**Was die KI gemacht hat:**
+- Claude Code (Opus): meine Festlegungen zur Regel-Engine als Eintrag für `ENTSCHEIDUNGEN.md` (2026-12-18) formuliert und eine Begründung vorgeschlagen; meine Kriterien für „nicht beurteilbar“ und die Wahl des Belegs (jeweils Option A) als Unterabschnitt eingefügt; auf die offenen Fragen „mehrere Belege“ und „Was zählt als Textende?“ hingewiesen; Commit-Befehle erklärt
+- `geruest-bauer` (Sonnet): Gerüst `src/rules.py` angelegt (Konstanten, `zeitdruck` mit `TODO(human)`, nur Hinweise, keine Lösung) und `tests/test_rules.py` mit 33 Tests aus den Regeln und Abgrenzungen von `WARNSIGNALE.md` (erfundene Sätze und Codebuch-Beispiele, Beleg nicht wörtlich verglichen, keine Tests für „nicht beurteilbar“)
+- Claude Code (Opus): Gerüst und Testsätze nachgelesen; meinen Zwischenstand getestet (21/33) und die 12 Fehler in drei Gruppen eingeordnet (Beugungen, Fristen, Abgrenzungen), mit Hinweisen statt Lösung
+- Claude im Browser-Chat: auf Lücken in meinen Festlegungen hingewiesen (Felder getrennt, Zitat aus dem Original trotz IGNORECASE, Reihenfolge der Labels, mechanisches Kriterium für 'nicht beurteilbar', Präzisierung 'Aufforderung erkennbar'), Optionen zu 'nicht beurteilbar' und Belegwahl mit Empfehlung vorgeschlagen, Formulierung zum Textende vorgeschlagen, Regex (re.search, \b, IGNORECASE, group, |) Schritt für Schritt erklärt, Hinweise zur Kernlogik ohne fertige Lösung.
+
+**Meine Eigenleistung:**
+- Festlegungen zur Regel-Engine: getrennte Felder, Ausgabe (Label, Beleg), Beleg aus genau einem Feld in Originalschreibweise, Betreff [nicht sichtbar] überspringen, Reihenfolge Beleg → nicht beurteilbar → nicht vorhanden
+- Mechanisches Kriterium für „nicht beurteilbar“ bei Zeitdruck (Frist-Anfang + [unleserlich]/Textende, mit Definition von „Textende“) und Wahl des Belegs bei mehreren Treffern
+- Erste Kernlogik von `zeitdruck` selbst geschrieben: Feldauswahl, Regex für die Listenwörter mit Wortgrenzen und `re.IGNORECASE`, Beleg über `treffer.group()` (Commit `2ae8220`)
+
+**Geprüft / korrigiert:**
+- Entwurf des Eintrags gelesen und freigegeben; die von Claude vorgeschlagene Begründung bestätigt
+- Vom Browser-Chat vorgeschlagene Präzisierung zum Textende geprüft und übernommen.
+
+**Dateien:** `ENTSCHEIDUNGEN.md`, `src/rules.py`, `tests/test_rules.py`
