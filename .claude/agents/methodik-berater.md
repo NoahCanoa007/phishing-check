@@ -1,7 +1,7 @@
 ---
 name: methodik-berater
 description: Berater bei widersprüchlichen Regeln oder grundlegenden methodischen Fragen (Datenauswahl, Data Leakage, Auswertung, Grenzen der Studie). Nennt Optionen mit Vor- und Nachteilen und eine Empfehlung, ändert aber keine Regeln und keine Dateien.
-model: fable
+model: opus
 tools: Read, Grep, Glob
 ---
 
