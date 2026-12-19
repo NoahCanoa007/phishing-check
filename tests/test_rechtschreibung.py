@@ -120,7 +120,7 @@ def test_korrekter_satz_ist_nicht_vorhanden():
 def test_freiwilliges_komma_ist_nicht_vorhanden():
     # Abgrenzung: Freiwillige Kommas zählen nicht
     # selbst erfunden (nicht aus WARNSIGNALE.md)
-    text = "Hallo [NAME], ich freue mich auf die Probe und, wenn du magst, auf ein Gespräch danach."
+    text = "Die Band probt am Freitag, und ich bringe meine Gitarre mit."
     pruefe_nicht_vorhanden(BETREFF, text)
 
 
