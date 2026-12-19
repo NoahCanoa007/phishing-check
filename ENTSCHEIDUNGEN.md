@@ -21,6 +21,8 @@
 
 **Noch offen:** Woher kommen die unauffälligen Vergleichsnachrichten?
 
+**Nachtrag 2026-12-19 – „10/20 mit wörtlichem Betreff“:** Diese Zählung bezog sich auf den ganzen Radar-Eintrag. Der Betreff stand dabei meist nur im Text der Verbraucherzentrale, nicht im Screenshot der Nachricht. Als Eingabe dient aber nur der Originaltext aus dem Screenshot, nicht die redaktionelle Beschreibung (Eintrag 2026-11-30, „Phishing-Nachrichten bestätigen“). Ist der Betreff im Screenshot nicht abgebildet, steht im Betrefffeld [nicht sichtbar]; ein Betreff aus dem Text der Verbraucherzentrale oder dem Radar-Titel wird nicht übernommen (Eintrag 2026-12-07, „Fehlender Betreff“). Deshalb haben in der Entwicklungsmenge 19 der 20 November-Mails den Betreff [nicht sichtbar], obwohl hier 10 von 20 mit wörtlichem Betreff gezählt wurden. Die Zählung vom 29.11. bleibt unverändert stehen.
+
 ## 2026-11-30 – Vergleichsnachrichten: B (eigener Posteingang) + A (selbst geschrieben)
 
 ### 1. Warum B + A?
