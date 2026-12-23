@@ -387,3 +387,29 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Noch offen: die 105 neuen Tests (vor allem die 13 Auslegungsfragen) selbst prüfen, bevor ich die Regeln schreibe. Über die Empfehlungen aus dem Methodik-Review habe ich noch nicht entschieden
 
 **Dateien:** `.claude/agents/methodik-berater.md`, `CLAUDE.md`, `src/rules.py`, `tests/test_drohung.py`, `tests/test_dateneingabe_login.py`, `tests/test_anrede.py`, `tests/test_gewinn.py`, `tests/test_rechtschreibung.py`, `ENTSCHEIDUNGEN.md`, `REGELAENDERUNGEN.md` (private Dateien in `privat/` nicht im Repo)
+
+## 2026-12-23 – Kontrolle nach dem Umzug, Zeitdruck-Regel erweitert
+
+**Tool:** Claude Code (Claude Opus 5.6), Output-Stil: Learning; Browser-Chat (Claude Opus 5.5)
+**Dauer:** ca. 1,5 h
+
+**Was die KI gemacht hat:**
+- Claude Code: Stand nach dem Umzug auf den Laptop nur lesend geprüft (Git, Tests, Dokumente), die 12 roten Zeitdruck-Tests in Gruppen eingeteilt, eine Reihenfolge empfohlen und Denkfragen zu Wortgrenzen und `re.search` gestellt, ohne Lösung
+- Claude Code: Regex, Regeländerungen und das ganze Projekt nur lesend kontrolliert, dazu ein temporäres Prüfskript mit 25 frei erfundenen Sätzen geschrieben (nicht im Repo). Ergebnis: 16 Punkte, u. a. Fehlalarme ohne Aufforderung („ab sofort“), übersehene Formen, „nicht beurteilbar“ fehlt im Code, „sofortige“ fehlte im Codebuch, Auswertungsplan fehlt
+- Browser-Chat: Schritt für Schritt erklärt, was `\b` und `?` bewirken und dass man Gruppen verschachteln kann, ohne die Lösung zu geben; gefragt, ob „sofortige“ und welche Endungen zählen sollen; bei „bis Mitternacht“ und „heute noch“ auf mögliche Fehlalarme hingewiesen
+- Browser-Chat: korrigierten Code-Block zum Einfügen gegeben (meine alte Struktur mit meiner neuen Regex), weil mir beim Einfügen die Zeile `if treffer:` verloren gegangen war; bemerkt, dass ich eine Zeile zuerst in die falsche Datei eingefügt hatte, und `git restore` zum Reparieren gezeigt
+- Browser-Chat: in `REGELAENDERUNGEN.md` die Formulierung für den Anlass („Codebuch; ‚sofortige‘: eigene Entscheidung“) und den Wortlaut der ergänzten Anlass-Regel vorgegeben; den Prompt für die Gesamtkontrolle geschrieben
+
+**Meine Eigenleistung:**
+- Regex-Teilstücke für Zeitdruck selbst geschrieben: gebeugte Formen, „sofortige“ und die Zeile mit den sieben festen Wendungen für kurze Fristen (Commits `d526b22`, `659bc1b`)
+- Die sieben Wendungen selbst vorgeschlagen; entschieden, „sofortige“ als gleichbedeutend zu zählen und „bis Mitternacht“ und „heute noch“ wegzulassen
+- Einträge in `REGELAENDERUNGEN.md` (bis auf die oben genannten Formulierungen) und die Codebuch-Zeilen zu „sofortige“ und den Fristen-Wendungen selbst formuliert (Commit `b85d2c8`)
+
+**Geprüft / korrigiert:**
+- Berichtigung zum Commit `d526b22`: Der Co-Autor-Vermerk nennt „Claude Opus 5.6“. Richtig wäre der Browser-Chat mit Claude Opus 5.5, der den Vermerk auch vorgeschlagen hat
+- Codebuch und Regel angeglichen, weil „sofortige“ nur im Code stand (Hinweis von Claude Code)
+- Teststand: 45 grün, 112 rot (vorher 40 und 117). Bei Zeitdruck sind noch 7 Tests rot, die übrigen 105 gehören zu den noch nicht geschriebenen Signalen 2–6
+- Kontrollpunkt 22.12. nicht erfüllt (Regel-Engine unfertig), Stufe 2 und 3 deshalb auf nach dem 10.01. verschoben
+- Noch offen: Fristen mit Zahlen, Abgrenzungen, „nicht beurteilbar“, Tests für die neuen Formen, Abgleich der Entwicklungslabels mit dem erweiterten Codebuch
+
+**Dateien:** `src/rules.py`, `REGELAENDERUNGEN.md`, `WARNSIGNALE.md`
