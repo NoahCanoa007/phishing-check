@@ -50,7 +50,7 @@ def zeitdruck(betreff, text):
     felder.append(text)
 
     for feld in felder:
-        treffer = re.search(r"\b(sofort|umgehend|unverzüglich|dringend|letzte Chance|letzte Erinnerung)\b", feld, re.IGNORECASE)
+        treffer = re.search(r"\b(sofort(ig(e|en|er|es|em))?|umgehend(e|en|er|es|em)?|unverzüglich(e|en|er|es|em)?|dringend(e|en|er|es|em)?|letzte Chance|letzte Erinnerung)\b", feld, re.IGNORECASE)
         if treffer:
             return VORHANDEN, treffer.group()
 
