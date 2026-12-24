@@ -267,3 +267,36 @@ def test_betreff_nicht_sichtbar_mit_dringend_im_text_ist_vorhanden():
 
 # Tests für "nicht beurteilbar" folgen, sobald das Kriterium in
 # ENTSCHEIDUNGEN.md dokumentiert ist.
+
+# --- Neue Formen vom 23.12. ---
+
+
+def test_sofortige_ist_vorhanden():
+    # Gebeugte Form: "sofortige"
+    text = "Hallo [NAME], wir bitten dich um eine sofortige Bestätigung deiner Teilnahme an der Klassenfahrt."
+    pruefe_vorhanden(BETREFF, text, "sofortige")
+
+def test_bis_heute_abend_ist_vorhanden():
+    # Kurze Frist: "bis heute Abend"
+    text = "Hallo [NAME], bitte schicke mir bis heute Abend deine Präsentation für den Geschichtsunterricht."
+    pruefe_vorhanden(BETREFF, text, "bis heute Abend")
+
+def test_spaetestens_heute_ist_vorhanden():
+    # Kurze Frist: "spätestens heute"
+    text = "Hallo [NAME], bitte gib spätestens heute deine Anmeldung für das Schulfest ab."
+    pruefe_vorhanden(BETREFF, text, "spätestens heute")
+
+def test_spaetestens_morgen_ist_vorhanden():
+    # Kurze Frist: "spätestens morgen"
+    text = "Hallo [NAME], bitte bring spätestens morgen deine Einverständniserklärung für den Schulausflug mit."
+    pruefe_vorhanden(BETREFF, text, "spätestens morgen")
+
+def test_im_laufe_des_heutigen_tages_ist_vorhanden():
+    # Kurze Frist: "im Laufe des heutigen Tages"
+    text = "Hallo [NAME], bitte lade im Laufe des heutigen Tages deine Hausaufgaben auf der Schulplattform hoch."
+    pruefe_vorhanden(BETREFF, text, "im Laufe des heutigen Tages")
+
+def test_im_laufe_des_morgigen_tages_ist_vorhanden():
+    # Kurze Frist: "im Laufe des morgigen Tages"
+    text = "Hallo [NAME], bitte überweise im Laufe des morgigen Tages den Teilnahmebeitrag für das Fußballturnier."
+    pruefe_vorhanden(BETREFF, text, "im Laufe des morgigen Tages")
