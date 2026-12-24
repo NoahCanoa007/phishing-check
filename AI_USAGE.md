@@ -320,7 +320,7 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 **Dauer:** ca. 2,5 h
 
 **Was die KI gemacht hat:**
-- ChatGPT (Codex): vorhandene Labels und Belege aus `paare.xlsx` in das Blatt `Labels` der Hauptmappe übertragen und mit der Quelle abgeglichen; aus meinen Entscheidungen die Final-Mappe `Entwicklung_Dezember_final.xlsx` und `data/domains.csv` erstellt; Webprüfung der 15 echten Domains (13 direkt auf den offiziellen Websites, 2 anhand anderer Quellen)
+- ChatGPT (Codex): vorhandene Labels und Belege aus `paare.xlsx` in das Blatt `Labels` der Hauptmappe übertragen und mit der Quelle abgeglichen; aus meinen Entscheidungen die Final-Mappe `Entwicklung_Dezember_final.xlsx` und `data/domains.csv` erstellt; Webprüfung der 15 echten Domains (13 direkt auf den offiziellen Websites, 2 anhand anderer Quellen) (Nachtrag 24.12.: Die aktuelle Mappe heißt `Entwicklung_Dezember.xlsx`. Eine Datei mit `_final` gibt es in `privat/` nicht mehr; ob sie umbenannt wurde, weiß ich nicht mehr.)
 - Claude Code: Abschlussprüfung der Schritte 1–6 per Skript im Nur-Lese-Modus (Plätze/Kennungen, 30 Zellen E/F/G, 120 Label-/Belegzellen, 5 Belege wörtlich gefunden, Formeln und Formel-Cache, 30 Domains und Art der Veränderung, CSV-Bytes und 60 Felder, Git-Stand); Ausgabe ohne Inhalte
 - Claude Code: fehlende Domain-Entscheidungen in `ENTSCHEIDUNGEN.md` und unversionierte CSV als offene Punkte gemeldet; Eintrag nach meinem Wortlaut eingefügt, CSV und Eintrag committet und gepusht (`7c7c1be`)
 - Claude Code: `.gitattributes` (CSV immer mit LF) angelegt, Wirkung in einem frischen Checkout geprüft, committet und gepusht (`734b521`)
@@ -413,3 +413,20 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Noch offen: Fristen mit Zahlen, Abgrenzungen, „nicht beurteilbar“, Tests für die neuen Formen, Abgleich der Entwicklungslabels mit dem erweiterten Codebuch
 
 **Dateien:** `src/rules.py`, `REGELAENDERUNGEN.md`, `WARNSIGNALE.md`
+
+## 2026-12-24 – Zeitdruck-Labels mit dem erweiterten Codebuch abgeglichen
+
+**Tool:** Browser-Chat (Claude Opus 5.6); ChatGPT (Codex)
+**Dauer:** ca. … h
+
+**Was die KI gemacht hat:**
+- ChatGPT (Codex): bei der Prüfung der Zeitdruck-Labels (Entwicklungsmenge) die Suche nach vier Wendungen und den Vergleich mit dem Codebuch unterstützt; hatte dabei Zugriff auf die private Mappe
+- Browser-Chat: Schritt für Schritt durch die Label-Prüfung und die Klärung des Dateinamens geführt; Formulierungen für das KI-Protokoll vorgeschlagen
+
+**Meine Eigenleistung:**
+- Alle vier Suchbegriffe und die betreffenden Abschriften danach selbst am Codebuch geprüft: gleiches Ergebnis, keine Labels geändert
+
+**Geprüft / korrigiert:**
+- Nachtrag zum Dateinamen der Final-Mappe im Eintrag vom 13.12. ergänzt
+
+**Dateien:** `AI_USAGE.md`
