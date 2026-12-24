@@ -417,16 +417,20 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 ## 2026-12-24 – Zeitdruck-Labels mit dem erweiterten Codebuch abgeglichen
 
 **Tool:** Browser-Chat (Claude Opus 5.6); ChatGPT (Codex)
-**Dauer:** ca. … h
+**Dauer:** ca. 2 h
 
 **Was die KI gemacht hat:**
 - ChatGPT (Codex): bei der Prüfung der Zeitdruck-Labels (Entwicklungsmenge) die Suche nach vier Wendungen und den Vergleich mit dem Codebuch unterstützt; hatte dabei Zugriff auf die private Mappe
 - Browser-Chat: Schritt für Schritt durch die Label-Prüfung und die Klärung des Dateinamens geführt; Formulierungen für das KI-Protokoll vorgeschlagen
+- Browser-Chat: Aufbau der Tests erklärt, Gerüst für den ersten neuen Test und Namensvorschläge gegeben; auf Fehlalarme bei Fristen für den Absender hingewiesen; zwei Möglichkeiten für bekannte Grenzen (rot lassen oder `xfail`) erklärt und `xfail` empfohlen
 
 **Meine Eigenleistung:**
 - Alle vier Suchbegriffe und die betreffenden Abschriften danach selbst am Codebuch geprüft: gleiches Ergebnis, keine Labels geändert
+- Sechs Tests für die neuen Zeitdruck-Formen geschrieben (den ersten mit Gerüst, die anderen ohne), alle Beispielsätze selbst erfunden
+- Fehlalarm bei einer Frist für den Absender mit eigenem Satz vorhergesagt und mit einem Test nachgewiesen
+- Entschieden, bekannte Grenzen mit `xfail` zu markieren, und die Begründung selbst formuliert
 
 **Geprüft / korrigiert:**
 - Nachtrag zum Dateinamen der Final-Mappe im Eintrag vom 13.12. ergänzt
 
-**Dateien:** `AI_USAGE.md`
+**Dateien:** `AI_USAGE.md`, `.gitignore`, `tests/test_rules.py`, `ENTSCHEIDUNGEN.md`
