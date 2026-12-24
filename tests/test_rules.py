@@ -1,3 +1,5 @@
+import pytest
+
 from src.evidence import beleg_vorhanden
 from src.rules import (
     BETREFF_NICHT_SICHTBAR,
@@ -300,3 +302,9 @@ def test_im_laufe_des_morgigen_tages_ist_vorhanden():
     # Kurze Frist: "im Laufe des morgigen Tages"
     text = "Hallo [NAME], bitte überweise im Laufe des morgigen Tages den Teilnahmebeitrag für das Fußballturnier."
     pruefe_vorhanden(BETREFF, text, "im Laufe des morgigen Tages")
+
+@pytest.mark.xfail(reason="Die Regel erkennt nicht, ob die Frist für den Absender oder den Empfänger gilt.")
+def test_absender_spaetestens_morgen_ist_nicht_vorhanden():
+    # Die Frist gilt nur für den Absender
+    text = "Hallo [NAME], wir schicken dir spätestens morgen den neuen Trainingsplan."
+    pruefe_nicht_vorhanden(BETREFF, text)
