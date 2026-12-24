@@ -12,3 +12,8 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+
+# Codex-Einstellungen (nur lokal)
+AGENTS.md
+.codex/
+.agents/
