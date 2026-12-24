@@ -397,3 +397,10 @@ Festgelegt vor der Kernfunktion `zeitdruck`.
 **2. Wahl des Belegs bei mehreren gültigen Belegen:** Verwendet wird der erste Beleg im Betreff. Gibt es dort keinen, wird der erste Beleg im Nachrichtentext verwendet. „Erster“ meint die Position im Originaltext. Der Beleg bleibt ein kurzes, zusammenhängendes Originalzitat. Ein bloßer Worttreffer zählt nicht als gültiger Beleg, z. B. „sofort“ in „Sie müssen nicht sofort antworten“.
 
 **Begründung:** Beide Kriterien sind mechanisch und damit wiederholbar: Dieselbe Eingabe ergibt immer dasselbe Label und denselben Beleg, unabhängig von der Reihenfolge der Prüfungen im Code.
+
+
+## 2026-12-24 – Bekannte Grenzen der Regeln in den Tests
+
+**Entscheidung:** Ich möchte bekannte Grenzen mit `xfail` markieren, damit sie nachvollziehbar dokumentiert bleiben und sich von neuen Fehlern oder noch fehlenden Funktionen unterscheiden lassen.
+
+**Erster Fall:** Die Zeitdruck-Regel erkennt nicht, ob die Frist für den Absender oder den Empfänger gilt.
