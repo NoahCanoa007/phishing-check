@@ -50,8 +50,11 @@ def zeitdruck(betreff, text):
     felder.append(text)
 
     for feld in felder:
-        treffer = re.search(r"\b(sofort(ig(e|en|er|es|em))?|umgehend(e|en|er|es|em)?|unverzüglich(e|en|er|es|em)?|dringend(e|en|er|es|em)?|letzte Chance|letzte Erinnerung|noch heute|bis morgen|bis heute Abend|spätestens heute|spätestens morgen|im Laufe des heutigen Tages|im Laufe des morgigen Tages)\b", feld, re.IGNORECASE)
-        if treffer:
+        for treffer in re.finditer(r"\b(sofort(ig(e|en|er|es|em))?|umgehend(e|en|er|es|em)?|unverzüglich(e|en|er|es|em)?|dringend(e|en|er|es|em)?|letzte Chance|letzte Erinnerung|noch heute|bis morgen|bis heute Abend|spätestens heute|spätestens morgen|im Laufe des heutigen Tages|im Laufe des morgigen Tages)\b", feld, re.IGNORECASE):
+            davor = feld[:treffer.start()]
+            davor = " ".join(davor.split())
+            if davor.lower().endswith("nicht"):
+                continue
             return VORHANDEN, treffer.group()
 
     return NICHT_VORHANDEN, ""

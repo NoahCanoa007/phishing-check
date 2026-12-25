@@ -308,3 +308,9 @@ def test_absender_spaetestens_morgen_ist_nicht_vorhanden():
     # Die Frist gilt nur für den Absender
     text = "Hallo [NAME], wir schicken dir spätestens morgen den neuen Trainingsplan."
     pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_verneinung_mit_zeilenumbruch_ist_nicht_vorhanden():
+    # Verneinung zählt auch, wenn die Zeile nach "nicht" umbricht
+    text = "Du musst deine Hausaufgaben nicht\nsofort hochladen."
+    pruefe_nicht_vorhanden(BETREFF, text)

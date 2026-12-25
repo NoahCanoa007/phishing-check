@@ -434,3 +434,22 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Nachtrag zum Dateinamen der Final-Mappe im Eintrag vom 13.12. ergänzt
 
 **Dateien:** `AI_USAGE.md`, `.gitignore`, `tests/test_rules.py`, `ENTSCHEIDUNGEN.md`
+
+## 2026-12-25 – Zeitdruck: Verneinung mit „nicht“
+
+**Tool:** Browser-Chat (Claude Opus 5.6); ChatGPT
+**Dauer:** ca. … h
+
+**Was die KI gemacht hat:**
+- Browser-Chat: `re.finditer`, `start()`, `continue` und `" ".join(….split())` an Beispielen mit anderen Wörtern erklärt, darunter eine Prüfung mit `endswith`; Gerüst für den neuen Test gegeben; Eintrag in `REGELAENDERUNGEN.md` vorformuliert
+- ChatGPT: Vorschläge zum Code gemacht, u. a. eine erste Fassung der Prüfung mit der Regex `\s+$`; diese Fassung habe ich nicht behalten
+
+**Meine Eigenleistung:**
+- Suche auf alle Treffer umgebaut und die Prüfung auf „nicht“ nach den Hinweisen selbst geschrieben (begonnen am 24.12. abends)
+- Entschieden, dass auch mehrere Leerzeichen und Zeilenumbrüche nach „nicht“ zählen, und die Begründung formuliert
+- Testsatz mit Zeilenumbruch selbst erfunden
+
+**Geprüft / korrigiert:**
+- Zeitdruck-Tests: 34 grün, 6 rot, 1 bekannte Grenze (`xfail`)
+
+**Dateien:** `src/rules.py`, `tests/test_rules.py`, `REGELAENDERUNGEN.md`
