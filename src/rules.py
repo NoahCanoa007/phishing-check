@@ -55,9 +55,12 @@ def zeitdruck(betreff, text):
             davor = " ".join(davor.split())
             if davor.lower().endswith("nicht"):
                 continue
+            if treffer.group().lower() == "dringend" and davor.lower().endswith(("empfehle", "empfehlen", "empfiehlt")):
+                continue
             return VORHANDEN, treffer.group()
 
     return NICHT_VORHANDEN, ""
+
 
 def drohung(betreff, text):
     """Prüft das Warnsignal 2 (Drohung oder negative Konsequenzen).
