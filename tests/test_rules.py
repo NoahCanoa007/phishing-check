@@ -332,3 +332,9 @@ def test_dringend_empfohlen_ist_nicht_vorhanden():
     # "dringend" verstärkt nur die Empfehlung, auch wenn sie dahinter steht
     text = "Für den Wandertag wird dringend empfohlen, ausreichend Wasser mitzunehmen."
     pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_unsere_letzte_erinnerung_mit_aufgabe_ist_vorhanden():
+    # Nur "unsere" davor reicht nicht: Hier ist noch etwas zu tun
+    text = "Das ist unsere letzte Erinnerung: Bitte bringt eure unterschriebenen Einverständniserklärungen für die Klassenfahrt mit."
+    pruefe_vorhanden(BETREFF, text, "letzte Erinnerung")

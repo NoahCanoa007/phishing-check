@@ -61,6 +61,8 @@ def zeitdruck(betreff, text):
             danach = " ".join(danach.split())
             if treffer.group().lower() == "dringend" and danach.lower().startswith(("empfehlen", "empfohlen", "zu empfehlen")):
                 continue
+            if treffer.group().lower() == "letzte erinnerung" and davor.lower().endswith(("unsere", "meine")) and re.search(r"^[^.!?:]*\b(verschickt|gesendet|versendet|abgeschickt)\b", danach.lower()):
+                continue
             return VORHANDEN, treffer.group()
 
     return NICHT_VORHANDEN, ""
