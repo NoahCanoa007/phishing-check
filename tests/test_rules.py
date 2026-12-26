@@ -363,3 +363,9 @@ def test_frist_abgebrochen_ist_nicht_beurteilbar():
     # Der Text hört direkt nach dem Frist-Anfang auf
     text = "Bitte gib deine Anmeldung für die Klassenfahrt bis ..."
     pruefe_nicht_beurteilbar(BETREFF, text)
+
+
+def test_umgehend_mit_abgebrochener_frist_ist_vorhanden():
+    # Klares Zeitdruck-Wort, danach bricht die Frist ab
+    text = "Bitte bestätige deine Teilnahme am Schulfest umgehend bis ..."
+    pruefe_vorhanden(BETREFF, text, "umgehend")
