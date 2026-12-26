@@ -326,3 +326,9 @@ def test_empfehlen_wir_ihnen_dringend_ist_nicht_vorhanden():
     # Zwei Wörter aus der Liste dürfen dazwischenstehen
     text = "Für die Klassenfahrt empfehlen wir Ihnen dringend, wetterfeste Kleidung einzupacken."
     pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_dringend_empfohlen_ist_nicht_vorhanden():
+    # "dringend" verstärkt nur die Empfehlung, auch wenn sie dahinter steht
+    text = "Für den Wandertag wird dringend empfohlen, ausreichend Wasser mitzunehmen."
+    pruefe_nicht_vorhanden(BETREFF, text)
