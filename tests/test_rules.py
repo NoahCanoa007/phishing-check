@@ -3,6 +3,7 @@ import pytest
 from src.evidence import beleg_vorhanden
 from src.rules import (
     BETREFF_NICHT_SICHTBAR,
+    NICHT_BEURTEILBAR,
     NICHT_VORHANDEN,
     VORHANDEN,
     zeitdruck,
@@ -340,3 +341,25 @@ def test_unsere_letzte_erinnerung_mit_aufgabe_ist_vorhanden():
     # Nur "unsere" davor reicht nicht: Hier ist noch etwas zu tun
     text = "Das ist unsere letzte Erinnerung: Bitte bringt eure unterschriebenen Einverständniserklärungen für die Klassenfahrt mit."
     pruefe_vorhanden(BETREFF, text, "letzte Erinnerung")
+
+
+# --- j) Nicht beurteilbar: Die Frist fängt an, ihr Ende fehlt ---
+
+
+def pruefe_nicht_beurteilbar(betreff, text):
+    """Hilfsfunktion für alle "nicht beurteilbar"-Fälle."""
+    label, beleg = zeitdruck(betreff, text)
+    assert label == NICHT_BEURTEILBAR
+    assert beleg == ""
+
+
+def test_frist_unleserlich_ist_nicht_beurteilbar():
+    # Direkt nach dem Frist-Anfang ist der Text unleserlich
+    text = "Bitte bestätige deine Teilnahme am Schulfest innerhalb von [unleserlich]."
+    pruefe_nicht_beurteilbar(BETREFF, text)
+
+
+def test_frist_abgebrochen_ist_nicht_beurteilbar():
+    # Der Text hört direkt nach dem Frist-Anfang auf
+    text = "Bitte gib deine Anmeldung für die Klassenfahrt bis ..."
+    pruefe_nicht_beurteilbar(BETREFF, text)

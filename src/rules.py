@@ -87,6 +87,10 @@ def zeitdruck(betreff, text):
                 continue
             return VORHANDEN, treffer.group()
 
+    for feld in felder:
+        if re.search(r"\b(innerhalb von|innerhalb der nächsten|binnen|bis|spätestens)\b\s*(\[unleserlich\]|[\s.,!?:…]*$)", feld, re.IGNORECASE):
+            return NICHT_BEURTEILBAR, ""
+    
     return NICHT_VORHANDEN, ""
 
 
