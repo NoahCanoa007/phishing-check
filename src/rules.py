@@ -55,7 +55,7 @@ def zeitdruck(betreff, text):
             davor = " ".join(davor.split())
             if davor.lower().endswith("nicht"):
                 continue
-            if treffer.group().lower() == "dringend" and davor.lower().endswith(("empfehle", "empfehlen", "empfiehlt")):
+            if treffer.group().lower() == "dringend" and re.search(r"\b(empfehle|empfehlen|empfiehlt)( (ihnen|dir|euch|wir|ich)){0,2}$", davor.lower()):
                 continue
             return VORHANDEN, treffer.group()
 

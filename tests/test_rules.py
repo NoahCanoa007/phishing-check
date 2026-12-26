@@ -314,3 +314,15 @@ def test_verneinung_mit_zeilenumbruch_ist_nicht_vorhanden():
     # Verneinung zählt auch, wenn die Zeile nach "nicht" umbricht
     text = "Du musst deine Hausaufgaben nicht\nsofort hochladen."
     pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_empfehlen_ihnen_dringend_ist_nicht_vorhanden():
+    # "dringend" verstärkt nur die Empfehlung, auch mit "Ihnen" dazwischen
+    text = "Wir empfehlen Ihnen dringend den Online-Test zu absolvieren."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_empfehlen_wir_ihnen_dringend_ist_nicht_vorhanden():
+    # Zwei Wörter aus der Liste dürfen dazwischenstehen
+    text = "Für die Klassenfahrt empfehlen wir Ihnen dringend, wetterfeste Kleidung einzupacken."
+    pruefe_nicht_vorhanden(BETREFF, text)
