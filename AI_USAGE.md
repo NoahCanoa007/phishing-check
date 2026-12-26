@@ -438,18 +438,88 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 ## 2026-12-25 – Zeitdruck: Verneinung mit „nicht“
 
 **Tool:** Browser-Chat (Claude Opus 5.6); ChatGPT
-**Dauer:** ca. … h
+**Dauer:** ca. 1 h
 
 **Was die KI gemacht hat:**
 - Browser-Chat: `re.finditer`, `start()`, `continue` und `" ".join(….split())` an Beispielen mit anderen Wörtern erklärt, darunter eine Prüfung mit `endswith`; Gerüst für den neuen Test gegeben; Eintrag in `REGELAENDERUNGEN.md` vorformuliert
 - ChatGPT: Vorschläge zum Code gemacht, u. a. eine erste Fassung der Prüfung mit der Regex `\s+$`; diese Fassung habe ich nicht behalten
+- Browser-Chat: bei der Regel für „empfehlen dringend“ anhand eines anderen Beispiels erklärt, wie sich zwei Bedingungen mit `and` verbinden und mehrere Wortformen mit `endswith()` prüfen lassen
+- ChatGPT: bei der Regel für „empfehlen dringend“ die beiden von mir formulierten Bedingungen zu einer vollständigen `if`-Zeile zusammengesetzt, die ich übernommen habe, und anschließend Einrückung und fehlende Codezeilen überprüft
 
 **Meine Eigenleistung:**
 - Suche auf alle Treffer umgebaut und die Prüfung auf „nicht“ nach den Hinweisen selbst geschrieben (begonnen am 24.12. abends)
 - Entschieden, dass auch mehrere Leerzeichen und Zeilenumbrüche nach „nicht“ zählen, und die Begründung formuliert
 - Testsatz mit Zeilenumbruch selbst erfunden
+- Regel für „empfehlen dringend“ mit Hinweisen von Claude und Unterstützung von ChatGPT bei der Umsetzung der Bedingung entwickelt. Entschieden, dass sie nur für „dringend“ gilt, weil es die Empfehlung verstärkt, während „sofort“ einen zeitlichen Handlungsdruck ausdrückt
 
 **Geprüft / korrigiert:**
 - Zeitdruck-Tests: 34 grün, 6 rot, 1 bekannte Grenze (`xfail`)
 
 **Dateien:** `src/rules.py`, `tests/test_rules.py`, `REGELAENDERUNGEN.md`
+
+## 2026-12-25 und 26 – Vorarbeit in der Kopie (Stufe 1 bis 5)
+
+**Tool:** Claude Code. Hauptsitzung (Opus 5.6); Subagenten `geruest-bauer` (Sonnet 5.6), `pruefer` und `methodik-berater` (Opus 5.6); ChatGPT (Bewertung der Analyse und Entscheidungen zu Signal 2–6)
+**Dauer:** ca. 2 h (meine Zeit)
+
+**Was die KI gemacht hat (alles im Ordner `phishing-check-vorarbeit`, nichts committet):**
+- Gerüste, Ein-/Ausgabe, Startprogramme und Tests: Sprachmodell-Anbindung, Anwenden, Domain-, Link- und Dateinamen-Teil (ohne die Regeln), Diagramme, E-Mail-Dateien, ein Gesamtbefehl und eine Übersicht, was noch fehlt
+- **Die Auswertung mit den Formeln programmiert** (`src/evaluate.py`). Das hatte ich am 25.12. ausdrücklich erlaubt, abweichend von `CLAUDE.md`
+- Excel-Export und Prüfung der Abschriften, Web-App für den Stand, VirusTotal-Abfrage (nur mit Ersatz getestet)
+- Dokumente in `docs/`: Erklärungen, Arbeitsblätter, Regex-Übungen, Jury-Fragen, Materialsammlung, Vorlage für die Langfassung (Leitfragen), Zeitplan, Datenschutz-Prüfung, offene Fragen, Übernahme-Anleitung, Entwürfe für Projektdateien; dazu `BERICHT.md` und `STATUS.md`
+- Web-Recherche zu Quellen und Jugend-forscht-Vorgaben
+- Lückensuche im ganzen Projekt am 26.12. (18 Läufe des Subagenten `pruefer`): Ergebnis sind 15 Punkte in `docs/luecken.md`; dabei gefundene Fehler im Excel-Export hat Claude Code behoben
+- Claude Code: Analyse der Signale 2–6 am 25.12.: die 105 Tests geprüft, mögliche Fehlalarme, fehlende Testfälle und Unklarheiten im Codebuch gemeldet und Vorschläge für die Regeln gemacht
+- ChatGPT: mich anschließend bei der Bewertung dieser Analyse und bei den Entscheidungen dazu unterstützt
+- ChatGPT: meine selbst notierten Angaben zum Aufbau der Excel-Mappe (E1–E6) sprachlich überarbeitet und geordnet. Inhalt und Festlegungen stammen von mir; die Mappe wurde dabei weder hochgeladen noch geöffnet (früherer Zugriff von Codex auf die Mappe: siehe Einträge vom 13.12. und 24.12.)
+
+**Was ich entschieden habe:**
+- Die KI darf die Auswertung mit Formeln programmieren
+- Fünf Entscheidungen zur Auswertung: Umgang mit "nicht beurteilbar" im Label und bei den Verfahren, Abdeckungsrate, Nenner null, Durchschnitt (Wortlaut: `docs/entwuerfe/ENTSCHEIDUNGEN-eintrag.md`)
+- Antworten E1 bis E6 zur Excel-Mappe (was der Export prüft und was nie weitergegeben wird)
+- Drohung (vorläufig): Zwischen Aufforderung und Nachteil muss eine sprachliche Verknüpfung bestehen; Umsetzung steht noch aus
+- Anrede (vorläufig): Es zählt nur der Nachrichtentext, nicht der Betreff; Umsetzung steht noch aus
+
+**Meine Eigenleistung bleibt und ist noch offen:**
+- Regeln in `src/rules.py`: Zeitdruck fertig machen, Signale 2 bis 6
+- `pruefe_domain`, `pruefe_link`, `pruefe_dateiname`; vorher die Testlisten `links.csv` und `dateinamen.csv`
+- Prompt und JSON-Format (`prompt_bauen`, `antwort_lesen`)
+- Offene Fragen zur Methodik und zur Excel-Mappe, Text der Langfassung
+- Ich habe den Code teilweise verstanden. Um die Formeln und den gesamten Ablauf erklären zu können, muss ich mich noch weiter einarbeiten.
+
+**Vorweggenommen:** `src/mail_pruefen.py` enthält die KI-Funktion `domain_aus_ziel`. Sie erledigt einen Teil dessen, was ich für `pruefe_link` selbst überlegen sollte. Ob ich sie dort benutze: noch offen, Entscheidung nach eigener Prüfung der Funktion.
+
+**Geprüft / korrigiert:**
+- Unabhängige `pruefer`-Agenten haben die Teile gegengeprüft und absichtliche Fehler in Kopien eingebaut; Funde wurden behoben, nicht alle (Reste in `BERICHT.md` und `STATUS.md`)
+- Mehrere Läufe brachen ab (Nutzungsgrenze, geschlossenes Fenster), zum Teil fälschlich als "completed" gemeldet; der echte Stand wurde nachgesehen und das Fehlende nachgeholt
+- Teststand am 26.12., 9:40 Uhr: 798 grün, 197 rot (warten auf meine Regeln), 31 übersprungen, 1 bekannte Grenze (`xfail`)
+- Endstand am 26.12.: 868 grün, 197 rot (warten auf meine Regeln), 31 übersprungen, 1 bekannte Grenze (`xfail`)
+- Von mir selbst geprüft: Die Programmteile der Vorarbeit habe ich noch nicht vollständig selbst überprüft.
+
+**Grenzen:**
+- Nie mit der echten Excel-Mappe, einer echten API (Sprachmodell, VirusTotal) oder echten Mails ausprobiert; Excel selbst wurde nicht gestartet
+- Grüne Tests zeigen nur, dass das Gerüst funktioniert, nichts über die Erkennung
+- Quellen nur in den Kernteilen gelesen (eine nur als Zusammenfassung); vor dem Zitieren muss ich sie selbst lesen
+- Bei frühen Proben wurde Python aus der `.venv` des Nachbarordners benutzt, bevor ich es erlaubt hatte (laut `BERICHT.md` nur ausgeführt, nichts geändert)
+
+**Dateien (neu):** `src/`, `tests/`, `app/`, `tools/`, `docs/`, `app-starten.bat`, `BERICHT.md`, `STATUS.md`. Dateien, die schon in Git waren, wurden nicht geändert.
+
+## 2026-12-26 – Zeitdruck-Regel erweitert, KI-Protokoll nachgetragen
+
+**Tool:** Browser-Chat und Claude-Projekt (Claude Opus 5.6); ChatGPT
+**Dauer:** ca. 2 h vormittags, ca. 1 h abends
+
+**Was die KI gemacht hat:**
+- Browser-Chat: Optionen mit Empfehlung gegeben, Regex-Werkzeuge an fachfremden Beispielen erklärt, Testgerüste und ein Gerüst mit Lücken für die Fristen-Regex gegeben, Tabellenzeilen für `REGELAENDERUNGEN.md` formuliert, einen Einrückungsfehler und eine fehlende Funktion gefunden
+- ChatGPT: Hilfestellungen und Erklärungen gegeben (u. a. zu `frist_ist_kurz`), meine selbst geschriebenen Codeabschnitte zusammengestellt, geprüft und bei Bedarf verbessert
+- Claude-Projekt (abends): Gerüst für den Test „Zeitdruck-Wort mit abgebrochener Frist“ gegeben, Schritt für Schritt durch Test, Commit und KI-Protokoll geführt; Protokolltexte vom 25. und 26.12. aus meinen Notizen und Antworten formuliert
+
+**Meine Eigenleistung:**
+- Regeln für „dringend empfehlen“, „letzte Erinnerung“, Fristen mit Zahlen und „nicht beurteilbar“ geschrieben, mit der oben genannten Unterstützung
+- Alle Entscheidungen zu diesen Regeln selbst getroffen und begründet (siehe `REGELAENDERUNGEN.md`); die Grenze von 2880 Minuten selbst vorgeschlagen
+- Alle Testsätze selbst erfunden, auch den Satz für den neuen Test am Abend
+
+**Geprüft / korrigiert:**
+- Zeitdruck-Tests: 45 grün, 0 rot, 3 bekannte Grenzen (`xfail`)
+
+**Dateien:** `src/rules.py`, `tests/test_rules.py`, `REGELAENDERUNGEN.md`, `AI_USAGE.md`
