@@ -21,6 +21,26 @@ NICHT_BEURTEILBAR = "nicht beurteilbar"
 BETREFF_NICHT_SICHTBAR = "[nicht sichtbar]"
 
 
+ZAHLWOERTER = {"einer": 1, "einem": 1, "zwei": 2}
+
+
+def frist_ist_kurz(zahl, einheit):
+    """Prüft, ob die Frist höchstens 48 Stunden beträgt."""
+    if zahl.isdecimal():
+        anzahl = int(zahl)
+    else:
+        anzahl = ZAHLWOERTER.get(zahl.lower(), 0)
+
+    einheit = einheit.lower()
+    if einheit in ("stunde", "stunden"):
+        return 1 <= anzahl <= 48
+    if einheit in ("tag", "tage", "tagen"):
+        return 1 <= anzahl <= 2
+    if einheit in ("minute", "minuten"):
+        return 1 <= anzahl <= 2880
+    return False
+
+
 def zeitdruck(betreff, text):
     """Prüft das Warnsignal 1 (Zeitdruck).
 
@@ -50,7 +70,7 @@ def zeitdruck(betreff, text):
     felder.append(text)
 
     for feld in felder:
-        for treffer in re.finditer(r"\b(sofort(ig(e|en|er|es|em))?|umgehend(e|en|er|es|em)?|unverzüglich(e|en|er|es|em)?|dringend(e|en|er|es|em)?|letzte Chance|letzte Erinnerung|noch heute|bis morgen|bis heute Abend|spätestens heute|spätestens morgen|im Laufe des heutigen Tages|im Laufe des morgigen Tages)\b", feld, re.IGNORECASE):
+        for treffer in re.finditer(r"\b(sofort(ig(e|en|er|es|em))?|umgehend(e|en|er|es|em)?|unverzüglich(e|en|er|es|em)?|dringend(e|en|er|es|em)?|letzte Chance|letzte Erinnerung|noch heute|bis morgen|bis heute Abend|spätestens heute|spätestens morgen|im Laufe des heutigen Tages|im Laufe des morgigen Tages|(innerhalb von|innerhalb der nächsten|binnen) (?P<zahl>\d+|einer|einem|zwei) (?P<einheit>Stunde|Stunden|Tag|Tage|Tagen|Minute|Minuten))\b", feld, re.IGNORECASE):
             davor = feld[:treffer.start()]
             davor = " ".join(davor.split())
             if davor.lower().endswith("nicht"):
@@ -62,6 +82,8 @@ def zeitdruck(betreff, text):
             if treffer.group().lower() == "dringend" and danach.lower().startswith(("empfehlen", "empfohlen", "zu empfehlen")):
                 continue
             if treffer.group().lower() == "letzte erinnerung" and davor.lower().endswith(("unsere", "meine")) and re.search(r"^[^.!?:]*\b(verschickt|gesendet|versendet|abgeschickt)\b", danach.lower()):
+                continue
+            if treffer.group("zahl") and not frist_ist_kurz(treffer.group("zahl"), treffer.group("einheit")):
                 continue
             return VORHANDEN, treffer.group()
 
