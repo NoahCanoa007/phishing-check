@@ -404,3 +404,17 @@ Festgelegt vor der Kernfunktion `zeitdruck`.
 **Entscheidung:** Ich möchte bekannte Grenzen mit `xfail` markieren, damit sie nachvollziehbar dokumentiert bleiben und sich von neuen Fehlern oder noch fehlenden Funktionen unterscheiden lassen.
 
 **Erster Fall:** Die Zeitdruck-Regel erkennt nicht, ob die Frist für den Absender oder den Empfänger gilt.
+
+## 2026-12-26 – Unpersönliche Anrede: „nicht beurteilbar“
+
+**Entscheidung:** Wenn der Nachrichtentext mit `[unleserlich]` oder `...` beginnt und die ursprüngliche Anrede dadurch nicht erkennbar ist, gilt „nicht beurteilbar“.
+
+**Begründung:** Bei einem unlesbaren Nachrichtenanfang kann nicht sicher festgestellt werden, ob eine persönliche, eine unpersönliche oder gar keine Anrede vorhanden war.
+
+**Bekannte Grenze:** Unmarkierte, abgeschnittene Anfänge erkennt die Regel nicht. In der Entwicklungsmenge gibt es keinen Fall mit dem Label „nicht beurteilbar“ bei der Anrede.
+
+### Unpersönliche Anrede: Wahl des Belegs
+
+**Entscheidung:** Als Beleg wird die vollständige erste Anrede zitiert, nicht nur das Begrüßungswort. Sie endet beim ersten Komma, Ausrufezeichen oder Zeilenumbruch. Folgt nach dem Komma ein zweiter Teil der Anrede (z. B. „Liebe Sängerin, lieber Sänger“), endet sie erst beim nächsten Komma.
+
+**Begründung:** An „Liebe Chormitglieder“ erkennt man, dass eine Gruppe angesprochen wird. Bei „Liebe“ allein bleibt offen, ob danach ein Name folgt.
