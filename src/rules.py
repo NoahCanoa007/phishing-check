@@ -312,6 +312,247 @@ GEWINN_HINWEIS = suchmuster(
 BRICHT_AB = re.compile(r"\[unleserlich\]|(?:\.{3,}|…|\[\.\.\.\]|\[…\])$", re.IGNORECASE)
 
 
+# --- Wortlisten und Muster für Signal 3 (Dateneingabe oder Login) ---
+
+# LUECKE steht zwischen zwei Wörtern, die zusammengehören (L17). Sie endet an
+# Komma, Strichpunkt und Doppelpunkt. Über "und" darf sie nur gehen, wenn danach eine
+# Aufzählung weitergeht ("deinen Namen und deine Adresse"), nicht bei "und
+# bewahre ...". Die Grenze von 120 Zeichen hält die Suche schnell.
+AUFZAEHLUNG = r"(?:dein|Ihr|euer|eure|den |die |das |eine? )"
+LUECKE = r"(?:(?!\b(?:und|oder) (?!" + AUFZAEHLUNG + r"))[^,;:]){0,120}?"
+# Bei "gib ... ein" darf auch eine Aufzählung mit Komma dazwischenstehen
+LUECKE_KOMMA = r"(?:(?!\b(?:und|oder) (?!" + AUFZAEHLUNG + r"))(?:[^,;:]|, (?=" + AUFZAEHLUNG + r"))){0,120}?"
+
+# L7: "an", "ein", "hoch" und "mit" gehören zum Verb, wenn danach ein Satzzeichen,
+# das Zeilen- oder Textende, "und", "oder" oder "um" folgt
+VERBTEIL_ENDE = r"(?!\w)(?=[^\S\n]*(?:[.,!?:;…–)“\"\n]|$|(?:und|oder|um)(?!\w)))"
+
+# L8: So sieht man, dass es um die eigenen Daten geht. MEIN sind die Formen auf
+# die Frage "wen oder was?" ("bestätige deine Daten"), MEINER die übrigen
+# ("mit deiner Kundennummer", "Bestätigung Ihrer Daten").
+MEIN = r"(?<!\w)(?:dein(?:e|en)?|(?-i:Ihr(?:e|en)?)|euer|eure|euren)(?!\w)"
+MEINER = r"(?<!\w)(?:deine[mnrs]?|(?-i:Ihre[mnrs]?)|eure[mnrs]?|dein|(?-i:Ihr)|euer)(?!\w)"
+# "in deinem Konto" nennt nur den Ort, dort wird nichts angegeben. Python erlaubt in
+# (?<!...) nur Muster mit fester Länge, deshalb ber für "über" und f.r für "für".
+KEIN_ORT = r"(?<!in\s)(?<!an\s)(?<!auf\s)(?<!bei\s)(?<!unter\s)(?<!ber\s)(?<!von\s)(?<!aus\s)(?<!f.r\s)(?<!fuer\s)(?<!zu\s)"
+ADJEKTIV = r"(?:\w+e[nrsm]? ){0,2}"
+
+# L8, L12, L15: eigene Daten. "Unterlagen" und "Einstellungen" fehlen absichtlich.
+DATEN_GENAU = (
+    r"(?:E-?Mail-?Adressen?|Kundennummer|Mitgliedsnummer|Kontonummer|Telefonnummer|Geburtsdatum"
+    r"|(?-i:IBAN)|Identität)"
+)
+DATEN = (
+    r"(?:" + DATEN_GENAU + r"|[\w-]*(?:Daten|Angaben?|Adressen?|Profils?|Ausweis(?:es)?)|Passw(?:o|ö)rt(?:er|s)?"
+    r"|(?-i:PIN|TAN)|(?:Bestätigungs|Sicherheits|Anmelde)-?codes?)(?!\w)"
+)
+# Diese Daten brauchen kein "deine" oder "Ihre" davor
+DATEN_OHNE_DEIN = (
+    r"(?<![\w-])(?:\w*Kartendaten|Zahlungsdaten|Passwort|(?:\w+-)?(?-i:PIN|TAN)"
+    r"|(?:Bestätigungs|Sicherheits|Anmelde)-?code)(?!\w)"
+)
+# Kurzform ohne Artikel: "Bitte E-Mail-Adresse bestätigen", "mit Kundennummer"
+DATEN_KURZ = r"(?:^|(?<=bitte\s)|(?<=jetzt\s)|(?<=hier\s)|(?<=mit\s))" + DATEN_GENAU + r"(?!\w)"
+
+MIT_DATEN = r"(?<!\w)mit (?:" + MEINER + " " + ADJEKTIV + DATEN + "|" + DATEN_OHNE_DEIN + "|" + DATEN_GENAU + r"(?!\w))"
+EIGENE_DATEN = (
+    r"(?:" + KEIN_ORT + MEIN + " " + ADJEKTIV + DATEN + "|" + DATEN_OHNE_DEIN + "|" + DATEN_KURZ + "|" + MIT_DATEN
+    + r"|(?<!\w)Kopie (?:deines|(?-i:Ihres)|eures) " + ADJEKTIV + DATEN + r")"
+)
+# L11: Das eigene Konto zählt nur bei "bestätigen" und "verifizieren"
+EIGENES_KONTO = KEIN_ORT + MEIN + " " + ADJEKTIV + r"[\w-]*Konto(?!\w)"
+# L16: Diese Dokumente zählen beim Hochladen auch ohne "deine"
+DOKUMENT = (
+    r"(?<!\w)(?:[\w-]*Ausweis(?:es|e|kopie)?|(?:Reise)?pass(?:es)?|Führerscheins?|Kontoausz(?:ug|ugs|üge)"
+    r"|[\w-]*Zeugnis(?:ses|se)?|Fotos? von (?:dir|" + SIE + r"|Ihnen|euch|sich))(?!\w)"
+)
+NEUES_PASSWORT = r"(?<!\w)neues Passwort(?!\w)"
+
+# L5: Darauf muss sich "anmelden" beziehen
+ZUGANG = r"(?<!\w)(?:[\w-]*(?:Konto|Portals?|Zugang)|(?:[\w-]+-)?App)(?!\w)"
+ZUGANG_ODER_DATEN = r"(?:" + ZUGANG + "|" + EIGENE_DATEN + r")"
+# L5: Dann geht es um eine Veranstaltung und nicht um einen Login
+VERANSTALTUNG = suchmuster(
+    r"(?<!\w)(?:(?:zum|zur|für) (?:\w+ ){0,2}(?:\w*fest|Kurs|Training|Termin|Veranstaltung)|Teilnahme)(?!\w)"
+)
+TEILNEHMEN = re.compile(r"\bteil(?:zu)?nehmen\b", re.IGNORECASE)
+ZWECK = suchmuster(r"(?<!\w)(?:zum|zur|für)(?!\w)(?! (?:\w+ )?" + ZUGANG + r")")
+
+
+def befehl(du, ihr, sie):
+    """Baut das Muster für die drei Befehlsformen eines Verbs (L1, G7).
+
+    "ich bestätige" ist kein Befehl. Die Form mit "ihr" sieht oft aus wie eine
+    Vergangenheit ("wurde bestätigt"), deshalb zählt sie nur am Satzanfang,
+    nach einem Komma oder nach "bitte".
+    """
+    return (
+        r"(?:(?<!\w)(?<!ich\s)" + du + r"(?!\w)(?! ich(?!\w))"
+        r"|(?:^|(?<=,\s)|(?<=bitte\s))" + ihr + r"(?!\w)"
+        r"|(?<!\w)" + sie + " " + SIE + r"(?!\w))"
+    )
+
+
+# L9: Jede Zeile ist eine Tätigkeit:
+# (Befehl, Verbteil am Ende, Grundform, Form mit "zu", Partizip, Hauptwort)
+BESTAETIGEN = [
+    (befehl("bestätige", "bestätigt", "bestätigen"), "", "bestätigen", "zu bestätigen", "bestätigt", "Bestätigung"),
+    (befehl("verifiziere", "verifiziert", "verifizieren"), "", "verifizieren", "zu verifizieren", "verifiziert", "Verifizierung"),
+]
+HOCHLADEN = [
+    (befehl("lade?", "ladet", "laden"), "hoch", "hochladen", "hochzuladen", "hochgeladen", "Hochladen"),
+]
+TAETIGKEITEN = BESTAETIGEN + HOCHLADEN + [
+    (befehl("aktualisiere", "aktualisiert", "aktualisieren"), "", "aktualisieren", "zu aktualisieren", "aktualisiert", "Aktualisierung"),
+    (befehl("gib", "gebt", "geben"), "ein", "eingeben", "einzugeben", "eingegeben", "Eingabe"),
+    (befehl("gib", "gebt", "geben"), "an", "angeben", "anzugeben", "angegeben", "Angabe"),
+    (befehl("ändere", "ändert", "ändern"), "", "ändern", "zu ändern", "geändert", "Änderung"),
+    (befehl("teile?", "teilt", "teilen"), "mit", "mitteilen", "mitzuteilen", "mitgeteilt", "Mitteilung"),
+    (befehl("nenne?", "nennt", "nennen"), "", "nennen", "zu nennen", "genannt", "Nennung"),
+    (befehl("ergänze", "ergänzt", "ergänzen"), "", "ergänzen", "zu ergänzen", "ergänzt", "Ergänzung"),
+    (befehl("vervollständige", "vervollständigt", "vervollständigen"), "", "vervollständigen", "zu vervollständigen", "vervollständigt", "Vervollständigung"),
+    (befehl("sende?", "sendet", "senden"), "", "senden", "zu senden", "gesendet", "Sendung"),
+    (befehl("schicke?", "schickt", "schicken"), "", "schicken", "zu schicken", "geschickt", "Schicken"),
+]
+ANTWORTEN = [
+    (befehl("antworte", "antwortet", "antworten"), "", "antworten", "zu antworten", "geantwortet", "Antwort"),
+]
+WAEHLEN = [   # "Wähle ein neues Passwort" gilt als "Passwort ändern"
+    (befehl("wähle?", "wählt", "wählen"), "", "wählen", "zu wählen", "gewählt", "Wahl"),
+]
+# L4: Anmelden, einloggen, registrieren und Konto erstellen
+ANMELDEN = [
+    (befehl("melde? dich", "meldet euch", r"melden") + r"(?: sich)?", "an", "anmelden", "anzumelden", "angemeldet", "Anmeldung"),
+]
+EINLOGGEN = [
+    (befehl("logge? dich", "loggt euch", "loggen") + r"(?: sich)?", "ein", "einloggen", "einzuloggen", "eingeloggt", "Log-?in"),
+]
+REGISTRIEREN = [
+    (befehl("registriere dich", "registriert euch", "registrieren") + r"(?: sich)?", "", "registrieren", "zu registrieren", "registriert", "Registrierung"),
+]
+KONTO_ERSTELLEN = [
+    (befehl("erstelle?", "erstellt", "erstellen"), "", "erstellen", "zu erstellen", "erstellt", "Erstellung"),
+    (befehl("lege?", "legt", "legen"), "an", "anlegen", "anzulegen", "angelegt", "Anlegen"),
+]
+KONTO = r"(?<!\w)[\w-]*Konto(?!\w)"
+
+# L1: Auslöser. "Solltest du ..." am Satzanfang bedeutet "falls", deshalb die
+# Bedingung (?!^) (nicht am Anfang) und (?<!,\s) (nicht nach einem Komma).
+MUSS = (
+    r"(?<!\w)(?:du (?:musst|sollst|solltest)|" + SIE + r" (?:müssen|sollen|sollten)|ihr (?:müsst|sollt|solltet)"
+    r"|musst du|sollst du|müssen " + SIE + r"|sollen " + SIE + r"|müsst ihr"
+    r"|(?!^)(?<!,\s)(?:solltest du|sollten " + SIE + r"|solltet ihr))(?!\w)"
+)
+MUSS_AM_ENDE = r"(?:musst|sollst|solltest|müssen|sollen|sollten|müsst|sollt|solltet)(?!\w)"
+KURZ = r"(?<!\w)(?:bitte|jetzt|hier)(?!\w)"
+NOTWENDIG = r"(?<!\w)(?:erforderlich|notwendig)(?!\w)"
+# "Wir bitten Sie, ...", auch "daher bitten wir Sie, ..." oder "wir bitten dich daher, ..."
+WIR_BITTEN = r"(?<!\w)(?:wir bitten|bitten wir) (?:dich|euch|" + SIE + r")(?: \w+){0,2},?(?!\w)"
+
+
+def aufforderungen(taetigkeiten, objekt=""):
+    """Baut für jede Tätigkeit alle Formen der Aufforderung (L1).
+
+    objekt ist das Muster für das, was man angeben soll. Ohne objekt reicht die
+    Tätigkeit allein ("Jetzt einloggen"). Ergebnis: Liste von Paaren
+    (art, suchmuster).
+    """
+    formen = []
+    ziel = LUECKE + objekt if objekt else ""
+    for form_befehl, verbteil, grundform, mit_zu, partizip, hauptwort in taetigkeiten:
+        grundform = r"(?<!\w)" + grundform + r"(?!\w)"
+        # "bestätige deine Daten", "gib deine Daten ein"
+        if verbteil:
+            ziel_im_verb = LUECKE_KOMMA + objekt if objekt else ""
+            muster = form_befehl + ziel_im_verb + LUECKE_KOMMA + r"(?<!\w)" + verbteil + VERBTEIL_ENDE
+        else:
+            muster = form_befehl + ziel
+        formen.append(("befehl", muster))
+        # "du musst deine Daten bestätigen", "..., dass du deine Daten bestätigen musst"
+        formen.append(("muss", MUSS + ziel + LUECKE + grundform))
+        formen.append(("muss", r"(?<!\w)(?:du|" + SIE + r"|ihr)(?!\w)" + ziel + LUECKE + grundform + " " + MUSS_AM_ENDE))
+        # "bitte deine Daten bestätigen", "jetzt einloggen", aber nicht "bitte bestätigen Sie"
+        formen.append(("kurz", KURZ + ziel + LUECKE + grundform + "(?! " + SIE + ")"))
+        # "Bestätigung deiner Daten erforderlich", "erforderlich, deine Daten zu bestätigen"
+        ziel_danach = ziel
+        if objekt == EIGENE_DATEN:
+            ziel_danach = LUECKE + r"(?:" + MEINER + " " + ADJEKTIV + DATEN + "|" + DATEN_OHNE_DEIN + r")"
+        elif objekt == EIGENES_KONTO:
+            ziel_danach = LUECKE + MEINER + " " + ADJEKTIV + r"[\w-]*Kontos?(?!\w)"
+        nomen = r"(?<!\w)" + hauptwort + r"(?!\w)"
+        formen.append(("notwendig", nomen + ziel_danach + LUECKE + NOTWENDIG))
+        formen.append(("notwendig", NOTWENDIG + LUECKE + nomen + ziel_danach))
+        formen.append(("notwendig", NOTWENDIG + r",?" + ziel + LUECKE + r"(?<!\w)" + mit_zu + r"(?!\w)"))
+        # "wir bitten Sie, Ihre Daten zu bestätigen"
+        formen.append(("bitten", WIR_BITTEN + ziel + LUECKE + r"(?<!\w)" + mit_zu + r"(?!\w)"))
+        # "deine Daten müssen bestätigt werden"
+        if objekt:
+            formen.append(("passiv", objekt + LUECKE + r"(?<!\w)(?:muss|müssen)(?!\w)" + LUECKE + partizip + r" werden(?!\w)"))
+            formen.append(("passiv", r"(?<!\w)(?:muss|müssen)(?!\w)" + ziel + LUECKE + partizip + r" werden(?!\w)"))
+    return [(art, suchmuster(muster)) for art, muster in formen]
+
+
+# L18: So sieht es aus, wenn ein Satz abbricht
+ABBRUCH = r"\s*(?:\.{3,}|…|\[\.\.\.\]|\[…\]|\[unleserlich\])"
+
+# Diese Aufforderungen sind für sich allein eindeutig. "Logge dich ..." zählt auch
+# ohne "ein", weil die Handlung schon klar ist (L18).
+LOGIN_AUFFORDERUNGEN = (
+    aufforderungen(TAETIGKEITEN, EIGENE_DATEN)
+    + aufforderungen(BESTAETIGEN, EIGENES_KONTO)
+    + aufforderungen(HOCHLADEN, DOKUMENT)
+    + aufforderungen(ANTWORTEN, MIT_DATEN)
+    + aufforderungen(WAEHLEN, NEUES_PASSWORT)
+    + aufforderungen(EINLOGGEN)
+    + aufforderungen(KONTO_ERSTELLEN, KONTO)
+    + [("befehl", suchmuster(EINLOGGEN[0][0] + r"(?=" + ABBRUCH + r")"))]
+)
+# Diese brauchen im selben Satz noch einen Bezug (L4, L5)
+LOGIN_MIT_BEZUG = [
+    (aufforderungen(ANMELDEN), suchmuster(ZUGANG)),
+    (aufforderungen(REGISTRIEREN), suchmuster(ZUGANG_ODER_DATEN)),
+]
+
+# Keine Aufforderung: "Wenn du dein Passwort ändern musst ..."
+BEDINGUNG = re.compile(r"\b(?:wenn|falls|sobald|ob)\b", re.IGNORECASE)
+# Keine Aufforderung: "Mit dem Klick bestätigen Sie Ihre Angaben"
+FESTSTELLUNG = re.compile(r"\s*(?:mit|durch|damit|hiermit|dadurch|somit|so|wie|wo)\b", re.IGNORECASE)
+# L2: Eine echte Kurzform hat keine handelnde Person: "Bitte anmelden", aber
+# nicht "Hier kannst du dich anmelden" oder "Jetzt werden wir ..."
+KEINE_KURZFORM = re.compile(
+    r"\b(?:ich|du|wir|ihr|(?-i:Sie|sie)|er|es|man|dass|weil|damit|bevor|nachdem|kannst|kann|k(?:ö|oe)nn(?:t|en|test|ten)"
+    r"|wird|werden|m(?:ö|oe)chten?|wollen|will|d(?:ü|ue)rfen)\b",
+    re.IGNORECASE,
+)
+DURCH_UNS = re.compile(r"\b(?:von|durch) uns\b", re.IGNORECASE)
+
+# L3: Buttons, die allein in einer Zeile stehen und eindeutig sind
+GRUNDFORMEN = "|".join(taetigkeit[2] for taetigkeit in TAETIGKEITEN)
+BUTTON_EINDEUTIG = suchmuster(
+    r"(?:(?:jetzt |hier )?(?:zum )?Log-?in|einloggen"
+    r"|(?:" + DATEN_OHNE_DEIN + "|" + DATEN_GENAU + "|" + MEIN + " " + ADJEKTIV + DATEN + r") (?:" + GRUNDFORMEN + r")"
+    r"|" + MEIN + " " + ADJEKTIV + r"[\w-]*Konto (?:bestätigen|verifizieren)"
+    r"|" + DOKUMENT + r" hochladen"
+    r"|(?:im|in|über) (?:\w+ )?" + ZUGANG + r" anmelden"
+    r"|" + KONTO + r" (?:erstellen|anlegen))"
+)
+# L6, L18: Buttons, bei denen offenbleibt, worum es geht. Sie gelten als vollständig.
+BEFEHLE = "|".join(taetigkeit[0] for taetigkeit in TAETIGKEITEN)
+BUTTON_UNKLAR = suchmuster(
+    r"(?:(?:jetzt|hier|bitte) )*(?:" + GRUNDFORMEN + "|anmelden|registrieren|" + BEFEHLE + r")(?: (?:jetzt|hier|bitte))*[.!]?"
+)
+
+# L18: Die Aufforderung bricht direkt nach der Tätigkeit ab
+KLEINE_WOERTER = r"(?: (?:bitte|jetzt|hier|noch|kurz|uns|mir|den|die|das|deine?[mnrs]?|Ihre?[mnrs]?|eure?[mnrs]?|euer)(?!\w)){0,3}"
+ANTWORTE_MIT = befehl("antworte", "antwortet", "antworten") + " mit"
+LOGIN_ABBRUCH = suchmuster(
+    r"(?:" + BEFEHLE + "|" + ANTWORTE_MIT + "|" + KURZ + KLEINE_WOERTER + r" (?:" + GRUNDFORMEN + "|anmelden|registrieren)" + r")"
+    + KLEINE_WOERTER + ABBRUCH
+)
+# Am Textende ohne Punkt: "Bitte bestätige deine"
+LOGIN_TEXTENDE = suchmuster(r"(?:" + BEFEHLE + "|" + ANTWORTE_MIT + r")" + KLEINE_WOERTER + r"\s*$")
+
+
 ZAHLWOERTER = {"einer": 1, "einem": 1, "zwei": 2}
 
 
@@ -410,30 +651,119 @@ def drohung(betreff, text):
     raise NotImplementedError
 
 
+def ist_aufforderung(satz, start, ende, art):
+    """Prüft, ob ein Fund wirklich eine Aufforderung an den Empfänger ist."""
+    satzteil_davor = satz[satz.rfind(",", 0, start) + 1:start]
+    if BEDINGUNG.search(satzteil_davor):
+        return False
+    if art == "befehl" and FESTSTELLUNG.match(satzteil_davor):
+        return False
+    if art == "kurz" and KEINE_KURZFORM.search(satzteil_davor + satz[start:ende]):
+        return False
+    if art == "passiv" and DURCH_UNS.search(satz[start:ende]):
+        return False
+    return not ist_verneint(satz, [(start, ende)])
+
+
+def bezug_ergaenzen(satz, start, ende, bezug):
+    """Sucht zu "anmelden" den Bezug, z. B. "Kursportal" (L4, L5).
+
+    Gibt den erweiterten Ausschnitt (start, ende) zurück oder None, wenn der
+    Bezug fehlt oder es um eine Veranstaltung geht.
+    """
+    teil_start = satz.rfind(",", 0, start) + 1
+    teil_ende = satz.find(",", ende)
+    if teil_ende == -1:
+        teil_ende = len(satz)
+
+    # L5: Geht es um eine Veranstaltung?
+    if VERANSTALTUNG.search(satz[teil_start:teil_ende]) or ZWECK.search(satz[start:ende]):
+        return None
+    if TEILNEHMEN.search(satz):
+        return None
+
+    # Der Bezug steht im selben Satzteil oder in einem "um ..." direkt danach
+    if re.match(r",\s+um\b", satz[teil_ende:]):
+        naechstes = satz.find(",", teil_ende + 1)
+        teil_ende = naechstes if naechstes != -1 else len(satz)
+
+    gefunden = None
+    for fund in bezug.finditer(satz, teil_start, teil_ende):
+        neu = (min(start, fund.start()), max(ende, fund.end()))
+        if gefunden is None or neu[1] - neu[0] < gefunden[1] - gefunden[0]:
+            gefunden = neu                      # der kürzeste Ausschnitt (G2)
+    return gefunden
+
+
+def login_stellen(satz):
+    """Sammelt alle gültigen Aufforderungen in einem Satz als (start, ende)."""
+    stellen = []
+    for art, muster in LOGIN_AUFFORDERUNGEN:
+        for fund in muster.finditer(satz):
+            if ist_aufforderung(satz, fund.start(), fund.end(), art):
+                stellen.append(fund.span())
+    for aufforderungs_liste, bezug in LOGIN_MIT_BEZUG:
+        for art, muster in aufforderungs_liste:
+            for fund in muster.finditer(satz):
+                ausschnitt = bezug_ergaenzen(satz, fund.start(), fund.end(), bezug)
+                if ausschnitt and ist_aufforderung(satz, fund.start(), fund.end(), art):
+                    stellen.append(ausschnitt)
+    return stellen
+
+
+def button_zeilen(satz, feld):
+    """Gibt (start, ende) jeder Zeile im Satz zurück, die im Feld allein steht."""
+    zeilen_im_feld = {zeile.strip() for zeile in feld.splitlines()}
+    stellen = []
+    for fund in re.finditer(r"[^\n]*\S", satz):
+        start = fund.start() + len(fund.group()) - len(fund.group().lstrip())
+        if satz[start:fund.end()] in zeilen_im_feld:
+            stellen.append((start, fund.end()))
+    return stellen
+
+
 def dateneingabe_login(betreff, text):
     """Prüft das Warnsignal 3 (Aufforderung zur Dateneingabe oder zum Login).
 
     Eingabe: betreff (Text), text (Nachrichtentext)
     Ausgabe: Paar (label, beleg), z. B. (VORHANDEN, "melde dich im Kursportal an")
     """
-    # TODO(human): Schreibe die Regel für Dateneingabe/Login. Hinweise, keine Lösung:
-    # - Definition und Liste der Handlungen: WARNSIGNALE.md, Abschnitt 3.
-    # - "vorhanden" löst eine Aufforderung zu mindestens einer Handlung aus der
-    #   Liste aus (anmelden, Identität bestätigen, Zahlungsdaten, Dokumente,
-    #   Code/TAN, Zugangsdatum ändern, Daten mitteilen ...). Button-Beschriftungen
-    #   zählen wie normaler Text.
-    # - Abgrenzungen: eine Aufforderung, die nur ein Ziel nennt ("Zum
-    #   Stundenplan"), reine Mitteilungen ohne Aufforderung, Verneinung ("niemals
-    #   auffordern"), Bestätigen eines Wunsches, Umfrage nur mit Meinung.
-    # - Reihenfolge (ENTSCHEIDUNGEN.md, 2026-12-18): 1. Beleg -> "vorhanden",
-    #   2. sonst "nicht beurteilbar"-Kriterium prüfen, 3. sonst "nicht vorhanden".
-    # - Ist der Betreff nur BETREFF_NICHT_SICHTBAR, überspringst du ihn. Der Beleg
-    #   kommt aus genau einem Feld, in der Originalschreibweise.
-    # - Vorher in ENTSCHEIDUNGEN.md festlegen: das Kriterium für "nicht
-    #   beurteilbar" und die Wahl des Belegs bei mehreren Treffern.
-    # - Denkfrage: Wie unterscheidest du eine Aufforderung ("bitte melde dich
-    #   an") von einer bloßen Mitteilung ("neue Anmeldung in deinem Konto")?
-    raise NotImplementedError
+    felder = []
+    if betreff != BETREFF_NICHT_SICHTBAR:
+        felder.append(betreff)
+    felder.append(text)
+
+    # 1. Beleg suchen: zuerst im Betreff, dann im Text (G1)
+    abgebrochen = False
+    for feld in felder:
+        saetze = saetze_finden(feld)
+        for nummer, satz in enumerate(saetze):
+            pruefsatz = satz
+            stellen = []
+            # Buttons gibt es nur im Nachrichtentext, nicht im Betreff
+            if feld is text:
+                for start, ende in button_zeilen(satz, feld):
+                    zeile = satz[start:ende]
+                    if BUTTON_EINDEUTIG.fullmatch(zeile.rstrip(".!")):
+                        stellen.append((start, start + len(zeile.rstrip(".!"))))
+                    elif BUTTON_UNKLAR.fullmatch(zeile):
+                        pruefsatz = ausblenden(pruefsatz, start, ende)     # L6, L18
+
+            stellen = stellen + login_stellen(pruefsatz)
+            if stellen:
+                start, ende = min(stellen)      # der erste Treffer im Satz
+                return VORHANDEN, satz[start:ende]
+
+            letzter = nummer == len(saetze) - 1
+            if LOGIN_ABBRUCH.search(pruefsatz) or (letzter and LOGIN_TEXTENDE.search(pruefsatz)):
+                abgebrochen = True
+
+    # 2. Ohne Beleg: Bricht eine Aufforderung direkt nach der Tätigkeit ab? (L18)
+    if abgebrochen:
+        return NICHT_BEURTEILBAR, ""
+
+    # 3. Sonst
+    return NICHT_VORHANDEN, ""
 
 
 def anrede_am_anfang(zeile):

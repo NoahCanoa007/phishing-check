@@ -581,3 +581,30 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Gewinn: 35 Tests grün
 
 **Dateien:** `src/rules.py`, `tests/test_gewinn.py`, `tests/test_hilfsfunktionen.py`, `WARNSIGNALE.md`, `ENTSCHEIDUNGEN.md`, `REGELAENDERUNGEN.md`, `AI_USAGE.md`
+
+## 2026-12-27 – Regel für Dateneingabe oder Login, Labels geprüft
+
+**Tool:** Claude Code (Claude Opus 5.6), Output-Stil: Default; Claude im Chat (claude.ai)
+**Dauer:** ca. 45 Minuten
+
+**Was die KI gemacht hat:**
+- Claude Code: 14 Änderungen am Codebuch formuliert
+- Claude Code: den Code der Regel `dateneingabe_login` und alle neuen Tests geschrieben
+- Claude Code: die Wörter für Veranstaltungen ausgewählt und kleine Details vorgeschlagen, die ich bestätigt habe (siehe `REGELAENDERUNGEN.md`)
+- Claude Code: mit einem kleinen lokalen Programm in der Entwicklungsmenge nach Mails gesucht, deren Labels betroffen sein könnten (Ausgabe nur Kennungen und Zahlen)
+- Claude im Chat: Codebuch-Änderungen und Testsätze gegengelesen, bei Nr. 3 der Codebuch-Änderungen das „z. B.“ vorgeschlagen und „Wir bitten Sie“ empfohlen
+- Claude im Chat: Prüffragen zu den Labels gestellt und mir Tipps bei den Verständnisfragen gegeben, bei Frage 2 auch den Beleg
+- Testsätze (17 neue zu Login): 9 aus dem Fragenkatalog ergänzt, geändert oder zusammengesetzt, 2 aus meinen Antworten (L17, L19) ergänzt, 1 aus dem Arbeitsauftrag, 5 von Claude Code (einer davon aus der dritten Verständnisfrage)
+
+**Meine Eigenleistung:**
+- Entschieden, wie die Regel arbeitet, und die Gründe formuliert, auch für Buttons am Textende
+- Änderungen am Codebuch und alle 15 Testsätze der Tabelle geprüft
+- Entschieden, dass „Wir bitten Sie“ ergänzt wird und „Website“ eine bekannte Grenze bleibt
+- 26 Entwicklungsmails selbst nachgesehen und zwei Labels nach dem Codebuch geändert (N12, K27)
+- Drei Verständnisfragen mit Tipps beantwortet
+
+**Geprüft / korrigiert:**
+- Zwei Fehler der ersten Fassung hat Claude Code mit erfundenen Probesätzen gefunden und behoben
+- Login: 40 Tests grün, 1 bekannte Grenze (`xfail`)
+
+**Dateien:** `src/rules.py`, `tests/test_dateneingabe_login.py`, `WARNSIGNALE.md`, `ENTSCHEIDUNGEN.md`, `REGELAENDERUNGEN.md`, `AI_USAGE.md`

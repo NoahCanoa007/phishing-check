@@ -1,6 +1,9 @@
+import pytest
+
 from src.evidence import beleg_vorhanden
 from src.rules import (
     BETREFF_NICHT_SICHTBAR,
+    NICHT_BEURTEILBAR,
     NICHT_VORHANDEN,
     VORHANDEN,
     dateneingabe_login,
@@ -14,8 +17,8 @@ def pruefe_vorhanden(betreff, text):
     """Hilfsfunktion für alle "vorhanden"-Fälle.
 
     Prüft: Label ist "vorhanden", der Beleg ist nicht leer und steht wörtlich
-    im Betreff oder im Text. Der genaue Beleg wird noch nicht verglichen,
-    weil die Belegwahl für dieses Signal noch nicht festgelegt ist.
+    im Betreff oder im Text. Den genauen Beleg vergleicht pruefe_beleg
+    (Abschnitt c).
     """
     label, beleg = dateneingabe_login(betreff, text)
     assert label == VORHANDEN
@@ -186,5 +189,128 @@ def test_betreff_nicht_sichtbar_harmloser_text_ist_nicht_vorhanden():
     pruefe_nicht_vorhanden(BETREFF_NICHT_SICHTBAR, text)
 
 
-# Tests für "nicht beurteilbar" folgen, sobald das Kriterium in
-# ENTSCHEIDUNGEN.md dokumentiert ist.
+# --- c) Vorhanden mit genauem Beleg (ENTSCHEIDUNGEN.md, 2026-12-27) ---
+
+
+def pruefe_beleg(betreff, text, erwarteter_beleg):
+    """Prüft das Label "vorhanden" und vergleicht den genauen Beleg."""
+    assert dateneingabe_login(betreff, text) == (VORHANDEN, erwarteter_beleg)
+
+
+def test_login_als_button_ist_vorhanden():
+    # L3: Der Button steht allein in einer Zeile
+    text = "Hallo [NAME], dein Stundenplan ist da.\nZum Login"
+    pruefe_beleg(BETREFF, text, "Zum Login")
+
+
+def test_konto_bestaetigen_ist_vorhanden():
+    # L11: wie eigene Angaben bestätigen
+    text = "Hallo [NAME], bestätige dein Konto bis Freitag."
+    pruefe_beleg(BETREFF, text, "bestätige dein Konto")
+
+
+def test_profil_aktualisieren_mit_sie_ist_vorhanden():
+    # L12, G7: das eigene Profil, Anrede mit Sie
+    text = "Guten Tag [NAME], bitte aktualisieren Sie Ihr Profil im Vereinsportal."
+    pruefe_beleg(BETREFF, text, "aktualisieren Sie Ihr Profil")
+
+
+def test_beleg_aus_dem_betreff_hat_vorrang():
+    # G1, G7: Betreff und Text enthalten einen Treffer, der Betreff zählt zuerst
+    betreff = "Bestätigt eure E-Mail-Adresse"
+    text = "Hallo [NAME], gebt bitte eure Telefonnummer im Kursportal an."
+    pruefe_beleg(betreff, text, "Bestätigt eure E-Mail-Adresse")
+
+
+def test_anmelden_muessen_ist_vorhanden():
+    # L1, L5, G2: "müssen" mit Bezug zum Kursportal
+    text = "Du musst dich heute im Kursportal anmelden, um den Stundenplan zu sehen."
+    pruefe_beleg(BETREFF, text, "Du musst dich heute im Kursportal anmelden")
+
+
+def test_anmeldung_erforderlich_ist_vorhanden():
+    # L1, L5: "erforderlich" mit Bezug zum Kursportal
+    text = "Für die Kursliste ist eine Anmeldung im Kursportal erforderlich."
+    pruefe_beleg(BETREFF, text, "Anmeldung im Kursportal erforderlich")
+
+
+def test_registrieren_mit_eigenen_angaben_ist_vorhanden():
+    # L4: Es geht um eigene Angaben
+    text = "Bitte registrieren Sie sich mit Ihrer E-Mail-Adresse."
+    pruefe_beleg(BETREFF, text, "registrieren Sie sich mit Ihrer E-Mail-Adresse")
+
+
+def test_wir_bitten_sie_ist_vorhanden():
+    # L1, ergänzt am 27.12.: "Wir bitten Sie, ... zu ..." ist auch eine Aufforderung
+    text = "Guten Tag [NAME], wir bitten Sie, Ihre Daten zu bestätigen."
+    pruefe_beleg(BETREFF, text, "wir bitten Sie, Ihre Daten zu bestätigen")
+
+
+# --- d) Nicht vorhanden: Ausnahmen aus den Entscheidungen ---
+
+
+def test_nicht_erforderlich_ist_nicht_vorhanden():
+    # G5, G6: Die Verneinung steht beim Auslöser "erforderlich"
+    text = "Es ist nicht erforderlich, dein Passwort einzugeben."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_moeglichkeit_und_kasse_ist_nicht_vorhanden():
+    # L2: "du kannst" ist nur eine Möglichkeit. L7: "an der Kasse" gehört nicht zum Verb.
+    text = "Du kannst dich im Kursportal anmelden. Melde dich an der Kasse, wenn du Fragen zur App hast."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_portal_als_weg_zur_veranstaltung_ist_nicht_vorhanden():
+    # L5: Das Kursportal ist nur der Weg zum Sommerfest
+    text = "Melde dich im Kursportal zum Sommerfest an."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_pruefen_formular_ueberweisung_ist_nicht_vorhanden():
+    # L10, L13, L14
+    text = "Bitte prüfe deine Angaben. Fülle das Formular aus und überweise den Kursbeitrag von 5 Euro."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_pin_gehoert_nicht_zu_schick_und_rabattcode_ist_nicht_vorhanden():
+    # L17: "schick" bezieht sich nicht auf die PIN. L15: Ein Rabattcode zählt nicht.
+    text = (
+        "Schick mir bitte die Unterlagen und bewahre deine PIN sicher auf. "
+        "Gib den Code SOMMER im Vereinsshop ein."
+    )
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_termin_und_button_am_textende_ist_nicht_vorhanden():
+    # L19: Anmeldung erledigt, nur ein Termin. L6, L18: Der Button am Ende gilt als vollständig.
+    text = (
+        "Deine Anmeldung zum Training ist angekommen. Bitte bestätige deinen Termin am Montag.\n"
+        "Jetzt bestätigen"
+    )
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_termin_im_konto_bestaetigen_ist_nicht_vorhanden():
+    # L19: Bestätigt wird nur der Termin, das Konto ist nur der Ort dafür
+    text = "Bitte bestätige deinen Termin in deinem Konto."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+# --- e) Bekannte Grenze ---
+
+
+@pytest.mark.xfail(reason="Die Regel sucht den Bezug zum Konto nur im selben Satz, nicht im Satz davor.")
+def test_button_anmelden_mit_konto_im_satz_davor_ist_vorhanden():
+    # L6: Der Satz davor nennt das Konto, deshalb ist das Label "vorhanden"
+    text = "Hallo [NAME], dein Konto im Kursportal ist eingerichtet.\nJetzt anmelden"
+    pruefe_beleg(BETREFF, text, "Jetzt anmelden")
+
+
+# --- f) Nicht beurteilbar ---
+
+
+def test_abgebrochene_aufforderung_ist_nicht_beurteilbar():
+    # L18: Es bleibt offen, was bestätigt werden soll
+    text = "Hallo [NAME], bitte bestätige deine ..."
+    assert dateneingabe_login(BETREFF, text) == (NICHT_BEURTEILBAR, "")

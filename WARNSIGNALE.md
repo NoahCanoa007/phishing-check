@@ -78,24 +78,31 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
 
 - **Definition:** Die Aufforderung liegt vor, wenn der sichtbare Text den Empfänger auffordert, sich anzumelden oder eigene Daten anzugeben, zu bestätigen, zu ändern oder mitzuteilen. Entscheidend ist, wozu der sichtbare Text auffordert. Button-Beschriftungen zählen wie normaler Text.
 - **Vorhanden, wenn:** Der Text fordert zu mindestens einer dieser Handlungen auf:
-  - eigene Angaben bestätigen oder aktualisieren, auch wenn die einzelnen Datenfelder nicht genannt werden; dazu gehört das Bestätigen der eigenen E-Mail-Adresse, auch wenn man sie nicht erneut eintippen muss
-  - sich anmelden oder einloggen, unabhängig vom genannten Weg („Bitte melde dich über die Vereins-App an“)
+  - eigene Angaben bestätigen oder aktualisieren, auch wenn die einzelnen Datenfelder nicht genannt werden; dazu gehören das Bestätigen der eigenen E-Mail-Adresse, auch wenn man sie nicht erneut eintippen muss, das Bestätigen des eigenen Kontos („Bestätige dein Konto“) und das Aktualisieren des eigenen Profils („Aktualisiere dein Profil im Vereinsportal“)
+  - sich bei einem Konto, einem Portal, einer App oder einem ähnlichen Zugang anmelden, unabhängig vom genannten Weg („Bitte melde dich über die Vereins-App an“). „Einloggen“ und „Login“ sind auch ohne diese Angabe eindeutig, auch „Login“ oder „Zum Login“ als eigener Button.
+  - ein Benutzerkonto erstellen oder sich mit eigenen Angaben registrieren („Erstelle ein Konto im Vereinsportal“)
   - die eigene Identität bestätigen, auch wenn offenbleibt, wie die Prüfung abläuft
   - Kartendaten oder andere Zahlungsdaten angeben
-  - persönliche Dokumente hochladen, z. B. eine Ausweiskopie
-  - einen Bestätigungscode oder eine TAN eingeben; der Code muss keine dauerhafte persönliche Angabe sein
+  - persönliche Dokumente hochladen, z. B. Ausweis, Pass, Führerschein, Kontoauszug, Zeugnis oder ein Foto von sich. „Unterlagen“ oder „Dokumente“ allgemein reichen nicht, weil der persönliche Bezug fehlt.
+  - einen Bestätigungscode, Sicherheitscode, Anmeldecode, eine TAN oder eine PIN eingeben; der Code muss keine dauerhafte persönliche Angabe sein. Ein Rabattcode oder QR-Code zählt nicht („Gib den Code SOMMER im Vereinsshop ein“).
   - ein eigenes Zugangsdatum ändern, auch als bedingte Aufforderung („Entdeckst du in deinem Kurskonto eine Anmeldung, die du nicht kennst, wähle bitte ein neues Passwort“)
   - Daten per Antwort-Mail oder Telefon mitteilen („Antworten Sie mit Ihrer Kundennummer“, „Nennen Sie uns Ihre Kontonummer“); der Weg spielt keine Rolle
 
   Eine kurze Aufforderung reicht allein, wenn sie die Handlung eindeutig nennt („Jetzt einloggen“). Ergänzungen der Liste nur während der Entwicklung; vor der Arbeit mit der Testmenge steht die Liste fest.
 - **Nicht vorhanden / Abgrenzung:**
-  - Eine Aufforderung, die nur ein Ziel nennt, reicht allein nicht („Mitgliedszugang freischalten“, „Zum Stundenplan“), weil aus dem Text nicht hervorgeht, ob ein Login oder eine Dateneingabe nötig ist.
+  - Eine Aufforderung, die nur ein Ziel nennt, reicht allein nicht („Mitgliedszugang freischalten“, „Zum Stundenplan“), weil aus dem Text nicht hervorgeht, ob ein Login oder eine Dateneingabe nötig ist. „Bestätige dein Konto“ zählt dagegen, weil es sich direkt auf das eigene Konto bezieht.
+  - Die Anmeldung zu einer Veranstaltung („Melde dich zum Sommerfest an“), auch wenn ein Portal nur der Weg dorthin ist („Melde dich im Kursportal zum Sommerfest an“).
+  - Kurze Aufforderungen, bei denen offenbleibt, worum es geht („Jetzt anmelden“, „Jetzt bestätigen“), auch als Button. Zählt nur, wenn die Nachricht den Bezug zu einem Zugang oder zu eigenen Daten klar nennt.
+  - Eine bloße Möglichkeit („Du kannst dich im Kursportal anmelden“). Eine zusätzliche klare Aufforderung zählt trotzdem.
+  - Angaben nur prüfen („Bitte prüfe deine Angaben“), weil man sie sich auch einfach ansehen kann.
+  - Ein Formular ohne genannte Daten („Fülle das Formular aus“) und Einstellungen („Ändere deine Einstellungen“), weil offenbleibt, ob es um persönliche Daten geht.
+  - Eine Aufforderung zum Bezahlen ohne Zahlungsdaten („Bitte überweise den Kursbeitrag von 5 Euro“).
   - Reine Mitteilungen ohne Aufforderung („Dein Zugangscode für die Musikschule lautet …“, „Neue Anmeldung in deinem Vereinskonto“ ohne weitere Aufforderung).
   - Eine Verneinung hebt die Aufforderung auf („Wir werden Sie niemals auffordern, Ihr Passwort per E-Mail einzugeben“).
-  - Das Bestätigen eines Wunsches ohne Login oder Bestätigung eigener Angaben („Bestätige, dass du den Vereins-Newsletter erhalten möchtest“).
+  - Das Bestätigen eines Wunsches oder eines Termins ohne Login oder Bestätigung eigener Angaben („Bestätige, dass du den Vereins-Newsletter erhalten möchtest“, „Bitte bestätige deinen Termin am Montag“).
   - Die Einladung zu einer Umfrage, in der nur eine Meinung gefragt ist („Wie hat dir der Kurs gefallen? Hier geht es zur Umfrage“). Fordert der Text zusätzlich persönliche Daten an („Bitte geben Sie Ihre E-Mail-Adresse an“), ist das Signal vorhanden.
   - Auch legitime Mails können dieses Signal enthalten, z. B. echte Sicherheitshinweise mit einer bedingten Aufforderung zum Passwortwechsel.
-- **Nicht beurteilbar:** wenn eine entscheidende Textstelle fehlt oder unlesbar ist und der übrige Text keine Entscheidung erlaubt, z. B. wenn die Mail nach „Bitte bestätige …“ abbricht und offenbleibt, ob die E-Mail-Adresse oder nur die Teilnahme am Kurs bestätigt werden soll.
+- **Nicht beurteilbar:** wenn eine entscheidende Textstelle fehlt oder unlesbar ist und der übrige Text keine Entscheidung erlaubt, z. B. wenn die Mail nach „Bitte bestätige …“ abbricht und offenbleibt, ob die E-Mail-Adresse oder nur die Teilnahme am Kurs bestätigt werden soll. Ein Button, der allein in einer eigenen Zeile steht, gilt als vollständig und führt nicht zu „nicht beurteilbar“, auch nicht am Ende der Mail („Jetzt bestätigen“).
 - **Beispiele:**
   - vorhanden: „Hallo [NAME], bitte melde dich im Kursportal an, um deinen Stundenplan anzusehen.“
   - nicht vorhanden: „Hallo [NAME], dein neuer Stundenplan ist ab Montag im Kursportal verfügbar.“

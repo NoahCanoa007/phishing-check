@@ -564,7 +564,23 @@ Festgelegt vor dem Regel-Code.
 
 **Beleg:** nach G1 und G2.
 
-**Noch offen, wird vor dem Code geklärt:** Was gilt, wenn der Text mit einem Button wie „Jetzt anmelden“ oder „Jetzt bestätigen“ endet? L6 und das Kriterium „Textende“ aus L18 ergeben hier verschiedene Labels.
+**Button am Textende (geklärt am 27.12., vor dem Code):** L6 und das Kriterium „Textende“ aus L18 ergaben verschiedene Labels, wenn der Text mit einem Button wie „Jetzt anmelden“ endet. Entscheidung: „nicht vorhanden“. Das gilt für jeden Button, der allein in einer eigenen Zeile steht, auch für „Jetzt bestätigen“. Grund: Ein Button am Ende einer Mail kann vollständig sein, und „Jetzt anmelden“ allein weist nicht eindeutig auf einen Login hin.
+
+**Ergänzt beim Umsetzen am 27.12. (zu L1):** „Wir bitten Sie, … zu …“ zählt als Aufforderung, auch mit „dich“ oder „euch“ und als „bitten wir Sie“. Die Bedingungen aus L5, L8 und L17 gelten auch hier.
+
+**Bekannte Grenzen:**
+- Dokumente, die nicht in der Liste aus L16 stehen, übersieht die Regel.
+- Einen Button „Jetzt anmelden“ übersieht die Regel auch dann, wenn der Bezug zum Konto in einem anderen Satz steht. Nach dem Codebuch kann das Signal dann „vorhanden“ sein.
+- „Website“ gilt nicht als Zugang. „Melde dich auf unserer Website an“ übersieht die Regel.
+- Stehen Daten und Tätigkeit in zwei Sätzen, wird das übersehen (L17): „Deine Telefonnummer fehlt uns noch. Bitte schick sie uns.“
+- „Bestätigen Sie, dass Ihre Daten stimmen“ übersieht die Regel.
+
+**Labels geprüft (27.12.):** Nach den Änderungen am Codebuch habe ich 26 Entwicklungsmails selbst nachgesehen und zwei Labels zu diesem Signal von „nicht vorhanden“ zu „vorhanden“ geändert. Entschieden habe ich nach dem Codebuch, nicht nach dem Ergebnis der Regel.
+
+| Kennung | Grund |
+|---|---|
+| N12 | Der Button bezieht sich auf das eigene Konto oder eigene Daten. |
+| K27 | Der Text fordert ausdrücklich auf, das eigene Profil zu ändern (L12). |
 
 ## 2026-12-27 – Drohung oder negative Folgen: Regel
 
