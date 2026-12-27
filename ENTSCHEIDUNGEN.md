@@ -518,11 +518,17 @@ Festgelegt vor dem Regel-Code.
 - **Steht noch bereit (W17):** steht bereit, steht zur Abholung bereit, steht zum Abruf bereit, abrufen, abholen, anfordern, beantragen, auszahlen lassen, wartet auf dich, wartet auf Sie
 - **Abgeschlossen (W19):** überwiesen, gutgeschrieben, ausgezahlt, erstattet, eingelöst
 
+**Ergänzt beim Umsetzen am 27.12.:**
+- **Handlungen für eine Prämie (zu W8 und W10):** Umfrage, Teilnahme, herunterladen, registrieren, bewerten, empfehlen, ausfüllen. „Empfehlen“ zählt nur, wenn der Empfänger selbst etwas empfehlen soll, nicht bei „wir empfehlen dir“.
+- **Kosten:** Ein Geldbetrag zählt nicht als Vorteil, wenn er sich auf eine Rechnung, eine Gebühr oder einen Beitrag bezieht. Wird eine Gebühr nur erwähnt, bleibt die Prämie ein Treffer.
+
 **„Nicht beurteilbar“ (W20):** Ein Satz mit einem Wort für Gewinn oder Rückerstattung bricht bei „...“ oder [unleserlich] ab und der übrige Text klärt es nicht. Grund: Dann lässt sich oft nicht unterscheiden, ob noch etwas bereitsteht oder schon erledigt ist.
 
 **Beleg:** nach G1 und G2.
 
-**Bekannte Grenze:** Sachpreise, die nicht in der Liste stehen, übersieht die Regel.
+**Bekannte Grenzen:**
+- Sachpreise, die nicht in der Liste stehen, übersieht die Regel.
+- Einen Gutschein mit Wert, aber ohne Handlung erkennt die Regel nur, wenn „persönlich“ dabeisteht. „Dein Gutschein über 10 Euro für die Bücherei liegt bereit“ übersieht sie.
 
 ## 2026-12-27 – Dateneingabe oder Login: Regel
 

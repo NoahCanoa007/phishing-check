@@ -551,3 +551,33 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Anrede: 30 Tests grün. Zeitdruck unverändert: 45 grün, 3 bekannte Grenzen (`xfail`)
 
 **Dateien:** `src/rules.py`, `tests/test_anrede.py`, `tests/test_hilfsfunktionen.py`, `WARNSIGNALE.md`, `ENTSCHEIDUNGEN.md`, `REGELAENDERUNGEN.md`, `CLAUDE.md`, `.claude/agents/geruest-bauer.md`, `AI_USAGE.md`
+
+## 2026-12-27 – Regel für Gewinn, Labels zu Anrede und Gewinn geprüft
+
+**Tool:** Claude Code (Claude Opus 5.6), Output-Stil: Default; Claude im Chat (claude.ai)
+**Dauer:** ca. 20 Minuten
+
+**Was die KI gemacht hat:**
+- Claude Code: mit kleinen lokalen Programmen in der Entwicklungsmenge nach Mails gesucht, deren Labels zu Anrede oder Gewinn betroffen sein könnten (Ausgabe nur Kennungen und Zahlen)
+- Claude Code: fünf Änderungen am Codebuch zu Gewinn formuliert
+- Claude Code: den Code der Regel `gewinn`, die gemeinsamen Hilfsfunktionen und alle neuen Tests geschrieben
+- Claude Code: vier Wörter für die Liste der Handlungen, die Kosten-Ausnahme und kleine Details vorgeschlagen, die ich bestätigt habe (siehe `REGELAENDERUNGEN.md`)
+- Claude im Chat: mich durch die Schritte geführt, die Codebuch-Änderungen und Testsätze gegengelesen und mir bei den Verständnisfragen Tipps gegeben
+- Claude im Chat: die Einschränkung bei „empfehlen“ und den Testsatz mit der Gebühr vorgeschlagen; beides habe ich übernommen
+- Claude im Chat: Prüffragen für die unsicheren Labels R09 und R10 gestellt
+- Testsätze (18 neue zu Gewinn): 8 unverändert aus dem Fragenkatalog, 1 daraus ergänzt, 1 aus meiner Antwort W21, 7 von Claude Code, 1 (Gebühr) von Claude im Chat
+
+**Meine Eigenleistung:**
+- Entschieden, wie die Regel arbeitet, und die Gründe formuliert
+- Änderungen am Codebuch und alle Testsätze geprüft
+- Bemerkt, dass Test Nr. 5 den Vorrang des Betreffs gar nicht prüft, und die Änderung vorgeschlagen
+- Festgelegt, dass die Kosten-Ausnahme nur gilt, wenn sich der Betrag wirklich auf die Kosten bezieht
+- Labels selbst nachgesehen: sechs Mails zur Anrede und sieben zu Gewinn (R08, R09, R10, R11, K11, K27, N06). Alle Labels passen und bleiben unverändert
+- Drei Verständnisfragen mit Tipps in eigenen Worten beantwortet. Bei Frage 3 lag meine Vermutung über die Regel falsch, das richtige Label habe ich aber erkannt
+
+**Geprüft / korrigiert:**
+- Fehler (Claude Code): nannte sieben Mails statt sechs, von Claude im Chat bemerkt
+- Fehler (Claude Code): Die erste Fassung der Regel hing bei sehr langen Texten, vor der Übergabe gefunden und behoben
+- Gewinn: 35 Tests grün
+
+**Dateien:** `src/rules.py`, `tests/test_gewinn.py`, `tests/test_hilfsfunktionen.py`, `WARNSIGNALE.md`, `ENTSCHEIDUNGEN.md`, `REGELAENDERUNGEN.md`, `AI_USAGE.md`

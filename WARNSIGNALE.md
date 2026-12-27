@@ -130,15 +130,19 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
   - ein bestimmter Sachgewinn wird zugesprochen („Du hast ein Fahrrad gewonnen“)
   - eine Prämie für eine Handlung („Lade die Vereins-App herunter und sichere dir 5 Euro“), auch als Gutschein oder Rabatt für eine Handlung („Für die Teilnahme an unserer Umfrage erhalten Sie einen 10-Euro-Gutschein“)
   - ein persönlicher Gutschein mit konkretem Wert, auch ohne vorherige Gegenleistung („Ihr persönlicher Gutschein: 10 € auf Ihren nächsten Einkauf“)
+  - eine bestimmte kostenlose Sache, die man sich holen soll („Hol dir deine kostenlose Trinkflasche“)
   - eine Förderung, die der Empfänger beanspruchen soll („Beantrage bis zu 200 Euro Zuschuss für deinen Musikkurs“); „bis zu“ reicht
   - eine Rückerstattung oder ein Betrag, der noch bereitsteht und abgerufen werden kann („Deine Rückerstattung von 18 Euro steht zur Abholung bereit“). Rückerstattungen werden als eigener Fall festgehalten, weil Geld zurückzubekommen im Alltag keine Belohnung ist, für dieses Signal aber als in Aussicht gestellter Vorteil zählt.
 
   Ergänzungen der Liste nur während der Entwicklung; vor der Arbeit mit der Testmenge steht die Liste fest.
 - **Nicht vorhanden / Abgrenzung:**
-  - Allgemeine Angebotspreise, die für alle Käufer gelten („20 % auf alles“, „diese Woche gibt es für alle Kunden 20 % Rabatt“).
+  - Allgemeine Angebotspreise, die für alle Käufer gelten („20 % auf alles“, „diese Woche gibt es für alle Kunden 20 % Rabatt“). Auch ein Rabatt ohne diese Angabe zählt nicht, wenn man nichts Bestimmtes dafür tun soll und er kein persönlicher Gutschein ist („Sichere dir 20 % Rabatt auf Notenhefte“). Eine Prämie für eine Handlung zählt dagegen auch, wenn alle mitmachen dürfen („Alle Mitglieder erhalten für die Umfrage einen 5-Euro-Gutschein“).
   - Ein bereits abgeschlossener Vorgang („Wir haben dir die 18 Euro bereits überwiesen“).
+  - Eine Rückerstattung, bei der nicht steht, dass man sie abrufen kann oder etwas dafür tun soll („Du bekommst eine Rückerstattung von 18 Euro“).
   - Ein Gewinnspiel ohne genannten Preis („Nimm jetzt an unserem Gewinnspiel teil!“).
+  - Ein Geschenk, das nicht genannt wird („Wir haben ein Geschenk für dich“), weil offenbleibt, was man bekommt.
   - „Kostenlos“ allein, z. B. als allgemeine Aktion oder Kondition („Kostenloser Versand für alle Bestellungen bis Sonntag“, „Deine Mitgliedschaft ist beitragsfrei“).
+  - Ein kostenloser Probemonat („Teste die Vereinszeitung einen Monat kostenlos“), solange er keine Prämie für eine andere Handlung ist.
 - **Nicht beurteilbar:** wenn eine entscheidende Textstelle fehlt oder unlesbar ist, z. B. wenn die Mail bei „Hallo [NAME], deine Rückerstattung von 18 Euro …“ abbricht und offenbleibt, ob das Geld noch bereitsteht oder schon überwiesen wurde.
 - **Beispiele:**
   - vorhanden: „Hallo [NAME], für deine Teilnahme an unserer Umfrage erhältst du einen Kinogutschein.“

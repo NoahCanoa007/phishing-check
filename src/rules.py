@@ -37,6 +37,85 @@ def umlaute_erlauben(wort):
     return wort
 
 
+def suchmuster(muster):
+    """Macht aus einem lesbaren Muster ein fertiges Suchmuster.
+
+    Umlaute dürfen auch als ae, oe, ue geschrieben sein (G8), und zwischen zwei
+    Wörtern darf auch ein Zeilenumbruch stehen. Groß- und Kleinschreibung ist egal.
+    """
+    muster = umlaute_erlauben(muster).replace(" ", r"\s+")
+    return re.compile(muster, re.IGNORECASE | re.DOTALL)
+
+
+# "Sie" als Anrede ist immer großgeschrieben. (?-i:...) schaltet für dieses eine
+# Wort die Groß- und Kleinschreibung wieder ein, damit "sie" nicht zählt.
+SIE = r"(?-i:Sie)"
+
+# G3: Nach diesen Abkürzungen und nach einem Datum endet kein Satz
+KEIN_SATZENDE = re.compile(r"(?:\b(?:Nr|Dr|Prof|Tel|Str|ca|bzw|inkl|z\.\s?B|v\.\s?a|d\.\s?h)|\d)\.$", re.IGNORECASE)
+
+# G3: Satzzeichen, Leerzeichen, dann ein großer Buchstabe oder [ (Platzhalter),
+# davor darf ein Anführungszeichen stehen. G4: Oder eine leere Zeile.
+SATZGRENZE = re.compile(r"(?P<zeichen>[.!?…]+[“”\"»)]*)\s+(?=[„“\"»«‚]?[A-ZÄÖÜ\[])|\n\s*\n")
+
+
+def saetze_finden(feld):
+    """Teilt ein Feld in Sätze. Jeder Satz bleibt wörtlich wie im Original."""
+    saetze = []
+    anfang = 0
+    for grenze in SATZGRENZE.finditer(feld):
+        bis_hier = feld[anfang:grenze.start()] + (grenze.group("zeichen") or "")
+        if grenze.group("zeichen") and KEIN_SATZENDE.search(bis_hier):
+            continue
+        saetze.append(bis_hier.strip())
+        anfang = grenze.end()
+    saetze.append(feld[anfang:].strip())
+    return [satz for satz in saetze if satz != ""]
+
+
+# G5: Diese Wörter verneinen eine Aussage
+VERNEINUNG = re.compile(r"\b(?:nicht|niemals|nie|kein(?:e|en|em|er|es)?)\b", re.IGNORECASE)
+
+
+def ist_verneint(satz, stellen):
+    """Prüft, ob in einem Satzteil mit einer der Stellen eine Verneinung steht (G6).
+
+    stellen ist eine Liste von Paaren (start, ende). Satzteile werden durch
+    Kommas getrennt. Das Komma in "10,50" zählt nicht.
+    """
+    grenzen = [0] + [komma.end() for komma in re.finditer(r",(?!\d)", satz)] + [len(satz)]
+    for teil_start, teil_ende in zip(grenzen, grenzen[1:]):
+        for start, ende in stellen:
+            beruehrt = start < teil_ende and ende > teil_start
+            if beruehrt and VERNEINUNG.search(satz[teil_start:teil_ende]):
+                return True
+    return False
+
+
+def kleinster_ausschnitt(satz, muster_liste):
+    """Sucht das kürzeste Stück, in dem jedes Muster einmal vorkommt (G2).
+
+    Gibt die Fundstellen als Liste von Paaren (start, ende) zurück. Fehlt ein
+    Muster im Satz, ist die Liste leer.
+    """
+    fundstellen = [[fund.span() for fund in muster.finditer(satz)] for muster in muster_liste]
+    beste = []
+    beste_laenge = len(satz) + 1
+    # Jede Fundstelle darf einmal der Anfang des Ausschnitts sein
+    for anfang in sorted({start for liste in fundstellen for start, _ in liste}):
+        stellen = []
+        for liste in fundstellen:
+            danach = [stelle for stelle in liste if stelle[0] >= anfang]
+            if danach:
+                stellen.append(danach[0])       # die nächste Fundstelle dieses Musters
+        if len(stellen) < len(muster_liste):
+            break                               # ab hier fehlt ein Muster
+        laenge = max(ende for _, ende in stellen) - anfang
+        if laenge < beste_laenge:
+            beste, beste_laenge = stellen, laenge
+    return beste
+
+
 # --- Wortlisten und Muster für Signal 4 (Unpersönliche Anrede) ---
 
 NAME = "[NAME]"
@@ -99,6 +178,138 @@ ANFANG_FEHLT = re.compile(r"\s*(?:\[unleserlich\]|\[\.\.\.\]|\[…\]|\.{3,}|…)
 
 ANREDE_MAX_ZEILEN = 5    # A4: So viele nicht leere Zeilen werden geprüft
 ANREDE_MAX_WOERTER = 6   # A10: Bei mehr Wörtern fehlt wohl das Satzzeichen
+
+
+# --- Wortlisten und Muster für Signal 5 (Gewinn oder Belohnung) ---
+# In allen Mustern heißt .*? "möglichst wenig dazwischen" und [^,]*? dasselbe,
+# aber ohne Komma, also im selben Satzteil. (?!\w) heißt: Das Wort ist zu Ende.
+
+# W4: Geldbeträge: "10 €", "10,50 Euro", "10-Euro-Gutschein", "€ 10", "zehn Euro"
+ZAHL = r"\d+(?:[.,]\d+)*"
+ZAHLWORT = r"\w*(?:zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf|zig|ßig|hundert|tausend)"
+GELD = (
+    r"(?:€\s?" + ZAHL + r"|(?<!\w)(?:" + ZAHL + "|" + ZAHLWORT + r")[\s-]?(?:€|(?:Euro|EUR)(?!\w))(?:-\w+)*"
+    r"|\[BETRAG\])"
+)
+
+# W3: Sachpreise. "Preise" darf nicht als "Reise" zählen, deshalb (?<!\w) davor.
+SACHPREIS = r"(?:Fahrr(?:a|ä)d(?:er|ern|s)?|Kopfhörern?|Smartphones?|Tablets?|Reisen?|Trinkflaschen?)"
+GUTSCHEIN = r"(?:[\w-]*Gutschein(?:e|en|s)?)"
+EINTRITT = r"(?:Eintrittskarten?|Tickets?)"
+PREIS = r"(?:" + GELD + r"|(?<!\w)(?:" + SACHPREIS + "|" + GUTSCHEIN + "|" + EINTRITT + r")(?!\w))"
+
+# W6: Prämien. "Geschenk" und "Punkte" fehlen hier, weil sie allein nicht
+# zeigen, was man bekommt (W6, W11). Tickets fehlen, weil man sie auch ohne
+# Belohnung bekommt ("Nach der Registrierung erhältst du dein Ticket").
+PRAEMIE = suchmuster(
+    r"(?:" + GELD + r"|(?<!\w)(?:" + SACHPREIS + "|" + GUTSCHEIN
+    + r"|Prämien?|Rabatte?|Bonus|Cashback|Guthaben|Belohnung(?:en)?)(?!\w))"
+)
+
+# W7: Sich etwas holen oder sichern
+HOLEN = (
+    r"(?:(?<!\w)(?:hole?|holt|sichere?|sichert) (?:dir|euch)|(?<!\w)(?:holen|sichern) " + SIE + r" sich)(?!\w)"
+)
+# W7: Etwas bekommen. "erhalten" am Ende ("wir haben 5 Euro erhalten") zählt nicht.
+ANGEBOT = suchmuster(
+    r"(?:" + HOLEN
+    + r"|(?<!\w)(?:erhältst|erhaltet|bekommst|ihr bekommt|bekommt ihr)(?!\w)"
+    + r"|(?<!\w)(?<!ich\s)(?:erhalte|bekomme)(?!\w)"
+    + r"|(?<!\w)(?<!zu\s)(?:erhalten|bekommen)(?!\w)(?!\s*(?:[.,!?:;]|$))"
+    + r"|wir schenken (?:dir|Ihnen|euch)|schenken wir (?:dir|Ihnen|euch)"
+    + r"|(?<!\w)warte(?:t|n)(?!\w)[^,]*?auf (?:dich|euch|" + SIE + r")(?!\w))"
+)
+
+# W8, W10: Handlungen, für die man eine Prämie bekommt. Bei "empfehlen" muss der
+# Empfänger selbst empfehlen: "wir empfehlen dir" zählt nicht.
+HANDLUNG = suchmuster(
+    r"(?<!\w)(?:Teilnahme(?: an \w+ \w*Umfrage)?|(?:nimm|nehmt|nehmen " + SIE + r")(?!\w)[^,]*?teil"
+    r"|teilnehmen|teilnimmst|teilnehmt|\w*Umfrage"
+    r"|(?:lade|ladet|laden " + SIE + r")(?!\w)[^,]*?herunter|herunterladen|herunterlädst|herunterladet"
+    r"|registriere|registrierst|registriert euch|registrieren|Registrierung"
+    r"|bewerte|bewertest|bewertet|bewerten|Bewertung"
+    r"|empfiehl|empfiehlst|weiterempfiehlst|empfehlt|weiterempfehlt|(?<!wir\s)empfehlen " + SIE
+    + r"|(?:deine|Ihre|eure) (?:Weiter)?empfehlung"
+    r"|(?:fülle?|füllt|füllen " + SIE + r")(?!\w)[^,]*?aus|ausfüllen|ausfüllst|ausfüllt)(?!\w)"
+)
+
+# Fall 1: Etwas gewinnen (W1, W2, W3, W5). Jede Zeile ist ein eigenes Muster.
+GEWINN_MUSTER = [suchmuster(muster) for muster in [
+    # "Gewinne ein Fahrrad", aber nicht "die Gewinne" oder "ich gewinne"
+    r"(?<!\w)(?<!ich\s)(?<!die\s)(?<!der\s)(?<!ihre\s)(?<!unsere\s)gewinne(?!\w).*?" + PREIS,
+    r"(?<!\w)gewinnen " + SIE + r"(?!\w).*?" + PREIS,
+    r"(?:^|macht mit und )gewinnt(?!\w).*?" + PREIS,
+    # "Ihr könnt ein Tablet gewinnen"
+    r"(?<!\w)(?:du kannst|kannst du|" + SIE + " können|können " + SIE + r"|ihr könnt|könnt ihr)(?!\w).*?"
+    + PREIS + r".*?gewinnen(?!\w)",
+    # "Es gibt ein Fahrrad zu gewinnen", "Zu gewinnen gibt es ein Fahrrad"
+    PREIS + r"[^,]*? zu gewinnen(?!\w)",
+    r"(?<!\w)zu gewinnen (?:gibt es|ist|sind)(?!\w).*?" + PREIS,
+    # "Wir verlosen ein Fahrrad", "Deine Gewinnchance auf ein Fahrrad"
+    r"(?<!\w)(?:Gewinnchancen?|\w*Verlosung|verlosen)(?!\w).*?" + PREIS,
+    # "Du hast ein Fahrrad gewonnen", "Du hast gewonnen: ein Fahrrad"
+    r"(?<!\w)(?:du hast|hast du|" + SIE + " haben|haben " + SIE + r"|ihr habt|habt ihr)(?!\w)[^,]*?"
+    + PREIS + r"[^,]*? gewonnen(?!\w)",
+    r"(?<!\w)(?:du hast|hast du|" + SIE + " haben|haben " + SIE + r"|ihr habt|habt ihr)(?!\w)[^,]*?gewonnen(?!\w).*?" + PREIS,
+    # "... dass du ein Fahrrad gewonnen hast"
+    r"(?<!\w)(?:du|" + SIE + r"|ihr)(?!\w)[^,]*?" + PREIS + r"[^,]*? gewonnen (?:hast|haben|habt)(?!\w)",
+    r"(?<!\w)(?:du bist|" + SIE + r" sind|ihr seid)(?!\w)[^,]*?Gewinner(?:in|innen)?(?!\w).*?" + PREIS,
+]]
+
+# Fall 3 und 4: persönlicher Gutschein mit Wert (W8), kostenlose Sache (W12)
+NUR_GELD = suchmuster(GELD)
+NUR_GUTSCHEIN = suchmuster(r"(?<!\w)" + GUTSCHEIN + r"(?!\w)")
+PERSOENLICH = suchmuster(r"(?<!\w)persönliche[rnsm]?(?!\w)")
+NUR_HOLEN = suchmuster(HOLEN)
+KOSTENLOS = suchmuster(r"(?<!\w)kostenlose?[rnsm]?(?!\w)")
+SACHE = suchmuster(r"(?<!\w)(?:" + SACHPREIS + "|" + GUTSCHEIN + "|" + EINTRITT + r")(?!\w)")
+
+# Fall 5: Geschenk, wenn dabeisteht, was man bekommt (W11)
+GESCHENK = suchmuster(r"(?<!\w)(?:\w*Geschenke?|wir schenken|schenken wir)(?!\w)")
+WAS_MAN_BEKOMMT = suchmuster(PREIS)
+FUER_DICH = suchmuster(r"(?:für (?:dich|euch|" + SIE + r")(?!\w)|" + ANGEBOT.pattern + r")")
+
+# Fall 6: Förderung, die man beantragen soll (W14, W15)
+FOERDERUNG = suchmuster(r"(?<!\w)\w*(?:Zusch(?:uss|uß|üsse)|Förderung(?:en)?|Zulagen?|Beihilfen?|Stipendi(?:um|en))(?!\w)")
+BEANTRAGEN = suchmuster(
+    r"(?:(?<!\w)(?<!ich\s)beantrage(?!\w)|(?<!\w)beantragen " + SIE + r"(?!\w)|^beantragt(?!\w)"
+    r"|(?<!\w)(?:jetzt|bitte|hier)(?!\w)[^,]*?beantragen(?!\w)|" + HOLEN + r")"
+)
+
+# Fall 7: Rückerstattung, die noch bereitsteht (W16, W17, W18)
+RUECKERSTATTUNG = suchmuster(r"(?<!\w)\w*(?:Rückerstattung|Erstattung|Rückzahlung|Gutschrift|Guthaben)(?:en|s)?(?!\w)")
+# "ab" und "an" gehören nur zum Verb, wenn danach der Satzteil endet
+VERB_ENDE = r"(?=\s*(?:[.,!?:;]|$|und(?!\w)|oder(?!\w)|um(?!\w)))"
+STEHT_BEREIT = suchmuster(
+    r"(?<!\w)(?:steh(?:t|en)(?!\w)[^,]*?bereit|bereitsteh(?:t|en)|abrufen|abzurufen|abgerufen werden"
+    r"|abholen|abzuholen|abgeholt werden|anfordern|anzufordern|beantragen|auszahlen lassen"
+    r"|(?:rufe?|ruft|rufen " + SIE + r"|hole?|holt|holen " + SIE + r")(?!\w)[^,]*?ab" + VERB_ENDE
+    + r"|(?:fordere|fordert|fordern " + SIE + r")(?!\w)[^,]*?an" + VERB_ENDE
+    + r"|beantrage|warte(?:t|n)(?!\w)[^,]*?auf (?:dich|euch|" + SIE + r"))(?!\w)"
+)
+# "18 Euro stehen zur Abholung bereit" und "um deine Rückerstattung zu erhalten"
+# (nicht "Kuchen für 5 Euro steht zur Abholung bereit"; f.r steht für "für")
+BETRAG_BEREIT = suchmuster(r"(?<!f.r\s)(?<!fuer\s)" + GELD + r" steh(?:t|en) (?:zur Abholung|zum Abruf) bereit(?!\w)")
+UM_ZU_ERHALTEN = suchmuster(r"(?<!\w)um [^,]*?" + RUECKERSTATTUNG.pattern + r"[^,]*? zu (?:erhalten|bekommen)(?!\w)")
+
+# W19: Diese Wörter zeigen, dass alles schon erledigt ist
+ABGESCHLOSSEN = suchmuster(r"(?<!\w)(?:überwiesen|gutgeschrieben|ausgezahlt|erstattet|eingelöst)(?!\w)")
+NOCH_NICHT = suchmuster(r"(?<!\w)noch nicht (?:\w+ )?" + ABGESCHLOSSEN.pattern)
+WIRD = re.compile(r"\b(?:wird|werden)\b", re.IGNORECASE)
+
+# Ein Betrag, der zu Kosten gehört, ist kein Vorteil: "Rechnung über 10 Euro",
+# "Gebühr von 5 Euro", "5 Euro Beitrag". Kosten und Betrag müssen direkt
+# zusammenstehen. (?P<geld>...) gibt dem Betrag einen Namen für später.
+KOSTEN = r"\w*(?:Rechnung(?:en)?|Gebühr(?:en)?|Beitr(?:a|ä)g(?:e|en|s)?)(?!\w)"
+KOSTEN_VOR_BETRAG = suchmuster(KOSTEN + r"(?::| über| von| in Höhe von| beträgt)?\s+(?P<geld>" + GELD + r")")
+KOSTEN_NACH_BETRAG = suchmuster(r"(?P<geld>" + GELD + r")\s+" + KOSTEN)
+
+# W20: Der Satz bricht ab, obwohl es um Gewinn oder Rückerstattung geht
+GEWINN_HINWEIS = suchmuster(
+    r"(?:" + RUECKERSTATTUNG.pattern + r"|(?<!\w)(?:gewinne|gewinnen|Gewinnchancen?|\w*Verlosung|verlosen)(?!\w)"
+    r"|(?<!\w)(?:du hast|hast du|" + SIE + " haben|haben " + SIE + r"|ihr habt|habt ihr)(?!\w)[^,]*?gewonnen(?!\w))"
+)
+BRICHT_AB = re.compile(r"\[unleserlich\]|(?:\.{3,}|…|\[\.\.\.\]|\[…\])$", re.IGNORECASE)
 
 
 ZAHLWOERTER = {"einer": 1, "einem": 1, "zwei": 2}
@@ -357,29 +568,114 @@ def unpersoenliche_anrede(betreff, text):
     return NICHT_VORHANDEN, ""
 
 
+def ausblenden(satz, start, ende):
+    """Ersetzt ein Stück durch gleich viele Leerzeichen.
+
+    So wird es nicht mehr gefunden, aber alle anderen Positionen bleiben gleich.
+    """
+    return satz[:start] + " " * (ende - start) + satz[ende:]
+
+
+def gewinn_pruefsatz(satz):
+    """Blendet Stellen aus, die beim Prüfen auf Gewinn stören würden.
+
+    Der Beleg kommt später trotzdem aus dem Originalsatz.
+    """
+    pruefsatz = satz
+    # "noch nicht ausgezahlt" ist weder erledigt noch verneint (W19)
+    for fund in NOCH_NICHT.finditer(satz):
+        pruefsatz = ausblenden(pruefsatz, fund.start(), fund.end())
+    # Beträge, die zu Kosten gehören, sind kein Vorteil
+    for muster in (KOSTEN_VOR_BETRAG, KOSTEN_NACH_BETRAG):
+        for fund in muster.finditer(satz):
+            pruefsatz = ausblenden(pruefsatz, fund.start("geld"), fund.end("geld"))
+    return pruefsatz
+
+
+def ist_abgeschlossen(satz):
+    """Prüft, ob der Vorgang im Satz schon erledigt ist (W19).
+
+    "wurde ausgezahlt" ist erledigt, "wird ausgezahlt" noch nicht.
+    """
+    for treffer in ABGESCHLOSSEN.finditer(satz):
+        satzteil = satz[satz.rfind(",", 0, treffer.start()) + 1:].split(",")[0]
+        if not WIRD.search(satzteil):
+            return True
+    return False
+
+
+def gewinn_stellen(satz):
+    """Sammelt alle möglichen Treffer in einem Satz.
+
+    Jeder Treffer ist eine Liste von Fundstellen (start, ende) der Wörter, die
+    zusammen den Treffer ergeben.
+    """
+    treffer = []
+    # Fall 1: etwas gewinnen
+    for muster in GEWINN_MUSTER:
+        for fund in muster.finditer(satz):
+            treffer.append([fund.span()])
+    # Fall 2 bis 7: Mehrere Wörter müssen zusammen im Satz stehen (W1)
+    for muster_liste in [
+        [HANDLUNG, ANGEBOT, PRAEMIE],                  # Prämie für eine Handlung
+        [PERSOENLICH, NUR_GUTSCHEIN, NUR_GELD],        # persönlicher Gutschein mit Wert
+        [NUR_HOLEN, KOSTENLOS, SACHE],                 # kostenlose Sache zum Abholen
+        [GESCHENK, FUER_DICH, WAS_MAN_BEKOMMT],        # genanntes Geschenk
+        [FOERDERUNG, BEANTRAGEN],                      # Förderung zum Beantragen
+        [RUECKERSTATTUNG, STEHT_BEREIT],               # Rückerstattung zum Abrufen
+        [BETRAG_BEREIT],
+        [UM_ZU_ERHALTEN],
+    ]:
+        stellen = kleinster_ausschnitt(satz, muster_liste)
+        if stellen:
+            treffer.append(stellen)
+    return treffer
+
+
 def gewinn(betreff, text):
     """Prüft das Warnsignal 5 (Gewinn- oder Belohnungsversprechen).
 
     Eingabe: betreff (Text), text (Nachrichtentext)
-    Ausgabe: Paar (label, beleg), z. B. (VORHANDEN, "erhältst du einen Kinogutschein")
+    Ausgabe: Paar (label, beleg), z. B.
+    (VORHANDEN, "Teilnahme an unserer Umfrage erhältst du einen Kinogutschein")
     """
-    # TODO(human): Schreibe die Regel für Gewinn/Belohnung. Hinweise, keine Lösung:
-    # - Definition und Fälle: WARNSIGNALE.md, Abschnitt 5.
-    # - "vorhanden": konkreter Preis, zugesprochener Sachgewinn, Prämie für eine
-    #   Handlung, persönlicher Gutschein mit Wert, Förderung zum Beantragen,
-    #   Rückerstattung, die noch abgerufen werden kann.
-    # - Abgrenzungen: allgemeine Angebotspreise für alle, bereits abgeschlossener
-    #   Vorgang (schon überwiesen), Gewinnspiel ohne genannten Preis, "kostenlos"
-    #   allein.
-    # - Reihenfolge (ENTSCHEIDUNGEN.md, 2026-12-18): 1. Beleg -> "vorhanden",
-    #   2. sonst "nicht beurteilbar"-Kriterium prüfen, 3. sonst "nicht vorhanden".
-    # - Ist der Betreff nur BETREFF_NICHT_SICHTBAR, überspringst du ihn. Der Beleg
-    #   kommt aus genau einem Feld, in der Originalschreibweise.
-    # - Vorher in ENTSCHEIDUNGEN.md festlegen: das Kriterium für "nicht
-    #   beurteilbar" und die Wahl des Belegs bei mehreren Treffern.
-    # - Denkfrage: Wie unterscheidest du "bereitsteht" von "bereits überwiesen",
-    #   wenn beides einen Betrag nennt?
-    raise NotImplementedError
+    felder = []
+    if betreff != BETREFF_NICHT_SICHTBAR:
+        felder.append(betreff)
+    felder.append(text)
+
+    # 1. Beleg suchen: zuerst im Betreff, dann im Text (G1)
+    abgebrochen = False
+    abgeschlossen = False
+    for feld in felder:
+        for satz in saetze_finden(feld):
+            pruefsatz = gewinn_pruefsatz(satz)
+            if ist_abgeschlossen(pruefsatz):
+                abgeschlossen = True
+                continue
+
+            gueltig = []
+            for stellen in gewinn_stellen(pruefsatz):
+                if ist_verneint(pruefsatz, stellen):
+                    continue
+                start = min(anfang for anfang, _ in stellen)
+                ende = max(schluss for _, schluss in stellen)
+                gueltig.append((start, ende))
+            if gueltig:
+                start, ende = min(gueltig)      # der erste Treffer im Satz
+                return VORHANDEN, satz[start:ende]
+
+            hinweis = GEWINN_HINWEIS.search(pruefsatz)
+            if hinweis and BRICHT_AB.search(pruefsatz) and not ist_verneint(pruefsatz, [hinweis.span()]):
+                abgebrochen = True
+
+    # 2. Ohne Beleg: Bricht ein entscheidender Satz ab, ohne dass ein anderer
+    #    Satz zeigt, dass alles erledigt ist? (W20)
+    if abgebrochen and not abgeschlossen:
+        return NICHT_BEURTEILBAR, ""
+
+    # 3. Sonst
+    return NICHT_VORHANDEN, ""
 
 
 def rechtschreibung(betreff, text):
