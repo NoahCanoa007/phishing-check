@@ -104,17 +104,18 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
 
 ### 4. Unpersönliche Anrede
 
-- **Definition:** Eine unpersönliche Anrede liegt vor, wenn die Nachricht eine erkennbare Begrüßung oder Anrede enthält, die keinen Namen des Empfängers enthält. Entscheidend ist die erste Anrede im einleitenden Teil der Nachricht; sie darf nach einer Überschrift stehen.
+- **Definition:** Eine unpersönliche Anrede liegt vor, wenn die Nachricht eine erkennbare Begrüßung oder Anrede enthält, die keinen Namen des Empfängers enthält. Entscheidend ist die erste Anrede im einleitenden Teil des Nachrichtentextes; sie darf nach einer Überschrift stehen. Der Betreff zählt nicht.
 - **Vorhanden, wenn:**
   - die Person nur über eine Rolle oder Gruppe angesprochen wird („Liebe Mitglieder“, „Hallo, Teilnehmer“, „Liebe Leserin, lieber Leser“, „Sehr geehrte Eltern“)
   - sich die Anrede allgemein an die Empfänger richtet („Sehr geehrte Damen und Herren“)
-  - es eine Begrüßung ohne Namen gibt („Guten Morgen“)
+  - es eine Begrüßung ohne Namen gibt („Guten Morgen“, „Herzlich willkommen im Schachclub!“). Folgt auf „Herzlich willkommen“ im einleitenden Teil noch eine Anrede mit Namen („Hallo [NAME],“), gilt es als Überschrift und die Anrede ist persönlich.
   - nur eine E-Mail-Adresse als Anrede steht („Hallo [EMAIL]“). E-Mail-Adressen werden beim Anonymisieren vollständig durch [EMAIL] ersetzt, auch wenn sie einen Namen enthalten.
 - **Nicht vorhanden / Abgrenzung:**
   - Eine Anrede mit Namen ist persönlich („Hallo [NAME]“). [NAME] steht für den ursprünglichen Namen.
   - Eine Anrede, die zusätzlich zur Rolle einen Namen enthält, ist persönlich („Liebes Mitglied [NAME]“).
   - Fehlt die Anrede bei sichtbarem Mailanfang ganz, ist das Signal nicht vorhanden. Dieses Signal erfasst nur Anreden, die wörtlich belegt werden können.
-- **Nicht beurteilbar:** wenn der Anfang der Nachricht abgeschnitten ist und die Anrede deshalb nicht sichtbar ist.
+  - Eine Angabe der Zielgruppe ohne Begrüßung zählt nicht („An alle Mitglieder: Der Kurs beginnt am Montag.“).
+- **Nicht beurteilbar:** wenn der Anfang der Nachricht abgeschnitten oder unleserlich ist und die Anrede deshalb unklar bleibt, oder wenn in der Anrede selbst eine Stelle verdeckt ist, an der ein Name gestanden haben kann („Hallo [unleserlich], …“).
 - **Beispiele:**
   - vorhanden: „Liebe Kursteilnehmende, der Kurs beginnt am Montag.“
   - nicht vorhanden: „Hallo [NAME], der Kurs beginnt am Montag.“

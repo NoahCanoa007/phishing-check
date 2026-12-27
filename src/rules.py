@@ -21,6 +21,86 @@ NICHT_BEURTEILBAR = "nicht beurteilbar"
 BETREFF_NICHT_SICHTBAR = "[nicht sichtbar]"
 
 
+# --- Hilfen für mehrere Signale ---
+
+# Ersatzschreibweisen für Umlaute und ß (G8)
+UMLAUTE = {"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss"}
+
+
+def umlaute_erlauben(wort):
+    """Macht aus einem Wort ein Suchmuster, das auch ae, oe, ue und ss findet.
+
+    Beispiel: "Grüß" wird zu "Gr(?:ü|ue)(?:ß|ss)".
+    """
+    for umlaut, ersatz in UMLAUTE.items():
+        wort = wort.replace(umlaut, f"(?:{umlaut}|{ersatz})")
+    return wort
+
+
+# --- Wortlisten und Muster für Signal 4 (Unpersönliche Anrede) ---
+
+NAME = "[NAME]"
+UNLESERLICH = "[unleserlich]"
+
+# A2 und A3: Wörter, mit denen eine Anrede beginnt
+BEGRUESSUNGEN = [
+    "Hallo", "Hi", "Hey", "Moin", "Servus",
+    "Guten Morgen", "Guten Mittag", "Guten Tag", "Guten Abend",
+    "Grüß Gott", "Grüß dich", "Grüß euch",
+    "Herzlich willkommen",
+    "Liebe", "Lieber", "Liebes",
+    "Sehr geehrte", "Sehr geehrter",
+    "Werte", "Werter",
+]
+
+# Diese Begrüßungen brauchen danach noch eine Person oder Gruppe ("Liebe ...")
+BRAUCHT_PERSON = ("liebe", "sehr geehrte", "werte")
+
+# A7: Rollen und Gruppen. Davor darf ein Wortteil stehen ("Vereinsmitglieder").
+ROLLEN = [
+    "Mitglied", "Mitglieder", "Teilnehmer", "Teilnehmende", "Leser", "Eltern",
+    "Damen und Herren", "Kunde", "Kundin", "Kunden", "Nutzer", "Freunde",
+    "Abonnent", "Abonnenten", "Team", "Gruppe", "Abteilung",
+    "Sänger", "Schülerinnen und Schüler",
+]
+# Diese zwei Wörter zählen nur allein, nicht als Ende eines anderen Wortes
+GRUPPENWOERTER = ["alle", "zusammen"]
+
+# A8: Endungen wie in "Leserin", "Teilnehmer*innen" oder "Teilnehmer:innen"
+GENDER_ENDUNG = r"(?:[*:_/]?-?in(?:nen)?)?"
+
+# Aus den Listen werden Suchmuster: Das Zeichen | bedeutet "oder".
+# (?!\w) heißt: Danach darf kein Buchstabe folgen, also nur ganze Wörter.
+# "/r" und "(r)" erlauben Schreibweisen wie "Sehr geehrte/r".
+BEGRUESSUNG = r"(?:" + umlaute_erlauben("|".join(BEGRUESSUNGEN)) + r")(?:/r|\(r\))?(?!\w)"
+ROLLE = (
+    r"(?:\w*(?:" + umlaute_erlauben("|".join(ROLLEN)) + r")" + GENDER_ENDUNG
+    + r"|" + "|".join(GRUPPENWOERTER) + r")(?!\w)"
+)
+
+# Der sichere Teil einer Anrede: eine oder zwei Begrüßungen ("Hallo liebe"),
+# dann der Angesprochene: eine Rolle, [EMAIL], [NAME] oder [unleserlich]
+ANREDE_KERN = re.compile(
+    r"(?P<begruessung>" + BEGRUESSUNG + r"(?:\s+" + BEGRUESSUNG + r")?)"
+    r"(?P<person>(?:\s+(?:" + ROLLE + r"|\[EMAIL\]))?(?:\s+\[(?:NAME|unleserlich)\])?)",
+    re.IGNORECASE,
+)
+ROLLE_ALLEIN = re.compile(ROLLE, re.IGNORECASE)
+
+# A5: Schlussgruß, sieht am Anfang aus wie eine Anrede
+SCHLUSSGRUSS = re.compile(umlaute_erlauben(r"Lieber? Gr(?:ü|u)ße?(?!\w)"), re.IGNORECASE)
+
+# A9: Diese Zeichen beenden die Anrede. Ein Doppelpunkt mitten im Wort
+# ("Teilnehmer:innen") und ein Bindestrich im Wort zählen nicht.
+ANREDE_ENDE = re.compile(r"[,!]|:(?!\w)|–|—|\s-\s")
+
+# A14: So kann ein abgeschnittener oder unleserlicher Anfang aussehen
+ANFANG_FEHLT = re.compile(r"\s*(?:\[unleserlich\]|\[\.\.\.\]|\[…\]|\.{3,}|…)\s*")
+
+ANREDE_MAX_ZEILEN = 5    # A4: So viele nicht leere Zeilen werden geprüft
+ANREDE_MAX_WOERTER = 6   # A10: Bei mehr Wörtern fehlt wohl das Satzzeichen
+
+
 ZAHLWOERTER = {"einer": 1, "einem": 1, "zwei": 2}
 
 
@@ -145,30 +225,136 @@ def dateneingabe_login(betreff, text):
     raise NotImplementedError
 
 
+def anrede_am_anfang(zeile):
+    """Liest die Anrede am Anfang einer Zeile, ohne das Satzzeichen danach.
+
+    Gibt "" zurück, wenn die Zeile nicht mit einer Anrede beginnt.
+    """
+    treffer = ANREDE_KERN.match(zeile)
+    if not treffer or SCHLUSSGRUSS.match(zeile):
+        return ""
+    kern = treffer.group()
+    person = treffer.group("person")
+    danach = zeile[treffer.end():].lstrip()
+
+    # "Liebe geht durch den Magen": Nach "Liebe" muss jemand angesprochen werden
+    if person == "" and kern.lower().startswith(BRAUCHT_PERSON):
+        if not (danach[:1].isupper() or danach.startswith("[")):
+            return ""
+
+    # Ein Punkt beendet die Anrede nur direkt nach dem Kern ("Guten Tag.")
+    if danach.startswith("."):
+        return kern
+
+    # Alles bis zum ersten Satzzeichen, z. B. "Herzlich willkommen im Schachclub"
+    stueck = ANREDE_ENDE.split(zeile)[0].rstrip()
+    woerter = stueck.split()
+    if len(woerter) <= ANREDE_MAX_WOERTER and "." not in stueck:
+        return stueck
+
+    # A10: Das Satzzeichen fehlt wohl. Vorher prüfen, ob noch ein Name dazugehört
+    # ("Sehr geehrte Frau Dr. [NAME]").
+    if person == "":
+        anfang = " ".join(woerter[:ANREDE_MAX_WOERTER])
+        if NAME in anfang or UNLESERLICH in anfang:
+            return anfang
+    return kern
+
+
+def anrede_mit_zweitem_teil(zeile):
+    """Liest die Anrede und nimmt nach dem Komma einen zweiten Teil dazu (A6)."""
+    anrede = anrede_am_anfang(zeile)
+    rest = zeile[len(anrede):].lstrip()
+    if anrede == "" or not rest.startswith(","):
+        return anrede
+
+    danach = rest[1:].lstrip()
+    zweiter = anrede_am_anfang(danach)               # "lieber Sänger"
+    if danach.startswith(NAME):
+        zweiter = NAME
+    if zweiter == "":
+        # Eine Rolle zählt nur, wenn direkt danach Schluss ist: "Hallo, Teilnehmer,"
+        # gehört dazu, "Hallo, alle Unterlagen sind da" nicht.
+        rolle = ROLLE_ALLEIN.match(danach)
+        if rolle:
+            zweiter = rolle.group()
+        elif danach.startswith(UNLESERLICH):
+            zweiter = UNLESERLICH
+        nach_dem_wort = danach[len(zweiter):]
+        if nach_dem_wort != "" and not re.match(r"\s*[,.!:]", nach_dem_wort):
+            zweiter = ""
+    if zweiter == "":
+        return anrede
+
+    ende = len(zeile) - len(danach) + len(zweiter)
+    return zeile[:ende]
+
+
+def anreden_finden(text):
+    """Sammelt alle Anreden am Anfang der ersten fünf nicht leeren Zeilen (A4)."""
+    zeilen = [zeile.strip() for zeile in text.splitlines()]
+    anreden = []
+    gezaehlt = 0
+    for nummer, zeile in enumerate(zeilen):
+        if zeile == "":
+            continue
+        gezaehlt += 1
+        if gezaehlt > ANREDE_MAX_ZEILEN:
+            break
+
+        # "... Hallo [NAME]": Das Zeichen für den fehlenden Anfang weglassen
+        fehlt = ANFANG_FEHLT.match(zeile)
+        if fehlt:
+            zeile = zeile[fehlt.end():]
+
+        # Nach "Herzlich willkommen ...!" kann in derselben Zeile noch
+        # "Hallo [NAME]" stehen. Deshalb wird diese Zeile in Sätze geteilt.
+        saetze = [zeile]
+        if zeile.lower().startswith("herzlich willkommen"):
+            saetze = re.split(r"(?<=[.!])\s+", zeile)
+
+        for satz in saetze:
+            anrede = anrede_mit_zweitem_teil(satz)
+            if anrede == "":
+                continue
+            # A11: Steht der Name allein in der nächsten Zeile, gehört er dazu
+            rest = satz[len(anrede):].strip(" ,")
+            naechste = zeilen[nummer + 1] if nummer + 1 < len(zeilen) else ""
+            if rest == "" and re.match(r"\[NAME\]\s*([,.!:]|$)", naechste):
+                anrede = anrede + " " + NAME
+            anreden.append(anrede)
+    return anreden
+
+
 def unpersoenliche_anrede(betreff, text):
     """Prüft das Warnsignal 4 (Unpersönliche Anrede).
 
     Eingabe: betreff (Text), text (Nachrichtentext)
     Ausgabe: Paar (label, beleg), z. B. (VORHANDEN, "Liebe Mitglieder")
+
+    Der Betreff wird nicht benutzt (A1). Er steht nur in der Klammer, damit
+    alle Regeln gleich aufgerufen werden.
     """
-    # TODO(human): Schreibe die Regel für unpersönliche Anrede. Hinweise, keine Lösung:
-    # - Definition: WARNSIGNALE.md, Abschnitt 4. Entscheidend ist die ERSTE
-    #   Anrede im einleitenden Teil; sie darf nach einer Überschrift stehen.
-    # - "vorhanden": Anrede nur über Rolle oder Gruppe, allgemeine Anrede,
-    #   Begrüßung ohne Namen, oder nur [EMAIL] als Anrede.
-    # - Abgrenzungen: Anrede mit [NAME] ist persönlich, auch "Rolle + Name"
-    #   ("Liebes Mitglied [NAME]"). Fehlt die Anrede bei sichtbarem Anfang ganz,
-    #   ist das Signal "nicht vorhanden".
-    # - Reihenfolge (ENTSCHEIDUNGEN.md, 2026-12-18): 1. Beleg -> "vorhanden",
-    #   2. sonst "nicht beurteilbar"-Kriterium prüfen, 3. sonst "nicht vorhanden".
-    # - Ist der Betreff nur BETREFF_NICHT_SICHTBAR, überspringst du ihn. Der Beleg
-    #   kommt aus genau einem Feld, in der Originalschreibweise. Überlege, ob
-    #   der Betreff hier überhaupt als Ort für eine Anrede infrage kommt.
-    # - Vorher in ENTSCHEIDUNGEN.md festlegen: das Kriterium für "nicht
-    #   beurteilbar" (abgeschnittener Anfang) und die Wahl des Belegs.
-    # - Denkfrage: Woran erkennst du den Anfang der Nachricht und eine
-    #   Begrüßung, ohne jedes Wort am Satzanfang für eine Anrede zu halten?
-    raise NotImplementedError
+    beleg = ""
+    for anrede in anreden_finden(text):
+        if NAME in anrede:
+            return NICHT_VORHANDEN, ""
+        if UNLESERLICH in anrede:
+            return NICHT_BEURTEILBAR, ""
+        if beleg == "":
+            beleg = anrede
+        # Entscheidend ist die erste Anrede. Nur nach "Herzlich willkommen"
+        # wird weitergesucht, weil es eine Überschrift sein kann.
+        if not anrede.lower().startswith("herzlich willkommen"):
+            break
+
+    if beleg != "":
+        return VORHANDEN, beleg
+
+    if ANFANG_FEHLT.match(text):
+        return NICHT_BEURTEILBAR, ""
+
+    return NICHT_VORHANDEN, ""
 
 
 def gewinn(betreff, text):

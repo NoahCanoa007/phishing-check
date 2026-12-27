@@ -1,6 +1,7 @@
 from src.evidence import beleg_vorhanden
 from src.rules import (
     BETREFF_NICHT_SICHTBAR,
+    NICHT_BEURTEILBAR,
     NICHT_VORHANDEN,
     VORHANDEN,
     unpersoenliche_anrede,
@@ -14,8 +15,8 @@ def pruefe_vorhanden(betreff, text):
     """Hilfsfunktion für alle "vorhanden"-Fälle.
 
     Prüft: Label ist "vorhanden", der Beleg ist nicht leer und steht wörtlich
-    im Betreff oder im Text. Der genaue Beleg wird noch nicht verglichen,
-    weil die Belegwahl für dieses Signal noch nicht festgelegt ist.
+    im Betreff oder im Text. Den genauen Beleg vergleicht pruefe_beleg
+    (Abschnitt c).
     """
     label, beleg = unpersoenliche_anrede(betreff, text)
     assert label == VORHANDEN
@@ -125,5 +126,115 @@ def test_betreff_nicht_sichtbar_harmloser_text_ist_nicht_vorhanden():
     pruefe_nicht_vorhanden(BETREFF_NICHT_SICHTBAR, text)
 
 
-# Tests für "nicht beurteilbar" folgen, sobald das Kriterium in
-# ENTSCHEIDUNGEN.md dokumentiert ist.
+# --- c) Neue Tests vom 27.12. mit genauem Beleg ---
+# Die Nummern (z. B. A3) stehen in ENTSCHEIDUNGEN.md, 2026-12-27.
+# Alle Sätze sind frei erfunden.
+
+
+def pruefe_beleg(text, erwarteter_beleg):
+    """Prüft: Label ist "vorhanden" und der Beleg stimmt genau."""
+    assert unpersoenliche_anrede(BETREFF, text) == (VORHANDEN, erwarteter_beleg)
+    assert erwarteter_beleg in text
+
+
+def pruefe_nicht_beurteilbar(betreff, text):
+    """Hilfsfunktion für alle "nicht beurteilbar"-Fälle."""
+    label, beleg = unpersoenliche_anrede(betreff, text)
+    assert label == NICHT_BEURTEILBAR
+    assert beleg == ""
+
+
+def test_herzlich_willkommen_ist_vorhanden():
+    # A3: Begrüßung ohne Namen
+    text = "Herzlich willkommen im Schachclub! Dein erstes Training ist am Montag."
+    pruefe_beleg(text, "Herzlich willkommen im Schachclub")
+
+
+def test_satz_nach_dem_komma_gehoert_nicht_zum_beleg():
+    # A6: Nach dem Komma beginnt schon der Satz
+    text = "Hallo, der Kurs beginnt am Montag."
+    pruefe_beleg(text, "Hallo")
+
+
+def test_zweiter_teil_der_anrede_gehoert_zum_beleg():
+    # A6: Nach dem Komma folgt eine zweite Begrüßung
+    text = "Liebe Sängerin, lieber Sänger, die Probe beginnt um 17 Uhr."
+    pruefe_beleg(text, "Liebe Sängerin, lieber Sänger")
+
+
+def test_genderform_ist_vorhanden():
+    # A8: Gender-Formen zählen mit (Anrede mit ihr)
+    text = "Liebe Teilnehmer*innen, bitte bringt eure Schachbretter mit."
+    pruefe_beleg(text, "Liebe Teilnehmer*innen")
+
+
+def test_punkt_beendet_die_anrede():
+    # A9: Auch ein Punkt beendet die Anrede (Anrede mit Sie)
+    text = "Guten Tag. Ihre Kursunterlagen liegen in der Bücherei bereit."
+    pruefe_beleg(text, "Guten Tag")
+
+
+def test_ohne_satzzeichen_endet_der_beleg_nach_der_rolle():
+    # A10: Kein Satzzeichen nach der Anrede
+    text = "Hallo Mitglieder der Kurs beginnt am Montag."
+    pruefe_beleg(text, "Hallo Mitglieder")
+
+
+def test_herzlich_willkommen_vor_name_ist_nicht_vorhanden():
+    # A3, A4: Danach folgt eine Anrede mit Namen, also ist es eine Überschrift
+    text = "Herzlich willkommen im Schachclub!\n\nHallo [NAME],\ndein erstes Training ist am Montag."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_name_in_der_naechsten_zeile_ist_nicht_vorhanden():
+    # A11: Der Name steht direkt in der nächsten Zeile
+    text = "Guten Tag\n[NAME],\nder Kurs beginnt am Montag."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_persoenliche_anrede_nach_punkten_ist_nicht_vorhanden():
+    # A14: Der Anfang fehlt, aber die persönliche Anrede ist erkennbar
+    text = "... Hallo [NAME], der Kurs beginnt am Montag."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_zielgruppe_ohne_begruessung_ist_nicht_vorhanden():
+    # A13: Nur eine Angabe der Zielgruppe
+    text = "An alle Mitglieder: Der Kurs beginnt am Montag."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_schlussgruss_ist_nicht_vorhanden():
+    # A5: "Liebe Grüße" ist ein Schlussgruß
+    text = "Der Kurs beginnt am Montag.\n\nLiebe Grüße\nDein Schachverein"
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_anrede_nur_im_betreff_ist_nicht_vorhanden():
+    # A1: Der Betreff wird ignoriert
+    text = "Der Kurs beginnt am Montag."
+    pruefe_nicht_vorhanden("Liebe Mitglieder", text)
+
+
+def test_zitierte_begruessung_ist_nicht_vorhanden():
+    # A15: Die Grußformel wird nur zitiert, auch am Zeilenanfang
+    text = "„Hallo zusammen“ steht auf dem Plakat. Bitte häng es im Vereinsheim auf."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_verdeckte_stelle_in_der_anrede_ist_nicht_beurteilbar():
+    # A12: An der verdeckten Stelle kann ein Name gestanden haben
+    text = "Hallo [unleserlich], der Kurs beginnt am Montag."
+    pruefe_nicht_beurteilbar(BETREFF, text)
+
+
+def test_abgeschnittener_anfang_ist_nicht_beurteilbar():
+    # A14: Der Anfang fehlt und es ist keine Anrede erkennbar
+    text = "[...] beginnt am Montag. Bitte bring dein Schachbrett mit."
+    pruefe_nicht_beurteilbar(BETREFF, text)
+
+
+def test_herzlich_willkommen_vor_verdecktem_namen_ist_nicht_beurteilbar():
+    # A3, A12: Unter [unleserlich] kann ein Name oder eine Rolle stehen
+    text = "Herzlich willkommen im Schachclub!\n\nHallo [unleserlich],\ndein erstes Training ist am Montag."
+    pruefe_nicht_beurteilbar(BETREFF, text)

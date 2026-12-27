@@ -525,3 +525,29 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Zeitdruck-Tests: 45 grün, 0 rot, 3 bekannte Grenzen (`xfail`)
 
 **Dateien:** `src/rules.py`, `tests/test_rules.py`, `REGELAENDERUNGEN.md`, `AI_USAGE.md`
+
+## 2026-12-27 – Entscheidungen zu den Signalen 2–6, Regel für die Anrede
+
+**Tool:** Claude Code (Claude Opus 5.6), Output-Stil: Default; Claude im Chat (claude.ai)
+**Dauer:** ca. 2,5 h
+
+**Was die KI gemacht hat:**
+- Claude im Chat: die Fragen zu den Regeln gestellt und den Auftrag für Claude Code geschrieben
+- Claude im Chat: die Begründung, warum Claude Code den Code schreibt, aus meinen Nachrichten zusammengestellt
+- Claude im Chat: mich durch die Schritte geführt und mir bei den drei Verständnisfragen Tipps gegeben
+- Claude Code: meine Antworten aus dem Fragenkatalog in `ENTSCHEIDUNGEN.md` eingetragen und auf Widersprüche geprüft
+- Claude Code: vier Änderungen am Codebuch zur Anrede formuliert
+- Claude Code: den Code der Regel `unpersoenliche_anrede` und die Hilfsfunktion für Umlaute geschrieben, dazu alle neuen Tests
+- Claude Code: kleine Details der Regel vorgeschlagen, die ich bestätigt habe (siehe `REGELAENDERUNGEN.md`)
+- Testsätze (16 neue zur Anrede): 5 unverändert aus dem Fragenkatalog, 3 aus dem Fragenkatalog von Claude Code ergänzt, 7 neu von Claude Code (einer davon aus der dritten Verständnisfrage), 1 (Nr. 13) mit einer Änderung, die Claude im Chat vorgeschlagen hat und die ich übernommen habe
+
+**Meine Eigenleistung:**
+- Entschieden, wie die Regel arbeitet, und die Gründe formuliert, auch für „Herzlich willkommen“ vor einer persönlichen Anrede
+- Entschieden, dass Claude Code den Code der Signale 2–6 schreibt
+- Änderungen am Codebuch und alle 15 Testsätze der Tabelle geprüft
+- Drei Verständnisfragen zum Code mit Tipps in eigenen Worten beantwortet
+
+**Geprüft / korrigiert:**
+- Anrede: 30 Tests grün. Zeitdruck unverändert: 45 grün, 3 bekannte Grenzen (`xfail`)
+
+**Dateien:** `src/rules.py`, `tests/test_anrede.py`, `tests/test_hilfsfunktionen.py`, `WARNSIGNALE.md`, `ENTSCHEIDUNGEN.md`, `REGELAENDERUNGEN.md`, `CLAUDE.md`, `.claude/agents/geruest-bauer.md`, `AI_USAGE.md`

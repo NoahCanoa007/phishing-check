@@ -483,7 +483,7 @@ Ergänzt die Einträge vom 26.12. („nicht beurteilbar“ und Wahl des Belegs).
 
 **Bekannte Grenzen:** Eine Anrede nach der fünften nicht leeren Zeile und Begrüßungen oder Rollen außerhalb der Listen erkennt die Regel nicht.
 
-**Noch offen, wird vor dem Code geklärt:** Welche Anrede zählt, wenn nach „Herzlich willkommen im Schachclub!“ noch „Hallo [NAME],“ folgt?
+**„Herzlich willkommen“ vor einer persönlichen Anrede (zu A3 und A4):** Folgt in den ersten fünf nicht leeren Zeilen noch eine Anrede mit [NAME], gilt „nicht vorhanden“. Grund: „Herzlich willkommen im Schachclub!“ sehe ich in diesem Fall eher als Überschrift, und der Empfänger wird direkt danach persönlich mit seinem Namen angesprochen.
 
 ## 2026-12-27 – Gewinn oder Belohnung: Regel
 
