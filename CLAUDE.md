@@ -14,7 +14,7 @@ Persönlicher Hintergrund, Zeitplan und Jugend-forscht-Regeln (nicht öffentlich
 2. **Eigenleistung zuerst.** Die Kernlogik schreibe ich selbst:
    - Warnsignal-Definitionen
    - Labeln der Nachrichten
-   - Regeln und Regex der Regel-Engine
+   - Regeln und Regex der Regel-Engine: nur Zeitdruck (Signal 1). Den Code für die Signale 2–6 schreibt Claude Code nach meinen Entscheidungen und mit `zeitdruck` als Vorlage (`ENTSCHEIDUNGEN.md`, 2026-12-27)
    - Domain-/Lookalike-Prüfung
    - Link-Regel (sichtbarer Text vs. Ziel) und Dateinamen-Regel (gefährliche/Doppel-Endungen)
    - Testlisten (`domains.csv`, `links.csv`, `dateinamen.csv`) – werden VOR dem Code geschrieben
@@ -39,7 +39,7 @@ Claude Code delegiert selbstständig und nennt mir danach kurz, welches Modell w
 | Agent | Modell | Aufgabe |
 |---|---|---|
 | `repo-suche` | haiku | Einfache Suchen nur im Repo (nicht in Gmail, nicht in `privat/`), längere Testausgaben zusammenfassen |
-| `geruest-bauer` | sonnet | Gerüste, Tests, Ein-/Ausgabe, Dokumentation. Kernlogik (Regeln, Prüfungen, Auswertung) schreibe ich selbst; dort nur `TODO(human)` mit Hinweisen |
+| `geruest-bauer` | sonnet | Gerüste, Tests, Ein-/Ausgabe, Dokumentation. Kernlogik (Regeln, Prüfungen, Auswertung) schreibt dieser Agent nie; dort nur `TODO(human)` mit Hinweisen (zu den Signalen 2–6 siehe Regel 2) |
 | `pruefer` | opus | Schwierige Fehler untersuchen; unabhängig prüfen, ob Ziehung, Gruppenregeln und Trennung von Entwicklung und Test korrekt umgesetzt sind. Darf Kennungen und Zuordnungen in `privat/` lesen, keine Mail-Texte; gibt nur Kennungen und Prüfergebnisse aus |
 | `methodik-berater` | opus | Berater bei widersprüchlichen Regeln oder grundlegenden methodischen Fragen. Nennt Optionen mit Vor- und Nachteilen, ändert keine Regeln |
 

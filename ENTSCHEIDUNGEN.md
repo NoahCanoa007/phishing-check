@@ -418,3 +418,224 @@ Festgelegt vor der Kernfunktion `zeitdruck`.
 **Entscheidung:** Als Beleg wird die vollständige erste Anrede zitiert, nicht nur das Begrüßungswort. Sie endet beim ersten Komma, Ausrufezeichen oder Zeilenumbruch. Folgt nach dem Komma ein zweiter Teil der Anrede (z. B. „Liebe Sängerin, lieber Sänger“), endet sie erst beim nächsten Komma.
 
 **Begründung:** An „Liebe Chormitglieder“ erkennt man, dass eine Gruppe angesprochen wird. Bei „Liebe“ allein bleibt offen, ob danach ein Name folgt.
+
+## 2026-12-27 – Regeln der Signale 2–6: wer den Code schreibt
+
+**Entscheidung:** Den Code der fünf Regeln `unpersoenliche_anrede`, `gewinn`, `dateneingabe_login`, `drohung` und `rechtschreibung` in `src/rules.py` schreibt Claude Code. Grundlage sind meine Entscheidungen in den folgenden Einträgen, Vorlage für den Aufbau ist meine Funktion `zeitdruck`. Für diese fünf Regeln gilt damit nicht mehr, dass ich Regeln und Regex selbst schreibe. Domain-Prüfung, Link-Regel, Dateinamen-Regel, Testlisten, Prompt und JSON-Format, Beleg-Prüfer und Auswertungsformeln sind davon nicht betroffen.
+
+**Begründung:** Das Eintragen der Regeln für jedes Signal dauert am längsten und wiederholt sich oft. Die Regel für Zeitdruck habe ich selbst mit KI-Hilfe geschrieben. Sie ist eine Vorlage, die ungefähr auch zu den anderen Signalen passt. Wie die Signale 2–6 funktionieren sollen, habe ich vorher selbst in 107 Fragen entschieden. Claude Code schreibt den Code anhand dieser Entscheidungen und darf die Vorlage verbessern, falls es darin Fehler findet.
+
+**So arbeiten wir dabei:**
+- **Testsätze:** Claude Code darf zusätzliche Testsätze vorschlagen. Ich prüfe jeden Satz und das erwartete Ergebnis selbst. So fallen mir auch Fälle auf, an die ich beim Schreiben der Regel nicht gedacht habe.
+- **Widersprüche:** Passt ein Beispiel aus dem Codebuch nicht zu meinen Entscheidungen, klären wir zuerst, ob die Definition, meine Entscheidung oder die Umsetzung das Problem ist.
+- **Codebuch:** `WARNSIGNALE.md` wird nur nach Rücksprache geändert. Ändert sich eine Definition, prüfe ich die betroffenen Entwicklungslabels selbst. Eine Änderung an der Regel allein ändert das Codebuch nicht.
+- **Fehler in der Entwicklungsmenge:** Ein lokales Programm zeigt nur Kennungen und Zahlen. Die betroffenen Mails lese ich selbst, damit die Inhalte privat bleiben. Die Testmenge bleibt zu.
+- **Eine Verbesserungsrunde je Signal** anhand der Entwicklungsmenge. So bekommt jedes Signal dieselbe Chance und ich passe die Regeln nicht immer weiter an einzelne Mails an. Programmfehler zu beheben zählt nicht als Runde.
+- **Verstehen:** Nach jedem Signal bekomme ich eine kurze Erklärung und beantworte drei Verständnisfragen, eine davon zu einem Grenzfall.
+
+Die Nummern in den folgenden Einträgen (z. B. G1, A3, W12) stammen aus meinem Fragenkatalog zu den Regeln. Alle Beispielsätze sind frei erfunden. Ein „–“ in der Spalte Begründung heißt: Dazu habe ich keinen eigenen Grund notiert.
+
+## 2026-12-27 – Gemeinsame Entscheidungen für die Signale 2–6
+
+Festgelegt vor dem Regel-Code. Sie gelten nur für die fünf neuen Regeln, nicht für `zeitdruck`. Entscheidet ein Signal etwas anderes, geht die Entscheidung zum Signal vor.
+
+| Nr. | Entscheidung | Begründung |
+|---|---|---|
+| G1 | Belegwahl bei Gewinn, Login, Drohung und Rechtschreibung wie bei Zeitdruck: der erste gültige Beleg im Betreff, sonst der erste im Text. Die Anrede hat eine eigene Regel. | Eine einheitliche Reihenfolge macht die Belegwahl nachvollziehbar. Dieselbe Eingabe ergibt immer denselben Beleg. |
+| G2 | Ergeben mehrere Wörter zusammen den Treffer, reicht der Beleg vom ersten bis zum letzten nötigen Wort („melde dich heute im Kursportal an“). | Der Beleg soll alle entscheidenden Wörter enthalten und trotzdem möglichst kurz und nachvollziehbar bleiben. |
+| G3 | Ein Satz endet bei . ! ? mit Leerzeichen und großem Buchstaben danach und am Textende. Datumsangaben und bekannte Abkürzungen beenden keinen Satz. Als großer Buchstabe zählen auch ein Platzhalter wie [NAME] und ein Anführungszeichen vor einem großen Buchstaben. | Zusammengehörige Aussagen werden seltener durch Datumsangaben oder Abkürzungen getrennt. |
+| G4 | Von den Zeilenumbrüchen beendet nur eine leere Zeile einen Satz. Einen Button erkennt die Regel daran, dass die ganze Zeile nur aus dem Buttontext besteht. | Ein einfacher Zeilenumbruch kann durch die Formatierung entstehen, eine Leerzeile weist eher auf einen neuen Abschnitt hin. |
+| G5, G6 | Eine Verneinung („nicht“, „niemals“, „nie“, „kein“ und seine Formen) hebt einen Treffer auf, wenn sie im selben Satzteil steht (bis zum nächsten Komma), davor oder danach. Geprüft wird jeder Satzteil mit einem nötigen Teil des Treffers. | Eine Verneinung kann vor oder nach dem Treffer stehen. In einem anderen Satzteil kann sie sich auf eine andere Aussage beziehen. |
+| G6 | Keine Verneinung sind: „wenn … nicht“, „falls … nicht“, „damit … nicht“, „nicht mehr“ beim Verlust des Zugriffs, „wird nicht bearbeitet“ und „noch nicht ausgezahlt“. | siehe D3, D9, D13 und W19 |
+| G7 | Erkannt werden Aufforderungen mit du, Sie und ihr. | Alle drei Formen können in legitimen Mails und in Phishing-Mails vorkommen. |
+| G8 | „ae“, „oe“, „ue“ und „ss“ gelten beim Suchen als gleich mit „ä“, „ö“, „ü“ und „ß“. Der Originaltext wird dafür nie geändert. Bei der Fehlersuche der Rechtschreibung gilt das nicht. | Unterschiedliche Schreibweisen können dieselbe Bedeutung haben. So werden weniger Warnsignale übersehen. |
+| G9 | Im Zweifel lieber ein Signal übersehen als ein Fehlalarm. | Erkannte Warnsignale sollen möglichst zuverlässig und eindeutig belegt sein, damit harmlose Formulierungen seltener als Warnsignal gelten. |
+
+## 2026-12-27 – Unpersönliche Anrede: Regel
+
+Ergänzt die Einträge vom 26.12. („nicht beurteilbar“ und Wahl des Belegs). Festgelegt vor dem Regel-Code.
+
+| Nr. | Entscheidung | Begründung |
+|---|---|---|
+| A1 | Gesucht wird nur im Nachrichtentext, der Betreff wird ignoriert. | Der Betreff dient hauptsächlich als Überschrift. Entscheidend ist die erste Anrede im eigentlichen Text. |
+| A3 | „Herzlich willkommen“ zählt als Begrüßung ohne Namen. | Es begrüßt den Empfänger direkt, ohne seinen Namen zu nennen, und erfüllt damit die Definition im Codebuch. |
+| A4 | Die Anrede steht am Anfang einer der ersten fünf nicht leeren Zeilen. | So darf eine Überschrift davor stehen, ohne dass die ganze Mail nach Grüßen durchsucht wird. |
+| A5 | „Liebe Grüße“ zählt nicht. | Es ist ein Schlussgruß. |
+| A6 | Das Stück nach dem ersten Komma gehört dazu, wenn es mit einer weiteren Begrüßung, [NAME] oder einer Rolle beginnt. | Bei „Liebe Sängerin, lieber Sänger“ brauche ich beide Teile, den folgenden Satz lasse ich weg. |
+| A7 | Eine bloße Erwähnung einer Rolle im Text reicht nicht. | – |
+| A8 | Zusammengesetzte Wörter und Gender-Formen zählen mit („Vereinsmitglieder“, „Teilnehmer*innen“). | Sie sprechen ebenfalls Gruppen an. |
+| A9 | Auch Punkt, Doppelpunkt und Gedankenstrich beenden die Anrede, ein Bindestrich innerhalb eines Wortes nicht. | – |
+| A10 | Fehlt ein Satzzeichen, endet der Beleg nach der Rolle, sonst nach der Begrüßung. Vorher wird geprüft, ob noch ein Name dazugehört. | – |
+| A11 | Steht [NAME] direkt in der nächsten Zeile und gehört noch zur Begrüßung, ist die Anrede persönlich. | Ein Name im folgenden Satz oder in der Unterschrift ändert die Anrede nicht. |
+| A13 | „An alle Mitglieder“ allein zählt nicht. | Das ist eine Überschrift oder die Angabe der Zielgruppe. Die Regel braucht eine erkennbare Begrüßung. |
+| A15 | Eine nur zitierte Grußformel zählt nicht („Auf dem Plakat steht ‚Hallo zusammen‘“). | Der Empfänger der Mail wird damit nicht begrüßt. |
+
+**Begrüßungen (A2):** Hallo · Liebe, Lieber, Liebes · Sehr geehrte, Sehr geehrter · Guten Morgen, Guten Mittag, Guten Tag, Guten Abend · Hi, Hey · Moin, Servus, Grüß Gott, Grüß dich, Grüß euch · Werte, Werter · Herzlich willkommen
+
+**Rollen (A7):** Mitglied, Mitglieder · Teilnehmer, Teilnehmende · Leser, Leserin · Eltern · Damen und Herren · Kunde, Kundin, Kunden · Nutzer, Nutzerin · Freunde · Abonnent, Abonnenten · alle, zusammen · Team · Gruppe · Abteilung · Sängerin, Sänger · Schülerinnen und Schüler
+
+**„Nicht beurteilbar“ (A12, A14):**
+- Der Text beginnt mit [unleserlich], „...“, „…“ oder „[...]“ und die erste Anrede bleibt dadurch unklar.
+- In der Anrede selbst ist eine Stelle verdeckt („Hallo [unleserlich],“), weil dort ein Name gestanden haben kann. [EMAIL] allein gilt dagegen als unpersönlich.
+- Eine erkennbare persönliche erste Anrede ergibt sofort „nicht vorhanden“, auch nach „...“. Fehlt bei sichtbarem Anfang jede Anrede, gilt ebenfalls „nicht vorhanden“.
+
+**Beleg:** die vollständige erste Anrede (Eintrag vom 26.12.), ergänzt durch A6, A9 und A10.
+
+**Bekannte Grenzen:** Eine Anrede nach der fünften nicht leeren Zeile und Begrüßungen oder Rollen außerhalb der Listen erkennt die Regel nicht.
+
+**Noch offen, wird vor dem Code geklärt:** Welche Anrede zählt, wenn nach „Herzlich willkommen im Schachclub!“ noch „Hallo [NAME],“ folgt?
+
+## 2026-12-27 – Gewinn oder Belohnung: Regel
+
+Festgelegt vor dem Regel-Code.
+
+| Nr. | Entscheidung | Begründung |
+|---|---|---|
+| W1 | Gewinnwort und Vorteil müssen im selben Satz stehen. | Sonst könnte ein Geldbetrag aus dem nächsten Satz fälschlich als Preis gelten. |
+| W3 | Sachpreise erkennt die Regel an einer festen Liste. | „Einen Einblick gewinnen“ wäre sonst genauso ein Treffer wie „ein Fahrrad gewinnen“. |
+| W4 | Ein Betrag allein reicht nie. Bei [BETRAG] muss der übrige Text zeigen, wofür er steht. | – |
+| W5 | Bei „gewonnen“ muss sich der Gewinn im selben Satz auf du, Sie oder ihr beziehen. | Hat unsere Mannschaft einen Pokal gewonnen, bekomme ich dadurch selbst noch keinen Preis. |
+| W6 | Bei Punkten muss ein konkreter Vorteil erkennbar sein. | – |
+| W8 | Ein allgemeiner Rabatt zählt nicht. Er zählt für eine bestimmte Handlung oder als persönlicher Gutschein mit erkennbarem Wert. | Ein allgemeiner Rabatt allein reicht mir nicht. |
+| W9 | „Für alle“ oder „auf alles“ hebt einen Treffer nie automatisch auf. | Ein Angebotspreis für alle fällt schon nach W8 weg. Ein Gutschein für eine Umfrage bleibt eine Belohnung, auch wenn alle mitmachen dürfen. |
+| W10 | Ein Gutschein ohne Wert zählt als Prämie für eine Handlung. | Es ist klar, wofür ich ihn bekomme. Den genauen Wert muss ich dafür nicht kennen. |
+| W11 | Ein ungenanntes Geschenk zählt nicht. „Geschenk“ zählt nur, wenn im selben Satz steht, was man bekommt. | Es bleibt offen, was ich überhaupt bekommen soll. |
+| W12 | Eine bestimmte kostenlose Sache zählt, wenn man sie sich holen soll („Hol dir deine kostenlose Trinkflasche“). „Kostenlos“ allein reicht nicht. | Der Vorteil ist klar benannt. |
+| W13 | Ein kostenloser Probemonat zählt nicht, solange er keine Prämie für eine andere Handlung ist. | Das ist für mich ein normales Angebot. |
+| W15 | Eine Förderung zählt auch ohne Betrag, wenn man sie beantragen soll. | Die Förderung ist auch ohne genaue Summe erkennbar. |
+| W16, W18 | Eine Rückerstattung zählt nur, wenn man sie abrufen kann oder etwas dafür tun soll. Ein bloßer Kontostand reicht nicht. | „Du bekommst eine Rückerstattung von 18 Euro“ ist vollständig, sagt aber nichts über einen Abruf. |
+| W19 | Ein Wort für „abgeschlossen“ hebt den Treffer auf, aber nur für denselben, schon beendeten Vorgang im selben Satz. | „Noch nicht ausgezahlt“ bleibt offen. |
+| W21 | Ein Bericht über einen früheren Gewinner zählt nicht. | Er verspricht dem Empfänger nichts. |
+
+**Wortlisten** (jeweils mit gebeugten Formen, auch für „ihr“):
+- **Gewinn (W2):** gewinne, gewinnen Sie, du kannst gewinnen, ihr könnt gewinnen, gewonnen, zu gewinnen, Gewinnchance, verlosen, Verlosung, Gewinner, Gewinnerin
+- **Sachpreise (W3):** Fahrrad, Gutschein, Kinogutschein, Eintrittskarte, Ticket, Kopfhörer, Smartphone, Tablet, Reise, Trinkflasche
+- **Geldbeträge (W4):** 10 €, 10 Euro, 10-Euro-…, 10,50 €, 10 EUR, € 10, [BETRAG], ausgeschrieben („zehn Euro“)
+- **Prämien (W6):** Prämie, Gutschein, Rabatt, Bonus, Geschenk, Cashback, Guthaben, Belohnung, Punkte, Treuepunkte
+- **Anbieten (W7):** sichere dir, sichern Sie sich, erhältst, erhalten Sie, bekommst, bekommen Sie, hol dir, holen Sie sich, wir schenken dir, wir schenken Ihnen, wartet auf dich, wartet auf Sie
+- **Förderung (W14):** Zuschuss, Förderung, Zulage, Beihilfe, Stipendium
+- **Rückerstattung (W16):** Rückerstattung, Erstattung, Rückzahlung, Gutschrift, Guthaben
+- **Steht noch bereit (W17):** steht bereit, steht zur Abholung bereit, steht zum Abruf bereit, abrufen, abholen, anfordern, beantragen, auszahlen lassen, wartet auf dich, wartet auf Sie
+- **Abgeschlossen (W19):** überwiesen, gutgeschrieben, ausgezahlt, erstattet, eingelöst
+
+**„Nicht beurteilbar“ (W20):** Ein Satz mit einem Wort für Gewinn oder Rückerstattung bricht bei „...“ oder [unleserlich] ab und der übrige Text klärt es nicht. Grund: Dann lässt sich oft nicht unterscheiden, ob noch etwas bereitsteht oder schon erledigt ist.
+
+**Beleg:** nach G1 und G2.
+
+**Bekannte Grenze:** Sachpreise, die nicht in der Liste stehen, übersieht die Regel.
+
+## 2026-12-27 – Dateneingabe oder Login: Regel
+
+Festgelegt vor dem Regel-Code.
+
+| Nr. | Entscheidung | Begründung |
+|---|---|---|
+| L1 | Als Aufforderung zählen: Befehle mit du, Sie oder ihr; „bitte“, „jetzt“ oder „hier“ mit einer Tätigkeit; eindeutige Buttontexte; Formulierungen mit „müssen“, „sollen“, „erforderlich“ oder „notwendig“. | Auch ohne „bitte“ kann klar sein, was ich tun soll. |
+| L2 | „Du kannst“ und „Sie können“ zählen nicht. Eine zusätzliche klare Aufforderung im Text zählt trotzdem. | Das beschreibt erst mal nur eine Möglichkeit. |
+| L3 | „Login“ oder „Zum Login“ als eigenständiger Button zählt. | Dort steht, welche Handlung gemeint ist. Bei „Zum Stundenplan“ weiß ich das nicht. |
+| L4 | Bei einer Registrierung muss erkennbar sein, dass es um ein Benutzerkonto oder eigene Angaben geht. | – |
+| L5 | „Anmelden“ zählt nur mit klarem Bezug zu Konto, Portal, App oder einem vergleichbaren Zugang. Ist das Portal nur der Weg zu einer Veranstaltung, reicht seine Erwähnung nicht. | Wer sich nur für ein Schulfest anmeldet, muss sich dafür nicht unbedingt einloggen. |
+| L6 | „Jetzt anmelden“ ohne weitere Angabe zählt nicht, auch nicht als Button. „Jetzt einloggen“ zählt. | „Jetzt anmelden“ kann sich auch auf eine Veranstaltung beziehen, „Jetzt einloggen“ ist eindeutig. |
+| L7 | Bei „melde dich … an“ gehört das „an“ zum Verb, wenn danach ein Satzzeichen, das Zeilen- oder Textende, „und“, „oder“ oder „um“ folgt. | So bleibt „Melde dich an der Kasse“ außen vor. |
+| L8 | Es muss um die eigenen Daten des Empfängers gehen. Allgemeine Daten („Angaben“, „Daten“, „Adresse“) brauchen ein Wort wie „deine“ oder „Ihre“. Bestätigungscode, Sicherheitscode, Anmeldecode, TAN, PIN und Kartendaten brauchen es nicht. | siehe Definition im Codebuch (eigene Daten) |
+| L9 | „Wähle ein neues Passwort“ gilt als „Passwort ändern“. | Beispiel im Codebuch |
+| L10 | „Prüfen“ allein zählt nicht. | Ich kann mir die Angaben auch einfach ansehen. Erst „bestätigen“ oder „ändern“ zählt. |
+| L11 | „Bestätige dein Konto“ zählt. | Es bezieht sich direkt auf das eigene Konto und ist damit von „Zugang freischalten“ abgegrenzt. |
+| L12 | Das eigene Profil zählt als eigene Angaben, Einstellungen zählen nicht. | Unter Einstellungen kann auch nur die Farbe der App gemeint sein. |
+| L13 | „Fülle das Formular aus“ ohne genannte Daten zählt nicht. | Es könnte auch nur um eine anonyme Abstimmung gehen. |
+| L14 | Eine Aufforderung zum Bezahlen zählt nur, wenn zusätzlich Zahlungsdaten verlangt werden. | Eine Überweisung allein reicht nicht. |
+| L15 | Bestätigungscode, Sicherheitscode, Anmeldecode und TAN zählen, Rabattcode und QR-Code nicht. | Ein Rabattcode oder QR-Code sagt nichts darüber aus, ob ich persönliche Daten angeben soll. |
+| L16 | Beim Hochladen zählen Ausweis, Pass, Führerschein, Kontoauszug, Zeugnis und ein Foto von mir, nicht „Unterlagen“ oder „Dokumente“ allgemein. | Dort fehlt der persönliche Bezug. |
+| L17 | Tätigkeit und Daten müssen im selben Satz stehen und zusammengehören. | Bei „Schick mir bitte die Unterlagen und bewahre deine PIN sicher auf“ bezieht sich „schick“ nicht auf die PIN. |
+| L19 | Eine erledigte Anmeldung („Deine Anmeldung zum Training ist angekommen“) und die Bitte, nur einen Termin zu bestätigen, zählen nicht. | Der erste Satz beschreibt eine erledigte Anmeldung. |
+
+**Wortlisten** (jeweils mit gebeugten Formen):
+- **Anmelden (L4):** anmelden, einloggen, Login, Log-in, registrieren, Konto erstellen, Konto anlegen
+- **Daten (L8):** Angaben, Daten, E-Mail-Adresse, Kundennummer, Mitgliedsnummer, Kontonummer, Kartendaten, Zahlungsdaten, Passwort, TAN, Bestätigungscode, Sicherheitscode, Anmeldecode, Identität, Ausweis, Telefonnummer, Adresse, Geburtsdatum, IBAN, PIN
+- **Tätigkeiten (L9):** bestätigen, aktualisieren, eingeben, angeben, ändern, mitteilen, nennen, hochladen, antworten mit, ergänzen, vervollständigen, verifizieren, senden, schicken
+
+**„Nicht beurteilbar“ (L18):** Direkt nach der Tätigkeit folgt „...“, [unleserlich] oder das Textende. Dazwischen dürfen nur wenige kleine Wörter wie „deine“ stehen. Ist die Handlung schon eindeutig, zählt der Treffer. Grund: Bei „Bitte bestätige …“ könnte es um die E-Mail-Adresse oder auch nur um eine Teilnahme gehen.
+
+**Beleg:** nach G1 und G2.
+
+**Noch offen, wird vor dem Code geklärt:** Was gilt, wenn der Text mit einem Button wie „Jetzt anmelden“ oder „Jetzt bestätigen“ endet? L6 und das Kriterium „Textende“ aus L18 ergeben hier verschiedene Labels.
+
+## 2026-12-27 – Drohung oder negative Folgen: Regel
+
+Festgelegt vor dem Regel-Code.
+
+| Nr. | Entscheidung | Begründung |
+|---|---|---|
+| D1 | Aufforderung und Nachteil müssen im selben Satz oder in zwei direkt benachbarten Sätzen stehen. | Das begrenzt die Suche. |
+| D2 | Zusätzlich ist immer eine sprachliche Verbindung wie „sonst“ nötig. | „Dein Zugang ist gesperrt. Bitte bring Kuchen mit.“ steht direkt hintereinander, hat aber inhaltlich nichts miteinander zu tun. |
+| D3 | Bei „wenn du nicht antwortest“ ist das „nicht“ Teil der Bedingung. Bei „dein Konto wird nicht gesperrt“ hebt es die Drohung auf. | – |
+| D4 | Der Nachteil darf im Betreff stehen, wenn die Aufforderung in den ersten drei Sätzen des Textes steht und ausdrücklich damit verbunden ist („Um diese Sperre zu verhindern“). Ein Satz, der nur aus der Anrede besteht, zählt dabei nicht mit. | Die Nähe allein reicht mir nicht. |
+| D5 | Eine Aufforderung erkennt die Regel an den Formen aus L1, auch mit anderen Tätigkeiten. „Bitte“ allein reicht nicht. | Es muss klar sein, was der Empfänger zur Abwendung des Nachteils tun soll. |
+| D6 | Eine Bedingung ohne eigenen Befehl zählt („Wenn du nicht antwortest, wird dein Konto gelöscht“). | Sie macht klar, was ich tun muss. |
+| D7 | Eine Sperre zählt bei Konto, Zugang, Zugriff, Abo, Karte, Profil, Mitgliedschaft, App und Gerät. | Entscheidend ist, ob der Empfänger den eigenen Zugang oder die Nutzung verliert. Eine gesperrte Turnhalle reicht nicht. |
+| D8, D18 | Das normale Ende einer Laufzeit zählt nicht. Ein Abo zählt nur, wenn der weitere Zugang ausdrücklich davon abhängt, dass ich etwas tue. | Das reguläre Vertragsende allein reicht mir nicht. |
+| D9 | „Nicht mehr nutzen“ zählt als Nachteil, das „nicht“ hebt hier nichts auf. | Es beschreibt gerade den Verlust des Zugriffs. |
+| D10 | Eine normale Preiserhöhung zählt nicht. | – |
+| D11 | Bei rechtlichen Folgen muss eine konkrete Folge für den Empfänger angekündigt werden. | Die Erwähnung eines Anwalts allein reicht mir nicht. |
+| D12 | „Rechtliche Schritte“ zählt, „weitere Schritte“ nicht. | Bei „rechtliche Schritte“ ist die Art des Nachteils genannt, bei „weitere Schritte“ bleibt sogar das offen. |
+| D13 | Eine reine Verzögerung zählt nicht. | Abgrenzung im Codebuch |
+| D14 | Beim Verlust eines Vorteils muss der Anspruch dem Empfänger schon zustehen. | – |
+| D15 | Ein ablaufender Gutschein zählt, wenn ich den Verlust noch verhindern kann („Löse deinen Gutschein ein, sonst verfällt er“). | Ein eigener Vorteil geht verloren. |
+| D16 | Ein endendes Angebot zählt nicht. | Endet ein Angebot für alle, verliere ich keinen eigenen Anspruch. Das ist normale Werbung. |
+| D17 | Auch „könnte“, „kann“ und „möglicherweise“ zählen. | Sie können Druck erzeugen, wenn die konkrete Folge und die verlangte Handlung klar sind. |
+| D20 | Sätze mit „Wartung“ werden nicht pauschal übersprungen. Entsteht die Sperre nur durch die Wartung, zählt sie nicht. | Der Empfänger kann daran nichts ändern. Eine weitere, unabhängige Drohung wird trotzdem geprüft. |
+| D23 | Allgemeine Hinweise wie „Bei verspäteter Rückgabe fallen Gebühren an“ zählen nicht. | Sie zählen erst, wenn es um den konkreten Fall des Empfängers geht und er etwas dagegen tun soll. |
+
+**Wortlisten** (jeweils mit gebeugten Formen, auch als Verb oder Hauptwort):
+- **Verbindungen (D3):** sonst, andernfalls, ansonsten, wenn … nicht, falls … nicht, um … zu vermeiden, um … zu verhindern, um … zu behalten, damit … nicht, damit … wieder, ohne deine Bestätigung, ohne Ihre Rückmeldung, erst wenn, erst nach, zur Freischaltung
+- **Sperre oder Löschung (D8):** gesperrt, eingeschränkt, deaktiviert, gelöscht, geschlossen, ausgesetzt, Sperrung, Einschränkung, Löschung, Schließung, blockiert, gekündigt, beendet, stillgelegt, pausiert
+- **Gebühr oder Strafe (D10):** Gebühr, Mahngebühr, Sanktionen, Strafe, Bußgeld, Säumniszuschlag, Verzugszinsen, Inkasso, Zusatzkosten, Mehrkosten
+- **Rechtliche Folge (D11, D12):** Kündigung, Meldung an eine Behörde, Anzeige, Gericht, Klage, rechtliche Schritte
+- **Abbruch (D13):** abgebrochen, storniert, wird nicht bearbeitet, geht zurück an den Absender
+- **Verlust (D14 und Codebuch):** verfällt, verfallen, erlischt, verlierst, verlieren Sie, Platz wird weitergegeben, Zugriff geht verloren
+- **Beheben (D19):** freischalten, Freischaltung, entsperren, reaktivieren, wieder aktivieren, wiederherstellen, Einschränkung aufheben, wieder nutzen können
+
+**„Nicht beurteilbar“ (D22):** Der Text bricht nach „sonst“, „ansonsten“ oder „andernfalls“ ab, oder nach „wird dein Konto“ folgt eine Lücke. Eine andere eindeutige Drohung hat Vorrang. Grund: Ohne den fehlenden Teil weiß ich nicht, was passieren soll.
+
+**Beleg (D21):** nur der Nachteil, z. B. „wird dein Konto gesperrt“. Das geht hier vor G2. Zum Erkennen braucht die Regel die Verknüpfung, für das Zitat reicht der Nachteil aus einem Feld. So geht es auch, wenn die Aufforderung im anderen Feld steht.
+
+**Bekannte Grenze (`xfail`):** Ohne Verbindungswort gibt es keinen Treffer. „Löse deinen Gutschein ein, er verfällt am Sonntag“ ist nach meiner Definition „vorhanden“, die Regel übersieht es.
+
+**Noch offen, wird vor dem Code geklärt:** „Verlängere es, um weiter Zugriff zu haben“ soll nach D18 zählen, die Verbindung „um … zu haben“ steht aber nicht in der Liste aus D3.
+
+## 2026-12-27 – Rechtschreibung und Grammatik: Regel
+
+Festgelegt vor dem Regel-Code.
+
+| Nr. | Entscheidung | Begründung |
+|---|---|---|
+| R1 | Die Regel arbeitet mit einer überschaubaren Liste falscher Schreibweisen und einigen festen Mustern. | So kann ich der Jury bei jedem Treffer erklären, welche Stelle erkannt wurde. |
+| R2 | In die Liste kommen nur allgemein bekannte Fehler. | Mein Repo ist öffentlich und soll keine Ausschnitte aus privaten Mails enthalten. |
+| R4 | Die Liste beginnt mit etwa 20 Wörtern. | Die kann ich noch einzeln prüfen und erklären. |
+| R5 | Muster: fehlendes Leerzeichen nach einem Komma (nur zwischen Buchstaben), Leerzeichen vor einem Satzzeichen, zusammengeklebte Wörter, fehlendes Pflichtkomma, falsche Verbform, fehlender Punkt bei Abkürzungen. Wortwiederholungen werden nicht geprüft. | Diese Fälle kann ich an einer konkreten Stelle zeigen. „Die die“ kann in einem Satz richtig sein. |
+| R6 | Ein fehlendes Komma wird vor „ob“, „dass“, „weil“, „wenn“ und „obwohl“ gemeldet. Ausgenommen sind Satzanfänge und Verbindungen wie „als ob“, „und dass“ oder „auch wenn“. „Damit“ wird nicht geprüft. | Ich prüfe nur klare Nebensatzanfänge. „Damit“ kann auch in „Ich bin damit zufrieden“ stehen. |
+| R7 | Zusammengeklebte Wörter zählen nur, wenn der zweite Teil „Sie“, „Ihr“, „Ihre“, „Ihnen“, „Wir“ oder „Bitte“ ist. | Sonst würde ich leicht einen Produktnamen wie „VereinsApp+“ erwischen. |
+| R8 | Die Verbform wird nur nach „du“ und „wir“ geprüft. | Bei „Sie hat“ kann eine einzelne Person gemeint sein, dann stimmt die Verbform. |
+| R9 | „ihre“ statt „Ihre“ wird nur gemeldet, wenn „Sie ihre“ direkt vor „Daten“, „Konto“ oder „Angaben“ steht. | „ihre“ kann sich auch auf eine andere Person beziehen. |
+| R10 | Kleingeschriebene Hauptwörter: nur ausgewählte Wörter nach „der“, „die“, „das“, „dein“ oder „Ihr“. | Bei „die noten“ kann ich die Stelle gut erklären. Bei vielen anderen Wörtern hängt die Schreibweise stärker vom Zusammenhang ab. |
+| R11 | Falsch getrennte Wörter: nur wenige feste Fälle wie „Mitglieds konto“. | Zwei getrennte Wörter allein sind kein Beweis für einen Fehler. |
+| R12 | Schwierige Grammatikfehler wie „Die Notenhefte liegt“ werden nicht geprüft. | Mit dieser Regel kann ich den Satzbau nicht zuverlässig bestimmen. |
+| R13 | Eindeutige alte Schreibweisen wie „daß“ zählen. „ae“, „oe“, „ue“ und „ss“ sind kein Fehler. | Dafür kann es technische oder regionale Gründe geben. |
+| R14 | Auf fehlende Punkte geprüft werden „v a“, „Nr“, „zB“, „usw“ und „inkl“, wenn sie als Abkürzung verwendet werden. | – |
+| R15 | „z.B.“ ohne Leerzeichen wird nicht gemeldet. | Die Regel soll zunächst fehlende Punkte erkennen. |
+| R16 | Die Großschreibung nach dem Anredekomma wird nicht geprüft. | Die Regel müsste unterscheiden, ob das nächste Wort ohnehin großgeschrieben wird. |
+| R17 | Ein fehlendes Anredekomma wird nicht geprüft. | Dafür müsste ich bei jeder Begrüßung sicher erkennen, wo die Anrede endet. |
+| R18 | Ein Komma nach dem Schlussgruß wird nicht geprüft. | Die Regel erkennt das Ende der Nachricht und die Unterschrift noch nicht sicher. |
+| R20 | Eigennamen, absichtliche Markenschreibweisen, englische Wörter und Platzhalter sind keine Treffer. Die Ausnahmen aus dem Codebuch bleiben, etwa Gendersternchen, doppelte Leerzeichen und Zeilenumbrüche. | – |
+
+**Falsche Schreibweisen (R3), Stand vor dem Code:** Adrese, seperat, Standart, vorraus, warscheinlich, entgültig, nähmlich, vieleicht, interresant, bestättigen, zurük, Passswort. „Standart“ zählt nur als ganzes Wort, „Standarte“ wird nicht gemeldet. Die restlichen Wörter bis etwa 20 und die kurzen Listen zu R10, R11 und R13 wähle ich aus Vorschlägen aus, bevor der Code geschrieben wird.
+
+**„Nicht beurteilbar“ (R19):** Mindestens zwei ganze Sätze bestehen jeweils nur aus [unleserlich] und sonst ist kein eindeutiger Fehler erkennbar. Grund: Einzelne verdeckte Wörter sagen wenig darüber aus, wie viel vom Satz fehlt. Ein klar belegter Fehler im sichtbaren Text zählt immer.
+
+**Beleg:** nach G1 und G2.
+
+**Bekannte Grenzen:**
+- Fehler außerhalb der kurzen Listen und Muster übersieht die Regel.
+- Schwierige Grammatikfehler (R12) übersieht sie ebenfalls. Passende Tests bekommen ein begründetes `xfail`. Das richtige Label bleibt bestehen, und in der Auswertung zählt der Fehler weiterhin als übersehen.
+- R9 erkennt „ihre“ statt „Ihre“ nur an der einen festen Stelle, R15 lässt den fehlenden Abstand in „z.B.“ durch.
+- Die Fälle aus R16, R17 und R18 bleiben ungeprüft.

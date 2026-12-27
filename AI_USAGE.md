@@ -2,7 +2,9 @@
 
 Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der Stiftung Jugend forscht dokumentiere ich hier, welche KI-Tools ich wofür genutzt habe und was meine Eigenleistung ist.
 
-**Genutzte Tools:** Claude (Anthropic), u. a. Claude Code im Output-Stil „Learning", bei dem ich die Kernlogik selbst schreibe; ChatGPT (OpenAI) für Ideenfindung.
+**Genutzte Tools:** Claude (Anthropic), u. a. Claude Code; ChatGPT (OpenAI) für Ideenfindung, Erklärungen und Hilfe beim Code.
+
+**Wer die Regeln schreibt:** Die Regel für Zeitdruck (Signal 1) habe ich selbst geschrieben, mit KI-Hilfe. Den Code der Regeln für die Signale 2–6 schreibt seit dem 27.12.2026 Claude Code. Wie diese Regeln arbeiten, habe ich selbst entschieden und die Begründungen selbst formuliert (`ENTSCHEIDUNGEN.md`, 2026-12-27). Die Fragen dazu und viele Antwortmöglichkeiten hat Claude vorgeschlagen. Einzelne Details hat Claude ergänzt und ich habe sie bestätigt. Was die KI bei den anderen Teilen gemacht hat, steht im jeweiligen Eintrag.
 
 ---
 
