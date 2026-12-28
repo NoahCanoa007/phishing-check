@@ -330,3 +330,39 @@ def test_wie_du_mit_zeilenumbruch_ist_nicht_vorhanden():
 def test_komma_nach_allem_fehlt_ist_vorhanden():
     # Gegenprobe zu R6: Ohne "vor" ist "allem" keine Ausnahme
     pruefe_beleg(BETREFF, "Er traut allem weil er nett ist.", "allem weil")
+
+
+# --- Entscheidungen vom 28.12. zu weiteren Fällen des pruefers ---
+
+
+def test_satzanfang_mit_doch_also_vielleicht_ist_nicht_vorhanden():
+    # R6: Am Satzanfang fehlt vor dem Nebensatz kein Komma
+    pruefe_nicht_vorhanden(BETREFF, "Doch wenn es regnet, bleiben wir drinnen.")
+    pruefe_nicht_vorhanden(BETREFF, "Die Probe beginnt um acht. Also wenn du magst, komm vorbei.")
+    pruefe_nicht_vorhanden(BETREFF, "Vielleicht weil es regnet, fehlen heute viele.")
+
+
+def test_komma_nach_vielleicht_im_satz_fehlt_ist_vorhanden():
+    # Gegenprobe: Mitten im Satz ist "vielleicht" keine Ausnahme
+    pruefe_beleg(BETREFF, "Weißt du vielleicht ob du kommst?", "vielleicht ob")
+
+
+def test_weder_noch_ob_ist_nicht_vorhanden():
+    # R6: "weder ... noch" verbindet zwei Teile ohne Komma
+    pruefe_nicht_vorhanden(BETREFF, "Wir wissen weder wann noch ob wir proben.")
+    pruefe_nicht_vorhanden(BETREFF, "Wir wissen weder ob noch wann wir proben.")
+
+
+def test_komma_nach_noch_fehlt_ist_vorhanden():
+    # Gegenprobe: Ohne "weder" ist "noch" keine Ausnahme
+    pruefe_beleg(BETREFF, "Weißt du noch ob wir heute proben?", "noch ob")
+
+
+def test_doch_nach_komma_ist_nicht_vorhanden():
+    # R6: Nach dem Komma leitet "doch" einen neuen Satzteil ein
+    pruefe_nicht_vorhanden(BETREFF, "Das Fest ist draußen, doch wenn es regnet, gehen wir rein.")
+
+
+def test_also_nach_komma_ist_nicht_vorhanden():
+    # R6: Nach dem Anredekomma darf auch ein Zeilenumbruch stehen
+    pruefe_nicht_vorhanden(BETREFF, "Hallo [NAME],\nalso wenn du magst, komm vorbei.")

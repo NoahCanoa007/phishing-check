@@ -238,3 +238,27 @@ def test_herzlich_willkommen_vor_verdecktem_namen_ist_nicht_beurteilbar():
     # A3, A12: Unter [unleserlich] kann ein Name oder eine Rolle stehen
     text = "Herzlich willkommen im Schachclub!\n\nHallo [unleserlich],\ndein erstes Training ist am Montag."
     pruefe_nicht_beurteilbar(BETREFF, text)
+
+
+# --- Entscheidungen vom 28.12. zu weiteren Fällen des pruefers ---
+
+
+def test_name_mit_frau_nach_dem_komma_ist_nicht_vorhanden():
+    # A6: Nach dem Komma steht ein Name, die Anrede ist persönlich
+    pruefe_nicht_vorhanden(BETREFF, "Guten Tag, Frau [NAME],\ndie Probe beginnt um acht.")
+    pruefe_nicht_vorhanden(BETREFF, "Guten Tag, Herr Dr. [NAME]!\nDie Probe beginnt um acht.")
+
+
+def test_frau_name_als_teil_des_satzes_ist_vorhanden():
+    # Gegenprobe zu A6: Über Frau [NAME] wird nur gesprochen
+    pruefe_beleg("Guten Tag, Frau [NAME] leitet heute die Probe.", "Guten Tag")
+
+
+def test_zusammengesetzter_schlussgruss_ist_nicht_vorhanden():
+    # A5: Auch "Adventsgrüße" ist ein Schlussgruß
+    pruefe_nicht_vorhanden(BETREFF, "Wir singen heute um acht.\nLiebe Adventsgrüße, der Chor")
+
+
+def test_liebe_adventsgruppe_ist_vorhanden():
+    # Gegenprobe zu A5: Hier wird eine Gruppe angesprochen
+    pruefe_beleg("Liebe Adventsgruppe, wir singen heute um acht.", "Liebe Adventsgruppe")

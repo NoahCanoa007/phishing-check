@@ -192,8 +192,12 @@ ANREDE_KERN = re.compile(
 )
 ROLLE_ALLEIN = re.compile(ROLLE, re.IGNORECASE)
 
-# A5: Schlussgruß, sieht am Anfang aus wie eine Anrede
-SCHLUSSGRUSS = re.compile(umlaute_erlauben(r"Lieber? Gr(?:ü|u)ße?(?!\w)"), re.IGNORECASE)
+# A5: Schlussgruß, sieht am Anfang aus wie eine Anrede. Auch "Liebe Adventsgrüße"
+SCHLUSSGRUSS = re.compile(umlaute_erlauben(r"Lieber? \w*gr(?:ü|u)ße?(?!\w)"), re.IGNORECASE)
+# A6: Name nach dem Komma: "Guten Tag, Frau [NAME],". Danach muss die Anrede zu Ende
+# sein, denn in "Guten Tag, Frau [NAME] leitet ..." wird nur über die Person gesprochen.
+NAME_NACH_KOMMA = re.compile(
+    r"(?:Frau|Herrn?|Familie)(?:\s+(?:Dr\.|Prof\.))*\s+\[NAME\](?=\s*(?:[,.!:]|$))", re.IGNORECASE)
 
 # A9: Diese Zeichen beenden die Anrede. Ein Doppelpunkt mitten im Wort
 # ("Teilnehmer:innen") und ein Bindestrich im Wort zählen nicht.
@@ -384,6 +388,11 @@ KOSTEN = r"\w*(?:Rechnung(?:en)?|Gebühr(?:en)?|Beitr(?:a|ä)g(?:e|en|s)?)(?!\w)
 NUR_KOSTEN = suchmuster(r"(?<!\w)" + KOSTEN)
 KOSTEN_VOR_BETRAG = suchmuster(KOSTEN + r"(?::| über| von| in Höhe von| beträgt)?\s+(?P<geld>" + GELD + r")")
 KOSTEN_NACH_BETRAG = suchmuster(r"(?P<geld>" + GELD + r")\s+" + KOSTEN)
+
+# Auch ein Kaufpreis ist keine Prämie: "das Notenheft für 5 Euro"
+KAUFPREIS = suchmuster(
+    r"(?<!\w)(?:für|zum Preis von|kostet|kosten) (?:nur |einmalig |je |jeweils |zusammen )?(?P<geld>" + GELD + r")"
+)
 
 # W20: Der Satz bricht ab, obwohl es um Gewinn oder Rückerstattung geht
 GEWINN_HINWEIS = suchmuster(
@@ -618,8 +627,10 @@ BEDINGUNG = re.compile(r"\b(?:wenn|falls|sobald|ob)\b", re.IGNORECASE)
 FESTSTELLUNG = re.compile(r"\s*(?:mit|durch|damit|hiermit|dadurch|somit|so|wie|wo)\b", re.IGNORECASE)
 # L2: Eine echte Kurzform hat keine handelnde Person: "Bitte anmelden", aber
 # nicht "Hier kannst du dich anmelden" oder "Jetzt werden wir ..."
+# "Ihr" ist nur eine Person, wenn ein Verb folgt ("Ihr habt"), sonst gehört es zu
+# einem Hauptwort ("Bitte Ihr Konto bestätigen").
 KEINE_KURZFORM = re.compile(
-    r"\b(?:ich|du|wir|ihr|sie|er|es|man|dass|weil|damit|bevor|nachdem|kannst|kann|k(?:ö|oe)nn(?:t|en|test|ten)"
+    r"\b(?:ich|du|wir|(?-i:ihr|Ihr(?=\s+(?:[a-zäöü]\w*t|seid)\b))|sie|er|es|man|dass|weil|damit|bevor|nachdem|kannst|kann|k(?:ö|oe)nn(?:t|en|test|ten)"
     r"|wird|werden|m(?:ö|oe)chten?|wollen|will|d(?:ü|ue)rfen)\b",
     re.IGNORECASE,
 )
@@ -693,9 +704,16 @@ GEBUEHR = (
 )
 # D10: Eine Preiserhöhung zählt nicht, eine Gebühr, die wegfällt, auch nicht
 KEINE_STRAFE = suchmuster(r"(?<!\w)(?:steig(?:t|en)|erhöh(?:t|en)|entf(?:ä|a)ll(?:t|en)|gespart|sparst|sparen)(?!\w)")
+# D11: "Anzeige" kann auch ein Bildschirm sein ("die Anzeige bleibt dunkel"). Mit "die",
+# "deine" usw. zählt das Wort nur, wenn im Satzteil danach z. B. "Polizei" steht.
+ANZEIGE = (
+    r"(?:Strafanzeige|Anzeige(?=[^,;:]*?(?:Polizei|erstatt|gestellt|verhinder|vermeide))"
+    r"|(?<!die\s)(?<!der\s)(?<!deine\s)(?<!deiner\s)(?<!Ihre\s)(?<!Ihrer\s)(?<!eure\s)(?<!unsere\s)(?<!unserer\s)"
+    r"(?<!blinkt\seine\s)(?<!leuchtet\seine\s)(?<!erscheint\seine\s)Anzeige)"
+)
 # D11, D12: rechtliche Folge
 RECHT = (
-    r"(?<!\w)(?:rechtlichen? (?:Schritten?|Folgen)|Kündigung|(?:Straf)?anzeige|(?:vor|beim|ans) Gericht|Klage"
+    r"(?<!\w)(?:rechtlichen? (?:Schritten?|Folgen)|Kündigung|" + ANZEIGE + r"|(?:vor|beim|ans) Gericht|Klage"
     r"|Meldung an (?:die |eine |das )?[\w-]*Behörden?)(?!\w)"
 )
 
@@ -888,8 +906,9 @@ AUFFORDERUNGEN = [(art, suchmuster(muster)) for art, muster in [
     ("passiv", r"(?<!\w)(?:muss|müssen)(?!\w)[^,;:]*? \w+ werden(?!\w)"),
 ]]
 
-# D22: Der Text bricht nach "sonst" oder nach "wird dein Konto" ab
-DROHUNG_LUECKE = r"(?:(?<!\w)(?:sonst|ansonsten|andernfalls)(?!\w)|(?<!\w)(?:wird|werden) " + DEIN_GEGENSTAND + ")"
+# D22: Der Text bricht nach "sonst" oder nach "wird dein Konto" ab. "Wie sonst" und
+# "als sonst" sind vollständig, dort fehlt nichts.
+DROHUNG_LUECKE = r"(?:(?<!\w)(?<!wie\s)(?<!als\s)(?:sonst|ansonsten|andernfalls)(?!\w)|(?<!\w)(?:wird|werden) " + DEIN_GEGENSTAND + ")"
 DROHUNG_ABBRUCH = suchmuster(DROHUNG_LUECKE + ABBRUCH)
 DROHUNG_TEXTENDE = suchmuster(DROHUNG_LUECKE + r"\s*$")
 
@@ -922,6 +941,14 @@ KEIN_KOMMA_NACH = re.compile(
     r"(?<!\w)(?:und|oder|aber|sondern|denn|als|auch|nur|selbst|außer|besonders|erst|immer"
     r"|vor\s+allem|so|ohne|statt|anstatt|bis|wie|nicht|gerade|sogar|kurz|egal"
     r"|insbesondere|je\s+nachdem)$", re.IGNORECASE)
+# ... außer am Satzanfang ("Also wenn du magst, ..."). Dort sind diese Wörter
+# großgeschrieben, oder davor steht eine leere Zeile (G4). "doch" und "also" dürfen
+# auch direkt nach einem Komma stehen ("..., doch wenn es regnet, ...") ...
+SATZANFANG_OHNE_KOMMA = re.compile(
+    r"(?<!\w)(?:Doch|Also|Vielleicht)$|(?:^|\n\s*\n)\s*(?:doch|also|vielleicht)$|,\s*(?:doch|also)$"
+)
+# ... außer bei "weder ob noch wann" und "weder wann noch ob" ...
+WEDER_NOCH = re.compile(r"(?<!\w)weder(?:\s[^.!?]*\snoch)?$", re.IGNORECASE)
 # ... und außer bei "eben weil" und "schon weil"
 AUSNAHME_VOR_WEIL = ["eben", "schon"]
 # Findet ein Wort und danach, in derselben Zeile, "ob", "dass" usw. ohne Komma
@@ -1377,6 +1404,9 @@ def anrede_mit_zweitem_teil(zeile):
     zweiter = anrede_am_anfang(danach)               # "lieber Sänger"
     if danach.startswith(NAME):
         zweiter = NAME
+    name = NAME_NACH_KOMMA.match(danach)             # "Frau [NAME]"
+    if name:
+        zweiter = name.group()
     if zweiter == "":
         # Eine Rolle zählt nur, wenn direkt danach Schluss ist: "Hallo, Teilnehmer,"
         # gehört dazu, "Hallo, alle Unterlagen sind da" nicht.
@@ -1585,9 +1615,17 @@ def gewinn_stellen(satz):
     for muster in GEWINN_MUSTER:
         for fund in muster.finditer(satz):
             treffer.append([fund.span()])
-    # Fall 2 bis 7: Mehrere Wörter müssen zusammen im Satz stehen (W1)
+    # Fall 2: Prämie für eine Handlung. Ein Kaufpreis wird vorher ausgeblendet, ein
+    # Gutschein ("für 10-Euro-Gutscheine") nicht.
+    ohne_kaufpreis = satz
+    for fund in KAUFPREIS.finditer(satz):
+        if not NUR_GUTSCHEIN.search(fund.group("geld")):
+            ohne_kaufpreis = ausblenden(ohne_kaufpreis, fund.start("geld"), fund.end("geld"))
+    stellen = kleinster_ausschnitt(ohne_kaufpreis, [HANDLUNG, ANGEBOT, PRAEMIE])
+    if stellen:
+        treffer.append(stellen)
+    # Fall 3 bis 7: Mehrere Wörter müssen zusammen im Satz stehen (W1)
     for muster_liste in [
-        [HANDLUNG, ANGEBOT, PRAEMIE],                  # Prämie für eine Handlung
         [PERSOENLICH, NUR_GUTSCHEIN, NUR_GELD],        # persönlicher Gutschein mit Wert
         [NUR_HOLEN, KOSTENLOS, SACHE],                 # kostenlose Sache zum Abholen
         [GESCHENK, FUER_DICH, WAS_MAN_BEKOMMT],        # genanntes Geschenk
@@ -1667,7 +1705,8 @@ def fehler_stellen(feld):
             stellen.append(fund.span())
     # R6: Beim fehlenden Komma kommt es auf das Wort davor an
     for fund in KOMMA_FEHLT.finditer(feld):
-        if KEIN_KOMMA_NACH.search(feld[:fund.end("davor")]):
+        davor = feld[:fund.end("davor")]
+        if KEIN_KOMMA_NACH.search(davor) or SATZANFANG_OHNE_KOMMA.search(davor) or WEDER_NOCH.search(davor):
             continue
         if fund.group("wort") == "weil" and fund.group("davor").lower() in AUSNAHME_VOR_WEIL:
             continue

@@ -612,7 +612,7 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 ## 2026-12-27 und 28 – Regel für Drohung, Labels geprüft, Entscheidungen bis zur Abgabe
 
 **Tool:** Claude Code (Claude Opus 5.6); Claude im Browser-Chat; ChatGPT (GPT-6.3 Astra)
-**Dauer:** noch offen
+**Dauer:** zusammen mit Rechtschreibung ca. 2,5 Stunden (von mir geschätzt)
 
 **Was die KI gemacht hat:**
 - Claude Code: elf Änderungen am Codebuch zu Drohung formuliert, den Code der Regel `drohung` und alle neuen Tests geschrieben, zusätzliche Probesätze geprüft
@@ -650,7 +650,7 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 ## 2026-12-28 – Regel für Rechtschreibung und Grammatik
 
 **Tool:** Claude Code (Claude Opus 5.6); Claude im Browser-Chat
-**Dauer:** noch offen
+**Dauer:** im Eintrag zu Drohung enthalten (zusammen ca. 2,5 Stunden, von mir geschätzt)
 
 **Was die KI gemacht hat:**
 - Claude Code: den Code der Regel `rechtschreibung` und alle neuen Tests geschrieben, dazu 79 erfundene Probesätze geprüft
@@ -677,20 +677,25 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 ## 2026-12-28 – Unabhängige Prüfung der Regeln 2–6 und Fehlerbehebung
 
 **Tool:** Claude Code (Claude Opus 5.6) mit dem Subagenten `pruefer` (Opus)
-**Dauer:** noch offen
+**Dauer:** weniger als 30 Minuten (von mir angegeben), nicht in den 2,5 Stunden für Drohung und Rechtschreibung enthalten; zusammen knapp 3 Stunden
 
 **Was die KI gemacht hat:**
 - `pruefer`: den Code der Signale 2–6 mit Codebuch und Entscheidungen verglichen und mit 195 erfundenen Probesätzen geprüft, ohne Maildateien zu öffnen und ohne etwas zu ändern. Ergebnis: 14 Verstöße gegen meine Entscheidungen und 14 nicht dokumentierte Fehlalarme. Die Fehler steckten in dem Code, den Claude Code geschrieben hat
 - Claude Code: die Beispiele des `pruefer` nachgestellt, 33 neue Tests geschrieben (22 davon waren vor der Korrektur rot, 11 sind Gegenproben) und 13 der 14 Verstöße behoben
 - Claude Code: alte und neue Fassung mit weiteren erfundenen Sätzen verglichen. Dabei fiel eine eigene Zusatzkorrektur auf, die richtige Treffer verhindert hätte; sie wurde wieder entfernt
 - Claude Code: empfohlen, zuerst nur die Verstöße zu beheben und die nicht dokumentierten Fehlalarme einzeln zu entscheiden
+- Claude Code und Claude im Browser-Chat: für die 14 nicht dokumentierten Fehlalarme und drei weitere Fragen empfohlen, was behoben wird und was eine bekannte Grenze bleibt
+- Claude Code: die sieben ausgewählten Fälle umgesetzt, mit 16 weiteren Tests (8 vorher rot, 8 Gegenproben)
+- Claude Code: darauf hingewiesen, dass „doch“ und „also“ auch nach einem Komma richtig sein können, die Ausnahme empfohlen und mit zwei Tests umgesetzt (beide vorher rot)
 
 **Meine Eigenleistung:**
 - Entschieden, dass nur die Verstöße gegen meine Entscheidungen behoben werden und dass meine Entscheidungen dabei unverändert bleiben
 - Vorgegeben, dass zu jedem Fall zuerst ein roter Test geschrieben wird, ähnliche Fälle mitgeprüft werden und Claude Code nachfragt, wenn eine Korrektur mehr ändern würde
+- Die ersten 33 und die 16 weiteren Tests gelesen und bestätigt
+- Über alle 17 Fälle entschieden: sieben beheben, zehn bleiben als bekannte Grenze oder unverändert
+- Entschieden, „doch“ und „also“ auch direkt nach einem Komma auszunehmen
 
 **Geprüft / korrigiert:**
-- Alle Tests: 293 grün, 7 bekannte Grenzen (`xfail`)
-- Noch offen: das Passwort ohne „deine“ (L8), die nicht dokumentierten Fehlalarme und meine Prüfung der neuen Testsätze
+- Alle Tests: 311 grün, 7 bekannte Grenzen (`xfail`)
 
-**Dateien:** `src/rules.py`, `tests/test_hilfsfunktionen.py`, `tests/test_dateneingabe_login.py`, `tests/test_drohung.py`, `tests/test_gewinn.py`, `tests/test_rechtschreibung.py`, `REGELAENDERUNGEN.md`, `AI_USAGE.md`
+**Dateien:** `src/rules.py`, `tests/test_hilfsfunktionen.py`, `tests/test_anrede.py`, `tests/test_dateneingabe_login.py`, `tests/test_drohung.py`, `tests/test_gewinn.py`, `tests/test_rechtschreibung.py`, `ENTSCHEIDUNGEN.md`, `REGELAENDERUNGEN.md`, `AI_USAGE.md`

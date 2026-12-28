@@ -379,3 +379,28 @@ def test_mehrzahl_turnhallen_ist_nicht_vorhanden():
     # Gegenprobe zu D7: Eine Turnhalle ist kein eigener Zugang
     text = "Bitte antworte uns, sonst werden die Turnhallen gesperrt."
     pruefe_nicht_vorhanden(BETREFF, text)
+
+
+# --- Entscheidungen vom 28.12. zu weiteren Fällen des pruefers ---
+
+
+def test_anzeige_am_geraet_ist_nicht_vorhanden():
+    # D11: Gemeint ist ein Bildschirm und keine Strafanzeige
+    pruefe_nicht_vorhanden(BETREFF, "Bitte schalte das Stimmgerät ein, sonst bleibt die Anzeige dunkel.")
+    pruefe_nicht_vorhanden(BETREFF, "Bitte lade das Stimmgerät auf, sonst blinkt eine Anzeige.")
+
+
+def test_anzeige_als_rechtliche_folge_ist_vorhanden():
+    # Gegenprobe zu D11: Hier droht wirklich eine Anzeige
+    pruefe_beleg(BETREFF, "Bitte gib das Notenheft zurück, sonst erstatten wir Anzeige.", "Anzeige")
+    pruefe_beleg(BETREFF, "Bitte gib das Notenheft zurück, sonst droht dir eine Anzeige.", "Anzeige")
+
+
+def test_wie_sonst_ist_kein_abbruch():
+    # D22: "wie sonst" ist vollständig, es fehlt kein Nachteil
+    pruefe_nicht_vorhanden("Probe wie sonst", "Wir treffen uns am Montag.")
+
+
+def test_abbruch_nach_sonst_ohne_punkte_bleibt_nicht_beurteilbar():
+    # Gegenprobe zu D22: Hier fehlt der Nachteil
+    assert drohung(BETREFF, "Bitte bestätige deine Teilnahme, sonst") == (NICHT_BEURTEILBAR, "")

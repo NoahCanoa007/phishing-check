@@ -358,3 +358,18 @@ def test_verneinung_vor_zahl_am_satzende_ist_vorhanden():
     # G3: Das "nicht" steht im Satz davor und hebt nichts auf
     text = "Das Training ist nicht in Raum 12. Bestätige deine Adresse."
     pruefe_beleg(BETREFF, text, "Bestätige deine Adresse")
+
+
+# --- Entscheidungen vom 28.12. zu weiteren Fällen des pruefers ---
+
+
+def test_bitte_ihr_konto_bestaetigen_ist_vorhanden():
+    # L1, L11: "Ihr" gehört zum Konto und meint nicht "ihr" (euch)
+    pruefe_beleg(BETREFF, "Bitte Ihr Konto bestätigen.", "Bitte Ihr Konto bestätigen")
+    pruefe_beleg(BETREFF, "Bitte Ihr Passwort ändern.", "Bitte Ihr Passwort ändern")
+
+
+def test_ihr_habt_bestaetigen_lassen_ist_nicht_vorhanden():
+    # Gegenprobe zu L2: Hier ist "Ihr" eine Person, es wird nichts verlangt
+    text = "Ihr habt hier eure Daten bestätigen lassen."
+    pruefe_nicht_vorhanden(BETREFF, text)

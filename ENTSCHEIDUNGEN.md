@@ -461,7 +461,7 @@ Ergänzt die Einträge vom 26.12. („nicht beurteilbar“ und Wahl des Belegs).
 | A3 | „Herzlich willkommen“ zählt als Begrüßung ohne Namen. | Es begrüßt den Empfänger direkt, ohne seinen Namen zu nennen, und erfüllt damit die Definition im Codebuch. |
 | A4 | Die Anrede steht am Anfang einer der ersten fünf nicht leeren Zeilen. | So darf eine Überschrift davor stehen, ohne dass die ganze Mail nach Grüßen durchsucht wird. |
 | A5 | „Liebe Grüße“ zählt nicht. | Es ist ein Schlussgruß. |
-| A6 | Das Stück nach dem ersten Komma gehört dazu, wenn es mit einer weiteren Begrüßung, [NAME] oder einer Rolle beginnt. | Bei „Liebe Sängerin, lieber Sänger“ brauche ich beide Teile, den folgenden Satz lasse ich weg. |
+| A6 | Das Stück nach dem ersten Komma gehört dazu, wenn es mit einer weiteren Begrüßung, [NAME] oder einer Rolle beginnt. Ergänzt am 28.12.: Steht nach dem Komma der Anrede ein Name, ist sie persönlich („Guten Tag, Frau [NAME],“). | Bei „Liebe Sängerin, lieber Sänger“ brauche ich beide Teile, den folgenden Satz lasse ich weg. |
 | A7 | Eine bloße Erwähnung einer Rolle im Text reicht nicht. | – |
 | A8 | Zusammengesetzte Wörter und Gender-Formen zählen mit („Vereinsmitglieder“, „Teilnehmer*innen“). | Sie sprechen ebenfalls Gruppen an. |
 | A9 | Auch Punkt, Doppelpunkt und Gedankenstrich beenden die Anrede, ein Bindestrich innerhalb eines Wortes nicht. | – |
@@ -482,6 +482,10 @@ Ergänzt die Einträge vom 26.12. („nicht beurteilbar“ und Wahl des Belegs).
 **Beleg:** die vollständige erste Anrede (Eintrag vom 26.12.), ergänzt durch A6, A9 und A10.
 
 **Bekannte Grenzen:** Eine Anrede nach der fünften nicht leeren Zeile und Begrüßungen oder Rollen außerhalb der Listen erkennt die Regel nicht.
+
+**Ergänzt am 28.12. nach der Prüfung durch den `pruefer`:**
+- **Name nach dem Komma (A6):** „Guten Tag, Frau [NAME],“ ist persönlich. Danach muss ein Satzzeichen oder das Zeilenende kommen, denn in „Guten Tag, Frau [NAME] leitet heute die Probe“ wird nur über die Person gesprochen. Grund: Die Anrede ist persönlich, weil nach dem Komma noch „Frau [NAME]“ steht und die Person somit direkt mit ihrem Namen angesprochen wird.
+- **Schlussgruß (A5):** Auch zusammengesetzte Wörter wie „Liebe Adventsgrüße“ zählen als Schlussgruß.
 
 **„Herzlich willkommen“ vor einer persönlichen Anrede (zu A3 und A4):** Folgt in den ersten fünf nicht leeren Zeilen noch eine Anrede mit [NAME], gilt „nicht vorhanden“. Grund: „Herzlich willkommen im Schachclub!“ sehe ich in diesem Fall eher als Überschrift, und der Empfänger wird direkt danach persönlich mit seinem Namen angesprochen.
 
@@ -529,6 +533,10 @@ Festgelegt vor dem Regel-Code.
 **Bekannte Grenzen:**
 - Sachpreise, die nicht in der Liste stehen, übersieht die Regel.
 - Einen Gutschein mit Wert, aber ohne Handlung erkennt die Regel nur, wenn „persönlich“ dabeisteht. „Dein Gutschein über 10 Euro für die Bücherei liegt bereit“ übersieht sie.
+- „Du kannst ein Fahrrad leihen und neue Freunde gewinnen“ meldet sie fälschlich, weil „gewinnen“ und ein Sachpreis im selben Satz stehen. (28.12.)
+- „Dein Guthaben reicht noch bis [unleserlich]“ ergibt „nicht beurteilbar“, obwohl es nur um den Kontostand geht (W20). (28.12.)
+
+**Ergänzt am 28.12. nach der Prüfung durch den `pruefer`:** Ein Kaufpreis ist keine Prämie. „Nach der Registrierung erhältst du das Notenheft für 5 Euro“ zählt nicht.
 
 ## 2026-12-27 – Dateneingabe oder Login: Regel
 
@@ -574,6 +582,13 @@ Festgelegt vor dem Regel-Code.
 - „Website“ gilt nicht als Zugang. „Melde dich auf unserer Website an“ übersieht die Regel.
 - Stehen Daten und Tätigkeit in zwei Sätzen, wird das übersehen (L17): „Deine Telefonnummer fehlt uns noch. Bitte schick sie uns.“
 - „Bestätigen Sie, dass Ihre Daten stimmen“ übersieht die Regel.
+- „Gib das Passwort für das Rätsel ein“ meldet sie fälschlich, weil „Passwort“ auch ohne „deine“ zählt. (28.12.)
+- „Bitte ergänze deine Quellenangaben im Referat“ meldet sie fälschlich, weil jedes Wort auf „-angaben“ als eigene Daten gilt. (28.12.)
+- „Die Trainer sollen sich hier einloggen“ meldet sie fälschlich, obwohl andere Personen gemeint sind. (28.12.)
+
+**Ergänzt am 28.12. nach der Prüfung durch den `pruefer`:**
+- **Passwort (zu L8):** „Passwort“ zählt weiterhin auch ohne „deine“ oder „Ihre“. Grund: Mir ist es lieber, dass ein Rätsel-Passwort einmal einen Fehlalarm auslöst, als dass eine echte Aufforderung zur Passworteingabe übersehen wird.
+- **„Bitte Ihr Konto bestätigen“ (L1, L11):** zählt. Die Regel hatte „Ihr“ mit „ihr“ (euch) verwechselt.
 
 **Labels geprüft (27.12.):** Nach den Änderungen am Codebuch habe ich 26 Entwicklungsmails selbst nachgesehen und zwei Labels zu diesem Signal von „nicht vorhanden“ zu „vorhanden“ geändert. Entschieden habe ich nach dem Codebuch, nicht nach dem Ergebnis der Regel.
 
@@ -627,6 +642,13 @@ Festgelegt vor dem Regel-Code.
 - „Dein Konto wurde gesperrt. Bitte entsperre es im Kursportal“ und „Dein Konto bleibt gesperrt, bis du deine Nummer angibst“ übersieht die Regel, weil die Verbindung nicht in der Liste steht.
 - „Bitte bestätige deine Teilnahme, um eine Sperrung zu vermeiden“ übersieht sie, weil nicht dasteht, was gesperrt wird.
 - „Bestätige deine Teilnahme, um deinen Zugang zu behalten“ übersieht sie, weil der Nachteil nicht ausdrücklich genannt ist.
+- „Wenn du kein eigenes Instrument hast, fällt eine Leihgebühr an“ meldet sie fälschlich, obwohl keine Handlung verlangt wird. (28.12.)
+- „Bitte antworte, sonst wird der Zugang zur Turnhalle gesperrt“ meldet sie fälschlich, weil „Zugang“ auch bei einem Gebäude zählt. (28.12.)
+- „Wir brauchen Stifte und Hefte, sonst fällt eine Gebühr an“ meldet sie fälschlich, weil „Hefte“ als Befehl gilt. (28.12.)
+
+**Ergänzt am 28.12. nach der Prüfung durch den `pruefer`:**
+- **Anzeige (D11):** Eine Anzeige am Gerät zählt nicht („sonst bleibt die Anzeige dunkel“). Mit „die“ oder „deine“ davor zählt „Anzeige“ nur, wenn danach z. B. „Polizei“ steht.
+- **„Wie sonst“ (D22):** „Wie sonst“ und „als sonst“ gelten nicht als abgebrochene Drohung.
 
 **Auslaufendes Abo (geklärt am 27.12., vor dem Code):** „Verlängere es, um weiter Zugriff zu haben“ sollte nach D18 zählen, die Verbindung stand aber nicht in der Liste aus D3. Entscheidung: „um weiter … zu“ zählt als Verbindung, aber nur bei einem auslaufenden Abo. Grund: Hier ist klar, dass ich meinen Zugriff verliere, wenn ich das Abo nicht verlängere. Die Begrenzung auf das auslaufende Abo soll Fehlalarme vermeiden.
 
@@ -678,6 +700,10 @@ Festgelegt vor dem Regel-Code.
 - R9 erkennt „ihre“ statt „Ihre“ nur an der einen festen Stelle.
 - Die Fälle aus R16, R17 und R18 bleiben ungeprüft.
 - Zwei unleserliche Sätze und dazu ein Fehler, den die Regel nicht erkennt („[unleserlich]. [unleserlich]. Die Notenhefte liegt im Raum.“): Die Regel meldet „nicht beurteilbar“, nach dem Codebuch wäre „vorhanden“ richtig.
+- „Ein freundliches Du ist bei uns üblich“ meldet sie fälschlich, weil sie „Du“ als Hauptwort nur nach „Das“ erkennt. (28.12.)
+- „Rothenburg ob der Tauber“ meldet sie fälschlich, weil „ob“ hier zum Ortsnamen gehört. (28.12.)
+
+**Ergänzt am 28.12. nach der Prüfung durch den `pruefer` (zu R6):** „Doch“, „Also“ und „Vielleicht“ sind am Satzanfang ausgenommen, „doch“ und „also“ auch direkt nach einem Komma („Das Fest ist draußen, doch wenn es regnet, gehen wir rein“). Grund: Solche Satzkonstruktionen können grammatikalisch richtig sein, und ich möchte unnötige Fehlalarme vermeiden. „Weißt du vielleicht ob du kommst?“ bleibt ein Fehler. „Weder … noch“ ist ebenfalls ausgenommen.
 
 **Festgelegt am 28.12., vor dem Code:**
 - **„z.B.“ (R15):** zählt ohne Leerzeichen nicht als Fehler, weil diese Schreibweise in alltäglichen Nachrichten sehr häufig vorkommt und ich dadurch unnötige Fehlalarme vermeiden möchte.

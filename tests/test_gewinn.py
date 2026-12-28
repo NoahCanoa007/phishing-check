@@ -339,3 +339,18 @@ def test_platz_in_der_foerderung_ist_nicht_vorhanden():
 def test_foerderung_ohne_betrag_beantragen_ist_vorhanden():
     # Gegenprobe zu W15: Hier geht es um die Förderung selbst
     pruefe_beleg(BETREFF, "Beantrage jetzt deine Förderung.", "Beantrage jetzt deine Förderung")
+
+
+# --- Entscheidungen vom 28.12. zu weiteren Fällen des pruefers ---
+
+
+def test_kaufpreis_nach_registrierung_ist_nicht_vorhanden():
+    # W8: 5 Euro sind hier der Kaufpreis und keine Prämie
+    pruefe_nicht_vorhanden(BETREFF, "Nach der Registrierung erhältst du das Notenheft für 5 Euro.")
+    pruefe_nicht_vorhanden(BETREFF, "Nach der Registrierung erhältst du das Notenheft für nur 10,50 Euro.")
+
+
+def test_betrag_und_gutschein_nach_handlung_bleiben_vorhanden():
+    # Gegenprobe zu W8: Hier bekommt man das Geld oder den Gutschein
+    pruefe_beleg(BETREFF, "Nach der Registrierung erhältst du 5 Euro für deinen Kurs.", "Registrierung erhältst du 5 Euro")
+    pruefe_beleg(BETREFF, "Für die Umfrage erhältst du einen Gutschein für 10 Euro.", "Umfrage erhältst du einen Gutschein")
