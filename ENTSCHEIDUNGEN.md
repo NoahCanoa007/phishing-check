@@ -621,9 +621,25 @@ Festgelegt vor dem Regel-Code.
 
 **Beleg (D21):** nur der Nachteil, z. B. „wird dein Konto gesperrt“. Das geht hier vor G2. Zum Erkennen braucht die Regel die Verknüpfung, für das Zitat reicht der Nachteil aus einem Feld. So geht es auch, wenn die Aufforderung im anderen Feld steht.
 
-**Bekannte Grenze (`xfail`):** Ohne Verbindungswort gibt es keinen Treffer. „Löse deinen Gutschein ein, er verfällt am Sonntag“ ist nach meiner Definition „vorhanden“, die Regel übersieht es.
+**Bekannte Grenzen:**
+- Ohne Verbindungswort gibt es keinen Treffer (`xfail`). „Löse deinen Gutschein ein, er verfällt am Sonntag“ ist nach meiner Definition „vorhanden“, die Regel übersieht es.
+- Fehlt nach der Bedingung das Komma, wird die Drohung übersehen („Wenn du nicht antwortest wird dein Konto gelöscht“).
+- „Dein Konto wurde gesperrt. Bitte entsperre es im Kursportal“ und „Dein Konto bleibt gesperrt, bis du deine Nummer angibst“ übersieht die Regel, weil die Verbindung nicht in der Liste steht.
+- „Bitte bestätige deine Teilnahme, um eine Sperrung zu vermeiden“ übersieht sie, weil nicht dasteht, was gesperrt wird.
+- „Bestätige deine Teilnahme, um deinen Zugang zu behalten“ übersieht sie, weil der Nachteil nicht ausdrücklich genannt ist.
 
-**Noch offen, wird vor dem Code geklärt:** „Verlängere es, um weiter Zugriff zu haben“ soll nach D18 zählen, die Verbindung „um … zu haben“ steht aber nicht in der Liste aus D3.
+**Auslaufendes Abo (geklärt am 27.12., vor dem Code):** „Verlängere es, um weiter Zugriff zu haben“ sollte nach D18 zählen, die Verbindung stand aber nicht in der Liste aus D3. Entscheidung: „um weiter … zu“ zählt als Verbindung, aber nur bei einem auslaufenden Abo. Grund: Hier ist klar, dass ich meinen Zugriff verliere, wenn ich das Abo nicht verlängere. Die Begrenzung auf das auslaufende Abo soll Fehlalarme vermeiden.
+
+**Ergänzt beim Umsetzen am 27.12.:**
+- **Keine Rückmeldung (zu D6):** „Falls wir keine Rückmeldung erhalten“ zählt als Bedingung ohne Befehl, weil es inhaltlich dasselbe bedeutet wie „Wenn du nicht antwortest“. Das gilt auch mit „wenn“, „Antwort“, „Bestätigung“ und „bekommen“.
+- **Weiterhin (zu D18):** „um weiterhin … zu“ zählt wie „um weiter … zu“, weil es hier dieselbe Bedeutung hat. Auch das gilt nur bei einem auslaufenden Abo.
+- **Gebühren (zu D10):** Eine steigende Gebühr gilt als Preiserhöhung und zählt nicht. Eine zusätzliche Strafgebühr ist ein konkreter Nachteil und zählt.
+
+**Labels geprüft (27. und 28.12.):** Nach den Änderungen am Codebuch habe ich 28 Entwicklungsmails selbst nachgesehen. Vorher hatte ChatGPT (GPT-6.3 Astra) sie am 27.12. geprüft; bei N07 gab es eine Abweichung zu meinem Label. Diesen Vergleich werte ich nicht als unabhängige Prüfung (Einzelheiten in `AI_USAGE.md`). Die Abweichung war der Anlass für meine erneute Prüfung am 28.12. Die endgültige Entscheidung habe ich selbst getroffen. Die übrigen 27 Labels bleiben unverändert.
+
+| Kennung | Änderung | Grund |
+|---|---|---|
+| N07 | „vorhanden“ → „nicht vorhanden“ | Die Kontoeinschränkung wird zwar genannt, allerdings geht aus dem Text nicht hervor, dass die geforderte Handlung diese Einschränkung aufheben soll. Damit fehlt der nach dem Codebuch (Abschnitt 2, „Bereits eingetretener Nachteil“) erforderliche Zusammenhang. |
 
 ## 2026-12-27 – Rechtschreibung und Grammatik: Regel
 

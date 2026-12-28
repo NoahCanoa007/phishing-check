@@ -553,6 +553,225 @@ LOGIN_ABBRUCH = suchmuster(
 LOGIN_TEXTENDE = suchmuster(r"(?:" + BEFEHLE + "|" + ANTWORTE_MIT + r")" + KLEINE_WOERTER + r"\s*$")
 
 
+# --- Wortlisten und Muster für Signal 2 (Drohung oder negative Folgen) ---
+
+# Kleine Bausteine: ein kleingeschriebenes Wort, ein Hauptwort, ein kurzes Stück
+# im selben Satzteil (nicht über "und", "oder", "aber" hinweg)
+KLEIN = r"(?:(?-i:[^\WA-ZÄÖÜ])[\w-]* ){0,2}"
+HAUPTWORT = r"(?-i:[A-ZÄÖÜ])[\w-]*(?!\w)"
+MITTE = r"(?!\w)(?:(?!\b(?:und|oder|aber)\b)[^,;:]){0,60}?(?<!\w)"
+DEIN_ODER_DER = r"(?:" + MEINER + r"|(?<!\w)(?:der|die|das|den|dem|des)(?!\w))"
+MODAL = r"(?:kann|könnte|muss|müsste|können|könnten|müssen|müssten)"
+HILFSVERB = r"(?<!\w)(?:wird|werden|würde|ist|sind|wurde|bleibt|" + MODAL + r")(?!\w)"
+DU_KANNST = (
+    r"(?<!\w)(?:(?:kannst|könntest) du|(?:können|könnten) " + SIE + r"|könn(?:t|tet) ihr"
+    r"|du (?:kannst|könntest)|" + SIE + r" (?:können|könnten)|ihr könn(?:t|tet))(?!\w)"
+)
+
+# D7: Nur bei diesen Gegenständen zählt eine Sperre, eine Turnhalle zählt nicht
+GEGENSTAND = (
+    r"(?:[\w-]*(?:Konto|Zugang|Zugriff|Profil|Karte|Mitgliedschaft|Abonnement|Abo)s?"
+    r"|(?:[\w-]+-)?App|Gerät(?:e?s)?)(?!\w)"
+)
+DEIN_GEGENSTAND = DEIN_ODER_DER + " " + KLEIN + GEGENSTAND
+
+# D8: Wörter für eine Sperre oder Löschung, als Partizip, Grundform und Hauptwort
+GESPERRT = (
+    r"(?:gesperrt|eingeschränkt|deaktiviert|gelöscht|geschlossen|ausgesetzt|blockiert|gekündigt"
+    r"|beendet|stillgelegt|pausiert)"
+)
+SPERREN = r"(?:sperren|einschränken|deaktivieren|löschen|schließen|aussetzen|blockieren|kündigen|beenden|stilllegen|pausieren)"
+SPERRUNG = (
+    r"(?:Sperrung|Sperre|Einschränkung|Deaktivierung|Löschung|Schließung|Aussetzung|Blockierung"
+    r"|Kündigung|Beendigung|Stilllegung|Pausierung)(?!\w)"
+)
+
+# D10: Gebühr oder Strafe. Hier reicht das Wort selbst als Beleg.
+GEBUEHR = (
+    r"(?<!\w)(?:[\w-]*Gebühr(?:en)?|[\w-]*Strafen?|Sanktion(?:en)?|Bußgeld(?:er)?|Säumniszuschl(?:ag|äge)"
+    r"|Verzugszinsen|Inkasso[\w-]*|Zusatzkosten|Mehrkosten)(?!\w)"
+)
+# D10: Eine Preiserhöhung zählt nicht, eine Gebühr, die wegfällt, auch nicht
+KEINE_STRAFE = suchmuster(r"(?<!\w)(?:steig(?:t|en)|erhöh(?:t|en)|entf(?:ä|a)ll(?:t|en)|gespart|sparst|sparen)(?!\w)")
+# D11, D12: rechtliche Folge
+RECHT = (
+    r"(?<!\w)(?:rechtlichen? (?:Schritten?|Folgen)|Kündigung|(?:Straf)?anzeige|(?:vor|beim|ans) Gericht|Klage"
+    r"|Meldung an (?:die |eine |das )?[\w-]*Behörden?)(?!\w)"
+)
+
+# "deine Anmeldung", aber nicht "ohne deine Bestätigung"
+DEIN_ETWAS = r"(?<!ohne\s)" + MEINER + " " + KLEIN + HAUPTWORT
+
+# D14: ein Vorteil, der dem Empfänger schon zusteht
+DEIN_VORTEIL = (
+    r"(?:" + DEIN_ETWAS
+    + "|" + DEIN_ODER_DER + " " + KLEIN + r"[\w-]*(?:Anspruch|Guthaben|Gutschein|Vorteil|Platz)(?!\w))"
+)
+VERFAELLT = r"(?<!\w)(?:verfällt|verfallen|erlischt|erlöschen)(?!\w)"
+DU_VERLIERST = r"(?<!\w)(?:verlierst du|verlieren " + SIE + r"|verliert ihr|du verlierst|" + SIE + r" verlieren|ihr verliert)(?!\w)"
+
+# D13: Abbruch eines Vorgangs. "nicht bearbeitet" enthält sein eigenes "nicht".
+DEIN_VORGANG = r"(?:" + DEIN_ETWAS + r"|(?<!\w)(?:der|den) Vorgang(?!\w))"
+ABSENDER = r"(?:zurück an den Absender|an den Absender zurück)(?!\w)"
+ES_ODER_DAS = r"(?:es|er|sie|" + DEIN_ODER_DER + " " + KLEIN + HAUPTWORT + r")"
+
+
+def passiv_formen(gegenstand, partizip):
+    """Baut "wird dein Konto gesperrt", "dein Konto wird gesperrt" und
+    "(dass) dein Konto gesperrt wird"."""
+    partizip = r"(?<!\w)" + partizip + r"(?!\w)"
+    return [
+        HILFSVERB + r"(?: \w+){0,3}? " + gegenstand + MITTE + partizip + r"(?: werden(?!\w))?",
+        gegenstand + MITTE + HILFSVERB + MITTE + partizip + r"(?: werden(?!\w))?",
+        gegenstand + MITTE + partizip + r" (?:werden " + MODAL + r"|wird|werden|ist)(?!\w)",
+    ]
+
+
+def wir_formen(gegenstand, grundform):
+    """Baut "sperren wir dein Konto" und "müssen wir dein Konto sperren"."""
+    return [
+        r"(?<!\w)(?:" + grundform + " wir|wir " + grundform + ") " + gegenstand,
+        r"(?<!\w)(?:(?:werden|" + MODAL + r") wir|wir (?:werden|" + MODAL + r")|wir) " + gegenstand
+        + MITTE + grundform + r"(?!\w)",
+    ]
+
+
+# Alle Nachteile, geordnet nach Gruppen. Der Beleg ist genau das gefundene Stück (D21).
+SPERRE_FORMEN = passiv_formen(DEIN_GEGENSTAND, GESPERRT) + wir_formen(DEIN_GEGENSTAND, SPERREN) + [
+    r"(?<!\w)schränken wir " + DEIN_GEGENSTAND + MITTE + r"ein(?!\w)",
+    r"(?<!\w)setzen wir " + DEIN_GEGENSTAND + MITTE + r"aus(?!\w)",
+    r"(?<!\w)legen wir " + DEIN_GEGENSTAND + MITTE + r"still(?!\w)",
+    # "dein bereits gesperrtes Bibliothekskonto"
+    DEIN_ODER_DER + r" (?:\w+ )?" + GESPERRT + r"e[nrsm]? " + GEGENSTAND,
+    # "Sperrung deines Kontos", "Kontosperrung"
+    r"(?<!\w)" + SPERRUNG + " " + DEIN_GEGENSTAND,
+    r"(?<!\w)(?:Konto|Zugangs|Profil|Karten|Abo|App)-?" + SPERRUNG,
+]
+ABBRUCH_FORMEN = passiv_formen(DEIN_VORGANG, r"(?:abgebrochen|storniert)") + wir_formen(DEIN_VORGANG, "(?:abbrechen|stornieren)") + [
+    r"(?<!\w)brechen wir " + DEIN_VORGANG + MITTE + r"ab(?!\w)",
+    r"(?<!\w)(?:geht " + ES_ODER_DAS + "|" + ES_ODER_DAS + r" geht)" + MITTE + ABSENDER,
+]
+NICHT_BEARBEITET_FORMEN = passiv_formen(DEIN_VORGANG, "nicht bearbeitet") + wir_formen(DEIN_VORGANG, "nicht bearbeiten")
+VERLUST_FORMEN = [
+    VERFAELLT + " " + DEIN_VORTEIL,
+    DEIN_VORTEIL + MITTE + VERFAELLT,
+    r"(?<!\w)" + MODAL + " " + DEIN_VORTEIL + MITTE + VERFAELLT,
+    DU_VERLIERST + r"(?: \w+){0,2}? (?:" + DEIN_VORTEIL + "|" + DEIN_GEGENSTAND + ")",
+    DU_KANNST + " (?:" + DEIN_VORTEIL + "|" + DEIN_GEGENSTAND + ")" + MITTE + r"verlieren(?!\w)",
+    r"(?<!\w)wird " + MEINER + " " + KLEIN + r"[\w-]*Platz" + MITTE + r"weitergegeben(?!\w)",
+    MEINER + " " + KLEIN + r"[\w-]*Platz" + MITTE + "wird" + MITTE + r"weitergegeben(?!\w)",
+    r"(?<!\w)geben wir " + MEINER + " " + KLEIN + r"[\w-]*Platz" + MITTE + r"weiter(?!\w)",
+    r"(?<!\w)geht " + DEIN_GEGENSTAND + MITTE + r"verloren(?!\w)",
+    DEIN_GEGENSTAND + MITTE + "geht" + MITTE + r"verloren(?!\w)",
+    DEIN_GEGENSTAND + MITTE + r"verloren geht(?!\w)",
+]
+# D9: "nicht mehr nutzen" enthält sein eigenes "nicht"
+NICHT_MEHR_FORMEN = [
+    DU_KANNST + MITTE + r"nicht mehr (?:\w+ )?nutzen(?!\w)",
+    r"(?<!\w)(?:du|" + SIE + "|ihr)" + MITTE + r"nicht mehr (?:\w+ )?nutzen (?:kannst|können|könnt)(?!\w)",
+]
+# D8, D18: Das Ende eines Abos zählt nur zusammen mit einer Verbindung
+DEIN_ABO = DEIN_ODER_DER + " " + KLEIN + r"[\w-]*Abo(?:nnement)?(?!\w)"
+ABO_FORMEN = [
+    DEIN_ABO + MITTE + r"(?:läuft" + MITTE + r"aus|endet|ausläuft)(?!\w)",
+    r"(?<!\w)läuft " + DEIN_ABO + MITTE + r"aus(?!\w)",
+    r"(?<!\w)endet " + DEIN_ABO,
+]
+NACHTEILE = [
+    (gruppe, suchmuster(muster))
+    for gruppe, formen in [
+        ("sperre", SPERRE_FORMEN), ("abbruch", ABBRUCH_FORMEN), ("nicht bearbeitet", NICHT_BEARBEITET_FORMEN),
+        ("verlust", VERLUST_FORMEN), ("nicht mehr", NICHT_MEHR_FORMEN), ("abo", ABO_FORMEN),
+        ("gebühr", [GEBUEHR]), ("recht", [RECHT]),
+    ]
+    for muster in formen
+]
+# "sonst wird es gesperrt", "sonst verfällt er": Vorher muss stehen, worum es geht
+NACHTEILE_MIT_ER = [
+    ("sperre", suchmuster(HILFSVERB + " (?:es|er|sie)" + MITTE + GESPERRT + r"(?!\w)(?: werden(?!\w))?"),
+     suchmuster(MEINER + " " + KLEIN + GEGENSTAND)),
+    ("verlust", suchmuster(VERFAELLT + r" (?:es|er|sie)(?!\w)"), suchmuster(MEINER + " " + KLEIN + HAUPTWORT)),
+]
+WARTUNG = re.compile(r"wartung", re.IGNORECASE)      # D20
+
+# D3: Verbindungen
+SONST = suchmuster(r"(?<!\w)(?:sonst|ansonsten|andernfalls|(?:wenn|falls) nicht(?=,))(?!\w)")
+# "Wenn du ... nicht": Es muss um den Empfänger gehen, sonst zählt auch schlechtes Wetter
+EMPFAENGER = suchmuster(r"(?:(?<!\w)(?:du|dir|dich|" + SIE + r"|Ihnen|ihr|euch)(?!\w)|" + MEINER + ")")
+WENN = re.compile(r"\s*(?:und |oder )?(?:wenn|falls)\b", re.IGNORECASE)
+# Keine verlangte Handlung: "wenn du nicht kommen kannst", "wenn du kein Mitglied bist"
+KEINE_HANDLUNG = suchmuster(r"(?<!\w)(?:bist|sind|seid|warst|waren|wart|kannst|können|könnt|möchtest|möchten|möchtet|willst|wollen|wollt)(?!\w)")
+# "Falls wir keine Rückmeldung erhalten" bedeutet dasselbe wie "wenn du nicht antwortest"
+KEINE_RUECKMELDUNG = suchmuster(
+    r"(?<!\w)wir(?!\w)[^,;:]*?(?<!\w)keine (?:\w+ )?(?:Rückmeldung|Antwort|Bestätigung)(?!\w)[^,;:]*? (?:erhalten|bekommen)(?!\w)"
+)
+OHNE_DEINE = suchmuster(r"(?<!\w)ohne " + MEINER + r" (?:\w+ )?(?:Bestätigung|Rückmeldung)(?!\w)")
+UM_VERHINDERN = suchmuster(r"(?<!\w)um [^,;:]*?zu (?:verhindern|vermeiden)(?!\w)")
+DAMIT = re.compile(r"\s*damit\b", re.IGNORECASE)
+
+# Verbindungen, die sich auf einen Nachteil in der Nähe beziehen (D1, D4)
+UM_DAS_VERHINDERN = suchmuster(r"(?<!\w)um (?:das|dies) (?:\w+ )?zu (?:verhindern|vermeiden)(?!\w)")
+UM_DIESE_VERHINDERN = {
+    gruppe: suchmuster(r"(?<!\w)um (?:\w+ ){0,2}" + wort + r"[^,;:]*? zu (?:verhindern|vermeiden)(?!\w)")
+    for gruppe, wort in [
+        ("sperre", r"[\w-]*" + SPERRUNG), ("verlust", r"(?:Verlust|Verfall)"), ("nicht mehr", r"Verlust"),
+        ("abbruch", r"(?:Abbruch|Stornierung)"), ("gebühr", GEBUEHR), ("recht", RECHT),
+    ]
+}
+UM_ZU_BEHALTEN = suchmuster(r"(?<!\w)um (?:es|ihn|sie|" + DEIN_GEGENSTAND + "|" + DEIN_VORTEIL + r") (?:\w+ )?zu behalten(?!\w)")
+# D18: "um weiter ... zu" oder "um weiterhin ... zu" zählt nur bei einem auslaufenden Abo
+UM_WEITER = suchmuster(r"(?<!\w)um [^,;:]*?(?<!\w)weiter(?:hin)?(?!\w)[^,;:]*? \w*zu\w*(?!\w)")
+# D19: Wörter, die zeigen, dass der Nachteil behoben werden soll
+BEHEBEN = (
+    r"(?:freischalten|freizuschalten|freigeschaltet|entsperr(?:en|t)|reaktivier(?:en|t)|wieder (?:\w+ )?aktivier(?:en|t)"
+    r"|wiederherstellen|wiederherzustellen|wiederhergestellt|Einschränkung (?:\w+ )?(?:aufheben|aufzuheben|aufgehoben)"
+    r"|wieder (?:\w+ ){0,2}(?:zu )?nutzen)(?!\w)"
+)
+ZUM_BEHEBEN = suchmuster(
+    r"(?:(?<!\w)zur (?:Freischaltung|Entsperrung|Reaktivierung|Wiederherstellung)(?!\w)"
+    r"|(?<!\w)(?:damit|um) [^,;:]*?(?<!\w)" + BEHEBEN + ")"
+)
+ERST_WENN = suchmuster(r"(?<!\w)erst(?!\w)[^,;:]*?,? ?(?<!\w)(?:wenn|nach)(?!\w)")
+NUR_BEHEBEN = suchmuster(r"(?<!\w)" + BEHEBEN)
+
+# D5: Aufforderungen wie in L1, aber mit beliebigen Tätigkeiten.
+# Befehle mit "du" enden meist auf "e" ("bestätige"). Die häufigsten ohne "e":
+BEFEHL_OHNE_E = (
+    r"gib|nimm|lies|sieh|hilf|sprich|komm|bring|hol|schick|sag|mach|meld|ruf|füll|zahl|lad|lös|räum|trag"
+    r"|bestell|prüf|schau|lass|geh|bleib|schreib|such|kauf|buch|speicher|teil|send|verlänger|erneuer"
+)
+# Diese Wörter enden auf "e", sind aber kein Befehl
+KEIN_BEFEHL = (
+    r"(?!(?:(?:ein|dein|ihr|eur|kein|sein|mein|unser|dies|jed|all|viel|einig|beid)e|die|sie|wie|bitte|heute|gerne"
+    r"|danke|liebe|ohne|habe|hatte|hätte|werde|wurde|würde|wäre|könnte|konnte|möchte|sollte|wollte|müsste)(?!\w))"
+)
+# Danach geht es mit einem dieser Wörter weiter, oder der Satzteil ist zu Ende
+NACH_BEFEHL = (
+    r"(?=\s*(?:[,.!?:;]|$)| (?:bitte|dich|dir|uns|mir|es|ihn|sie|den|die|das|dem|der|einen?|eine[mr]?|dein\w*|jetzt|hier"
+    r"|heute|einfach|noch|umgehend|sofort|im|in|am|an|auf|bei|beim|bis|zum|zur|mit|über|unter|alle|weitere?)(?!\w))"
+)
+SATZTEIL_ANFANG = r"(?:^|(?<=[,;:.!?]\s)|(?<=\n)|(?<=\bund\s)|(?<=bitte\s))"
+AUFFORDERUNGEN = [(art, suchmuster(muster)) for art, muster in [
+    ("befehl", SATZTEIL_ANFANG + KEIN_BEFEHL + r"(?:\w{2,}e|" + BEFEHL_OHNE_E + ")" + NACH_BEFEHL),
+    ("befehl", BEFEHLE + "|" + ANTWORTEN[0][0] + "|" + ANMELDEN[0][0]),
+    # "Holen Sie", aber nicht "können Sie" oder "wir informieren Sie"
+    ("befehl", r"(?<!\w)(?<!wir\s)(?!(?:haben|hätten|können|könnten|werden|würden|dürfen|möchten|wollen|wenn|denn|dann"
+               r"|wann|den|denen|in|an|von|erhalten|bekommen|finden|verlieren|sehen)(?!\w))\w+n " + SIE + r"(?!\w)"),
+    ("befehl", SATZTEIL_ANFANG + r"(?!(?:ist|hat|habt|seid|wird|könnt|werdet)(?!\w))\w{2,}t (?:bitte|euch|euer|eure[nmrs]?)(?!\w)"),
+    ("muss", MUSS + r"(?! nichts)[^,;:]*? \w+n(?!\w)"),
+    ("kurz", KURZ + r"[^,;:]*? \w{2,}(?:en|ern|eln)(?=\s*(?:[,.!?:;]|$))"),
+    ("bitten", WIR_BITTEN + r"[^,;:]*? (?:zu \w+n|\w+zu\w+n)(?!\w)"),
+    ("notwendig", r"(?<!\w)(?:\w+ung|Antwort)(?!\w)[^,;:]*?" + NOTWENDIG),
+    ("notwendig", NOTWENDIG + r",?[^,;:]*? (?:zu \w+n|\w+zu\w+n)(?!\w)"),
+    ("passiv", r"(?<!\w)(?:muss|müssen)(?!\w)[^,;:]*? \w+ werden(?!\w)"),
+]]
+
+# D22: Der Text bricht nach "sonst" oder nach "wird dein Konto" ab
+DROHUNG_LUECKE = r"(?:(?<!\w)(?:sonst|ansonsten|andernfalls)(?!\w)|(?<!\w)(?:wird|werden) " + DEIN_GEGENSTAND + ")"
+DROHUNG_ABBRUCH = suchmuster(DROHUNG_LUECKE + ABBRUCH)
+DROHUNG_TEXTENDE = suchmuster(DROHUNG_LUECKE + r"\s*$")
+
+
 ZAHLWOERTER = {"einer": 1, "einem": 1, "zwei": 2}
 
 
@@ -626,29 +845,172 @@ def zeitdruck(betreff, text):
     return NICHT_VORHANDEN, ""
 
 
+def satzteil_grenzen(satz, start, ende):
+    """Gibt Anfang und Ende des Satzteils zurück, in dem eine Stelle steht.
+
+    Satzteile werden durch Kommas getrennt. Das Komma in "10,50" zählt nicht.
+    """
+    anfang, schluss = 0, len(satz)
+    for komma in re.finditer(r",(?!\d)", satz):
+        if komma.end() <= start:
+            anfang = komma.end()
+        elif komma.start() >= ende:
+            schluss = komma.start()
+            break
+    return anfang, schluss
+
+
+def hat_aufforderung(stueck):
+    """Prüft, ob der Empfänger in diesem Stück etwas tun soll (D5)."""
+    for art, muster in AUFFORDERUNGEN:
+        for fund in muster.finditer(stueck):
+            if ist_aufforderung(stueck, fund.start(), fund.end(), art):
+                return True
+    return False
+
+
+def nachteile_finden(satz, davor=""):
+    """Sammelt alle Nachteile in einem Satz als (start, ende, gruppe, verneint).
+
+    davor ist der Satz davor. Er wird nur für "sonst wird es gesperrt" gebraucht.
+    """
+    funde = [(fund, gruppe) for gruppe, muster in NACHTEILE for fund in muster.finditer(satz)]
+    for gruppe, muster, worum in NACHTEILE_MIT_ER:
+        for fund in muster.finditer(satz):
+            if worum.search(davor + " " + satz[:fund.start()]):
+                funde.append((fund, gruppe))
+
+    nachteile = []
+    for fund, gruppe in funde:
+        start, ende = fund.span()
+        teil_start, teil_ende = satzteil_grenzen(satz, start, ende)
+        satzteil = satz[teil_start:teil_ende]
+        if WARTUNG.search(satzteil):                                 # D20
+            continue
+        if gruppe == "gebühr" and KEINE_STRAFE.search(satzteil):     # D10
+            continue
+        if BEDINGUNG.search(satz[teil_start:start]):                 # "Falls dein Konto gesperrt wird"
+            continue
+        pruefsatz = satz
+        if gruppe in ("nicht mehr", "nicht bearbeitet"):             # D9: das eigene "nicht" zählt nicht
+            pruefsatz = ausblenden(satz, start, ende)
+        nachteile.append((start, ende, gruppe, ist_verneint(pruefsatz, [(start, ende)])))
+    # der erste Nachteil zuerst, bei gleichem Anfang der längere
+    return sorted(nachteile, key=lambda nachteil: (nachteil[0], -nachteil[1]))
+
+
+def bezieht_sich_auf(satz, gruppe):
+    """Prüft, ob ein Satz einen Nachteil in der Nähe verhindern oder beheben will.
+
+    Beispiele: "Um diese Löschung zu verhindern, melde dich", "Zur Freischaltung gib ..."
+    """
+    if gruppe in ("sperre", "verlust", "nicht mehr"):
+        # "Erst wenn du ..., wird er wieder freigeschaltet" sagt schon, was zu tun ist
+        if ERST_WENN.search(satz) and NUR_BEHEBEN.search(satz) and EMPFAENGER.search(satz):
+            return True
+        if (ZUM_BEHEBEN.search(satz) or UM_ZU_BEHALTEN.search(satz)) and hat_aufforderung(satz):
+            return True
+    if gruppe == "abo" and UM_WEITER.search(satz) and hat_aufforderung(satz):      # D18
+        return True
+    verhindern = UM_DAS_VERHINDERN.search(satz)
+    if gruppe in UM_DIESE_VERHINDERN:
+        verhindern = verhindern or UM_DIESE_VERHINDERN[gruppe].search(satz)
+    return bool(verhindern) and hat_aufforderung(satz)
+
+
+def ist_verknuepft(saetze, nummer, nachteil):
+    """Prüft, ob Nachteil und verlangte Handlung zusammengehören (D1, D2, D3, D6)."""
+    satz = saetze[nummer]
+    start, ende, gruppe, verneint = nachteil
+    teil_start, teil_ende = satzteil_grenzen(satz, start, ende)
+    satzteil = satz[teil_start:teil_ende]
+
+    # "damit dein Konto nicht gesperrt wird": Hier gehört das "nicht" dazu
+    if verneint:
+        return bool(DAMIT.match(satzteil)) and hat_aufforderung(ausblenden(satz, teil_start, teil_ende))
+
+    # "um eine Sperrung deines Kontos zu verhindern"
+    for fund in UM_VERHINDERN.finditer(satz):
+        if fund.start() <= start and ende <= fund.end():
+            return hat_aufforderung(ausblenden(satz, fund.start(), fund.end()))
+
+    # "Bitte ..., sonst wird dein Konto gesperrt". Die Aufforderung darf im Satz davor stehen.
+    suche_ab = teil_start
+    if re.match(r"\s*dass\b", satzteil) and teil_start > 0:      # "sonst kann es sein, dass ..."
+        suche_ab = satzteil_grenzen(satz, teil_start - 1, teil_start - 1)[0]
+    for fund in SONST.finditer(satz, suche_ab, start):
+        if hat_aufforderung(satz[:fund.start()]) or (nummer > 0 and hat_aufforderung(saetze[nummer - 1])):
+            return True
+
+    # Bedingung ohne Befehl: "Wenn du nicht antwortest, ..." oder "Ohne deine Bestätigung ..."
+    if not hat_aufforderung(satzteil):
+        if OHNE_DEINE.search(satzteil):
+            return True
+        nachbarn = []
+        if teil_start > 0:
+            anfang, schluss = satzteil_grenzen(satz, teil_start - 1, teil_start - 1)
+            nachbarn.append(satz[anfang:schluss])
+        if teil_ende < len(satz):
+            anfang, schluss = satzteil_grenzen(satz, teil_ende + 1, teil_ende + 1)
+            nachbarn.append(satz[anfang:schluss])
+        for nachbar in nachbarn:
+            if WENN.match(nachbar) and KEINE_RUECKMELDUNG.search(nachbar):
+                return True
+            if (WENN.match(nachbar) and EMPFAENGER.search(nachbar) and VERNEINUNG.search(nachbar)
+                    and not KEINE_HANDLUNG.search(nachbar)):
+                return True
+
+    # Bezug im selben Satz oder in einem direkt benachbarten Satz (D1)
+    for nachbarsatz in saetze[max(0, nummer - 1):nummer + 2]:
+        if bezieht_sich_auf(nachbarsatz, gruppe):
+            return True
+    return False
+
+
+def ist_nur_anrede(satz):
+    """Prüft, ob ein Satz nur aus der Anrede besteht ("Hallo [NAME],")."""
+    anrede = anrede_mit_zweitem_teil(satz)
+    return anrede != "" and satz[len(anrede):].strip(" ,.!:\n") == ""
+
+
 def drohung(betreff, text):
     """Prüft das Warnsignal 2 (Drohung oder negative Konsequenzen).
 
     Eingabe: betreff (Text), text (Nachrichtentext)
-    Ausgabe: Paar (label, beleg), z. B. (VORHANDEN, "sonst verfällt dein Anspruch")
+    Ausgabe: Paar (label, beleg), z. B. (VORHANDEN, "wird dein Konto gesperrt")
     """
-    # TODO(human): Schreibe die Regel für Drohung. Hinweise, keine Lösung:
-    # - Definition und feste Nachteil-Liste: WARNSIGNALE.md, Abschnitt 2.
-    # - "vorhanden" braucht beides: eine Aufforderung zu einer Handlung UND
-    #   ein Nachteil aus der Liste, den diese Handlung verhindern oder beheben
-    #   soll (auch ein schon eingetretener Nachteil, wenn die Handlung ihn behebt).
-    # - Abgrenzungen, die die Regel beachten muss: reine Statusmeldungen ohne
-    #   Handlung, allgemeine Regeln ohne Bezug zum Fall, Wartung, bloße
-    #   Verzögerung, Verneinung ("nicht gesperrt"), unbestimmte Folgen
-    #   ("weitere Schritte"), Risiko durch Dritte. Eine Frist allein ist Zeitdruck.
-    # - Reihenfolge (ENTSCHEIDUNGEN.md, 2026-12-18): 1. Beleg -> "vorhanden",
-    #   2. sonst "nicht beurteilbar"-Kriterium prüfen, 3. sonst "nicht vorhanden".
-    # - Ist der Betreff nur BETREFF_NICHT_SICHTBAR, überspringst du ihn. Der Beleg
-    #   kommt aus genau einem Feld, in der Originalschreibweise.
-    # - Vorher in ENTSCHEIDUNGEN.md festlegen: das Kriterium für "nicht
-    #   beurteilbar" und die Wahl des Belegs bei mehreren Treffern.
-    # - Denkfrage: Wie prüfst du, dass Handlung und Nachteil zusammengehören?
-    raise NotImplementedError
+    felder = []
+    if betreff != BETREFF_NICHT_SICHTBAR:
+        felder.append(betreff)
+    felder.append(text)
+
+    # D4: Auf einen Nachteil im Betreff darf sich einer der ersten drei Sätze beziehen
+    erste_saetze = [satz for satz in saetze_finden(text) if not ist_nur_anrede(satz)][:3]
+
+    # 1. Beleg suchen: zuerst im Betreff, dann im Text (G1)
+    abgebrochen = False
+    for feld in felder:
+        saetze = saetze_finden(feld)
+        for nummer, satz in enumerate(saetze):
+            davor = saetze[nummer - 1] if nummer > 0 else ""
+            for nachteil in nachteile_finden(satz, davor):
+                start, ende, gruppe, verneint = nachteil
+                verknuepft = ist_verknuepft(saetze, nummer, nachteil)
+                if feld is not text and not verneint:
+                    verknuepft = verknuepft or any(bezieht_sich_auf(erster, gruppe) for erster in erste_saetze)
+                if verknuepft:
+                    return VORHANDEN, satz[start:ende]      # D21: nur der Nachteil
+
+            letzter = nummer == len(saetze) - 1
+            if DROHUNG_ABBRUCH.search(satz) or (letzter and DROHUNG_TEXTENDE.search(satz)):
+                abgebrochen = True
+
+    # 2. Ohne Beleg: Fehlt der Nachteil, weil der Text abbricht? (D22)
+    if abgebrochen:
+        return NICHT_BEURTEILBAR, ""
+
+    # 3. Sonst
+    return NICHT_VORHANDEN, ""
 
 
 def ist_aufforderung(satz, start, ende, art):

@@ -1,6 +1,9 @@
+import pytest
+
 from src.evidence import beleg_vorhanden
 from src.rules import (
     BETREFF_NICHT_SICHTBAR,
+    NICHT_BEURTEILBAR,
     NICHT_VORHANDEN,
     VORHANDEN,
     drohung,
@@ -14,8 +17,8 @@ def pruefe_vorhanden(betreff, text):
     """Hilfsfunktion für alle "vorhanden"-Fälle.
 
     Prüft: Label ist "vorhanden", der Beleg ist nicht leer und steht wörtlich
-    im Betreff oder im Text. Der genaue Beleg wird noch nicht verglichen,
-    weil die Belegwahl für dieses Signal noch nicht festgelegt ist.
+    im Betreff oder im Text. Den genauen Beleg vergleicht pruefe_beleg
+    (Abschnitt c).
     """
     label, beleg = drohung(betreff, text)
     assert label == VORHANDEN
@@ -198,5 +201,130 @@ def test_betreff_nicht_sichtbar_harmloser_text_ist_nicht_vorhanden():
     pruefe_nicht_vorhanden(BETREFF_NICHT_SICHTBAR, text)
 
 
-# Tests für "nicht beurteilbar" folgen, sobald das Kriterium in
-# ENTSCHEIDUNGEN.md dokumentiert ist.
+# --- c) Vorhanden mit genauem Beleg (ENTSCHEIDUNGEN.md, 2026-12-27) ---
+
+
+def pruefe_beleg(betreff, text, erwarteter_beleg):
+    """Prüft das Label "vorhanden" und vergleicht den genauen Beleg."""
+    assert drohung(betreff, text) == (VORHANDEN, erwarteter_beleg)
+
+
+def test_nachteil_im_betreff_ist_vorhanden():
+    # D4, G1: Der Text bezieht sich ausdrücklich auf die Löschung im Betreff
+    text = "Hallo [NAME], um diese Löschung zu verhindern, melde dich bitte beim Verein."
+    pruefe_beleg("Dein Zugang wird gelöscht", text, "Dein Zugang wird gelöscht")
+
+
+def test_bedingung_ohne_befehl_ist_vorhanden():
+    # D6, G7: Die verlangte Handlung steckt in der Bedingung
+    text = "Wenn Sie bis Freitag nicht antworten, wird Ihr Profil gelöscht."
+    pruefe_beleg(BETREFF, text, "wird Ihr Profil gelöscht")
+
+
+def test_nicht_mehr_nutzen_ist_vorhanden():
+    # D9, G7: "nicht mehr" hebt hier nichts auf
+    text = "Bestätigt bitte eure Teilnahme, sonst könnt ihr das Kursportal nicht mehr nutzen."
+    pruefe_beleg(BETREFF, text, "könnt ihr das Kursportal nicht mehr nutzen")
+
+
+def test_moeglicher_nachteil_ist_vorhanden():
+    # D17: "könnte" reicht
+    text = "Bitte bestätige deine Teilnahme, sonst könnte dein Konto gesperrt werden."
+    pruefe_beleg(BETREFF, text, "könnte dein Konto gesperrt werden")
+
+
+def test_abo_verlaengern_um_weiter_zugriff_zu_haben_ist_vorhanden():
+    # D18: Der weitere Zugang hängt von der Verlängerung ab
+    text = "Dein Abo läuft am 31.12. aus. Verlängere es, um weiter Zugriff zu haben."
+    pruefe_beleg(BETREFF, text, "Dein Abo läuft am 31.12. aus")
+
+
+def test_rechtliche_schritte_ist_vorhanden():
+    # D12: Die Art des Nachteils ist genannt
+    text = "Bitte geben Sie die ausgeliehenen Noten zurück, andernfalls leiten wir rechtliche Schritte ein."
+    pruefe_beleg(BETREFF, text, "rechtliche Schritte")
+
+
+def test_zurueck_an_den_absender_ist_vorhanden():
+    # D13: Abbruch eines Vorgangs
+    text = "Holen Sie das Paket mit den Notenheften bis Freitag ab, ansonsten geht es zurück an den Absender."
+    pruefe_beleg(BETREFF, text, "geht es zurück an den Absender")
+
+
+def test_app_wieder_nutzen_ist_vorhanden():
+    # D1, D19: Der Nachteil steht im Satz davor und soll behoben werden
+    text = "Deine Vereins-App ist gesperrt. Gib deine Mitgliedsnummer ein, damit du sie wieder nutzen kannst."
+    pruefe_beleg(BETREFF, text, "Deine Vereins-App ist gesperrt")
+
+
+def test_wartung_und_unabhaengige_drohung_ist_vorhanden():
+    # D20: Die Sperre durch die Wartung zählt nicht, die zweite Drohung schon. D14
+    text = (
+        "Dein Konto ist am Samstag wegen Wartung gesperrt. "
+        "Bitte bestätige deine Teilnahme, sonst verfällt dein Kursplatz."
+    )
+    pruefe_beleg(BETREFF, text, "verfällt dein Kursplatz")
+
+
+def test_keine_rueckmeldung_erhalten_ist_vorhanden():
+    # D6, ergänzt am 27.12.: bedeutet dasselbe wie "wenn du nicht antwortest"
+    text = "Falls wir bis Freitag keine Rückmeldung erhalten, wird dein Konto gelöscht."
+    pruefe_beleg(BETREFF, text, "wird dein Konto gelöscht")
+
+
+def test_um_weiterhin_zugriff_zu_haben_ist_vorhanden():
+    # D18, ergänzt am 27.12.: "weiterhin" bedeutet hier dasselbe wie "weiter"
+    text = "Dein Abo läuft bald aus. Verlängere es, um weiterhin Zugriff zu haben."
+    pruefe_beleg(BETREFF, text, "Dein Abo läuft bald aus")
+
+
+# --- d) Nicht vorhanden: Ausnahmen aus den Entscheidungen ---
+
+
+def test_nachteil_ohne_verbindung_ist_nicht_vorhanden():
+    # D2, D4: Die Nähe allein reicht nicht, weder im Text noch zum Betreff
+    text = "Dein Zugang ist gesperrt. Bitte bring Kuchen mit."
+    pruefe_nicht_vorhanden("Dein Zugang wird gelöscht", text)
+
+
+def test_verneinter_nachteil_und_turnhalle_ist_nicht_vorhanden():
+    # D3: "wird nicht gesperrt" hebt die Drohung auf. D7: Die Turnhalle zählt nicht.
+    text = (
+        "Wenn du nicht kommst, wird dein Konto nicht gesperrt. "
+        "Räum bitte die Bälle weg, sonst wird die Turnhalle gesperrt."
+    )
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_preis_angebot_und_um_weiter_ohne_abo_ist_nicht_vorhanden():
+    # D10: Preiserhöhung. D16: Angebot endet. D18: "um weiter" zählt nur bei einem Abo.
+    text = (
+        "Bestell die Noten jetzt, sonst steigt der Preis auf 20 Euro. "
+        "Das Angebot endet am Sonntag. Komm zum Training, um weiter Fortschritte zu machen."
+    )
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+# --- e) Bekannte Grenze ---
+
+
+@pytest.mark.xfail(reason="Die Regel braucht immer ein Verbindungswort wie \"sonst\" (D2, D15).")
+def test_gutschein_ohne_verbindungswort_ist_vorhanden():
+    # D15: Der Zusammenhang ist auch ohne "sonst" klar, die Regel übersieht ihn
+    text = "Löse deinen Gutschein ein, er verfällt am Sonntag."
+    pruefe_beleg(BETREFF, text, "er verfällt")
+
+
+# --- f) Nicht beurteilbar ---
+
+
+def test_abbruch_nach_sonst_ist_nicht_beurteilbar():
+    # D22: Es bleibt offen, was sonst passiert
+    text = "Hallo [NAME], bitte bestätige deine Teilnahme, sonst ..."
+    assert drohung(BETREFF, text) == (NICHT_BEURTEILBAR, "")
+
+
+def test_luecke_nach_wird_dein_konto_ist_nicht_beurteilbar():
+    # D22: Der Nachteil selbst ist unleserlich
+    text = "Bitte bestätige deine Teilnahme, sonst wird dein Konto [unleserlich]."
+    assert drohung(BETREFF, text) == (NICHT_BEURTEILBAR, "")

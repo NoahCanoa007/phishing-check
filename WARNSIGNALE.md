@@ -44,24 +44,27 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
 
 - **Definition:** Eine Drohung liegt vor, wenn die Nachricht zu einer konkreten Handlung auffordert und aus dem Text hervorgeht, welchen Nachteil der Empfänger in seinem Fall durch diese Handlung verhindern oder rückgängig machen soll. Der Ton darf dabei sachlich sein.
 - **Vorhanden, wenn:** Die Nachricht fordert zu einer Handlung auf und stellt sie als Weg dar, einen Nachteil aus der folgenden festen Liste zu verhindern oder zu beheben:
-  - Konto wird gesperrt, eingeschränkt oder deaktiviert
-  - Konto wird gelöscht oder geschlossen
-  - Zugriff geht verloren
-  - Gebühren oder Sanktionen
-  - rechtliche Folgen, z. B. eine Behördenmeldung oder Kündigung
-  - ein Vorgang wird abgebrochen, wenn der Abbruch als Folge angekündigt wird
+  - Konto, Zugang, Zugriff, Abo, Karte, Profil, Mitgliedschaft, App oder Gerät wird gesperrt, blockiert, eingeschränkt, deaktiviert, stillgelegt, ausgesetzt oder pausiert. Entscheidend ist, dass der Empfänger den eigenen Zugang oder die Nutzung verliert. „Die Turnhalle wird gesperrt“ reicht nicht.
+  - Konto, Profil, Mitgliedschaft oder ein anderer Zugang aus dem Punkt darüber wird gelöscht, geschlossen, gekündigt oder beendet
+  - Zugriff geht verloren, auch als „nicht mehr nutzen“ („Sonst kannst du das Kursportal nicht mehr nutzen“)
+  - Gebühren, Strafen oder Sanktionen, z. B. Mahngebühr, Bußgeld, Säumniszuschlag, Verzugszinsen, Inkasso oder Mehrkosten. Eine normale Preiserhöhung zählt nicht.
+  - rechtliche Folgen, z. B. Kündigung, Meldung an eine Behörde, Anzeige, Klage oder „rechtliche Schritte“. Die Folge muss dem Empfänger angekündigt werden. Die Erwähnung eines Anwalts allein reicht nicht.
+  - ein Vorgang wird abgebrochen, storniert, nicht bearbeitet oder geht zurück an den Absender, wenn das als Folge angekündigt wird
   - ein Abo endet oder wird ausgesetzt, wenn der weitere Zugang von der geforderten Handlung abhängt
-  - Verlust eines Anspruchs, Guthabens oder Vorteils
+  - Verlust eines Anspruchs, Guthabens oder Vorteils, der dem Empfänger schon zusteht. Dazu gehört ein eigener Gutschein, den er noch einlösen kann („Löse deinen Gutschein ein, er verfällt am Sonntag“).
 
   Ergänzungen der Liste nur während der Entwicklung; vor der Arbeit mit der Testmenge steht die Liste fest.
   - **Bereits eingetretener Nachteil:** zählt, wenn die Nachricht zu einer Handlung auffordert und diese als Weg darstellt, den Nachteil zu beheben („Dein Zugang ist gesperrt. Zur Freischaltung gib bitte deine Mitgliedsnummer ein.“). Eine beliebige Aufforderung in derselben Mail reicht dafür nicht.
+  - **Bedingung ohne Befehl:** Die Aufforderung kann auch in einer Bedingung stecken („Wenn du nicht antwortest, wird dein Konto gelöscht“), weil klar ist, was der Empfänger tun muss.
+  - **Möglicher Nachteil:** Auch „könnte“, „kann“ oder „möglicherweise“ zählt, wenn die konkrete Folge und die verlangte Handlung klar sind („Bitte bestätige deine Teilnahme, sonst könnte dein Konto gesperrt werden“).
 - **Nicht vorhanden / Abgrenzung:**
   - Reine Statusmeldungen ohne Handlung zur Behebung („Dein Passwort für das Kursportal wurde geändert“, „Deine Buchung wurde storniert“).
   - Allgemeine Regeln, die keinen Nachteil für den konkreten Fall ankündigen („Bei Zahlungsverzug fallen Mahngebühren an“).
   - Hinweise, was ohne Handlung gilt, wenn die Handlung nicht eingefordert wird und kein Nachteil aus der Liste genannt ist („Wenn du nicht widersprichst, gilt ab dem nächsten Halbjahr die neue Hausordnung“).
   - Einschränkungen, die der Empfänger durch sein Verhalten weder verhindern noch aufheben kann, z. B. Wartung („Am Wochenende ist die Bibliotheks-App wegen Wartung nicht erreichbar“).
   - Eine Verzögerung allein ist zu schwach („Die Bearbeitung deines Antrags dauert etwas länger“), weil der Vorgang weiterläuft. Kündigt der Text zusätzlich an, dass ein Anspruch verfällt, zählt der Verlust des Anspruchs.
-  - Das reguläre Vertragsende eines Abos zählt nicht.
+  - Das reguläre Vertragsende eines Abos allein zählt nicht („Dein Abo läuft am 31.12. aus“). Es zählt, wenn der weitere Zugang ausdrücklich davon abhängt, dass der Empfänger etwas tut („Verlängere es, um weiter Zugriff zu haben“).
+  - Ein Angebot, das für alle endet, zählt nicht („Bestell jetzt, das Angebot endet am Sonntag“), weil der Empfänger keinen eigenen Anspruch verliert.
   - Eine Verneinung hebt die Drohung auf („Ihr Konto wird nicht gesperrt“).
   - Eine unbestimmte Folge zählt nicht, weil offen bleibt, welcher Nachteil droht („andernfalls müssen wir weitere Maßnahmen ergreifen“, „Konsequenzen“, „weitere Schritte“).
   - Ein genanntes Risiko durch Dritte ist kein Nachteil aus der Liste („um Ihr Konto vor Missbrauch zu schützen“). Auch „Entdeckst du in deinem Kurskonto eine Anmeldung, die du nicht kennst, wähle bitte ein neues Passwort“ beschreibt nur, wann der Empfänger handeln soll, nicht welcher Nachteil ihm sonst droht.
