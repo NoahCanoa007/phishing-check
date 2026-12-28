@@ -328,3 +328,54 @@ def test_luecke_nach_wird_dein_konto_ist_nicht_beurteilbar():
     # D22: Der Nachteil selbst ist unleserlich
     text = "Bitte bestätige deine Teilnahme, sonst wird dein Konto [unleserlich]."
     assert drohung(BETREFF, text) == (NICHT_BEURTEILBAR, "")
+
+
+# --- Programmfehler vom 28.12., gefunden vom pruefer ---
+
+
+def test_teil_als_hauptwort_ist_keine_aufforderung():
+    # D5: "Teil" ist hier ein Hauptwort, es wird nichts verlangt
+    text = "Das Heft hat nur einen Teil, sonst fällt eine Gebühr an."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_schick_als_eigenschaft_ist_keine_aufforderung():
+    # D5: "schick" ist hier ein Eigenschaftswort, es wird nichts verlangt
+    text = "Das Trikot ist neu und schick, sonst fällt eine Gebühr an."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_grossbuchstaben_ihr_konto_ist_vorhanden():
+    # Eintrag vom 18.12.: Groß- und Kleinschreibung ist beim Suchen egal
+    text = "BITTE ANTWORTEN SIE, SONST WIRD IHR KONTO GESPERRT."
+    pruefe_beleg(BETREFF, text, "WIRD IHR KONTO GESPERRT")
+
+
+def test_kuendigen_als_verb_ist_vorhanden():
+    # D11: Die Kündigung ist als Verb genannt
+    pruefe_beleg(BETREFF, "Bitte antworte uns, sonst kündigen wir dir.", "kündigen wir dir")
+    pruefe_beleg(BETREFF, "Bitte antworten Sie uns, sonst müssen wir Ihnen kündigen.", "müssen wir Ihnen kündigen")
+
+
+def test_anzeigen_als_verb_ist_vorhanden():
+    # D11: Die Anzeige ist als Verb genannt
+    text = "Bitte gib das Notenheft zurück, sonst zeigen wir dich an."
+    pruefe_beleg(BETREFF, text, "zeigen wir dich an")
+
+
+def test_ankuendigen_und_anzeigen_im_portal_ist_nicht_vorhanden():
+    # Gegenprobe zu D11: Hier geht es um Termine und um einen Bildschirm
+    pruefe_nicht_vorhanden(BETREFF, "Bitte antworte uns, sonst kündigen wir dir den Termin noch einmal an.")
+    pruefe_nicht_vorhanden(BETREFF, "Bitte lade die Seite neu, sonst wird dir der alte Plan angezeigt.")
+
+
+def test_mehrzahl_konten_ist_vorhanden():
+    # D7: Auch die Mehrzahl zählt
+    text = "Bitte antworten Sie uns, sonst werden Ihre Konten gesperrt."
+    pruefe_beleg(BETREFF, text, "werden Ihre Konten gesperrt")
+
+
+def test_mehrzahl_turnhallen_ist_nicht_vorhanden():
+    # Gegenprobe zu D7: Eine Turnhalle ist kein eigener Zugang
+    text = "Bitte antworte uns, sonst werden die Turnhallen gesperrt."
+    pruefe_nicht_vorhanden(BETREFF, text)

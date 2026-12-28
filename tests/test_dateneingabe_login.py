@@ -314,3 +314,47 @@ def test_abgebrochene_aufforderung_ist_nicht_beurteilbar():
     # L18: Es bleibt offen, was bestätigt werden soll
     text = "Hallo [NAME], bitte bestätige deine ..."
     assert dateneingabe_login(BETREFF, text) == (NICHT_BEURTEILBAR, "")
+
+
+# --- Programmfehler vom 28.12., gefunden vom pruefer ---
+
+
+def test_teil_und_schick_sind_kein_befehl():
+    # L18: "Teil" ist hier ein Hauptwort und "schick" ein Eigenschaftswort
+    pruefe_nicht_vorhanden("Danke für den ersten Teil", "Das neue Trikot ist schick")
+    pruefe_nicht_vorhanden(BETREFF, "Das neue Trikot ist neu und schick ...")
+
+
+def test_teil_als_hauptwort_im_satz_ist_nicht_vorhanden():
+    # L1: "Im ersten Teil" ist keine Aufforderung, etwas mitzuteilen
+    text = "Im ersten Teil bringst du deine Angaben mit."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_schick_und_teil_als_befehl_bleiben_vorhanden():
+    # Gegenprobe zu L9: Hier sind beide Wörter wirklich Befehle
+    pruefe_beleg(BETREFF, "Schick uns bitte deine Telefonnummer.", "Schick uns bitte deine Telefonnummer")
+    pruefe_beleg(BETREFF, "Bitte teil uns deine Adresse mit.", "teil uns deine Adresse mit")
+
+
+def test_abgebrochenes_schick_bleibt_nicht_beurteilbar():
+    # Gegenprobe zu L18: Die Aufforderung bricht nach der Tätigkeit ab
+    assert dateneingabe_login(BETREFF, "Bitte antworte uns und schick ...") == (NICHT_BEURTEILBAR, "")
+
+
+def test_grossbuchstaben_sie_ist_vorhanden():
+    # Eintrag vom 18.12.: Groß- und Kleinschreibung ist beim Suchen egal
+    text = "BITTE BESTÄTIGEN SIE IHRE DATEN."
+    pruefe_beleg(BETREFF, text, "BESTÄTIGEN SIE IHRE DATEN")
+
+
+def test_kleines_sie_bleibt_nicht_vorhanden():
+    # Gegenprobe: "sie" und "ihre" meinen hier andere Personen
+    text = "Die Trainer sind da, heute bestätigen sie ihre Daten."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_verneinung_vor_zahl_am_satzende_ist_vorhanden():
+    # G3: Das "nicht" steht im Satz davor und hebt nichts auf
+    text = "Das Training ist nicht in Raum 12. Bestätige deine Adresse."
+    pruefe_beleg(BETREFF, text, "Bestätige deine Adresse")

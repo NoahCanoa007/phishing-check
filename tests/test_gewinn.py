@@ -260,3 +260,82 @@ def test_praemie_trotz_erwaehnter_gebuehr_ist_vorhanden():
     # Die Gebühr wird nur erwähnt, der Betrag ist die Prämie
     text = "Für die Umfrage erhältst du 5 Euro, eine Gebühr fällt nicht an."
     pruefe_beleg(BETREFF, text, "Umfrage erhältst du 5 Euro")
+
+
+# --- Programmfehler vom 28.12., gefunden vom pruefer ---
+
+
+def test_verlost_ist_vorhanden():
+    # W2: gebeugte Form von "verlosen"
+    text = "Der Förderverein verlost unter allen Gästen ein Tablet."
+    pruefe_beleg(BETREFF, text, "verlost unter allen Gästen ein Tablet")
+    text = "Am Sonntag wird ein Tablet verlost."
+    pruefe_beleg(BETREFF, text, "wird ein Tablet verlost")
+
+
+def test_gewinnst_ist_vorhanden():
+    # W2: gebeugte Formen von "gewinnen"
+    text = "Mit etwas Glück gewinnst du ein Fahrrad."
+    pruefe_beleg(BETREFF, text, "gewinnst du ein Fahrrad")
+    text = "Komm zum Quiz, bei dem ihr ein Tablet gewinnen könnt."
+    pruefe_beleg(BETREFF, text, "ihr ein Tablet gewinnen könnt")
+
+
+def test_fruehere_verlosung_und_einblick_ist_nicht_vorhanden():
+    # Gegenprobe zu W2, W3 und W21: vorbei oder kein Preis
+    pruefe_nicht_vorhanden(BETREFF, "Der Förderverein hat im Mai ein Tablet verlost.")
+    pruefe_nicht_vorhanden(BETREFF, "Im Kurs gewinnst du einen Einblick in die Musik.")
+
+
+def test_grossbuchstaben_gewinnen_sie_ist_vorhanden():
+    # Eintrag vom 18.12.: Groß- und Kleinschreibung ist beim Suchen egal
+    pruefe_beleg(BETREFF, "GEWINNEN SIE EIN FAHRRAD!", "GEWINNEN SIE EIN FAHRRAD")
+
+
+def test_guthaben_auszahlen_lassen_ist_vorhanden():
+    # W17: gebeugte Form von "auszahlen lassen"
+    text = "Lass dir dein Guthaben auszahlen."
+    pruefe_beleg(BETREFF, text, "Lass dir dein Guthaben auszahlen")
+
+
+def test_anderer_vorgang_abgeschlossen_ist_vorhanden():
+    # W19: Überwiesen ist nur die alte Gutschrift, nicht der neue Gewinn
+    text = "Die alte Gutschrift ist überwiesen, gewinne jetzt ein Fahrrad!"
+    pruefe_beleg(BETREFF, text, "gewinne jetzt ein Fahrrad")
+
+
+def test_derselbe_vorgang_abgeschlossen_ist_nicht_vorhanden():
+    # Gegenprobe zu W19: Hier ist genau dieser Vorgang schon erledigt
+    pruefe_nicht_vorhanden(BETREFF, "Du hast 50 Euro gewonnen, der Betrag wurde dir schon überwiesen.")
+    pruefe_nicht_vorhanden(BETREFF, "Deine Gutschrift wurde überwiesen, die Gutschrift kannst du im Portal abrufen.")
+
+
+def test_abbruch_nach_anderem_vorgang_ist_nicht_beurteilbar():
+    # W19, W20: Der bezahlte Kursbeitrag klärt nicht, was mit der Rückerstattung ist
+    text = "Dein Kursbeitrag wurde überwiesen. Deine Rückerstattung von 18 Euro ..."
+    assert gewinn(BETREFF, text) == (NICHT_BEURTEILBAR, "")
+
+
+def test_kontostand_und_noten_abholen_ist_nicht_vorhanden():
+    # W16: Abgeholt werden die Noten, nicht das Guthaben
+    text = "Dein Guthaben beträgt 5 Euro, du kannst deine Noten im Büro abholen."
+    pruefe_nicht_vorhanden(BETREFF, text)
+    text = "Dein Guthaben beträgt 5 Euro und du kannst deine Noten im Büro abholen."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_guthaben_mit_fuerwort_abholen_ist_vorhanden():
+    # Gegenprobe zu W16: "es" ist hier das Guthaben
+    text = "Dein Guthaben beträgt 5 Euro, du kannst es im Büro abholen."
+    pruefe_beleg(BETREFF, text, "Guthaben beträgt 5 Euro, du kannst es im Büro abholen")
+
+
+def test_platz_in_der_foerderung_ist_nicht_vorhanden():
+    # W15: Geholt oder beantragt wird ein Platz, keine Förderung
+    pruefe_nicht_vorhanden(BETREFF, "Sichere dir einen Platz in der Leseförderung.")
+    pruefe_nicht_vorhanden(BETREFF, "Beantrage jetzt einen Platz in der Leseförderung.")
+
+
+def test_foerderung_ohne_betrag_beantragen_ist_vorhanden():
+    # Gegenprobe zu W15: Hier geht es um die Förderung selbst
+    pruefe_beleg(BETREFF, "Beantrage jetzt deine Förderung.", "Beantrage jetzt deine Förderung")

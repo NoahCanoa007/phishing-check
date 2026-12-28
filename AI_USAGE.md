@@ -673,3 +673,24 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Rechtschreibung: 41 Tests grün, 2 bekannte Grenzen (`xfail`)
 
 **Dateien:** `src/rules.py`, `tests/test_rechtschreibung.py`, `ENTSCHEIDUNGEN.md`, `REGELAENDERUNGEN.md`, `README.md`, `AI_USAGE.md`
+
+## 2026-12-28 – Unabhängige Prüfung der Regeln 2–6 und Fehlerbehebung
+
+**Tool:** Claude Code (Claude Opus 5.6) mit dem Subagenten `pruefer` (Opus)
+**Dauer:** noch offen
+
+**Was die KI gemacht hat:**
+- `pruefer`: den Code der Signale 2–6 mit Codebuch und Entscheidungen verglichen und mit 195 erfundenen Probesätzen geprüft, ohne Maildateien zu öffnen und ohne etwas zu ändern. Ergebnis: 14 Verstöße gegen meine Entscheidungen und 14 nicht dokumentierte Fehlalarme. Die Fehler steckten in dem Code, den Claude Code geschrieben hat
+- Claude Code: die Beispiele des `pruefer` nachgestellt, 33 neue Tests geschrieben (22 davon waren vor der Korrektur rot, 11 sind Gegenproben) und 13 der 14 Verstöße behoben
+- Claude Code: alte und neue Fassung mit weiteren erfundenen Sätzen verglichen. Dabei fiel eine eigene Zusatzkorrektur auf, die richtige Treffer verhindert hätte; sie wurde wieder entfernt
+- Claude Code: empfohlen, zuerst nur die Verstöße zu beheben und die nicht dokumentierten Fehlalarme einzeln zu entscheiden
+
+**Meine Eigenleistung:**
+- Entschieden, dass nur die Verstöße gegen meine Entscheidungen behoben werden und dass meine Entscheidungen dabei unverändert bleiben
+- Vorgegeben, dass zu jedem Fall zuerst ein roter Test geschrieben wird, ähnliche Fälle mitgeprüft werden und Claude Code nachfragt, wenn eine Korrektur mehr ändern würde
+
+**Geprüft / korrigiert:**
+- Alle Tests: 293 grün, 7 bekannte Grenzen (`xfail`)
+- Noch offen: das Passwort ohne „deine“ (L8), die nicht dokumentierten Fehlalarme und meine Prüfung der neuen Testsätze
+
+**Dateien:** `src/rules.py`, `tests/test_hilfsfunktionen.py`, `tests/test_dateneingabe_login.py`, `tests/test_drohung.py`, `tests/test_gewinn.py`, `tests/test_rechtschreibung.py`, `REGELAENDERUNGEN.md`, `AI_USAGE.md`

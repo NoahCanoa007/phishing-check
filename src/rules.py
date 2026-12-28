@@ -49,14 +49,40 @@ def suchmuster(muster):
 
 # "Sie" als Anrede ist immer großgeschrieben. (?-i:...) schaltet für dieses eine
 # Wort die Groß- und Kleinschreibung wieder ein, damit "sie" nicht zählt.
-SIE = r"(?-i:Sie)"
+# "SIE" zählt auch, denn manche Texte bestehen nur aus Großbuchstaben.
+SIE = r"(?-i:Sie|SIE)"
 
-# G3: Nach diesen Abkürzungen und nach einem Datum endet kein Satz
-KEIN_SATZENDE = re.compile(r"(?:\b(?:Nr|Dr|Prof|Tel|Str|ca|bzw|inkl|z\.\s?B|v\.\s?a|d\.\s?h)|\d)\.$", re.IGNORECASE)
+# G3: Nach diesen Abkürzungen endet kein Satz
+ABKUERZUNG_AM_ENDE = re.compile(r"\b(?:Nr|Dr|Prof|Tel|Str|ca|bzw|inkl|z\.\s?B|v\.\s?a|d\.\s?h)\.$", re.IGNORECASE)
+# G3: Nach einem Datum auch nicht. Entweder folgt ein Monat ("3. Mai") ...
+MONAT = re.compile(
+    r"(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember"
+    r"|Jan|Feb|Mrz|Apr|Jun|Jul|Aug|Sept?|Okt|Nov|Dez)(?!\w)", re.IGNORECASE)
+# ... oder Tag und Monat stehen als Zahlen da ("12.05.") ...
+DATUM_AM_ENDE = re.compile(r"(?<![\d.])(?:0?[1-9]|[12]\d|3[01])\.\s?(?:0?[1-9]|1[0-2])\.$")
+# ... oder das Wort davor zeigt eine Reihenfolge oder einen Tag an ("der 3. Platz",
+# "am 3. Advent"). Das gilt auch am Anfang einer Aufzählung ("1. Heft holen").
+ORDNUNGSZAHL_AM_ENDE = re.compile(
+    r"(?:^|\n|:\s|\d\.\s+(?:und|oder|bis)\s"
+    r"|\b(?:am|im|in|der|die|das|den|dem|des|zum|zur|vom|beim|bis|ab|seit"
+    r"|(?:dein|ihr|unser|mein|sein|ein|kein|eur|jed|dies)(?:e[mnrs]?)?|euer"
+    r"|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag),?\s)\s*\d{1,3}\.$", re.IGNORECASE)
 
 # G3: Satzzeichen, Leerzeichen, dann ein großer Buchstabe oder [ (Platzhalter),
 # davor darf ein Anführungszeichen stehen. G4: Oder eine leere Zeile.
 SATZGRENZE = re.compile(r"(?P<zeichen>[.!?…]+[“”\"»)]*)\s+(?=[„“\"»«‚]?[A-ZÄÖÜ\[])|\n\s*\n")
+
+
+def punkt_gehoert_zum_wort(bis_hier, danach):
+    """Prüft, ob der Punkt zu einer Abkürzung oder einem Datum gehört (G3).
+
+    Dann ist der Satz noch nicht zu Ende. "Raum 12." ist dagegen ein Satzende.
+    """
+    if ABKUERZUNG_AM_ENDE.search(bis_hier) or DATUM_AM_ENDE.search(bis_hier):
+        return True
+    if re.search(r"\b\d{1,2}\.$", bis_hier) and MONAT.match(danach):
+        return True
+    return ORDNUNGSZAHL_AM_ENDE.search(bis_hier) is not None
 
 
 def saetze_finden(feld):
@@ -65,7 +91,7 @@ def saetze_finden(feld):
     anfang = 0
     for grenze in SATZGRENZE.finditer(feld):
         bis_hier = feld[anfang:grenze.start()] + (grenze.group("zeichen") or "")
-        if grenze.group("zeichen") and KEIN_SATZENDE.search(bis_hier):
+        if grenze.group("zeichen") and punkt_gehoert_zum_wort(bis_hier, feld[grenze.end():]):
             continue
         saetze.append(bis_hier.strip())
         anfang = grenze.end()
@@ -233,6 +259,12 @@ HANDLUNG = suchmuster(
     r"|(?:fülle?|füllt|füllen " + SIE + r")(?!\w)[^,]*?aus|ausfüllen|ausfüllst|ausfüllt)(?!\w)"
 )
 
+# Bei den gebeugten Formen ("gewinnst", "verlost") darf dazwischen kein neuer
+# Satzteil anfangen, nur ein Einschub wie "unter allen, die kommen, ..."
+IM_SATZTEIL = r"(?:[^,]|, die [^,]*,)*?"
+# "auf der Reise" oder "mit deinem Tablet" ist kein Preis, sondern ein Ort oder ein Mittel
+ECHTER_PREIS = r"(?<!der\s)(?<!dem\s)(?<!einer\s)(?<!einem\s)(?<!deiner\s)(?<!deinem\s)" + PREIS
+
 # Fall 1: Etwas gewinnen (W1, W2, W3, W5). Jede Zeile ist ein eigenes Muster.
 GEWINN_MUSTER = [suchmuster(muster) for muster in [
     # "Gewinne ein Fahrrad", aber nicht "die Gewinne" oder "ich gewinne"
@@ -254,6 +286,23 @@ GEWINN_MUSTER = [suchmuster(muster) for muster in [
     # "... dass du ein Fahrrad gewonnen hast"
     r"(?<!\w)(?:du|" + SIE + r"|ihr)(?!\w)[^,]*?" + PREIS + r"[^,]*? gewonnen (?:hast|haben|habt)(?!\w)",
     r"(?<!\w)(?:du bist|" + SIE + r" sind|ihr seid)(?!\w)[^,]*?Gewinner(?:in|innen)?(?!\w).*?" + PREIS,
+    # W2, gebeugte Formen: "gewinnst du ein Fahrrad", "wenn du ein Fahrrad gewinnst"
+    r"(?<!\w)(?:gewinnst|gewinnt ihr|ihr gewinnt|" + SIE + r" gewinnen)(?!\w)" + IM_SATZTEIL + ECHTER_PREIS,
+    r"(?<!\w)du(?!\w)[^,]*?" + ECHTER_PREIS + r" gewinnst(?!\w)",
+    # "du könntest ein Tablet gewinnen", "bei dem du ein Tablet gewinnen kannst"
+    r"(?<!\w)(?:du könntest|könntest du|" + SIE + " könnten|könnten " + SIE + r"|ihr könntet|könntet ihr)(?!\w)[^,]*?"
+    + ECHTER_PREIS + r" gewinnen(?!\w)",
+    r"(?<!\w)(?:du|" + SIE + r"|ihr)(?!\w)[^,]*?" + ECHTER_PREIS
+    + r" gewinnen (?:kannst|können|könnt|könntest|könnten|könntet)(?!\w)",
+    # "Der Verein verlost ein Tablet". Endet der Satzteil mit "verlost", kann die
+    # Verlosung schon vorbei sein ("hat ein Tablet verlost"), deshalb zählt dort nur "wird".
+    r"(?<!\w)verlost(?!\w)(?!\s*(?:[.,!?:;]|$))(?! (?:und|oder|worden|wurden?|hat|haben)(?!\w))"
+    + IM_SATZTEIL + ECHTER_PREIS,
+    r"(?<!\w)(?:wird|werden)(?!\w)[^,]*?" + ECHTER_PREIS + r"[^,]*? verlost(?!\w)",
+    ECHTER_PREIS + r"[^,]*? (?:wird|werden)(?!\w)[^,]*? verlost(?!\w)",
+    ECHTER_PREIS + r"[^,]*? verlost (?:wird|werden)(?!\w)",
+    # "Wir wollen ein Tablet verlosen"
+    ECHTER_PREIS + r"[^,]*? verlosen(?!\w)",
 ]]
 
 # Fall 3 und 4: persönlicher Gutschein mit Wert (W8), kostenlose Sache (W12)
@@ -282,7 +331,8 @@ RUECKERSTATTUNG = suchmuster(r"(?<!\w)\w*(?:Rückerstattung|Erstattung|Rückzahl
 VERB_ENDE = r"(?=\s*(?:[.,!?:;]|$|und(?!\w)|oder(?!\w)|um(?!\w)))"
 STEHT_BEREIT = suchmuster(
     r"(?<!\w)(?:steh(?:t|en)(?!\w)[^,]*?bereit|bereitsteh(?:t|en)|abrufen|abzurufen|abgerufen werden"
-    r"|abholen|abzuholen|abgeholt werden|anfordern|anzufordern|beantragen|auszahlen lassen"
+    r"|abholen|abzuholen|abgeholt werden|anfordern|anzufordern|angefordert werden|beantragen|beantragt werden"
+    r"|auszahlen lassen|auszahlen zu lassen|(?:lasse? dir|lasst euch|lassen " + SIE + r" sich)(?!\w)[^,]*? auszahlen"
     r"|(?:rufe?|ruft|rufen " + SIE + r"|hole?|holt|holen " + SIE + r")(?!\w)[^,]*?ab" + VERB_ENDE
     + r"|(?:fordere|fordert|fordern " + SIE + r")(?!\w)[^,]*?an" + VERB_ENDE
     + r"|beantrage|warte(?:t|n)(?!\w)[^,]*?auf (?:dich|euch|" + SIE + r"))(?!\w)"
@@ -292,21 +342,52 @@ STEHT_BEREIT = suchmuster(
 BETRAG_BEREIT = suchmuster(r"(?<!f.r\s)(?<!fuer\s)" + GELD + r" steh(?:t|en) (?:zur Abholung|zum Abruf) bereit(?!\w)")
 UM_ZU_ERHALTEN = suchmuster(r"(?<!\w)um [^,]*?" + RUECKERSTATTUNG.pattern + r"[^,]*? zu (?:erhalten|bekommen)(?!\w)")
 
+# W15, W16: Geholt oder beantragt werden soll das Geld selbst und nicht etwas anderes
+# ("deine Noten", "einen Platz"). GEHOERT_DAZU sind Wörter, die noch zum Geld passen.
+GEHOERT_DAZU = (
+    r"(?:[\w-]*(?:Geld|Betrag|Beträge|Summe|Rest|Auszahlung|(?:Ü|Ue)berweisung|Antrag|Formular)(?!\w)|" + GELD
+    + "|" + RUECKERSTATTUNG.pattern + "|" + FOERDERUNG.pattern
+    + r"|(?:du|ihr|wir|ich|man|Sie|Ihnen|dir|euch)(?!\w))"
+)
+# Nach diesen Wörtern steht nur ein Ort oder ein Weg ("über das Portal"). (?<!...) braucht
+# eine feste Länge, deshalb steht ber für "über" und f.r für "für".
+KEIN_VERHAELTNISWORT = r"(?<!ber\s)" + "".join(
+    r"(?<!\b" + wort + r"\s)" for wort in
+    ["in", "an", "auf", "bei", "unter", "von", "aus", "f.r", "fuer", "zu", "mit", "vor", "ohne", "durch", "um", "bis", "gegen"]
+)
+ANDERE_SACHE = suchmuster(
+    r"(?:" + KEIN_VERHAELTNISWORT + r"(?<!\w)(?:den|die|das|einen?|eine|deine?n?|(?-i:Ihre?n?|IHRE?N?)|euer|euren?|eure|unsere?n?)"
+    r"|^\s*der) (?:(?-i:[^\WA-ZÄÖÜ])\w*e[nrsm]? ){0,2}(?!" + GEHOERT_DAZU + r")(?-i:[A-ZÄÖÜ])\w"
+)
+FUERWORT = re.compile(r"\b(?:es|ihn|(?-i:sie))\b", re.IGNORECASE)
+UND_ODER = re.compile(r"\b(?:und|oder|aber|denn)\b", re.IGNORECASE)
+# Steht vor "und" schon ein Verb, fängt danach eine neue Aussage an
+HAT_VERB = re.compile(r"\b(?:beträgt|betraegt|liegt|ist|sind|hast|haben|habt|reicht|steht)\b", re.IGNORECASE)
+# "und du kannst ...": Auch hier fängt eine neue Aussage an
+NEUE_PERSON = suchmuster(r" (?:du|ihr|" + SIE + r")(?!\w)")
+# "in der Leseförderung": Die Förderung ist hier nur der Ort oder das Thema
+IN_DER_FOERDERUNG = suchmuster(
+    r"(?<!\w)(?:in|an|bei|für|zu|von|mit|über|auf|nach|im|am|zum|zur|beim|vom) (?:\w+ ){0,2}?" + FOERDERUNG.pattern
+)
+
 # W19: Diese Wörter zeigen, dass alles schon erledigt ist
 ABGESCHLOSSEN = suchmuster(r"(?<!\w)(?:überwiesen|gutgeschrieben|ausgezahlt|erstattet|eingelöst)(?!\w)")
 NOCH_NICHT = suchmuster(r"(?<!\w)noch nicht (?:\w+ )?" + ABGESCHLOSSEN.pattern)
 WIRD = re.compile(r"\b(?:wird|werden)\b", re.IGNORECASE)
+GEWONNEN = re.compile(r"\bgewonnen\b", re.IGNORECASE)
+AN_DICH = suchmuster(r"(?<!\w)(?:dir|euch|Ihnen)(?!\w)")
 
 # Ein Betrag, der zu Kosten gehört, ist kein Vorteil: "Rechnung über 10 Euro",
 # "Gebühr von 5 Euro", "5 Euro Beitrag". Kosten und Betrag müssen direkt
 # zusammenstehen. (?P<geld>...) gibt dem Betrag einen Namen für später.
 KOSTEN = r"\w*(?:Rechnung(?:en)?|Gebühr(?:en)?|Beitr(?:a|ä)g(?:e|en|s)?)(?!\w)"
+NUR_KOSTEN = suchmuster(r"(?<!\w)" + KOSTEN)
 KOSTEN_VOR_BETRAG = suchmuster(KOSTEN + r"(?::| über| von| in Höhe von| beträgt)?\s+(?P<geld>" + GELD + r")")
 KOSTEN_NACH_BETRAG = suchmuster(r"(?P<geld>" + GELD + r")\s+" + KOSTEN)
 
 # W20: Der Satz bricht ab, obwohl es um Gewinn oder Rückerstattung geht
 GEWINN_HINWEIS = suchmuster(
-    r"(?:" + RUECKERSTATTUNG.pattern + r"|(?<!\w)(?:gewinne|gewinnen|Gewinnchancen?|\w*Verlosung|verlosen)(?!\w)"
+    r"(?:" + RUECKERSTATTUNG.pattern + r"|(?<!\w)(?:gewinne|gewinnst|gewinnen|gewinnt ihr|ihr gewinnt|Gewinnchancen?|\w*Verlosung|verlosen|verlost)(?!\w)"
     r"|(?<!\w)(?:du hast|hast du|" + SIE + " haben|haben " + SIE + r"|ihr habt|habt ihr)(?!\w)[^,]*?gewonnen(?!\w))"
 )
 BRICHT_AB = re.compile(r"\[unleserlich\]|(?:\.{3,}|…|\[\.\.\.\]|\[…\])$", re.IGNORECASE)
@@ -330,8 +411,8 @@ VERBTEIL_ENDE = r"(?!\w)(?=[^\S\n]*(?:[.,!?:;…–)“\"\n]|$|(?:und|oder|um)(?
 # L8: So sieht man, dass es um die eigenen Daten geht. MEIN sind die Formen auf
 # die Frage "wen oder was?" ("bestätige deine Daten"), MEINER die übrigen
 # ("mit deiner Kundennummer", "Bestätigung Ihrer Daten").
-MEIN = r"(?<!\w)(?:dein(?:e|en)?|(?-i:Ihr(?:e|en)?)|euer|eure|euren)(?!\w)"
-MEINER = r"(?<!\w)(?:deine[mnrs]?|(?-i:Ihre[mnrs]?)|eure[mnrs]?|dein|(?-i:Ihr)|euer)(?!\w)"
+MEIN = r"(?<!\w)(?:dein(?:e|en)?|(?-i:Ihr(?:e|en)?|IHR(?:E|EN)?)|euer|eure|euren)(?!\w)"
+MEINER = r"(?<!\w)(?:deine[mnrs]?|(?-i:Ihre[mnrs]?|IHRE[MNRS]?)|eure[mnrs]?|dein|(?-i:Ihr|IHR)|euer)(?!\w)"
 # "in deinem Konto" nennt nur den Ort, dort wird nichts angegeben. Python erlaubt in
 # (?<!...) nur Muster mit fester Länge, deshalb ber für "über" und f.r für "für".
 KEIN_ORT = r"(?<!in\s)(?<!an\s)(?<!auf\s)(?<!bei\s)(?<!unter\s)(?<!ber\s)(?<!von\s)(?<!aus\s)(?<!f.r\s)(?<!fuer\s)(?<!zu\s)"
@@ -357,7 +438,7 @@ DATEN_KURZ = r"(?:^|(?<=bitte\s)|(?<=jetzt\s)|(?<=hier\s)|(?<=mit\s))" + DATEN_G
 MIT_DATEN = r"(?<!\w)mit (?:" + MEINER + " " + ADJEKTIV + DATEN + "|" + DATEN_OHNE_DEIN + "|" + DATEN_GENAU + r"(?!\w))"
 EIGENE_DATEN = (
     r"(?:" + KEIN_ORT + MEIN + " " + ADJEKTIV + DATEN + "|" + DATEN_OHNE_DEIN + "|" + DATEN_KURZ + "|" + MIT_DATEN
-    + r"|(?<!\w)Kopie (?:deines|(?-i:Ihres)|eures) " + ADJEKTIV + DATEN + r")"
+    + r"|(?<!\w)Kopie (?:deines|(?-i:Ihres|IHRES)|eures) " + ADJEKTIV + DATEN + r")"
 )
 # L11: Das eigene Konto zählt nur bei "bestätigen" und "verifizieren"
 EIGENES_KONTO = KEIN_ORT + MEIN + " " + ADJEKTIV + r"[\w-]*Konto(?!\w)"
@@ -393,6 +474,24 @@ def befehl(du, ihr, sie):
     )
 
 
+# "teil" und "schick" sind nicht immer Befehle: "der erste Teil", "nimm teil", "das
+# Trikot ist schick". Sie zählen deshalb nur an einer Stelle, an der ein Befehl stehen
+# kann, oder wenn danach noch etwas kommt ("schick uns ..."), aber nicht "und" oder "aus".
+BEFEHL_STELLE = (
+    r"(?:^|(?<=\n)|(?<=[,:;]\s)|(?<=bitte\s)|(?<=jetzt\s)|(?<=hier\s)|(?<=dann\s)|(?<=und\s)|(?<=oder\s))"
+)
+GEHT_WEITER = r"(?!\w)(?!\s*(?:[,;!?]|\.(?!\.)))"
+NOCH_ETWAS = r"(?= (?!(?:und|oder|aus)(?!\w))\w)"
+SCHICK = (
+    r"(?<!das\s)(?<!die\s)(?<!der\s)(?<!eine\s)(?:" + BEFEHL_STELLE + r"schicke?" + GEHT_WEITER
+    + r"|schicke?" + NOCH_ETWAS + r")"
+)
+# Das Hauptwort "Teil" ist großgeschrieben, der Befehl nur am Anfang ("Teil uns ... mit")
+TEIL = (
+    r"(?:" + BEFEHL_STELLE + r"(?-i:t)eile?" + GEHT_WEITER + r"|(?-i:t)eile?" + NOCH_ETWAS
+    + r"|(?:^|(?<=\n)|(?<=[,:]\s)|(?<=bitte\s))teile?" + GEHT_WEITER + r")"
+)
+
 # L9: Jede Zeile ist eine Tätigkeit:
 # (Befehl, Verbteil am Ende, Grundform, Form mit "zu", Partizip, Hauptwort)
 BESTAETIGEN = [
@@ -407,12 +506,12 @@ TAETIGKEITEN = BESTAETIGEN + HOCHLADEN + [
     (befehl("gib", "gebt", "geben"), "ein", "eingeben", "einzugeben", "eingegeben", "Eingabe"),
     (befehl("gib", "gebt", "geben"), "an", "angeben", "anzugeben", "angegeben", "Angabe"),
     (befehl("ändere", "ändert", "ändern"), "", "ändern", "zu ändern", "geändert", "Änderung"),
-    (befehl("teile?", "teilt", "teilen"), "mit", "mitteilen", "mitzuteilen", "mitgeteilt", "Mitteilung"),
+    (befehl(TEIL, "teilt", "teilen"), "mit", "mitteilen", "mitzuteilen", "mitgeteilt", "Mitteilung"),
     (befehl("nenne?", "nennt", "nennen"), "", "nennen", "zu nennen", "genannt", "Nennung"),
     (befehl("ergänze", "ergänzt", "ergänzen"), "", "ergänzen", "zu ergänzen", "ergänzt", "Ergänzung"),
     (befehl("vervollständige", "vervollständigt", "vervollständigen"), "", "vervollständigen", "zu vervollständigen", "vervollständigt", "Vervollständigung"),
     (befehl("sende?", "sendet", "senden"), "", "senden", "zu senden", "gesendet", "Sendung"),
-    (befehl("schicke?", "schickt", "schicken"), "", "schicken", "zu schicken", "geschickt", "Schicken"),
+    (befehl(SCHICK, "schickt", "schicken"), "", "schicken", "zu schicken", "geschickt", "Schicken"),
 ]
 ANTWORTEN = [
     (befehl("antworte", "antwortet", "antworten"), "", "antworten", "zu antworten", "geantwortet", "Antwort"),
@@ -520,7 +619,7 @@ FESTSTELLUNG = re.compile(r"\s*(?:mit|durch|damit|hiermit|dadurch|somit|so|wie|w
 # L2: Eine echte Kurzform hat keine handelnde Person: "Bitte anmelden", aber
 # nicht "Hier kannst du dich anmelden" oder "Jetzt werden wir ..."
 KEINE_KURZFORM = re.compile(
-    r"\b(?:ich|du|wir|ihr|(?-i:Sie|sie)|er|es|man|dass|weil|damit|bevor|nachdem|kannst|kann|k(?:ö|oe)nn(?:t|en|test|ten)"
+    r"\b(?:ich|du|wir|ihr|sie|er|es|man|dass|weil|damit|bevor|nachdem|kannst|kann|k(?:ö|oe)nn(?:t|en|test|ten)"
     r"|wird|werden|m(?:ö|oe)chten?|wollen|will|d(?:ü|ue)rfen)\b",
     re.IGNORECASE,
 )
@@ -555,9 +654,9 @@ LOGIN_TEXTENDE = suchmuster(r"(?:" + BEFEHLE + "|" + ANTWORTE_MIT + r")" + KLEIN
 
 # --- Wortlisten und Muster für Signal 2 (Drohung oder negative Folgen) ---
 
-# Kleine Bausteine: ein kleingeschriebenes Wort, ein Hauptwort, ein kurzes Stück
-# im selben Satzteil (nicht über "und", "oder", "aber" hinweg)
-KLEIN = r"(?:(?-i:[^\WA-ZÄÖÜ])[\w-]* ){0,2}"
+# Kleine Bausteine: ein kleingeschriebenes Wort (oder eins nur aus Großbuchstaben),
+# ein Hauptwort, ein kurzes Stück im selben Satzteil (nicht über "und", "oder", "aber" hinweg)
+KLEIN = r"(?:(?:(?-i:[^\WA-ZÄÖÜ])[\w-]*|(?-i:[A-ZÄÖÜ]{2,})(?!\w)) ){0,2}"
 HAUPTWORT = r"(?-i:[A-ZÄÖÜ])[\w-]*(?!\w)"
 MITTE = r"(?!\w)(?:(?!\b(?:und|oder|aber)\b)[^,;:]){0,60}?(?<!\w)"
 DEIN_ODER_DER = r"(?:" + MEINER + r"|(?<!\w)(?:der|die|das|den|dem|des)(?!\w))"
@@ -571,7 +670,8 @@ DU_KANNST = (
 # D7: Nur bei diesen Gegenständen zählt eine Sperre, eine Turnhalle zählt nicht
 GEGENSTAND = (
     r"(?:[\w-]*(?:Konto|Zugang|Zugriff|Profil|Karte|Mitgliedschaft|Abonnement|Abo)s?"
-    r"|(?:[\w-]+-)?App|Gerät(?:e?s)?)(?!\w)"
+    r"|[\w-]*(?:Konten|Zugänge|Zugängen|Zugriffen?|Profilen?|Karten|Mitgliedschaften)"
+    r"|(?:[\w-]+-)?Apps?|Gerät(?:e?s|en?)?)(?!\w)"
 )
 DEIN_GEGENSTAND = DEIN_ODER_DER + " " + KLEIN + GEGENSTAND
 
@@ -661,9 +761,9 @@ VERLUST_FORMEN = [
     r"(?<!\w)wird " + MEINER + " " + KLEIN + r"[\w-]*Platz" + MITTE + r"weitergegeben(?!\w)",
     MEINER + " " + KLEIN + r"[\w-]*Platz" + MITTE + "wird" + MITTE + r"weitergegeben(?!\w)",
     r"(?<!\w)geben wir " + MEINER + " " + KLEIN + r"[\w-]*Platz" + MITTE + r"weiter(?!\w)",
-    r"(?<!\w)geht " + DEIN_GEGENSTAND + MITTE + r"verloren(?!\w)",
-    DEIN_GEGENSTAND + MITTE + "geht" + MITTE + r"verloren(?!\w)",
-    DEIN_GEGENSTAND + MITTE + r"verloren geht(?!\w)",
+    r"(?<!\w)(?:geht|gehen) " + DEIN_GEGENSTAND + MITTE + r"verloren(?!\w)",
+    DEIN_GEGENSTAND + MITTE + "(?:geht|gehen)" + MITTE + r"verloren(?!\w)",
+    DEIN_GEGENSTAND + MITTE + r"verloren (?:geht|gehen)(?!\w)",
 ]
 # D9: "nicht mehr nutzen" enthält sein eigenes "nicht"
 NICHT_MEHR_FORMEN = [
@@ -677,12 +777,33 @@ ABO_FORMEN = [
     r"(?<!\w)läuft " + DEIN_ABO + MITTE + r"aus(?!\w)",
     r"(?<!\w)endet " + DEIN_ABO,
 ]
+# D11: Die rechtliche Folge steht als Verb da
+WERDEN_WIR = r"(?<!\w)(?:(?:werden|" + MODAL + r") wir|wir (?:werden|" + MODAL + r")|wir) "
+DIR = r"(?:dir|euch|Ihnen)"
+DICH = r"(?:dich|euch|" + SIE + r")"
+BEI = r"(?: leider)?(?: bei (?:der |dem )?\w+)?"
+BEHOERDE = r"[\w-]*Behörden?(?!\w)"
+RECHT_VERB_FORMEN = [
+    # "kündigen wir dir", aber nicht "kündigen wir dir den Termin an" (ankündigen)
+    r"(?<!\w)(?:kündigen wir|wir kündigen) " + DIR + r"(?!\w)(?![^,;:.]*?(?<!\w)an" + VERBTEIL_ENDE + ")",
+    WERDEN_WIR + DIR + MITTE + r"kündigen(?!\w)",
+    HILFSVERB + " " + DIR + MITTE + r"gekündigt(?!\w)",
+    # "zeigen wir dich (bei der Polizei) an". Zwischen "dich" und "an" darf sonst nichts
+    # stehen, damit "zeigen wir euch die Termine an" nicht zählt.
+    r"(?<!\w)zeigen wir " + DICH + BEI + " an" + VERBTEIL_ENDE,
+    WERDEN_WIR + DICH + BEI + r" anzeigen(?!\w)",
+    r"(?<!\w)verklagen wir " + DICH + r"(?!\w)",
+    WERDEN_WIR + DICH + BEI + r" verklagen(?!\w)",
+    r"(?<!\w)(?:wirst du|werden " + SIE + r"|werdet ihr)" + BEI + r" (?:angezeigt|verklagt)(?!\w)",
+    r"(?<!\w)melden wir (?:" + DICH + "|das|es|dies)" + MITTE + BEHOERDE,
+    WERDEN_WIR + "(?:" + DICH + "|das|es|dies)" + MITTE + BEHOERDE + r" melden(?!\w)",
+]
 NACHTEILE = [
     (gruppe, suchmuster(muster))
     for gruppe, formen in [
         ("sperre", SPERRE_FORMEN), ("abbruch", ABBRUCH_FORMEN), ("nicht bearbeitet", NICHT_BEARBEITET_FORMEN),
         ("verlust", VERLUST_FORMEN), ("nicht mehr", NICHT_MEHR_FORMEN), ("abo", ABO_FORMEN),
-        ("gebühr", [GEBUEHR]), ("recht", [RECHT]),
+        ("gebühr", [GEBUEHR]), ("recht", [RECHT] + RECHT_VERB_FORMEN),
     ]
     for muster in formen
 ]
@@ -735,10 +856,11 @@ ERST_WENN = suchmuster(r"(?<!\w)erst(?!\w)[^,;:]*?,? ?(?<!\w)(?:wenn|nach)(?!\w)
 NUR_BEHEBEN = suchmuster(r"(?<!\w)" + BEHEBEN)
 
 # D5: Aufforderungen wie in L1, aber mit beliebigen Tätigkeiten.
-# Befehle mit "du" enden meist auf "e" ("bestätige"). Die häufigsten ohne "e":
+# Befehle mit "du" enden meist auf "e" ("bestätige"). Die häufigsten ohne "e"
+# ("teil" und "schick" stehen schon in BEFEHLE):
 BEFEHL_OHNE_E = (
-    r"gib|nimm|lies|sieh|hilf|sprich|komm|bring|hol|schick|sag|mach|meld|ruf|füll|zahl|lad|lös|räum|trag"
-    r"|bestell|prüf|schau|lass|geh|bleib|schreib|such|kauf|buch|speicher|teil|send|verlänger|erneuer"
+    r"gib|nimm|lies|sieh|hilf|sprich|komm|bring|hol|sag|mach|meld|ruf|füll|zahl|lad|lös|räum|trag"
+    r"|bestell|prüf|schau|lass|geh|bleib|schreib|such|kauf|buch|speicher|send|verlänger|erneuer"
 )
 # Diese Wörter enden auf "e", sind aber kein Befehl
 KEIN_BEFEHL = (
@@ -798,8 +920,8 @@ NEBENSATZ_WOERTER = "ob|dass|weil|wenn|obwohl"
 # ... außer direkt nach diesen Wörtern ("und dass", "auch wenn")
 KEIN_KOMMA_NACH = re.compile(
     r"(?<!\w)(?:und|oder|aber|sondern|denn|als|auch|nur|selbst|außer|besonders|erst|immer"
-    r"|vor allem|so|ohne|statt|anstatt|bis|wie|nicht|gerade|sogar|kurz|egal"
-    r"|insbesondere|je nachdem)$", re.IGNORECASE)
+    r"|vor\s+allem|so|ohne|statt|anstatt|bis|wie|nicht|gerade|sogar|kurz|egal"
+    r"|insbesondere|je\s+nachdem)$", re.IGNORECASE)
 # ... und außer bei "eben weil" und "schon weil"
 AUSNAHME_VOR_WEIL = ["eben", "schon"]
 # Findet ein Wort und danach, in derselben Zeile, "ob", "dass" usw. ohne Komma
@@ -818,7 +940,8 @@ FEHLER_MUSTER = [
     re.compile(r"(?<!\w)\w*[a-zäöüß](?:Sie|Ihre?|Ihnen|Wir|Bitte)(?!\w)"),
     # R8: falsche Verbform nach "du" oder "wir". Nicht nach "wie" oder "als"
     # ("jemand wie du ist ...") und nicht, wenn "Du" ein Hauptwort ist ("Das Du ist ...").
-    re.compile(r"(?<!\w)(?<!wie )(?<!als )(?<![Dd]as )(?:[Dd]u|[Ww]ir)\s+"
+    # \s\s steht für ein doppeltes Leerzeichen, \s auch für einen Zeilenumbruch.
+    re.compile(r"(?<!\w)(?<!wie\s)(?<!als\s)(?<![Dd]as\s)(?<!wie\s\s)(?<!als\s\s)(?<![Dd]as\s\s)(?:[Dd]u|[Ww]ir)\s+"
                r"(?:kann|hat|muss|will|ist|wird|darf)(?!\w)"),
     # R9: "ihre" statt "Ihre", nur an dieser einen Stelle
     re.compile(r"(?<!\w)Sie\s+ihre?\s+(?:Daten|Konto|Angaben)(?!\w)"),
@@ -1135,6 +1258,23 @@ def login_stellen(satz):
     return stellen
 
 
+def aufforderung_bricht_ab(satz, letzter):
+    """Prüft, ob eine Aufforderung direkt nach der Tätigkeit abbricht (L18)."""
+    muster_liste = [LOGIN_ABBRUCH]
+    if letzter:
+        muster_liste.append(LOGIN_TEXTENDE)
+    for muster in muster_liste:
+        for fund in muster.finditer(satz):
+            davor = satz[:fund.start()]
+            # "neu und schick ...": Nach "und" ist "schick" nur dann ein Befehl,
+            # wenn davor auch schon etwas verlangt wird ("antworte und schick ...")
+            nach_und = re.search(r"\b(?:und|oder)\s+$", davor, re.IGNORECASE)
+            if nach_und and fund.group().lower().startswith("schick") and not hat_aufforderung(davor):
+                continue
+            return True
+    return False
+
+
 def button_zeilen(satz, feld):
     """Gibt (start, ende) jeder Zeile im Satz zurück, die im Feld allein steht."""
     zeilen_im_feld = {zeile.strip() for zeile in feld.splitlines()}
@@ -1179,7 +1319,7 @@ def dateneingabe_login(betreff, text):
                 return VORHANDEN, satz[start:ende]
 
             letzter = nummer == len(saetze) - 1
-            if LOGIN_ABBRUCH.search(pruefsatz) or (letzter and LOGIN_TEXTENDE.search(pruefsatz)):
+            if aufforderung_bricht_ab(pruefsatz, letzter):
                 abgebrochen = True
 
     # 2. Ohne Beleg: Bricht eine Aufforderung direkt nach der Tätigkeit ab? (L18)
@@ -1346,16 +1486,92 @@ def gewinn_pruefsatz(satz):
     return pruefsatz
 
 
-def ist_abgeschlossen(satz):
-    """Prüft, ob der Vorgang im Satz schon erledigt ist (W19).
+def vorgangsarten(stueck):
+    """Nennt, um welche Art von Geld oder Vorteil es in einem Stück geht (W19)."""
+    arten = set()
+    if RUECKERSTATTUNG.search(stueck) or BETRAG_BEREIT.search(stueck):
+        arten.add("rückerstattung")
+    if FOERDERUNG.search(stueck):
+        arten.add("förderung")
+    if NUR_GUTSCHEIN.search(stueck):
+        arten.add("gutschein")
+    # Ein schon gewonnener Preis kann genau das Geld sein, das überwiesen wurde
+    if GEWONNEN.search(stueck):
+        arten.update(["rückerstattung", "gutschein"])
+    return arten
 
-    "wurde ausgezahlt" ist erledigt, "wird ausgezahlt" noch nicht.
+
+def erledigte_vorgaenge(satz):
+    """Sammelt alle erledigten Vorgänge in einem Satz als (ende, arten) (W19).
+
+    ende ist das Ende des Satzteils. arten ist leer, wenn unklar bleibt, was
+    erledigt ist. "wurde ausgezahlt" ist erledigt, "wird ausgezahlt" noch nicht.
     """
+    vorgaenge = []
     for treffer in ABGESCHLOSSEN.finditer(satz):
-        satzteil = satz[satz.rfind(",", 0, treffer.start()) + 1:].split(",")[0]
-        if not WIRD.search(satzteil):
+        start, ende = satzteil_grenzen(satz, treffer.start(), treffer.end())
+        satzteil = satz[start:ende]
+        if WIRD.search(satzteil):
+            continue
+        arten = vorgangsarten(satzteil)
+        # "Dein Kursbeitrag wurde überwiesen": Hier hat der Empfänger bezahlt
+        bezahlt = treffer.group().lower().startswith(("überwiesen", "ueberwiesen"))
+        if arten == set() and bezahlt and NUR_KOSTEN.search(satzteil) and not AN_DICH.search(satzteil):
+            arten = {"kosten"}
+        vorgaenge.append((ende, arten))
+    return vorgaenge
+
+
+def ist_anderer_vorgang(erledigte_arten, arten):
+    """Prüft, ob sicher etwas anderes erledigt ist als das, worum es geht (W19)."""
+    return erledigte_arten != set() and not (erledigte_arten & arten)
+
+
+def ist_erledigt(satz, start, ende):
+    """Prüft, ob ein erledigter Vorgang im selben Satz diese Stelle aufhebt (W19).
+
+    Er hebt sie nur dann nicht auf, wenn er davor steht und sicher ein anderer
+    ist: "Die alte Gutschrift ist überwiesen, gewinne jetzt ein Fahrrad!"
+    """
+    arten = vorgangsarten(satz[start:ende])
+    for teil_ende, erledigte_arten in erledigte_vorgaenge(satz):
+        if teil_ende > start or not ist_anderer_vorgang(erledigte_arten, arten):
             return True
     return False
+
+
+def aussage_mit(satz, start, ende):
+    """Gibt das Stück zwischen zwei Kommas zurück, in dem ein Verb steht.
+
+    Eine neue Aussage nach "und" zählt extra: "... beträgt 5 Euro und du kannst ..."
+    """
+    anfang, schluss = satzteil_grenzen(satz, start, ende)
+    for und in UND_ODER.finditer(satz, anfang, start):
+        if HAT_VERB.search(satz[anfang:und.start()]) or NEUE_PERSON.match(satz[und.end():]):
+            anfang = und.end()
+    naechstes_und = UND_ODER.search(satz, ende, schluss)
+    if naechstes_und:
+        schluss = naechstes_und.start()
+    return satz[anfang:schluss]
+
+
+def andere_sachen_ausblenden(satz, verben, geld):
+    """Blendet Verben aus, die sich auf etwas anderes als das Geld beziehen (W15, W16).
+
+    "du kannst deine Noten abholen" hat nichts mit dem Guthaben zu tun.
+    """
+    ergebnis = satz
+    for fund in verben.finditer(satz):
+        aussage = aussage_mit(satz, fund.start(), fund.end())
+        andere_sache = ANDERE_SACHE.search(aussage)
+        nur_ort = IN_DER_FOERDERUNG.search(aussage)
+        gehoert_zum_geld = geld.search(aussage) and not nur_ort
+        # "Sichere dir Plätze in der Förderung": Bei "sichern" gibt es immer eine Sache
+        if nur_ort and NUR_HOLEN.match(fund.group()) and not NUR_GELD.search(aussage):
+            andere_sache = True
+        if andere_sache and not gehoert_zum_geld and not FUERWORT.search(aussage):
+            ergebnis = ausblenden(ergebnis, fund.start(), fund.end())
+    return ergebnis
 
 
 def gewinn_stellen(satz):
@@ -1375,12 +1591,16 @@ def gewinn_stellen(satz):
         [PERSOENLICH, NUR_GUTSCHEIN, NUR_GELD],        # persönlicher Gutschein mit Wert
         [NUR_HOLEN, KOSTENLOS, SACHE],                 # kostenlose Sache zum Abholen
         [GESCHENK, FUER_DICH, WAS_MAN_BEKOMMT],        # genanntes Geschenk
-        [FOERDERUNG, BEANTRAGEN],                      # Förderung zum Beantragen
-        [RUECKERSTATTUNG, STEHT_BEREIT],               # Rückerstattung zum Abrufen
         [BETRAG_BEREIT],
         [UM_ZU_ERHALTEN],
     ]:
         stellen = kleinster_ausschnitt(satz, muster_liste)
+        if stellen:
+            treffer.append(stellen)
+    # Förderung zum Beantragen und Rückerstattung zum Abrufen: Hier muss sich das
+    # Verb auf das Geld beziehen (W15, W16)
+    for geld, verben in [(FOERDERUNG, BEANTRAGEN), (RUECKERSTATTUNG, STEHT_BEREIT)]:
+        stellen = kleinster_ausschnitt(andere_sachen_ausblenden(satz, verben, geld), [geld, verben])
         if stellen:
             treffer.append(stellen)
     return treffer
@@ -1399,34 +1619,41 @@ def gewinn(betreff, text):
     felder.append(text)
 
     # 1. Beleg suchen: zuerst im Betreff, dann im Text (G1)
-    abgebrochen = False
-    abgeschlossen = False
+    abbrueche = []       # (Nummer des Satzes, arten) für jeden abgebrochenen Satz
+    erledigt = []        # (Nummer des Satzes, arten) für jeden erledigten Vorgang
+    nummer = 0
     for feld in felder:
         for satz in saetze_finden(feld):
+            nummer += 1
             pruefsatz = gewinn_pruefsatz(satz)
-            if ist_abgeschlossen(pruefsatz):
-                abgeschlossen = True
-                continue
 
             gueltig = []
             for stellen in gewinn_stellen(pruefsatz):
-                if ist_verneint(pruefsatz, stellen):
-                    continue
                 start = min(anfang for anfang, _ in stellen)
                 ende = max(schluss for _, schluss in stellen)
-                gueltig.append((start, ende))
+                if not ist_verneint(pruefsatz, stellen) and not ist_erledigt(pruefsatz, start, ende):
+                    gueltig.append((start, ende))
             if gueltig:
                 start, ende = min(gueltig)      # der erste Treffer im Satz
                 return VORHANDEN, satz[start:ende]
 
-            hinweis = GEWINN_HINWEIS.search(pruefsatz)
-            if hinweis and BRICHT_AB.search(pruefsatz) and not ist_verneint(pruefsatz, [hinweis.span()]):
-                abgebrochen = True
+            if BRICHT_AB.search(pruefsatz):
+                for hinweis in GEWINN_HINWEIS.finditer(pruefsatz):
+                    start, ende = hinweis.span()
+                    if not ist_verneint(pruefsatz, [(start, ende)]) and not ist_erledigt(pruefsatz, start, ende):
+                        abbrueche.append((nummer, vorgangsarten(hinweis.group())))
+            for _, arten in erledigte_vorgaenge(pruefsatz):
+                erledigt.append((nummer, arten))
 
     # 2. Ohne Beleg: Bricht ein entscheidender Satz ab, ohne dass ein anderer
-    #    Satz zeigt, dass alles erledigt ist? (W20)
-    if abgebrochen and not abgeschlossen:
-        return NICHT_BEURTEILBAR, ""
+    #    Satz zeigt, dass dieser Vorgang erledigt ist? (W19, W20)
+    for abbruch_nummer, arten in abbrueche:
+        geklaert = False
+        for erledigt_nummer, erledigte_arten in erledigt:
+            if erledigt_nummer > abbruch_nummer or not ist_anderer_vorgang(erledigte_arten, arten):
+                geklaert = True
+        if not geklaert:
+            return NICHT_BEURTEILBAR, ""
 
     # 3. Sonst
     return NICHT_VORHANDEN, ""

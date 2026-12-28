@@ -309,3 +309,24 @@ def test_fehler_trotz_unleserlicher_saetze_ist_vorhanden():
     # Ein Fehler im sichtbaren Text zählt immer
     text = "[unleserlich]. [unleserlich]. Bitte schick mir deine Adrese."
     pruefe_beleg(BETREFF, text, "Adrese")
+
+
+# --- Programmfehler vom 28.12., gefunden vom pruefer ---
+
+
+def test_vor_allem_mit_zeilenumbruch_ist_nicht_vorhanden():
+    # R6, R20: Zeilenumbruch und doppelte Leerzeichen ändern die Ausnahme nicht
+    pruefe_nicht_vorhanden(BETREFF, "Wir proben draußen, vor\nallem weil es warm ist.")
+    pruefe_nicht_vorhanden(BETREFF, "Wir proben draußen, vor  allem weil es warm ist.")
+    pruefe_nicht_vorhanden(BETREFF, "Wir proben drinnen oder draußen, je  nachdem ob es regnet.")
+
+
+def test_wie_du_mit_zeilenumbruch_ist_nicht_vorhanden():
+    # R8, R20: Auch hier zählt der Zeilenumbruch nicht
+    pruefe_nicht_vorhanden(BETREFF, "Jemand wie\ndu ist im Chor willkommen.")
+    pruefe_nicht_vorhanden(BETREFF, "Jemand wie  du ist im Chor willkommen.")
+
+
+def test_komma_nach_allem_fehlt_ist_vorhanden():
+    # Gegenprobe zu R6: Ohne "vor" ist "allem" keine Ausnahme
+    pruefe_beleg(BETREFF, "Er traut allem weil er nett ist.", "allem weil")

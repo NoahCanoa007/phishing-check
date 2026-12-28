@@ -48,3 +48,24 @@ def test_verneinung_nur_im_selben_satzteil():
 def test_komma_in_einer_zahl_trennt_keinen_satzteil():
     satz = "Das kostet 10,50 Euro nicht"
     assert ist_verneint(satz, [(0, 3)]) is True
+
+
+# --- Programmfehler vom 28.12., gefunden vom pruefer ---
+
+
+def test_zahl_am_satzende_beendet_den_satz():
+    # G3: "Raum 12." ist kein Datum, also ist der Satz zu Ende
+    text = "Das Training ist in Raum 12. Bring Stifte mit."
+    assert saetze_finden(text) == ["Das Training ist in Raum 12.", "Bring Stifte mit."]
+
+
+def test_jahreszahl_am_satzende_beendet_den_satz():
+    # G3: Der Punkt nach dem Jahr gehört nicht mehr zum Datum
+    text = "Das Konzert ist am 3. Mai 2027. Bring Stifte mit."
+    assert saetze_finden(text) == ["Das Konzert ist am 3. Mai 2027.", "Bring Stifte mit."]
+
+
+def test_datum_und_ordnungszahl_beenden_keinen_satz():
+    # Gegenprobe: Hier gehört der Punkt zur Zahl
+    text = "Am 3. Mai bekommt die 2. Gruppe den 1. Preis."
+    assert saetze_finden(text) == [text]
