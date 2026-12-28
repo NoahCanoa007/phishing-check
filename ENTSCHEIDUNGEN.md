@@ -895,7 +895,7 @@ Eine Runde für alle Signale, festgelegt nach der ersten Messung und der Diagnos
 | Gewinn | R06, K11, K27 |
 
 - **Keine weitere Verbesserungsrunde.** Die Regeln bleiben so.
-- **Kontrolle:** `src/pruefe_fassung.py` vergleicht bei allen 50 Entwicklungsmails Label und Beleg jeder Regel mit ihrer gewählten Fassung. Ich starte das Programm selbst. Das Ergebnis ist noch offen.
+- **Kontrolle:** `src/pruefe_fassung.py` vergleicht bei allen 50 Entwicklungsmails Label und Beleg jeder Regel mit ihrer gewählten Fassung. Ich habe das Programm selbst gestartet. **Ergebnis (28.12.):** „Alles stimmt“, alle Werte passen zur zweiten Messung.
 
 ## 2026-12-28 – Sprachmodell: Wechsel zu OpenAI
 
@@ -907,7 +907,7 @@ Eine Runde für alle Signale, festgelegt nach der ersten Messung und der Diagnos
 |---|---|---|
 | Modell | Claude Opus 5.6 | `gpt-6.2-sol` von OpenAI, weiter über die Batch-API |
 | Kostenobergrenze | 15 US-Dollar | 20 US-Dollar |
-| Denkaufwand | mittel | wird für das neue Modell neu entschieden |
+| Denkaufwand | mittel | bleibt mittel, neu entschieden (nächster Eintrag) |
 
 - **Mein Grund für das Modell:** Der Wissensstand liegt vor dem Veröffentlichungszeitraum meiner Testmails. Dadurch möchte ich das Risiko reduzieren, dass das Modell die Texte bereits kennt. Außerdem möchte ich für den Vergleich ein anderes Modell verwenden als dasjenige, das mich hauptsächlich bei der Programmierung unterstützt hat.
 - **Geprüft in der Dokumentation (28.12.):** Wissensstand 1. Juni 2026. Die Phishing-Testmails stammen aus September und Oktober 2026. Das Modell unterstützt die Batch-API und ein erzwungenes JSON-Format. Eine Fassung mit festem Datum ist nicht aufgeführt.
@@ -932,3 +932,52 @@ Eine Runde für alle Signale, festgelegt nach der ersten Messung und der Diagnos
 - **Was ich nicht löschen kann:** Sicherheitsprotokolle bei OpenAI können Eingaben und Antworten enthalten. Sie bleiben bis zu 30 Tage, in Ausnahmefällen länger, z. B. wenn ein Gesetz es verlangt. Ich kann sie nicht selbst löschen.
 - Laut Dokumentation werden Daten aus der API nicht zum Training benutzt, solange man dem nicht zustimmt.
 - **Quellen (gelesen am 28.12.):** [Modell](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [Preise](https://developers.openai.com/api/docs/pricing), [Batch-API](https://developers.openai.com/api/docs/guides/batch), [Umgang mit Daten](https://developers.openai.com/api/docs/guides/your-data)
+
+## 2026-12-28 – Sprachmodell: Ablauf und Umgang mit Problemen
+
+- **Denkaufwand:** mittel.
+- **Durchläufe:** einmal je Prompt-Fassung, dreimal in der Testmenge. Für die Hauptauswertung zählt der erste Durchlauf, nie der beste. **Mein Grund:** Ich möchte das Modell dreimal fragen, um zu sehen, wie stark die Antworten bei denselben Nachrichten schwanken.
+- **Verweigerung oder Formatfehler** (auch eine abgeschnittene Antwort): einmal direkt wiederholen, danach Enthaltung bei allen sechs Signalen.
+- **Technischer Ausfall:** bis zu dreimal neu senden, danach Enthaltung bei allen sechs Signalen. Ein Ausfall zählt nicht als Wiederholung.
+- **Bericht:** Verweigerungen, Formatfehler und technische Ausfälle werden getrennt gezählt und berichtet.
+- **Antwortlänge:** Sie darf nach dem ersten Prompt-Test kleiner werden, solange genug Reserve für vollständige Antworten bleibt.
+
+**Technische Einzelheiten (von Claude Code so umgesetzt):**
+- Als Ausfall zählt nur ein Fehler beim Anbieter oder bei der Verbindung. Ein Fehler auf meiner Seite, z. B. ein falscher Schlüssel oder leeres Guthaben, bricht das Programm ab und zählt nicht als Versuch.
+- Nimmt OpenAI eine ganze Batch-Datei nicht an, kam keine Nachricht beim Modell an. Der Lauf wird dann neu gesendet und zählt nicht als Ausfall.
+- Ausgewertet wird erst, wenn keine Nachricht mehr offen ist.
+- Beide Prompt-Fassungen bekommen genau dieselben Nachrichten, sonst bricht das Programm ab.
+
+## 2026-12-28 – Testmails: Freigabe und Nachrücken
+
+- **Reihenfolge:** Nach dem Einfrieren tippe ich jede Mail ab, prüfe sie sofort auf persönliche Angaben und labele sie erst danach. Die Freigaben kommen auf eine eigene Liste. Danach veröffentliche ich die Prüfsummen von Mappe und Liste. Erst dann laufen beide Verfahren.
+- **Keine Freigabe:** Die nächste Mail aus der ausgelosten Reserve rückt nach, solange die Mail noch nicht gelabelt ist. Danach wird nur noch ausgeschlossen.
+- Ich entscheide nur nach persönlichen Angaben.
+- **Bericht:** Ich nenne, wie viele Mails ich nicht freigegeben habe und wie viele nachgerückt sind.
+- **Mein Grund:** Ich möchte die Nachrichten vor dem Labeln freigeben, damit meine Einschätzung keinen Einfluss auf die Auswahl hat. Durch das Nachrücken in der bereits ausgelosten Reihenfolge bleibt die Auswahl nachvollziehbar und möglichst ausgeglichen.
+
+## 2026-12-28 – Marker im Betreff: So wird der Einfluss gemessen
+
+Festgelegt vor dem Einfrieren und vor der ersten Anfrage an das Modell.
+
+- **Entscheidung:** Der Marker [nicht sichtbar] bleibt. Sein Einfluss wird nach dem Einfrieren gemessen. Außerdem wird er als Einschränkung genannt.
+- **Mein Grund:** Ich möchte überprüfen, ob der Marker das Ergebnis beeinflusst, da er bei fast allen Phishing-Mails vorkommt und dem Modell einen unbeabsichtigten Hinweis geben könnte.
+
+**Messung (ausgearbeitet von Claude Code, `src/marker.py`):**
+
+| Schritt | Festlegung |
+|---|---|
+| Mails | alle freigegebenen echten Entwicklungsmails mit sichtbarem Betreff, keine Vergleichspaare |
+| Änderung | Im Betreff steht [nicht sichtbar]. Text, Prompt, Modell und Denkaufwand bleiben gleich, das Programm prüft das. |
+| Vergleich | mit den Antworten derselben Mails im Lauf der gültigen Prompt-Fassung |
+| neu | Ein Signal ist jetzt „vorhanden“ und war es vorher nicht. |
+| weg | Ein Signal ist nicht mehr „vorhanden“, obwohl der Beleg vorher nicht nur im Betreff stand. |
+| weg (Beleg im Betreff) | Der Beleg stand vorher nur im Betreff. Das ist ohne Betreff zu erwarten und wird getrennt gezählt. |
+| Hauptzahl | neu minus weg, über alle sechs Signale zusammen |
+| Zusätzlich | Anzahlen je Signal und Fehlalarme vorher und nachher |
+| Weggelassen | Mails, die in einem der Läufe am Ende eine Enthaltung wegen Verweigerung, Formatfehler oder Ausfall haben. Die Anzahl wird genannt. |
+
+- **Deutung:** Ist „neu minus weg“ größer als 0, spricht das dafür, dass der Marker Meldungen auslöst. Ist die Zahl 0 oder kleiner, zeigt die Messung keinen solchen Einfluss. Das beweist aber nicht, dass es keinen gibt.
+- **Folgen:** Das Ergebnis ändert weder Prompt noch Regeln noch Labels. Es wird nur berichtet.
+- **Grenzen:** Es sind wenige Mails, fast alle legitim. Mit dem Betreff fallen auch echte Informationen weg. Die Antworten des Modells schwanken auch ohne Änderung.
+- **Noch offen, Vorschlag von Claude Code:** Ein Kontrolllauf fragt dieselben Mails mit unverändertem Betreff noch einmal. So sieht man, wie viel nur Schwankung ist. Dann spräche nur ein größerer Wert als im Kontrolllauf für einen Einfluss. Ich entscheide das vor dem Einfrieren.

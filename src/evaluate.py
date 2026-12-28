@@ -82,6 +82,24 @@ def faelle_sortieren(labels, ergebnisse):
     return faelle
 
 
+def durchschnitt(werte1, werte2):
+    """Mittelwert über die Signale für zwei Verfahren oder zwei Prompt-Fassungen.
+
+    Eingabe: zwei Wörterbücher {Warnsignal: Wert} mit denselben Signalen
+    Ausgabe: (Mittelwert 1, Mittelwert 2, ausgelassene Signale)
+    Es zählen nur Signale, bei denen beide einen Wert haben. Sonst würden die
+    Mittelwerte aus verschiedenen Signalen berechnet und wären nicht vergleichbar.
+    """
+    if set(werte1) != set(werte2):
+        raise ValueError("Die Werte gehören nicht zu denselben Warnsignalen.")
+    gemeinsam = [s for s in werte1 if NICHT_BERECHENBAR not in (werte1[s], werte2[s])]
+    ausgelassen = [s for s in werte1 if s not in gemeinsam]
+    if not gemeinsam:
+        return NICHT_BERECHENBAR, NICHT_BERECHENBAR, ausgelassen
+    return (sum(werte1[s] for s in gemeinsam) / len(gemeinsam),
+            sum(werte2[s] for s in gemeinsam) / len(gemeinsam), ausgelassen)
+
+
 def abdeckung(faelle):
     """Anteil der gewerteten Fälle, in denen sich das Verfahren nicht enthält."""
     gewertet = len(faelle["gewertet"])

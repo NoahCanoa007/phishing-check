@@ -11,7 +11,10 @@ Befehle (davor immer .venv\\Scripts\\python.exe -m):
     src.llm probe               eine erfundene Nachricht direkt, prüft die Technik
     src.llm senden prompt1      sendet nach einer Rückfrage
     src.llm abholen prompt1     zeigt den Stand, speichert und prüft die Antworten
+    src.wiederholung prompt1    fragt nach Verweigerung, Formatfehler oder Ausfall noch einmal
     src.llm loeschen prompt1    löscht die Dateien bei OpenAI und prüft das nach
+
+Weitere Läufe: prompt2 (verbesserter Prompt), marker und kontrolle (src/marker.py).
 
 Ausgegeben werden nur Zahlen und Kennungen, nie Mailtext.
 """
@@ -27,13 +30,14 @@ from src import prompt
 from src.freigabe import LISTE, freigabe_lesen
 from src.ki_antwort import AUSFALL, OK, antwort_einordnen, kurzer_grund, zeile_lesen
 from src.messung import ANZAHL_NACHRICHTEN, MAPPE, mappe_lesen
+from src.rules import BETREFF_NICHT_SICHTBAR
 
 # --- Einstellungen (ENTSCHEIDUNGEN.md, 2026-12-28) ---
 
 MODELL = "gpt-6.2-sol"
-DENKAUFWAND = None          # noch nicht entschieden, z. B. "medium"
+DENKAUFWAND = "medium"      # mittel
 MAX_AUSGABE = 25_000        # Obergrenze je Antwort in Tokens, das „Nachdenken“ zählt mit
-LAEUFE = ("prompt1", "prompt2")                 # nur Entwicklungsmenge
+LAEUFE = ("prompt1", "prompt2", "marker", "kontrolle")      # nur Entwicklungsmenge
 KOSTENGRENZE = 20.0         # US-Dollar für das ganze Projekt
 
 # Nach drei Tagen löscht OpenAI die Dateien von selbst. Ein Batch dauert höchstens
@@ -118,12 +122,16 @@ def kosten_merken(ordner, name, betrag):
     json_schreiben(ordner / "kosten.json", {**kostenliste(ordner), name: betrag})
 
 
+def kosten_reichen(ordner, neu):
+    return sum(kostenliste(ordner).values()) + neu <= KOSTENGRENZE
+
+
 def kosten_pruefen(ordner, neu):
     """Bricht ab, wenn die Grenze im schlimmsten Fall überschritten würde."""
     bisher = sum(kostenliste(ordner).values())
     print(f"Kosten bisher: {bisher:.2f} $, diesmal höchstens: {neu:.2f} $, "
           f"Grenze: {KOSTENGRENZE:.2f} $")
-    if bisher + neu > KOSTENGRENZE:
+    if not kosten_reichen(ordner, neu):
         sys.exit("Abbruch: Die Kostengrenze könnte überschritten werden. Nichts wurde gesendet.")
 
 
@@ -155,6 +163,22 @@ def koerper_bauen(betreff, text):
     }
 
 
+def nachrichten_auswaehlen(lauf, nachrichten):
+    """Welche Nachrichten gehören zu einem Lauf?
+
+    prompt1, prompt2: alle. marker, kontrolle: nur echte Mails mit sichtbarem Betreff.
+    Beim Lauf „marker“ steht statt des Betreffs [nicht sichtbar].
+    """
+    if lauf not in ("marker", "kontrolle"):
+        return nachrichten
+    auswahl = {}
+    for kennung, (betreff, text) in nachrichten.items():
+        if kennung.startswith("V") or betreff.strip() == BETREFF_NICHT_SICHTBAR:
+            continue                            # selbst geschrieben oder schon mit Marker
+        auswahl[kennung] = (BETREFF_NICHT_SICHTBAR if lauf == "marker" else betreff, text)
+    return auswahl
+
+
 def anfragen_bauen(nachrichten, freigegeben):
     """Eine Anfrage je freigegebener Nachricht. Alle anderen kommen nicht hinein."""
     return [
@@ -181,9 +205,19 @@ def senden(lauf, client, nachrichten, freigegeben, ordner=ORDNER, frage=input):
     """Lädt die Anfragen hoch und startet den Batch, aber erst nach einer Rückfrage."""
     ziel = ordner / lauf
     if (ziel / "stand.json").exists():
-        sys.exit(f"Abbruch: Der Lauf {lauf} wurde schon gestartet. So wird nichts doppelt bezahlt.")
-    anfragen = anfragen_bauen(nachrichten, freigegeben)
-    uebersicht(nachrichten, anfragen, ordner)
+        alt = json_lesen(ziel / "stand.json")
+        if not (alt.get("abgelehnt") and alt.get("geloescht")):
+            sys.exit(f"Abbruch: Der Lauf {lauf} wurde schon gestartet. "
+                     "So wird nichts doppelt bezahlt.")
+        # OpenAI hatte die Datei nicht angenommen, keine Nachricht kam beim Modell an
+        ziel.rename(ordner / f"{lauf}-abgelehnt-{alt['geloescht'].replace(':', '-')}")
+    anfragen = anfragen_bauen(nachrichten_auswaehlen(lauf, nachrichten), freigegeben)
+    if lauf == "prompt2":
+        erster = stand_lesen(ordner / "prompt1")
+        if set(erster["kennungen"]) != {a["custom_id"] for a in anfragen}:
+            sys.exit("Abbruch: prompt2 muss dieselben Nachrichten bekommen wie prompt1. "
+                     "Die Freigabeliste hat sich geändert. Nichts wurde gesendet.")
+    uebersicht(nachrichten_auswaehlen(lauf, nachrichten), anfragen, ordner)
     if frage(f"Diese {len(anfragen)} Nachrichten an OpenAI senden? Tippe senden: ") != "senden":
         sys.exit("Abgebrochen. Nichts wurde gesendet.")
 
@@ -265,6 +299,8 @@ def abholen(lauf, client, ordner=ORDNER):
     if batch.status == "failed":                # OpenAI hat die Datei nicht angenommen
         gruende = {kurzer_grund(f.code) for f in (batch.errors.data if batch.errors else None) or []}
         print("Der Batch wurde abgelehnt:", " ".join(sorted(gruende)) or "unbekannt")
+        print("Nach dem Beheben: erst loeschen, dann noch einmal senden.")
+        stand["abgelehnt"] = True
     for kennung in fehlend:                     # abgebrochener oder abgelehnter Batch
         antworten[kennung] = {"art": AUSFALL, "grund": batch.status, "signale": None,
                               "modell": None, "verbrauch": None}
@@ -279,6 +315,8 @@ def abholen(lauf, client, ordner=ORDNER):
     print(f"Gespeichert und geprüft: {len(antworten)} Antworten, Kosten {betrag:.2f} $")
     modelle = sorted({a["modell"] for a in antworten.values() if a["modell"]})
     print("Modell laut Antwort:", " ".join(modelle) or "keins")
+    laengen = [a["verbrauch"]["output_tokens"] for a in antworten.values() if a["verbrauch"]]
+    print(f"Längste Antwort: {max(laengen, default=0)} von {MAX_AUSGABE} erlaubten Tokens")
     print("In Ordnung:", sum(a["art"] == OK for a in antworten.values()))
     for kennung, a in antworten.items():
         if a["art"] != OK:
@@ -341,21 +379,51 @@ def loeschen(lauf, client, ordner=ORDNER):
     return alles_weg
 
 
+def direkt_fragen(client, koerper, ordner, name):
+    """Stellt eine einzelne Anfrage ohne Batch. Ausgabe: wie bei zeile_lesen.
+
+    Nur ein Server- oder Verbindungsfehler gilt als Ausfall. Bei Fehlern auf unserer
+    Seite (z. B. falscher Schlüssel, Guthaben leer) bricht das Programm ab.
+    """
+    obergrenze = hoechstkosten([{"body": koerper}]) * DIREKT_FAKTOR
+    if not kosten_reichen(ordner, obergrenze):
+        sys.exit("Abbruch: Die Kostengrenze könnte überschritten werden.")
+    kosten_merken(ordner, name, obergrenze)
+    try:
+        antwort = client.responses.create(**koerper).model_dump()
+    except (openai.APIConnectionError, openai.InternalServerError):
+        # Ob der Versuch etwas gekostet hat, ist unbekannt. Die Obergrenze bleibt stehen.
+        return {"art": AUSFALL, "grund": "keine_antwort", "signale": None,
+                "modell": None, "verbrauch": None}
+    except openai.APIStatusError:
+        kosten_merken(ordner, name, 0)
+        raise
+    kosten_merken(ordner, name, kosten(antwort.get("usage")) * DIREKT_FAKTOR)
+    art, grund, signale = antwort_einordnen(antwort)
+    return {"art": art, "grund": grund, "signale": signale,
+            "modell": antwort.get("model"), "verbrauch": antwort.get("usage")}
+
+
 def probe(client, ordner=ORDNER):
     """Fragt das Modell einmal direkt mit einer erfundenen Nachricht. Prüft nur die Technik."""
     koerper = koerper_bauen("Chorprobe am Freitag", "Hallo Mia, die Probe beginnt um 17 Uhr in der Aula.")
-    grenze = hoechstkosten([{"body": koerper}]) * DIREKT_FAKTOR
-    kosten_pruefen(ordner, grenze)
     name = "probe " + datetime.datetime.now().isoformat(timespec="seconds")
-    kosten_merken(ordner, name, grenze)
-    antwort = client.responses.create(**koerper).model_dump()
-    art, grund, signale = antwort_einordnen(antwort)
-    betrag = kosten(antwort.get("usage")) * DIREKT_FAKTOR
-    kosten_merken(ordner, name, betrag)
-    print(f"Ergebnis: {art} {grund}".rstrip() + f", Kosten {betrag:.3f} $")
-    for signal in signale or {}:
-        print(f"  {signal}: {signale[signal][0]}")
-    return art == OK
+    antwort = direkt_fragen(client, koerper, ordner, name)
+    print(f"Ergebnis: {antwort['art']} {antwort['grund']}".rstrip()
+          + f", Kosten {kostenliste(ordner)[name]:.3f} $")
+    for signal, (label, _beleg) in (antwort["signale"] or {}).items():
+        print(f"  {signal}: {label}")
+    return antwort["art"] == OK
+
+
+def sicher_starten(funktion, *angaben):
+    """Startet einen Befehl und zeigt bei Fehlern nur Art und Nummer, nie die ganze Meldung."""
+    try:
+        return funktion(*angaben)
+    except openai.APIStatusError as fehler:
+        sys.exit(f"Abbruch: OpenAI meldet {type(fehler).__name__} (Nummer {fehler.status_code}).")
+    except openai.OpenAIError as fehler:
+        sys.exit(f"Abbruch: Verbindung zu OpenAI gescheitert ({type(fehler).__name__}).")
 
 
 def main(angaben):
@@ -383,9 +451,4 @@ def main(angaben):
 
 
 if __name__ == "__main__":
-    try:
-        main(sys.argv[1:])
-    except openai.APIStatusError as fehler:     # nur Art und Nummer, nie die ganze Meldung
-        sys.exit(f"Abbruch: OpenAI meldet {type(fehler).__name__} (Nummer {fehler.status_code}).")
-    except openai.OpenAIError as fehler:
-        sys.exit(f"Abbruch: Verbindung zu OpenAI gescheitert ({type(fehler).__name__}).")
+    sicher_starten(main, sys.argv[1:])

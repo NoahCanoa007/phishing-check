@@ -832,20 +832,24 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 ## 2026-12-28 – Sprachmodell: Entscheidungen und Programm
 
 **Tool:** Claude Code (Claude Opus 5.6) mit dem Subagenten `web-fetch` (Dokumentation von Anthropic und OpenAI lesen)
-**Dauer:** noch nicht eingetragen
+**Dauer:** ca. 45 Minuten am Abend (von mir geschätzt)
 
 **Was die KI gemacht hat:**
 - Claude Code: Fragen mit Möglichkeiten und Empfehlungen gestellt, Preise und Speicherregeln in der Dokumentation nachgelesen und die Kosten geschätzt
 - Claude Code: das Programm zum Senden, Speichern, Einlesen, zur Formatprüfung und zum Löschen vollständig geschrieben, dazu die Freigabeliste und alle Tests mit erfundenen Nachrichten
 - Claude Code: Prompt und JSON-Format nur als `TODO(human)` mit Hinweisen vorbereitet
+- Claude Code: danach die Wiederholung einzelner Anfragen, den mittleren F1-Wert, den Vergleich der Prompt-Fassungen, die Messung zum Marker [nicht sichtbar] und einen kompletten Probelauf mit einer Attrappe geschrieben. Den genauen Ablauf der Marker-Messung hat Claude Code ausgearbeitet
 - Es wurde nichts an OpenAI gesendet
 
 **Meine Eigenleistung:**
 - Das Modell gewählt und begründet
 - Entschieden, wie private Mails freigegeben werden, dass „vorhanden“ ohne Beleg zählt, was sich in der Prompt-Runde ändern darf, und die Kostenobergrenze festgelegt
 - Festgelegt, wie Daten beim Anbieter gespeichert und gelöscht werden
+- Entschieden: Denkaufwand, Anzahl der Durchläufe, Umgang mit Verweigerung, Formatfehler und Ausfall, Freigabe und Nachrücken der Testmails, Messung des Markers. Die Möglichkeiten hat Claude Code vorgeschlagen
+- 19 Entwicklungsmails freigegeben
+- Die zusammengesetzten Regeln mit `src/pruefe_fassung.py` selbst geprüft
 
 **Geprüft / korrigiert:**
-- Alle Tests: 618 grün, 17 bekannte Grenzen (`xfail`)
+- Alle Tests: 660 grün, 17 bekannte Grenzen (`xfail`). Fünf absichtlich eingebaute Fehler wurden alle bemerkt
 
-**Dateien:** `src/llm.py`, `src/ki_antwort.py`, `src/freigabe.py`, `src/prompt.py`, `tests/test_llm.py`, `tests/test_ki_antwort.py`, `tests/test_freigabe.py`, `requirements.txt`, `README.md`, `results/messung_entwicklung.md`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
+**Dateien:** `src/llm.py`, `src/ki_antwort.py`, `src/freigabe.py`, `src/prompt.py`, `src/wiederholung.py`, `src/prompttest.py`, `src/marker.py`, `src/attrappe.py`, `src/probelauf.py`, `src/evaluate.py`, `tests/test_llm.py`, `tests/test_wiederholung.py`, `tests/test_prompttest.py`, `tests/test_ki_antwort.py`, `tests/test_freigabe.py`, `requirements.txt`, `README.md`, `results/messung_entwicklung.md`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`

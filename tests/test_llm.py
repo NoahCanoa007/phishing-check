@@ -7,8 +7,7 @@ import openai
 import pytest
 
 from src import llm, prompt
-from src.ki_antwort import SCHLUESSEL
-from src.rules import NICHT_VORHANDEN
+from src.attrappe import Attrappe, fehlerzeile, koerper, netzfehler, zeile
 
 NACHRICHTEN = {
     "X01": ("Kursliste", "Hallo [NAME], die Kursliste hängt in der Bücherei."),
@@ -18,63 +17,10 @@ NACHRICHTEN = {
 
 
 def gute_zeile(kennung):
-    text = json.dumps({n: {"label": NICHT_VORHANDEN, "beleg": ""} for n in SCHLUESSEL.values()})
-    return {"custom_id": kennung, "error": None, "response": {"status_code": 200, "body": {
-        "status": "completed", "model": "gpt-6.2-sol",
-        "output": [{"type": "message", "content": [{"type": "output_text", "text": text}]}],
-        "usage": {"input_tokens": 10_000, "output_tokens": 1_000,
-                  "input_tokens_details": {"cached_tokens": 0, "cache_write_tokens": 0}}}}}
+    return zeile(kennung, koerper())
 
 
-FEHLERZEILE = {"custom_id": "X02", "response": None, "error": {"code": "batch_expired"}}
-
-
-class Attrappe:
-    """Spielt OpenAI: merkt sich Dateien und den Batch, sendet nichts."""
-
-    def __init__(self):
-        self.dateien = {}               # {Datei-ID: Inhalt}
-        self.batch = None
-        self.loeschen_klappt = True
-        self.aufrufe = []
-        self.files = SimpleNamespace(create=self.hochladen, content=self.herunterladen,
-                                     delete=self.entfernen, retrieve=self.nachsehen,
-                                     list=lambda: list(self.dateien))
-        self.batches = SimpleNamespace(create=self.starten, retrieve=lambda batch_id: self.batch,
-                                       list=lambda limit: [self.batch] if self.batch else [])
-
-    def hochladen(self, file, purpose, expires_after):
-        self.aufrufe.append(("hochladen", purpose, expires_after))
-        self.dateien["datei-ein"] = file.read()
-        return SimpleNamespace(id="datei-ein")
-
-    def starten(self, **angaben):
-        self.aufrufe.append(("starten", angaben))
-        self.batch = SimpleNamespace(id="batch-1", status="in_progress", errors=None,
-                                     input_file_id=angaben["input_file_id"],
-                                     output_file_id=None, error_file_id=None)
-        return self.batch
-
-    def fertig(self, gut, fehler=(), status="completed"):
-        self.batch.status = status
-        for name, zeilen in (("aus", gut), ("fehler", fehler)):
-            if zeilen:
-                self.dateien["datei-" + name] = "\n".join(map(json.dumps, zeilen)).encode()
-        self.batch.output_file_id = "datei-aus" if gut else None
-        self.batch.error_file_id = "datei-fehler" if fehler else None
-
-    def herunterladen(self, datei_id):
-        return SimpleNamespace(read=lambda: self.dateien[datei_id])
-
-    def nachsehen(self, datei_id):
-        if datei_id not in self.dateien:
-            anfrage = httpx2.Request("GET", "https://beispiel.invalid")
-            raise openai.NotFoundError("weg", response=httpx2.Response(404, request=anfrage), body=None)
-
-    def entfernen(self, datei_id):
-        self.nachsehen(datei_id)
-        if self.loeschen_klappt:
-            del self.dateien[datei_id]
+FEHLERZEILE = fehlerzeile("X02")
 
 
 @pytest.fixture(autouse=True)
@@ -109,11 +55,11 @@ def test_nur_freigegebene_werden_gesendet(gesendet, capsys):
 
 def test_einstellungen_der_anfrage(gesendet):
     client, _ = gesendet
-    koerper = json.loads(client.dateien["datei-ein"].decode().splitlines()[0])["body"]
-    assert koerper["model"] == "gpt-6.2-sol"
-    assert koerper["store"] is False
-    assert koerper["text"]["format"]["strict"] is True
-    assert "X01" not in json.dumps(koerper)             # das Modell sieht die Kennung nicht
+    anfrage = json.loads(client.dateien["datei-ein"].decode().splitlines()[0])["body"]
+    assert anfrage["model"] == "gpt-6.2-sol"
+    assert anfrage["store"] is False
+    assert anfrage["text"]["format"]["strict"] is True
+    assert "X01" not in json.dumps(anfrage)             # das Modell sieht die Kennung nicht
 
 
 def test_ablaufzeit_laenger_als_der_batch(gesendet):
@@ -212,6 +158,58 @@ def test_abgelehnter_batch(gesendet, capsys):
     assert "abgelehnt: invalid_json_line" in capsys.readouterr().out
     assert llm.kostenliste(ordner)["prompt1"] == 0
     assert llm.loeschen("prompt1", client, ordner)
+    # Keine Nachricht kam beim Modell an, deshalb darf der Lauf neu gesendet werden
+    llm.senden("prompt1", client, NACHRICHTEN, ["X01"], ordner, frage=lambda _: "senden")
+    assert llm.stand_lesen(ordner / "prompt1")["kennungen"] == ["X01"]
+
+
+# --- prompt2, marker und kontrolle ---
+
+
+def test_prompt2_braucht_dieselben_nachrichten(gesendet):
+    client, ordner = gesendet
+    with pytest.raises(SystemExit):
+        llm.senden("prompt2", client, NACHRICHTEN, ["X01"], ordner, frage=lambda _: "senden")
+    llm.senden("prompt2", client, NACHRICHTEN, ["X01", "X02"], ordner, frage=lambda _: "senden")
+    assert (ordner / "prompt2" / "stand.json").exists()
+
+
+def test_auswahl_fuer_die_marker_messung():
+    nachrichten = {"X01": ("Kursliste", "a"), "X02": ("[nicht sichtbar]", "b"),
+                   "V01A": ("Turnier", "c")}
+    assert llm.nachrichten_auswaehlen("prompt1", nachrichten) == nachrichten
+    assert llm.nachrichten_auswaehlen("kontrolle", nachrichten) == {"X01": ("Kursliste", "a")}
+    assert llm.nachrichten_auswaehlen("marker", nachrichten) == {"X01": ("[nicht sichtbar]", "a")}
+
+
+# --- Einzelne Anfragen ---
+
+
+def test_probe(tmp_path, capsys):
+    client = Attrappe()
+    client.direkt = [koerper()]
+    assert llm.probe(client, tmp_path)
+    assert client.aufrufe[0][1]["store"] is False
+    # Direkte Anfragen kosten doppelt so viel wie im Batch
+    assert sum(llm.kostenliste(tmp_path).values()) == pytest.approx(0.03)
+
+
+def test_fehler_auf_unserer_seite_ist_kein_ausfall(tmp_path):
+    client = Attrappe()
+    client.direkt = [netzfehler(openai.AuthenticationError, 401)]
+    with pytest.raises(openai.AuthenticationError):
+        llm.probe(client, tmp_path)
+    assert sum(llm.kostenliste(tmp_path).values()) == 0
+
+
+def test_fehlermeldung_zeigt_keine_einzelheiten():
+    def kaputt():
+        raise netzfehler(openai.AuthenticationError, 401)
+
+    with pytest.raises(SystemExit) as abbruch:
+        llm.sicher_starten(kaputt)
+    assert "401" in str(abbruch.value)
+    assert "erfunden" not in str(abbruch.value)
 
 
 # --- Löschen ---
