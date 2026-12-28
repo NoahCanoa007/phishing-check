@@ -4,7 +4,7 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 
 **Genutzte Tools:** Claude (Anthropic), u. a. Claude Code; ChatGPT (OpenAI) für Ideenfindung, Erklärungen und Hilfe beim Code.
 
-**Wer die Regeln schreibt:** Die Regel für Zeitdruck (Signal 1) habe ich selbst geschrieben, mit KI-Hilfe. Den Code der Regeln für die Signale 2–6 schreibt seit dem 27.12.2026 Claude Code. Wie diese Regeln arbeiten, habe ich selbst entschieden und die Begründungen selbst formuliert (`ENTSCHEIDUNGEN.md`, 2026-12-27). Die Fragen dazu und viele Antwortmöglichkeiten hat Claude vorgeschlagen. Einzelne Details hat Claude ergänzt und ich habe sie bestätigt. Was die KI bei den anderen Teilen gemacht hat, steht im jeweiligen Eintrag.
+**Wer die Regeln schreibt:** Die Regel für Zeitdruck (Signal 1) habe ich selbst geschrieben, mit KI-Hilfe. Den Code der Regeln für die Signale 2–6 schreibt seit dem 27.12.2026 Claude Code. Wie diese Regeln arbeiten, habe ich selbst entschieden und die Begründungen selbst formuliert (`ENTSCHEIDUNGEN.md`, 2026-12-27). Die Fragen dazu und viele Antwortmöglichkeiten hat Claude vorgeschlagen. Einzelne Details hat Claude ergänzt und ich habe sie bestätigt. Seit dem 28.12.2026 hat ChatGPT einen Teil meiner Begründungen sprachlich überarbeitet, ohne den Inhalt zu ändern. Was die KI bei den anderen Teilen gemacht hat, steht im jeweiligen Eintrag.
 
 ---
 
@@ -608,3 +608,34 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Login: 40 Tests grün, 1 bekannte Grenze (`xfail`)
 
 **Dateien:** `src/rules.py`, `tests/test_dateneingabe_login.py`, `WARNSIGNALE.md`, `ENTSCHEIDUNGEN.md`, `REGELAENDERUNGEN.md`, `AI_USAGE.md`
+
+## 2026-12-27 und 28 – Regel für Drohung, Labels geprüft, Entscheidungen bis zur Abgabe
+
+**Tool:** Claude Code (Claude Opus 5.6); Claude im Browser-Chat; ChatGPT (GPT-6.3 Astra)
+**Dauer:** noch offen
+
+**Was die KI gemacht hat:**
+- Claude Code: elf Änderungen am Codebuch zu Drohung formuliert, den Code der Regel `drohung` und alle neuen Tests geschrieben, zusätzliche Probesätze geprüft
+- Claude Code: eine Wortliste (Befehle ohne „-e“) und sechs kleine Details vorgeschlagen, die ich bestätigt habe (siehe `REGELAENDERUNGEN.md`)
+- Claude Code: mit einem kleinen lokalen Programm in der Entwicklungsmenge nach Mails gesucht, deren Labels betroffen sein könnten (Ausgabe nur Kennungen und Zahlen)
+- Claude Code: einen Katalog mit 49 Fragen und danach 17 Rückfragen gestellt, jeweils mit Empfehlungen; dazu Wortlisten, sieben Codebuch-Änderungen und 15 Testsätze zur Rechtschreibung vorgeschlagen und die neuen Einträge in `ENTSCHEIDUNGEN.md` aus meinen Antworten zusammengestellt
+- Claude Code: zwei kleine lokale Programme für einen zweiten Vergleich der 28 Drohungs-Labels mit ChatGPT geschrieben und mit erfundenen Daten getestet (sie liegen nur lokal; Ergebnis steht noch aus)
+- Claude Code: die Label-Wörter der Entwicklungsmappe gezählt (nur Wörter und Anzahlen, Ergebnis: keine Schreibvarianten)
+- ChatGPT: am 27.12. die 28 Nachrichten zu Drohung geprüft, bevor ich sie selbst noch einmal geprüft habe. Bei N07 wich ChatGPT von meinem Label ab. Ich weiß nicht mehr genau, ob ich bei meiner ersten Prüfung schon von der Abweichung wusste. Bei der erneuten Prüfung am 28.12. wusste ich davon. Ich bin auch nicht sicher, ob ChatGPT am 27.12. meine Labels kannte. Deshalb werte ich diesen Vergleich nicht als unabhängige Prüfung
+- ChatGPT: meine Antworten auf den Fragenkatalog zusammengestellt und meine Begründungen stilistisch, aber nicht inhaltlich umformuliert
+- Claude im Browser-Chat: Tipps zu den drei Verständnisfragen gegeben, den Ersatzsatz für Test Nr. 12 vorgeschlagen und zwei Ergänzungen der Regel empfohlen („keine Rückmeldung“, „weiterhin“)
+- Claude im Browser-Chat: Empfehlungen und Hinweise zu Entscheidungen, Zeitplan und Testsätzen gegeben, die F1-Formel und Testsatz 16 zur Rechtschreibung vorgeschlagen, den Prompt für den Vergleich mit ChatGPT und den Protokolltext zu den Labels formuliert, meine Antworten auf Widersprüche geprüft und ergänzt
+- Testsätze (17 neue zu Drohung): 3 aus dem Fragenkatalog, 6 daraus zusammengesetzt oder ergänzt, 5 von Claude Code, 1 mit Ersatzsatz von Claude im Browser-Chat, 2 von Claude Code nach meinen Ergänzungen
+
+**Meine Eigenleistung:**
+- Entschieden, wie die Regel arbeitet, auch beim auslaufenden Abo und bei Strafgebühren
+- Änderungen am Codebuch und Testsätze geprüft
+- 28 Entwicklungsmails selbst nachgesehen und das Label von N07 von „vorhanden“ zu „nicht vorhanden“ geändert. Anlass war die Abweichung von ChatGPT, entschieden habe ich selbst
+- Drei Verständnisfragen mit Tipps beantwortet
+- Über die Fragen aus dem Katalog entschieden, meist nach der Empfehlung von Claude Code
+
+**Geprüft / korrigiert:**
+- Zwei Fehler der ersten Fassung hat Claude Code mit Tests und erfundenen Probesätzen gefunden und behoben
+- Drohung: 42 Tests grün, 1 bekannte Grenze (`xfail`)
+
+**Dateien:** `src/rules.py`, `tests/test_drohung.py`, `WARNSIGNALE.md`, `ENTSCHEIDUNGEN.md`, `REGELAENDERUNGEN.md`, `AI_USAGE.md`, `CLAUDE.md`, `README.md`, `requirements.txt`, `.claude/skills/auswertung/SKILL.md`

@@ -26,9 +26,9 @@ Persönlicher Hintergrund, Zeitplan und Jugend-forscht-Regeln (nicht öffentlich
 4. **Jede Zeile muss erklärbar sein.** Wenn du Code schreibst, erkläre ihn so, dass ich ihn einer Jury erklären kann. Keine Bibliotheken oder Tricks, die ich nicht verstehe, ohne sie zu erklären.
 5. **Dokumentation der KI-Hilfe:** Erinnere mich am Ende jeder Session an `/ki-protokoll`.
 6. **Umfang: 5 Stufen, Stufe 1 hat Vorrang** (Details: `ENTSCHEIDUNGEN.md`, 2026-11-30).
-   - Kontrollpunkte **22.12.** und **03.01.**: Erinnere mich daran und prüf mit mir ehrlich, ob sie erfüllt sind.
+   - Kontrollpunkt **04.01.** (Tag nach dem Stichtag für die Testmails, spätestens 06.01.; `ENTSCHEIDUNGEN.md`, 2026-12-28): Erinnere mich daran und prüf mit mir ehrlich, ob er erfüllt ist. Der Kontrollpunkt 22.12. war nicht erfüllt.
    - Vor Stufe 4 oder 5 (vor dem 10.01.): Prüf mit mir alle 4 Bedingungen.
-   - 4.–8.1. ist reine Schreibphase: kein neuer Code.
+   - 5.–9.1. ist reine Schreibphase: kein neuer Code (verschiebt sich mit dem Stichtag).
    - Wenn ich vom Zeitplan abweiche oder etwas Neues anfangen will, weise mich darauf hin.
 7. **Testmenge nicht anfassen.** Nach der Aufteilung nutzen wir die Testnachrichten nicht, um Regeln oder Prompts anzupassen. Das gilt auch für dich: Schlag keine Regeländerungen anhand von Testnachrichten vor. Die Testmenge wird erst abgetippt/gelesen, wenn die Regeln von Stufe 1 fertig sind.
 

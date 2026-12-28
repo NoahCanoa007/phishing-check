@@ -30,14 +30,14 @@ Beantwortet die Forschungsfrage: **Erkennt das Sprachmodell Warnsignale zuverlä
 | Warnsignal | Anzahl (Labels) | Regeln P | Regeln R | Regeln F1 | KI P | KI R | KI F1 |
 |---|---|---|---|---|---|---|---|
 
-**Tabelle 2: Gesamt** (Micro-Durchschnitt) für beide Ansätze.
+**Tabelle 2: Gesamt** für beide Ansätze: Durchschnitt über die Signale, je Kennzahl nur über Signale, bei denen beide Ansätze einen Wert haben. Ausgeschlossene Signale nennen (`ENTSCHEIDUNGEN.md`, 2026-12-28, Auswertungsplan).
 
 **Tabelle 3: Belege des Sprachmodells**
 
 | Kennzahl | Wert |
 |---|---|
-| Anteil Belege, die wörtlich in der Nachricht vorkommen | |
-| Anteil erfundener/abweichender Belege | |
+| Anteil wörtlich gefundener Zitate (von allen Meldungen „vorhanden“) | |
+| Anteil nicht gefundener Zitate | |
 
 Werte auf 2 Nachkommastellen, Prozent wo sinnvoll.
 

@@ -164,10 +164,10 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
 
 - **Definition:** Ein Rechtschreib- oder Grammatikfehler liegt vor, wenn sich in Betreff oder Nachrichtentext eine konkrete Stelle zeigen lässt, die gegen eine eindeutige Sprachregel verstößt. Maßstab ist für Rechtschreibung und Zeichensetzung das Amtliche Regelwerk der deutschen Rechtschreibung, für Grammatik die Regeln der deutschen Standardsprache, wie sie etwa die Duden-Grammatik beschreibt.
 - **Vorhanden, wenn** mindestens ein eindeutiger Fehler dieser Arten belegt werden kann (ein Fehler reicht, auch in einer echten Mail):
-  - **Rechtschreibung:** falsche Schreibweise eines Wortes („Adrese“ statt „Adresse“), einschließlich eindeutiger Fehler bei der Groß- und Kleinschreibung („noten“ statt „Noten“; „ihre Daten“ statt „Ihre Daten“, wenn die Daten der angesprochenen Person gemeint sind). Versalien zur Betonung bleiben ausgenommen.
+  - **Rechtschreibung:** falsche Schreibweise eines Wortes („Adrese“ statt „Adresse“), auch eine eindeutig alte Schreibweise („daß“ statt „dass“), einschließlich eindeutiger Fehler bei der Groß- und Kleinschreibung („noten“ statt „Noten“; „ihre Daten“ statt „Ihre Daten“, wenn die Daten der angesprochenen Person gemeint sind). Versalien zur Betonung bleiben ausgenommen.
   - **Grammatik:** z. B. falscher Fall, falsches Geschlecht oder fehlende Übereinstimmung von Subjekt und Verb in Person oder Numerus („Du kann dein Ticket morgen abholen“ statt „Du kannst …“)
-  - **Zeichensetzung:** ein fehlendes oder falsches **Pflichtzeichen**, z. B. das Komma vor einem Nebensatz mit „ob“. Fehlt bei einer Abkürzung ein vorgeschriebener Punkt, zählt das als Fehler.
-  - **Falsche oder fehlende Leerzeichen innerhalb eines Satzes**, wenn sie so im Original stehen („Mitglieds konto“, „prüfenSie“)
+  - **Zeichensetzung:** ein fehlendes oder falsches **Pflichtzeichen**, z. B. das Komma vor einem Nebensatz mit „ob“. Fehlt bei einer Abkürzung ein vorgeschriebener Punkt, zählt das als Fehler. Dazu gehören auch ein fehlendes Komma nach der Anrede („Hallo [NAME] die Probe beginnt …“), ein falscher Großbuchstabe danach („Hallo [NAME], Die Probe …“) und ein Komma nach dem Schlussgruß („Viele Grüße,“). Steht die Anrede ohne Satzzeichen allein in einer Zeile, zählt das nicht.
+  - **Falsche oder fehlende Leerzeichen innerhalb eines Satzes**, wenn sie so im Original stehen („Mitglieds konto“, „prüfenSie“, „Hallo,wir“, „Hallo !“)
 - **Nicht vorhanden / Abgrenzung:**
   - Freiwillige Kommas zählen nicht.
   - Doppelte Leerzeichen zwischen Wörtern und Zeilenumbrüche zählen nicht, weil der Beleg-Prüfer Leerraum vereinheitlicht und den Unterschied nicht zuverlässig bestätigen kann.
@@ -175,12 +175,13 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
   - Großbuchstaben zur Betonung zählen für sich allein nicht („BITTE JETZT PRÜFEN“).
   - Gendersternchen und ähnliche Schreibweisen („Teilnehmer*innen“) sind für dieses Projekt ausdrücklich ausgenommen.
   - Englische Wörter sind erlaubt („Account“, „ready“). Ein eindeutiger Grammatikfehler im deutschen Satz zählt weiterhin.
-  - Übliche Abkürzungen sind zulässig („Nr.“, „v. a.“).
+  - Übliche Abkürzungen sind zulässig („Nr.“, „v. a.“), auch ohne Leerzeichen („z.B.“).
+  - „ae“, „oe“, „ue“ und „ss“ statt „ä“, „ö“, „ü“ und „ß“ zählen nicht („fuer“, „Strasse“), weil es dafür technische oder regionale Gründe geben kann.
   - Platzhalter ([NAME], [EMAIL], [NUMMER], [PRODUKT], [BETRAG], [HÄNDLER], [ADRESSE], [KONTODATEN], [LINK], [ORT], [ZEITPUNKT], [unleserlich], [nicht sichtbar]) stammen aus der Bearbeitung; gewertet werden nur Fehler, die am Original erkennbar sind.
-  - Absichtliche Eigenschreibweisen von Marken- und Produktnamen werden unverändert übernommen („VereinsApp+“); eine ungewohnte Schreibweise allein ist kein Fehlerbeleg.
+  - Eigennamen und absichtliche Eigenschreibweisen von Marken- und Produktnamen werden unverändert übernommen („VereinsApp+“); eine ungewohnte Schreibweise allein ist kein Fehlerbeleg.
   - Fehler, die erst beim Abtippen entstehen, zählen nicht.
   - „Nicht vorhanden“ bedeutet: Im lesbaren Text ist kein eindeutiger Fehler erkennbar. Einzelne vom Stempel verdeckte Wörter ([unleserlich]) werden dabei ignoriert.
-- **Nicht beurteilbar:** wenn mehr als ein ganzer Satz unleserlich ist und im lesbaren Text kein eindeutiger Fehler steht. Ein belegter Fehler im sichtbaren Text reicht unabhängig von der Lücke für „vorhanden“.
+- **Nicht beurteilbar:** wenn mindestens zwei ganze Sätze unleserlich sind und im lesbaren Text kein eindeutiger Fehler steht. Ein belegter Fehler im sichtbaren Text reicht unabhängig von der Lücke für „vorhanden“.
 - **Beispiele:**
   - vorhanden: „Hallo [NAME], die Notenhefte liegt im Probenraum.“ (zum Plural „die Notenhefte“ gehört „liegen“)
   - nicht vorhanden: „Hallo [NAME], die Notenhefte liegen im Probenraum.“

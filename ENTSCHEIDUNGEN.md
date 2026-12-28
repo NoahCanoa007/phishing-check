@@ -675,5 +675,67 @@ Festgelegt vor dem Regel-Code.
 **Bekannte Grenzen:**
 - Fehler außerhalb der kurzen Listen und Muster übersieht die Regel.
 - Schwierige Grammatikfehler (R12) übersieht sie ebenfalls. Passende Tests bekommen ein begründetes `xfail`. Das richtige Label bleibt bestehen, und in der Auswertung zählt der Fehler weiterhin als übersehen.
-- R9 erkennt „ihre“ statt „Ihre“ nur an der einen festen Stelle, R15 lässt den fehlenden Abstand in „z.B.“ durch.
+- R9 erkennt „ihre“ statt „Ihre“ nur an der einen festen Stelle.
 - Die Fälle aus R16, R17 und R18 bleiben ungeprüft.
+
+**Festgelegt am 28.12., vor dem Code:**
+- **„z.B.“ (R15):** zählt ohne Leerzeichen nicht als Fehler, weil diese Schreibweise in alltäglichen Nachrichten sehr häufig vorkommt und ich dadurch unnötige Fehlalarme vermeiden möchte.
+- **Anrede und Gruß (R16–R18):** Alle drei Fehler zählen beim Labeln. Die Regel darf sie übersehen, weil ich das Codebuch unabhängig davon festlegen möchte, was meine Regel technisch erkennen kann.
+- **Anrede allein in einer Zeile:** Fehlt dort das Satzzeichen, ist das kein Fehler. Grund: Steht die Anrede allein in einer Zeile, trennt der Zeilenumbruch sie schon vom Text ab.
+- **Weitere falsche Wörter (R3):** Addresse, Wiederspruch, Vorraussetzung, vorraussichtlich, garnicht, desweiteren, Reperatur, Rythmus
+- **Hauptwörter (R10):** noten, daten, adresse, konto, termin, rechnung, passwort, kurs, auch nach „deine“ und „Ihre“
+- **Getrennte Wörter (R11):** Mitglieds konto, Mitglieds nummer, Kunden nummer, Kurs portal, Noten heft
+- **Alte Schreibweisen (R13):** daß, muß, mußt, müßt, läßt, wußte, bißchen, Schluß
+- **Verbformen (R8):** „du“ oder „wir“ direkt vor kann, hat, muss, will, ist, wird, darf. „Das Du ist üblich“ ist ausgenommen.
+- **Kein fehlendes Komma (R6)** am Zeilenanfang und nach: und, oder, aber, sondern, denn, als, auch, nur, selbst, außer, besonders, erst, immer, vor allem, so, ohne, statt, anstatt, bis, wie, nicht, gerade, sogar, kurz, egal, insbesondere, je nachdem. Damit möchte ich Fehlalarme bei Formulierungen wie „gerade weil“ vermeiden.
+- **Leerzeichen vor Satzzeichen (R5):** Smileys und Satzzeichen nach Platzhaltern sind ausgenommen.
+
+## 2026-12-28 – Zeitdruck: drei Korrekturen
+
+- Mehrere Leerzeichen und Zeilenumbrüche innerhalb einer Wendung werden berücksichtigt, bei Fristen und bei anderen Wendungen wie „letzte Erinnerung“.
+- Die Zahlwörter drei bis zwölf werden ergänzt. Die zeitlichen Obergrenzen bleiben.
+- „Ab sofort“ zählt nicht, weil damit häufig nur mitgeteilt wird, ab wann etwas gilt oder verfügbar ist. Daraus ergibt sich allein noch keine Aufforderung an den Empfänger.
+- **Wer schreibt den Code:** Ich schreibe die Änderungen an Zeitdruck selbst, auch in Phase 2. Claude Code gibt Hinweise. Schaffe ich die drei Korrekturen nicht in 45 Minuten, frage ich Claude Code, und sein Anteil wird dokumentiert.
+- Auch Zeitdruck bekommt eine Verbesserungsrunde. Ich möchte jedes Signal unter denselben Bedingungen entwickeln, damit keines durch zusätzliche Verbesserungsrunden bevorzugt wird.
+
+## 2026-12-28 – Sprachmodell
+
+- **Modell:** Claude Opus 5.6 über die Batch-API, sofern Verfügbarkeit und erwartete Kosten vor dem Einsatz bestätigt sind. Denkaufwand mittel, JSON-Format technisch erzwungen. Ich möchte ein leistungsfähiges Sprachmodell mit meiner Regel-Engine vergleichen, damit ein schwächeres Modell den Vergleich nicht von Anfang an einschränkt. Einschränkung: Claude hat auch bei der Entwicklung des Projekts geholfen.
+- **Kosten:** höchstens 15 US-Dollar insgesamt.
+- **Datenschutz:** Nachrichten gehen erst nach meiner persönlichen Prüfung und Freigabe an die API. Ich möchte beide Verfahren mit denselben Nachrichten vergleichen und gleichzeitig verhindern, dass persönliche Informationen weitergegeben werden. Ausnahme, die schon stattgefunden hat: Die 28 Nachrichten der Drohungs-Prüfung habe ich am 27.12. selbst bei ChatGPT eingegeben.
+- **Anfrage:** eine pro Mail für alle sechs Signale. Der Prompt enthält die allgemeinen Regeln und die Abschnitte 1–6 des Codebuchs mit Beispielen.
+- **Verbesserung des Prompts:** eine Runde. Ich möchte verhindern, dass eines der beiden Verfahren durch deutlich mehr Anpassungen einen Vorteil bekommt. Es gilt die Fassung mit dem höheren mittleren F1-Wert in der Entwicklungsmenge, bei Gleichstand der erste Prompt.
+- **Verbesserung der Regeln in Phase 2:** Bei jedem Signal entscheidet der F1-Wert dieses Signals in der Entwicklungsmenge. Bei Gleichstand oder N/A bleibt die erste Fassung.
+- **Drei Testdurchläufe:** Der zuerst abgeschickte zählt für das Hauptergebnis, die beiden anderen zeigen die Schwankungen. So kann ich zeigen, wie stabil die Ergebnisse sind, ohne mir nachträglich den besten Durchlauf auszusuchen.
+- **Ungültige oder verweigerte Antwort:** Die Anfrage wird einmal wiederholt, direkt statt als Batch. Danach zählt die Nachricht als Enthaltung bei allen sechs Signalen und wird gesondert dokumentiert, in jedem Durchlauf gleich. Ich möchte verhindern, dass einzelne technische Probleme das Ergebnis unnötig beeinflussen. Gleichzeitig sollen unbegrenzte Wiederholungen ausgeschlossen sein.
+- **Technischer Ausfall ohne Antwort** (z. B. Serverfehler): wird neu gesendet und gezählt, gilt aber nicht als Wiederholung.
+- **[nicht sichtbar]** bleibt erhalten. Ich möchte die ursprüngliche Darstellung der verfügbaren Informationen beibehalten. Einschränkung: Der Platzhalter kommt in der Entwicklungsmenge bei Phishing-Mails deutlich häufiger vor und könnte dem Modell indirekt Hinweise geben.
+
+## 2026-12-28 – Auswertungsplan
+
+Festgelegt vor dem ersten Testlauf. Enthält die fünf Entscheidungen zur Auswertung vom 25.12.
+
+- **Hauptmaß:** F1, dazu immer Precision, Recall und absolute Anzahlen. Ich möchte sowohl berücksichtigen, wie viele erkannte Warnsignale tatsächlich richtig sind, als auch wie viele vorhandene Warnsignale übersehen wurden.
+- **Formel:** F1 = 2·TP / (2·TP + FP + FN). Findet ein Verfahren ein vorhandenes Signal nie, ist F1 gleich 0 und nicht N/A. Sonst würde ein komplett verfehltes Signal aus dem Durchschnitt fallen. Bei einer Division durch null steht N/A.
+- **Mein Label „nicht beurteilbar“:** Der Fall (Nachricht und Signal) kommt nicht in die Hauptauswertung, die Anzahl wird genannt.
+- **Enthaltungen** der Regeln oder des Sprachmodells werden getrennt gezählt. War das Signal vorhanden, gilt es als nicht erkannt. War es nicht vorhanden, ist die Enthaltung kein Fehlalarm. Zusätzlich wird je Verfahren die Abdeckungsrate angegeben (Anteil der Fälle ohne Enthaltung).
+- **Durchschnitt:** über die Signale, je Kennzahl nur über Signale, bei denen beide Verfahren einen Wert haben. Ausgeschlossene Signale werden genannt.
+- **Belege:** Ein richtiges Label zählt auch dann, wenn der Beleg erfunden oder falsch ist, weil das Erkennen eines Warnsignals und das korrekte Belegen zwei unterschiedliche Fähigkeiten sind, die ich getrennt untersuchen möchte. Getrennt gezählt werden die **wörtlich gefundenen Zitate**, und zwar bei allen Meldungen „vorhanden“. Geprüft wird nur, ob das Zitat wörtlich vorkommt, nicht ob es inhaltlich passt.
+- **Getrennt ausgewertet:** Test- und Entwicklungsmenge (Hauptergebnis ist die Testmenge), echte Nachrichten und Vergleichspaare. Ein Paar gilt als erkannt, wenn das Zielsignal in Variante B „vorhanden“ und in Variante A „nicht vorhanden“ ist. Eine Enthaltung bei A reicht nicht.
+- **Zusätzlich** eine Auswertung ohne K10, K16, K17, K19 und K35 (Eintrag vom 06.12.).
+- **Formeln:** Ich schreibe sie selbst. Ich möchte nachvollziehen können, wie die Ergebnisse berechnet werden, und die Formeln später der Jury selbst erklären können. Das ersetzt die Erlaubnis vom 25.12. Precision, Recall und F1 schreibe ich vor dem Prompt-Test, weil ich den F1-Wert für die Auswahl der Fassung schon vor dem Einfrieren brauche. Nur der Rest der Auswertung darf später kommen.
+- **Meine Vermutung:** noch offen, wird vor dem Einfrieren eingetragen.
+
+## 2026-12-28 – Ablauf der Testmenge und neue Termine
+
+- **Öffnen:** Die Testmails werden erst geöffnet, wenn Regeln, Codebuch, Prompt, Modell, Modelleinstellungen und Auswertungsplan endgültig feststehen und durch einen Commit gesichert sind. Ich möchte verhindern, dass ich meine Regeln oder den Prompt bewusst oder unbewusst an die Testnachrichten anpasse.
+- **Reihenfolge:** alle abtippen und labeln, auf private Angaben prüfen und freigeben, Prüfsumme veröffentlichen, erst danach beide Verfahren anwenden.
+- **Testmappe:** Label-Wörter und Aufbau prüfe ich erst nach dem Einfrieren.
+- **Testpaare:** Ihre Labels prüfe ich nach dem Einfrieren selbst noch einmal am endgültigen Codebuch, weil für alle Nachrichten dieselben Definitionen gelten sollen. Änderungen werden dokumentiert.
+- **Notlösung:** Sind die 40 echten Testmails bis zum Stichtag nicht vollständig abgetippt und gelabelt, gelten die ersten zehn legitimen und die ersten zehn Phishing-Mails der gelosten Reihenfolge und die Testpaare. Beim Abtippen wechsle ich zwischen beiden Gruppen ab und halte die geloste Reihenfolge ein. Ich möchte damit vermeiden, dass ich nachträglich besonders einfache oder passende Nachrichten auswähle.
+- **Stichtag:** 03.01. abends. Friere ich später als am 30.12. ein, verschiebt er sich um gleich viele Tage, spätestens auf den 05.01. abends.
+- **Kontrollpunkt Stufe 1:** am Tag nach dem Stichtag (04.01., spätestens 06.01.). Das ersetzt den 03.01. aus dem Eintrag vom 30.11.
+- **Zweite Kontrolle:** Zehn zufällig gezogene echte Entwicklungsmails ohne die 28 der Drohungs-Prüfung labele ich an den zwei Tagen nach dem Stichtag noch einmal (04. und 05.01., bei Verschiebung entsprechend später), ohne meine bisherigen Labels zu sehen. Dadurch möchte ich überprüfen, wie einheitlich ich meine eigenen Kriterien anwende. Die ursprünglichen Labels werden dadurch nicht geändert.
+- **Domain-Prüfung:** kommt in den Ausblick. Der Textvergleich hat für meine Forschungsfrage die höchste Priorität. In der Arbeit sage ich offen, dass die Domain-Prüfung in der Anmeldung stand.
+- **Schreibphase:** 05.–09.01., ohne neuen Code; Überarbeiten 10.–11.01. Beides verschiebt sich mit dem Stichtag. Upload spätestens am 14.01.
+- **Termine laut Einladung vom 14.12.:** 12.01. Projektangaben und Antwortbogen, 15.01. schriftliche Arbeit, 17.02. Regionalwettbewerb (nicht 18.–20.02. wie im Eintrag vom 30.11.), 19.02. Feierstunde.
