@@ -31,6 +31,7 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
   - „Zeitnah“ allein ist zu unbestimmt.
   - „Dringend empfehlen“ zählt nicht: „Wir empfehlen dringend, Ihr Passwort regelmäßig zu ändern“ beschreibt die Stärke der Empfehlung, keine Eile. Erst ein Zusatz wie „noch heute“ setzt den Empfänger unter Zeitdruck.
   - Eine Verneinung hebt die Eile auf: „Sie müssen nicht sofort antworten“ zählt nicht.
+  - „Ab sofort“ zählt nicht: „Ab sofort beginnt die Chorprobe um 17 Uhr“ gibt nur an, ab wann eine Änderung gilt. Der Empfänger muss sich dabei nicht beeilen. Ein anderes Zeitdruck-Merkmal in derselben Nachricht, z. B. „bis morgen“, zählt weiterhin.
   - „Letzte Erinnerung“ zählt nicht, wenn nur ein früherer Versand beschrieben wird („Unsere letzte Erinnerung haben wir am Montag verschickt“).
   - Eine Drohung ist für Zeitdruck nicht erforderlich. Fordert eine Nachricht zum schnellen Handeln auf und droht eine negative Folge an, können beide Warnsignale vorliegen.
 - **Nicht beurteilbar:** wenn eine entscheidende Stelle fehlt oder unlesbar ist, z. B. wenn die Nachricht bei „Bitte antworte innerhalb von …“ abbricht und keinen weiteren Hinweis enthält.
