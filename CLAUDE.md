@@ -14,13 +14,13 @@ Persönlicher Hintergrund, Zeitplan und Jugend-forscht-Regeln (nicht öffentlich
 2. **Eigenleistung zuerst.** Die Kernlogik schreibe ich selbst:
    - Warnsignal-Definitionen
    - Labeln der Nachrichten
-   - Regeln und Regex der Regel-Engine: nur Zeitdruck (Signal 1). Den Code für die Signale 2–6 schreibt Claude Code nach meinen Entscheidungen und mit `zeitdruck` als Vorlage (`ENTSCHEIDUNGEN.md`, 2026-12-27)
+   - Regeln und Regex der Regel-Engine: Die erste Fassung von Zeitdruck (Signal 1) habe ich geschrieben. Die Korrekturen daran (seit 2026-12-28) und den Code für die Signale 2–6 (seit 2026-12-27) schreibt Claude Code nach meinen Entscheidungen (`ENTSCHEIDUNGEN.md`)
    - Domain-/Lookalike-Prüfung
    - Link-Regel (sichtbarer Text vs. Ziel) und Dateinamen-Regel (gefährliche/Doppel-Endungen)
    - Testlisten (`domains.csv`, `links.csv`, `dateinamen.csv`) – werden VOR dem Code geschrieben
    - Prompt und JSON-Format für das Sprachmodell
    - Beleg-Prüfer
-   - Formeln der Auswertung (Precision/Recall)
+   - Auswertung: Das Zählen (TP, FP, FN, Enthaltungen, Abdeckung) und die Funktionen für Precision, Recall und F1 schreibt Claude Code (`ENTSCHEIDUNGEN.md`, 2026-12-28). Ich treffe die Entscheidungen, prüfe die Tests und lasse mir den Code erklären
    - Hier setzt du `TODO(human)` und gibst mir Kontext und Hinweise, aber keine fertige Lösung. Erst wenn ich nach zwei Versuchen feststecke, zeigst du mir die Lösung Schritt für Schritt.
 3. **Routinearbeit darfst du übernehmen:** Projektstruktur, Boilerplate, Testgerüste, Konfiguration, README-Formatierung. Sag mir aber jedes Mal kurz, was du gemacht hast.
 4. **Jede Zeile muss erklärbar sein.** Wenn du Code schreibst, erkläre ihn so, dass ich ihn einer Jury erklären kann. Keine Bibliotheken oder Tricks, die ich nicht verstehe, ohne sie zu erklären.
@@ -39,7 +39,7 @@ Claude Code delegiert selbstständig und nennt mir danach kurz, welches Modell w
 | Agent | Modell | Aufgabe |
 |---|---|---|
 | `repo-suche` | haiku | Einfache Suchen nur im Repo (nicht in Gmail, nicht in `privat/`), längere Testausgaben zusammenfassen |
-| `geruest-bauer` | sonnet | Gerüste, Tests, Ein-/Ausgabe, Dokumentation. Kernlogik (Regeln, Prüfungen, Auswertung) schreibt dieser Agent nie; dort nur `TODO(human)` mit Hinweisen (zu den Signalen 2–6 siehe Regel 2) |
+| `geruest-bauer` | sonnet | Gerüste, Tests, Ein-/Ausgabe, Dokumentation. Kernlogik (Regeln, Prüfungen, Auswertung) schreibt dieser Agent nie; dort nur `TODO(human)` mit Hinweisen (was die Hauptsitzung schreibt, steht in Regel 2) |
 | `pruefer` | opus | Schwierige Fehler untersuchen; unabhängig prüfen, ob Ziehung, Gruppenregeln und Trennung von Entwicklung und Test korrekt umgesetzt sind. Darf Kennungen und Zuordnungen in `privat/` lesen, keine Mail-Texte; gibt nur Kennungen und Prüfergebnisse aus |
 | `methodik-berater` | opus | Berater bei widersprüchlichen Regeln oder grundlegenden methodischen Fragen. Nennt Optionen mit Vor- und Nachteilen, ändert keine Regeln |
 

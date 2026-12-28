@@ -4,7 +4,7 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 
 **Genutzte Tools:** Claude (Anthropic), u. a. Claude Code; ChatGPT (OpenAI) für Ideenfindung, Erklärungen und Hilfe beim Code.
 
-**Wer die Regeln schreibt:** Die Regel für Zeitdruck (Signal 1) habe ich selbst geschrieben, mit KI-Hilfe. Den Code der Regeln für die Signale 2–6 schreibt seit dem 27.12.2026 Claude Code. Wie diese Regeln arbeiten, habe ich selbst entschieden und die Begründungen selbst formuliert (`ENTSCHEIDUNGEN.md`, 2026-12-27). Die Fragen dazu und viele Antwortmöglichkeiten hat Claude vorgeschlagen. Einzelne Details hat Claude ergänzt und ich habe sie bestätigt. Seit dem 28.12.2026 hat ChatGPT einen Teil meiner Begründungen sprachlich überarbeitet, ohne den Inhalt zu ändern. Was die KI bei den anderen Teilen gemacht hat, steht im jeweiligen Eintrag.
+**Wer die Regeln schreibt:** Die erste Fassung der Regel für Zeitdruck (Signal 1) habe ich selbst geschrieben, mit KI-Hilfe. Die Korrekturen daran schreibt seit dem 28.12.2026 Claude Code, ebenso das Zählen und die Funktionen für Precision, Recall und F1. Den Code der Regeln für die Signale 2–6 schreibt seit dem 27.12.2026 Claude Code. Wie diese Regeln arbeiten, habe ich selbst entschieden und die Begründungen selbst formuliert (`ENTSCHEIDUNGEN.md`, 2026-12-27). Die Fragen dazu und viele Antwortmöglichkeiten hat Claude vorgeschlagen. Einzelne Details hat Claude ergänzt und ich habe sie bestätigt. Seit dem 28.12.2026 hat ChatGPT einen Teil meiner Begründungen sprachlich überarbeitet, ohne den Inhalt zu ändern. Was die KI bei den anderen Teilen gemacht hat, steht im jeweiligen Eintrag.
 
 ---
 
@@ -699,3 +699,45 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Alle Tests: 311 grün, 7 bekannte Grenzen (`xfail`)
 
 **Dateien:** `src/rules.py`, `tests/test_hilfsfunktionen.py`, `tests/test_anrede.py`, `tests/test_dateneingabe_login.py`, `tests/test_drohung.py`, `tests/test_gewinn.py`, `tests/test_rechtschreibung.py`, `ENTSCHEIDUNGEN.md`, `REGELAENDERUNGEN.md`, `AI_USAGE.md`
+
+## 2026-12-28 – Festlegungen für Phase 2, erste Korrektur an Zeitdruck vorbereitet
+
+**Tool:** Claude Code (Claude Opus 5.6); Claude im Browser-Chat
+**Dauer:** ungefähr 45 Minuten, von mir geschätzt, zusammen mit den Korrekturen an Zeitdruck im nächsten Eintrag
+
+**Was die KI gemacht hat:**
+- Claude Code: den Ablauf der Verbesserungsrunde erklärt und auf zwei offene Punkte hingewiesen
+- Claude Code und Claude im Browser-Chat: für beide Punkte die gewählte Möglichkeit empfohlen (nur übertragbare Fehler beheben; beide Fassungen mit denselben korrigierten Labels messen)
+- Claude Code: vier Tests für die erste Korrektur an Zeitdruck geschrieben und Hinweise mit einem anderen Beispiel gegeben, den Regel-Code aber nicht geändert
+
+**Meine Eigenleistung:**
+- Beide Punkte vor der ersten Messung entschieden und begründet
+
+**Dateien:** `tests/test_rules.py`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
+
+## 2026-12-28 – Zeitdruck korrigiert, „ab sofort“ im Codebuch, Kennzahlen
+
+**Tool:** Claude Code (Claude Opus 5.6); Claude im Browser-Chat
+**Dauer:** Zeitdruck ist in den ungefähr 45 Minuten des vorigen Eintrags enthalten. Für Codebuch und Kennzahlen habe ich keine Zeit angegeben
+
+**Was die KI gemacht hat:**
+- Den Code der drei Korrekturen an Zeitdruck geschrieben: Leerzeichen und Zeilenumbrüche in einer Wendung, Zahlwörter drei bis zwölf, „ab sofort“
+- Die Funktionen für Precision, Recall und F1 sowie das Zählen (TP, FP, FN, Enthaltungen, „nicht beurteilbar“, Abdeckung) nach meinem Auswertungsplan vollständig geschrieben
+- 35 Tests mit erfundenen Sätzen und Zahlen geschrieben (4 zu Korrektur 1, 12 zu den Zahlwörtern, 4 zu „ab sofort“, 6 zu den Kennzahlen, 9 zum Zählen)
+- Claude Code und Claude im Browser-Chat: empfohlen, „ab sofort“ auch ins Codebuch aufzunehmen
+- Claude Code: den Satz im Codebuch mit einem erfundenen Beispiel formuliert, nach meiner Entscheidung und meinem Grund
+- Claude Code: empfohlen, auch das Zählen selbst zu schreiben, und die Anleitungen (`/auswertung`, `geruest-bauer`) an die neue Aufteilung angepasst
+- Alte und neue Fassung von Zeitdruck an allen erfundenen Testsätzen verglichen
+
+**Meine Eigenleistung:**
+- Die erste Fassung von Zeitdruck geschrieben (mit KI-Hilfe, siehe frühere Einträge)
+- Bei Korrektur 1 „noch heute“ selbst auf `noch\s+heute` geändert. Die Änderung war in der gespeicherten Datei nicht enthalten, deshalb hat Claude Code sie genauso noch einmal eingetragen. Den Rest hat Claude Code geschrieben
+- Die drei Korrekturen und die Festlegungen zu den Kennzahlen (zum Beispiel wann F1 gleich 0 ist und wann N/A steht) vorher entschieden
+- Entschieden, dass Claude Code diesen Code schreibt, um Zeit zu sparen
+- „Ab sofort“ ins Codebuch aufgenommen und begründet
+- Die vier Tests zu Korrektur 1 und die 22 Tests zu Zahlwörtern, „ab sofort“ und Kennzahlen geprüft und bestätigt
+
+**Geprüft / korrigiert:**
+- Alle Tests: 346 grün, 7 bekannte Grenzen (`xfail`)
+
+**Dateien:** `src/rules.py`, `src/evaluate.py`, `tests/test_rules.py`, `tests/test_evaluate.py`, `tests/test_zaehlen.py`, `WARNSIGNALE.md`, `ENTSCHEIDUNGEN.md`, `REGELAENDERUNGEN.md`, `CLAUDE.md`, `.claude/skills/auswertung/SKILL.md`, `.claude/agents/geruest-bauer.md`, `AI_USAGE.md`

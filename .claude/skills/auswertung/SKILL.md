@@ -10,9 +10,10 @@ Beantwortet die Forschungsfrage: **Erkennt das Sprachmodell Warnsignale zuverlä
 ## Voraussetzungen prüfen
 
 1. Gibt es `src/evaluate.py`, `data/labels.csv` und die Ergebnisse beider Ansätze?
-2. **Falls `src/evaluate.py` noch fehlt:** Nicht einfach komplett schreiben. Bau es mit mir im Learning-Stil:
-   - Du darfst das Gerüst anlegen (Laden der Daten, Ausgabe).
-   - **Das Zählen von TP/FP/FN und die Formeln für Precision, Recall und F1 schreibe ich selbst** (`TODO(human)`). Erkläre mir vorher die Begriffe mit einem kleinen Beispiel.
+2. **Falls in `src/evaluate.py` noch etwas fehlt:** Du schreibst es nach meinem Auswertungsplan, mit Tests aus erfundenen Daten (`ENTSCHEIDUNGEN.md`, 2026-12-28).
+   - Das gilt auch für das Zählen von TP/FP/FN und für Precision, Recall und F1.
+   - Ich treffe die Entscheidungen und prüfe die Tests. Ist im Plan etwas offen, frag mich zuerst.
+   - Erkläre mir den Code danach mit einem kleinen Beispiel.
 3. Falls Daten fehlen: Sag mir genau, was fehlt, und brich ab.
 
 ## Ablauf

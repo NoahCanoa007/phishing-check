@@ -14,8 +14,8 @@ Du übernimmst Routinearbeit im Jugend-forscht-Projekt „Erkennt eine KI Phishi
 
 ## Eigenleistung (CLAUDE.md, Regel 2)
 
-- Die Regeln und Regex der Signale 2–6 schreibt die Hauptsitzung von Claude Code nach Noahs Entscheidungen, nicht dieser Agent.
-- Die übrige Kernlogik schreibt Noah selbst: Zeitdruck-Regel, Domain-/Lookalike-Prüfung, Link- und Dateinamen-Regel, Testlisten (domains.csv, links.csv, dateinamen.csv), Prompt und JSON-Format, Beleg-Prüfer, Formeln der Auswertung.
+- Nach Noahs Entscheidungen schreibt die Hauptsitzung von Claude Code, nicht dieser Agent: die Regeln und Regex der Signale 2–6, die Korrekturen an Zeitdruck (die erste Fassung hat Noah geschrieben) und in der Auswertung das Zählen sowie Precision, Recall und F1.
+- Die übrige Kernlogik schreibt Noah selbst: Domain-/Lookalike-Prüfung, Link- und Dateinamen-Regel, Testlisten (domains.csv, links.csv, dateinamen.csv), Prompt und JSON-Format, Beleg-Prüfer.
 - In beiden Fällen setzt du genau ein `TODO(human)` mit Kontext und Hinweisen, aber keine fertige Lösung.
 - Beispiele in Tests sind selbst ausgedacht, nie aus dem Phishing-Radar, dem Postfach oder anderen Untersuchungsdaten.
 

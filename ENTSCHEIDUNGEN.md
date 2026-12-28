@@ -730,6 +730,11 @@ Festgelegt vor dem Regel-Code.
 - **Wer schreibt den Code:** Ich schreibe die Änderungen an Zeitdruck selbst, auch in Phase 2. Claude Code gibt Hinweise. Schaffe ich die drei Korrekturen nicht in 45 Minuten, frage ich Claude Code, und sein Anteil wird dokumentiert.
 - Auch Zeitdruck bekommt eine Verbesserungsrunde. Ich möchte jedes Signal unter denselben Bedingungen entwickeln, damit keines durch zusätzliche Verbesserungsrunden bevorzugt wird.
 
+## 2026-12-28 – Phase 2: Festlegungen vor der ersten Messung
+
+- **Welche Fehler die Verbesserungsrunde behebt:** nur Fehler, die auch in anderen Mails vorkommen können. Grund: Meine Regeln sollen später auch bei unbekannten Nachrichten funktionieren.
+- **Falsches Label:** Fällt mir in der Runde ein falsches Label auf, entscheide ich anhand des Codebuchs und dokumentiere die Änderung. Beide Fassungen der Regel werden anschließend mit denselben korrigierten Labels gemessen. Grund: So bleibt der Vergleich fair.
+
 ## 2026-12-28 – Sprachmodell
 
 - **Modell:** Claude Opus 5.6 über die Batch-API, sofern Verfügbarkeit und erwartete Kosten vor dem Einsatz bestätigt sind. Denkaufwand mittel, JSON-Format technisch erzwungen. Ich möchte ein leistungsfähiges Sprachmodell mit meiner Regel-Engine vergleichen, damit ein schwächeres Modell den Vergleich nicht von Anfang an einschränkt. Einschränkung: Claude hat auch bei der Entwicklung des Projekts geholfen.
@@ -806,3 +811,16 @@ Die 18 von 19 gelten für meine Labels vor der Änderung an N15. Dieses Ergebnis
 | Kennung | Änderung | Grund |
 |---|---|---|
 | N15 | „nicht vorhanden“ → „vorhanden“ | Ich werde zu einer Rückmeldung aufgefordert, und ohne sie wird der Vorgang nicht bearbeitet (Codebuch, Abschnitt 2, sechster Listenpunkt). Das ist eine Bedingung für die Bearbeitung und nicht nur eine Verzögerung. |
+
+## 2026-12-28 – Claude Code schreibt auch Zeitdruck und die Kennzahlen
+
+- **Festlegung:** Ab jetzt schreibt Claude Code auch die Korrekturen an Zeitdruck und die Funktionen für Precision, Recall und F1, dazu das Zählen von TP, FP und FN mit Enthaltungen, „nicht beurteilbar“ und Abdeckung. Ich treffe die Entscheidungen, prüfe die Tests und lasse mir den Code erklären.
+- **Mein Grund:** Ich möchte Zeit sparen.
+- **Ersetzt:** in den Einträgen vom selben Tag „Wer schreibt den Code“ (Zeitdruck: drei Korrekturen) und, soweit es um das Zählen und um Precision, Recall und F1 geht, „Formeln“ (Auswertungsplan).
+- **Stand davor:** Die erste Fassung von Zeitdruck habe ich geschrieben, mit KI-Hilfe.
+
+## 2026-12-28 – „Ab sofort“ im Codebuch
+
+- **Entscheidung:** „Ab sofort“ steht jetzt im Codebuch, Abschnitt 1, unter „Nicht vorhanden / Abgrenzung“. Ein anderes Zeitdruck-Merkmal in derselben Nachricht zählt weiterhin.
+- **Mein Grund:** Es gibt in diesem Fall nur an, ab wann eine Änderung gilt. Der Empfänger muss sich dabei nicht beeilen.
+- **Labels:** Vor der ersten Messung prüfe ich die Zeitdruck-Labels der Entwicklungsnachrichten mit „ab sofort“ am geänderten Codebuch.
