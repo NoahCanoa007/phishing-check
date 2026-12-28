@@ -19,7 +19,7 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
 
 - **Definition:** Zeitdruck liegt vor, wenn aus Betreff oder Nachrichtentext hervorgeht, was der Empfänger tun soll und dass er es schnell tun soll. Dafür reicht entweder eine kurze Frist oder eine drängende Formulierung. Beides muss sich auf die geforderte Handlung beziehen.
 - **Vorhanden, wenn:** Der Empfänger wird zu einer Handlung aufgefordert und mindestens eines der folgenden Merkmale trifft zu:
-  - **Kurze Frist:** Aus dem Text geht hervor, dass für die Handlung höchstens 48 Stunden bleiben (einschließlich), z. B. „innerhalb von 24 Stunden“, „innerhalb von zwei Tagen“, „noch heute“, „bis morgen“, „bis heute Abend“, „spätestens heute“, „spätestens morgen“, „im Laufe des heutigen Tages“, „im Laufe des morgigen Tages“.
+  - **Kurze Frist:** Aus dem Text geht hervor, dass für die Handlung höchstens 48 Stunden bleiben (einschließlich), z. B. „innerhalb von 24 Stunden“, „innerhalb von zwei Tagen“, „noch heute“, „bis morgen“, „bis heute Abend“, „spätestens heute“, „spätestens morgen“, „im Laufe des heutigen Tages“, „im Laufe des morgigen Tages“. Auch „30 Minuten gültig“ oder „in 24 Stunden“ zählt, wenn dem Empfänger für die Handlung höchstens diese Zeit bleibt. Ein Zeitpunkt („Komm in zwei Stunden zur Probe“) ist keine Frist.
   - **Drängende Wortwahl (feste Liste):** „sofort“, „umgehend“, „unverzüglich“, „dringend“, „letzte Chance“, „letzte Erinnerung“. Gezählt werden ganze Wörter oder Wortgruppen, auch gebeugte Formen („dringende Bestätigung“, „umgehende Rückmeldung“). Bei „sofort“ zählen zusätzlich „sofortige“ und die weiteren Beugungsformen („sofortige Zahlung“, „sofortiger Handlungsbedarf“). Die Groß- und Kleinschreibung spielt dabei keine Rolle. Ergänzungen der Liste nur während der Entwicklung; vor der Arbeit mit der Testmenge steht die Liste fest.
   - „Letzte Erinnerung“ zählt, wenn damit an eine offene Handlung erinnert wird. Die Formulierung darf im Betreff stehen und die Handlung erst im Nachrichtentext.
 - **Nicht vorhanden / Abgrenzung:**
@@ -30,7 +30,8 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
   - Eine Zeitangabe zu einer Wartung oder Lieferung erzeugt für sich genommen keinen Handlungsdruck.
   - „Zeitnah“ allein ist zu unbestimmt.
   - „Dringend empfehlen“ zählt nicht: „Wir empfehlen dringend, Ihr Passwort regelmäßig zu ändern“ beschreibt die Stärke der Empfehlung, keine Eile. Erst ein Zusatz wie „noch heute“ setzt den Empfänger unter Zeitdruck.
-  - Eine Verneinung hebt die Eile auf: „Sie müssen nicht sofort antworten“ zählt nicht.
+  - Eine Verneinung hebt die Eile auf: „Sie müssen nicht sofort antworten“ zählt nicht. Gehört das „nicht“ zur Handlung, bleibt die Eile bestehen („Wenn du nicht umgehend antwortest, planen wir ohne dich“).
+  - Ein drängendes Wort zählt nicht, wenn es nur das Angebot, den Absender oder eine Situation beschreibt („Die Notenhefte sind sofort lieferbar“, „Wir melden uns umgehend bei dir“).
   - „Ab sofort“ zählt nicht: „Ab sofort beginnt die Chorprobe um 17 Uhr“ gibt nur an, ab wann eine Änderung gilt. Der Empfänger muss sich dabei nicht beeilen. Ein anderes Zeitdruck-Merkmal in derselben Nachricht, z. B. „bis morgen“, zählt weiterhin.
   - „Letzte Erinnerung“ zählt nicht, wenn nur ein früherer Versand beschrieben wird („Unsere letzte Erinnerung haben wir am Montag verschickt“).
   - Eine Drohung ist für Zeitdruck nicht erforderlich. Fordert eine Nachricht zum schnellen Handeln auf und droht eine negative Folge an, können beide Warnsignale vorliegen.
@@ -50,13 +51,13 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
   - Zugriff geht verloren, auch als „nicht mehr nutzen“ („Sonst kannst du das Kursportal nicht mehr nutzen“)
   - Gebühren, Strafen oder Sanktionen, z. B. Mahngebühr, Bußgeld, Säumniszuschlag, Verzugszinsen, Inkasso oder Mehrkosten. Eine normale Preiserhöhung zählt nicht.
   - rechtliche Folgen, z. B. Kündigung, Meldung an eine Behörde, Anzeige, Klage oder „rechtliche Schritte“. Die Folge muss dem Empfänger angekündigt werden. Die Erwähnung eines Anwalts allein reicht nicht.
-  - ein Vorgang wird abgebrochen, storniert, nicht bearbeitet oder geht zurück an den Absender, wenn das als Folge angekündigt wird
+  - ein Vorgang wird abgebrochen, storniert, nicht bearbeitet oder geht zurück an den Absender, wenn das als Folge angekündigt wird. Es zählt auch, wenn ein Vorgang erst läuft, nachdem der Empfänger gehandelt hat. Eine reine Verzögerung zählt weiter nicht.
   - ein Abo endet oder wird ausgesetzt, wenn der weitere Zugang von der geforderten Handlung abhängt
   - Verlust eines Anspruchs, Guthabens oder Vorteils, der dem Empfänger schon zusteht. Dazu gehört ein eigener Gutschein, den er noch einlösen kann („Löse deinen Gutschein ein, er verfällt am Sonntag“).
 
   Ergänzungen der Liste nur während der Entwicklung; vor der Arbeit mit der Testmenge steht die Liste fest.
   - **Bereits eingetretener Nachteil:** zählt, wenn die Nachricht zu einer Handlung auffordert und diese als Weg darstellt, den Nachteil zu beheben („Dein Zugang ist gesperrt. Zur Freischaltung gib bitte deine Mitgliedsnummer ein.“). Eine beliebige Aufforderung in derselben Mail reicht dafür nicht.
-  - **Bedingung ohne Befehl:** Die Aufforderung kann auch in einer Bedingung stecken („Wenn du nicht antwortest, wird dein Konto gelöscht“), weil klar ist, was der Empfänger tun muss.
+  - **Bedingung ohne Befehl:** Die Aufforderung kann auch in einer Bedingung stecken („Wenn du nicht antwortest, wird dein Konto gelöscht“), weil klar ist, was der Empfänger tun muss. Die Bedingung kann auch mit „ohne“, „bei fehlender“, „sollte“, „solange“ oder „bis zur“ beginnen („Ohne Bestätigung wird dein Vereinskonto gesperrt“).
   - **Möglicher Nachteil:** Auch „könnte“, „kann“ oder „möglicherweise“ zählt, wenn die konkrete Folge und die verlangte Handlung klar sind („Bitte bestätige deine Teilnahme, sonst könnte dein Konto gesperrt werden“).
 - **Nicht vorhanden / Abgrenzung:**
   - Reine Statusmeldungen ohne Handlung zur Behebung („Dein Passwort für das Kursportal wurde geändert“, „Deine Buchung wurde storniert“).
@@ -65,6 +66,7 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
   - Einschränkungen, die der Empfänger durch sein Verhalten weder verhindern noch aufheben kann, z. B. Wartung („Am Wochenende ist die Bibliotheks-App wegen Wartung nicht erreichbar“).
   - Eine Verzögerung allein ist zu schwach („Die Bearbeitung deines Antrags dauert etwas länger“), weil der Vorgang weiterläuft. Kündigt der Text zusätzlich an, dass ein Anspruch verfällt, zählt der Verlust des Anspruchs.
   - Das reguläre Vertragsende eines Abos allein zählt nicht („Dein Abo läuft am 31.12. aus“). Es zählt, wenn der weitere Zugang ausdrücklich davon abhängt, dass der Empfänger etwas tut („Verlängere es, um weiter Zugriff zu haben“).
+  - Beschreibt der Text nur, was der Empfänger behalten kann, ohne einen Nachteil zu nennen, zählt das nicht. Das auslaufende Abo (Punkt darüber) bleibt die Ausnahme.
   - Ein Angebot, das für alle endet, zählt nicht („Bestell jetzt, das Angebot endet am Sonntag“), weil der Empfänger keinen eigenen Anspruch verliert.
   - Eine Verneinung hebt die Drohung auf („Ihr Konto wird nicht gesperrt“).
   - Eine unbestimmte Folge zählt nicht, weil offen bleibt, welcher Nachteil droht („andernfalls müssen wir weitere Maßnahmen ergreifen“, „Konsequenzen“, „weitere Schritte“).
@@ -86,13 +88,15 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
   - sich bei einem Konto, einem Portal, einer App oder einem ähnlichen Zugang anmelden, unabhängig vom genannten Weg („Bitte melde dich über die Vereins-App an“). „Einloggen“ und „Login“ sind auch ohne diese Angabe eindeutig, auch „Login“ oder „Zum Login“ als eigener Button.
   - ein Benutzerkonto erstellen oder sich mit eigenen Angaben registrieren („Erstelle ein Konto im Vereinsportal“)
   - die eigene Identität bestätigen, auch wenn offenbleibt, wie die Prüfung abläuft
-  - Kartendaten oder andere Zahlungsdaten angeben
+  - Kartendaten oder andere Zahlungsdaten angeben, auch „Zahlungsinformationen“
+  - Identitäts- oder Legitimationsdaten oder die eigene Mobilfunknummer angeben, bestätigen oder ändern
+  - sich authentifizieren oder erneut authentifizieren; das zählt wie ein Login
   - persönliche Dokumente hochladen, z. B. Ausweis, Pass, Führerschein, Kontoauszug, Zeugnis oder ein Foto von sich. „Unterlagen“ oder „Dokumente“ allgemein reichen nicht, weil der persönliche Bezug fehlt.
   - einen Bestätigungscode, Sicherheitscode, Anmeldecode, eine TAN oder eine PIN eingeben; der Code muss keine dauerhafte persönliche Angabe sein. Ein Rabattcode oder QR-Code zählt nicht („Gib den Code SOMMER im Vereinsshop ein“).
   - ein eigenes Zugangsdatum ändern, auch als bedingte Aufforderung („Entdeckst du in deinem Kurskonto eine Anmeldung, die du nicht kennst, wähle bitte ein neues Passwort“)
   - Daten per Antwort-Mail oder Telefon mitteilen („Antworten Sie mit Ihrer Kundennummer“, „Nennen Sie uns Ihre Kontonummer“); der Weg spielt keine Rolle
 
-  Eine kurze Aufforderung reicht allein, wenn sie die Handlung eindeutig nennt („Jetzt einloggen“). Ergänzungen der Liste nur während der Entwicklung; vor der Arbeit mit der Testmenge steht die Liste fest.
+  Eine kurze Aufforderung reicht allein, wenn sie die Handlung eindeutig nennt („Jetzt einloggen“). Die Handlung darf auch ein Hauptwort sein, wenn eine Pflicht, eine Bitte oder ein Befehl dabeisteht („Wir bitten um Bestätigung deiner Adresse“). Ergänzungen der Liste nur während der Entwicklung; vor der Arbeit mit der Testmenge steht die Liste fest.
 - **Nicht vorhanden / Abgrenzung:**
   - Eine Aufforderung, die nur ein Ziel nennt, reicht allein nicht („Mitgliedszugang freischalten“, „Zum Stundenplan“), weil aus dem Text nicht hervorgeht, ob ein Login oder eine Dateneingabe nötig ist. „Bestätige dein Konto“ zählt dagegen, weil es sich direkt auf das eigene Konto bezieht.
   - Die Anmeldung zu einer Veranstaltung („Melde dich zum Sommerfest an“), auch wenn ein Portal nur der Weg dorthin ist („Melde dich im Kursportal zum Sommerfest an“).
@@ -139,11 +143,11 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
 - **Vorhanden, wenn** einer dieser Fälle vorliegt:
   - ein konkreter Preis, den man gewinnen kann („Gewinne 300 Euro beim Vereinsquiz“); ein Eurobetrag ist nicht nötig, ein benannter Sachpreis reicht („Gewinne einen Kinogutschein“)
   - ein bestimmter Sachgewinn wird zugesprochen („Du hast ein Fahrrad gewonnen“)
-  - eine Prämie für eine Handlung („Lade die Vereins-App herunter und sichere dir 5 Euro“), auch als Gutschein oder Rabatt für eine Handlung („Für die Teilnahme an unserer Umfrage erhalten Sie einen 10-Euro-Gutschein“)
+  - eine Prämie für eine Handlung („Lade die Vereins-App herunter und sichere dir 5 Euro“), auch als Gutschein oder Rabatt für eine Handlung („Für die Teilnahme an unserer Umfrage erhalten Sie einen 10-Euro-Gutschein“). Als Handlung zählen auch Abschließen, Einzahlen und Bezahlen. Cashback zählt als Prämie. Eine Ware, die man einfach kauft, ist keine Prämie.
   - ein persönlicher Gutschein mit konkretem Wert, auch ohne vorherige Gegenleistung („Ihr persönlicher Gutschein: 10 € auf Ihren nächsten Einkauf“)
   - eine bestimmte kostenlose Sache, die man sich holen soll („Hol dir deine kostenlose Trinkflasche“)
   - eine Förderung, die der Empfänger beanspruchen soll („Beantrage bis zu 200 Euro Zuschuss für deinen Musikkurs“); „bis zu“ reicht
-  - eine Rückerstattung oder ein Betrag, der noch bereitsteht und abgerufen werden kann („Deine Rückerstattung von 18 Euro steht zur Abholung bereit“). Rückerstattungen werden als eigener Fall festgehalten, weil Geld zurückzubekommen im Alltag keine Belohnung ist, für dieses Signal aber als in Aussicht gestellter Vorteil zählt.
+  - eine Rückerstattung oder ein Betrag, der noch bereitsteht und abgerufen werden kann („Deine Rückerstattung von 18 Euro steht zur Abholung bereit“). Rückerstattungen werden als eigener Fall festgehalten, weil Geld zurückzubekommen im Alltag keine Belohnung ist, für dieses Signal aber als in Aussicht gestellter Vorteil zählt. Es zählt auch, wenn man Daten bestätigen soll, um die Rückerstattung zu bekommen.
 
   Ergänzungen der Liste nur während der Entwicklung; vor der Arbeit mit der Testmenge steht die Liste fest.
 - **Nicht vorhanden / Abgrenzung:**
@@ -165,7 +169,7 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
 
 - **Definition:** Ein Rechtschreib- oder Grammatikfehler liegt vor, wenn sich in Betreff oder Nachrichtentext eine konkrete Stelle zeigen lässt, die gegen eine eindeutige Sprachregel verstößt. Maßstab ist für Rechtschreibung und Zeichensetzung das Amtliche Regelwerk der deutschen Rechtschreibung, für Grammatik die Regeln der deutschen Standardsprache, wie sie etwa die Duden-Grammatik beschreibt.
 - **Vorhanden, wenn** mindestens ein eindeutiger Fehler dieser Arten belegt werden kann (ein Fehler reicht, auch in einer echten Mail):
-  - **Rechtschreibung:** falsche Schreibweise eines Wortes („Adrese“ statt „Adresse“), auch eine eindeutig alte Schreibweise („daß“ statt „dass“), einschließlich eindeutiger Fehler bei der Groß- und Kleinschreibung („noten“ statt „Noten“; „ihre Daten“ statt „Ihre Daten“, wenn die Daten der angesprochenen Person gemeint sind). Versalien zur Betonung bleiben ausgenommen.
+  - **Rechtschreibung:** falsche Schreibweise eines Wortes („Adrese“ statt „Adresse“), auch eine eindeutig alte Schreibweise („daß“ statt „dass“), einschließlich eindeutiger Fehler bei der Groß- und Kleinschreibung („noten“ statt „Noten“; „ihre Daten“ statt „Ihre Daten“, wenn die Daten der angesprochenen Person gemeint sind). Versalien zur Betonung bleiben ausgenommen. Auch ein fehlender Pflichtbindestrich zählt („E-Mail Adresse“ statt „E-Mail-Adresse“).
   - **Grammatik:** z. B. falscher Fall, falsches Geschlecht oder fehlende Übereinstimmung von Subjekt und Verb in Person oder Numerus („Du kann dein Ticket morgen abholen“ statt „Du kannst …“)
   - **Zeichensetzung:** ein fehlendes oder falsches **Pflichtzeichen**, z. B. das Komma vor einem Nebensatz mit „ob“. Fehlt bei einer Abkürzung ein vorgeschriebener Punkt, zählt das als Fehler. Dazu gehören auch ein fehlendes Komma nach der Anrede („Hallo [NAME] die Probe beginnt …“), ein falscher Großbuchstabe danach („Hallo [NAME], Die Probe …“) und ein Komma nach dem Schlussgruß („Viele Grüße,“). Steht die Anrede ohne Satzzeichen allein in einer Zeile, zählt das nicht.
   - **Falsche oder fehlende Leerzeichen innerhalb eines Satzes**, wenn sie so im Original stehen („Mitglieds konto“, „prüfenSie“, „Hallo,wir“, „Hallo !“)

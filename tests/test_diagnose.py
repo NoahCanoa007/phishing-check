@@ -13,7 +13,12 @@ UEBERSEHEN = [
     ("Zeitdruck", "Du musst nicht sofort antworten.", "sofort", "verworfen: verneint"),
     ("Zeitdruck", "Ab sofort gelten neue Zeiten.", "Ab sofort", "verworfen: „ab sofort“"),
     ("Zeitdruck", "Bitte antworte innerhalb von drei Tagen.", "innerhalb von drei Tagen", "länger als 48 Stunden"),
-    ("Zeitdruck", "Bitte antworte in 24 Stunden.", "in 24 Stunden", "Frist mit Zahl in unbekannter Form"),
+    ("Zeitdruck", "Bitte antworte, du hast 24 Stunden Zeit.", "24 Stunden Zeit", "Frist mit Zahl in unbekannter Form"),
+    ("Zeitdruck", "Die Parkkarte ist 2 Stunden gültig.", "2 Stunden gültig", "keine Handlung des Empfängers"),
+    ("Zeitdruck", "Das Turnier beginnt in 2 Stunden.", "in 2 Stunden", "keine Handlung des Empfängers"),
+    ("Zeitdruck", "Der Kurs ist sofort verfügbar.", "sofort verfügbar", "beschreibt nur Angebot, Absender oder Situation"),
+    ("Zeitdruck", "Wir melden uns umgehend.", "umgehend", "beschreibt nur Angebot, Absender oder Situation"),
+    ("Zeitdruck", "Für dringende Reparaturen am Fahrradkeller ist Frau [NAME] zuständig.", "dringende", "beschreibt nur Angebot, Absender oder Situation"),
     ("Zeitdruck", "Bitte antworte bis heute Mittag.", "bis heute Mittag", "fehlt in der Liste"),
     ("Zeitdruck", "Bitte antworte bis Freitag.", "bis Freitag", "Wochentag oder Datum"),
     ("Zeitdruck", "Bitte antworte schnell.", "schnell", "kein Wort aus der Liste"),
@@ -24,6 +29,10 @@ UEBERSEHEN = [
     ("Drohung", "Dein Konto wird gesperrt.", "wird gesperrt", "keine Verbindung und keine Aufforderung"),
     ("Drohung", "Dein Konto wird nicht gesperrt.", "wird nicht gesperrt", "verworfen: Nachteil ist verneint"),
     ("Drohung", "Wegen Wartung wird dein Konto gesperrt.", "wird dein Konto gesperrt", "verworfen: Wartung"),
+    ("Drohung", "Sollte dein Konto gesperrt werden, ruf uns an.", "dein Konto gesperrt", "„sollte“ vor dem Nachteil"),
+    ("Drohung", "Deine Anmeldung wird erst nach den Ferien bearbeitet.", "erst nach den Ferien", "aber keine Aufforderung"),
+    ("Drohung", "Bitte antworte. Dein Antrag wird bearbeitet.", "wird bearbeitet", "kein Nachteil gefunden"),
+    (LOGIN, "Eine Authentifizierung ist nicht erforderlich.", "Authentifizierung", "verworfen: verneint"),
     (LOGIN, "Bitte melde dich an.", "melde dich an", "kein Bezug zu Konto oder Portal"),
     (LOGIN, "Bitte melde dich zum Schulfest an.", "melde dich", "als Veranstaltung gewertet"),
     (LOGIN, "Hallo\n\nJetzt bestätigen\n\nViele Grüße", "Jetzt bestätigen", "offen, worum es geht"),
@@ -39,6 +48,7 @@ UEBERSEHEN = [
     ("Gewinn", "Fülle die Umfrage aus. Dein Gutschein liegt bereit.", "Gutschein", "in verschiedenen Sätzen"),
     ("Gewinn", "Deine Rückerstattung ist da.", "Rückerstattung", "nicht als abrufbereit"),
     ("Gewinn", "Du kannst eine Torte gewinnen.", "Torte gewinnen", "kein bekannter Vorteil"),
+    ("Gewinn", "Bezahle 5 Euro und du erhältst das Notenheft.", "5 Euro", "Handlung oder Satzform passt nicht"),
     ("Gewinn", "Dein Gutschein liegt im Sekretariat.", "Gutschein", "kein Gewinnwort und keine Handlung"),
 ]
 
@@ -55,6 +65,9 @@ def test_schritt_bei_uebersehenem_signal(signal, text, beleg, schritt):
     ("prüfenSie", "zusammengeklebte Wörter"),
     ("sag uns ob du", "fehlendes Komma"),
     ("die probe", "Hauptwort klein"),
+    ("PDF Datei", "fehlender Bindestrich"),
+    ("z.B", "Punkt bei einer Abkürzung"),
+    ("Saal sondern", "fehlendes Komma vor „sondern“"),
     ("Turnir", "ein einzelnes Wort"),
     ("Wir hat gestern geübt", "nicht ableitbar"),
     ("", "nicht ableitbar"),
@@ -78,7 +91,8 @@ def test_weiterer_fund_an_anderer_stelle_wird_genannt():
 
 @pytest.mark.parametrize("text, art, aufforderung", [
     ("Bitte antworte umgehend.", "drängendes Wort", "steht eine Aufforderung"),
-    ("Wir antworten innerhalb von 24 Stunden.", "Frist mit Zahl", "keine Aufforderung"),
+    ("Das Team antwortet innerhalb von 24 Stunden.", "Frist mit Zahl", "keine Aufforderung"),
+    ("Bitte antworte uns, der Link ist 30 Minuten gültig.", "Frist mit Zahl", "steht eine Aufforderung"),
     ("Der Kuchen kommt noch heute.", "feste Wendung", "keine Aufforderung"),
 ])
 def test_ausloeser_bei_fehlalarm_zeitdruck(text, art, aufforderung):
@@ -91,7 +105,7 @@ def test_ausloeser_bei_fehlalarm_zeitdruck(text, art, aufforderung):
 
 NACHRICHTEN = {
     "X01": ("Kursliste", "Liebe Sportfreunde, dein Vereinskonto wird gesperrt."),
-    "X02": ("Chorprobe", "Hallo [NAME], wir antworten innerhalb von 24 Stunden."),
+    "X02": ("Chorprobe", "Hallo [NAME], das Team antwortet innerhalb von 24 Stunden."),
 }
 LABELS = {("X01", "Drohung"): "Vereinskonto wird gesperrt", ("X01", "Anrede"): "Liebe Sportfreunde"}
 
@@ -123,7 +137,7 @@ def mappe_bauen(ordner):
 
 
 def pruefe_kein_mailtext(ausgabe):
-    for wort in ("Kursliste", "Sportfreunde", "Vereinskonto", "gesperrt", "Chorprobe", "antworten", "24"):
+    for wort in ("Kursliste", "Sportfreunde", "Vereinskonto", "gesperrt", "Chorprobe", "antwortet", "24"):
         assert wort not in ausgabe
 
 

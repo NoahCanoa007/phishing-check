@@ -832,3 +832,38 @@ Festgelegt vor der ersten Messung.
 
 - **Entscheidung:** Für Phase 2 entscheidet bei jedem Signal der F1-Wert über alle 50 Entwicklungsmails.
 - **Mein Grund:** Dadurch haben einzelne Fehler weniger Einfluss auf das Gesamtergebnis, und auch die selbst erstellten Vergleichspaare werden berücksichtigt.
+
+## 2026-12-28 – Phase 2: meine Verbesserungsrunde
+
+Eine Runde für alle Signale, festgelegt nach der ersten Messung und der Diagnose.
+
+- **Mein Grund bei allen Punkten:** Es sind allgemeine Formen, die auch in anderen Mails vorkommen können.
+- **Drohung:** neue Verbindungen („Ohne“ + Handlung, „Bei“ + nicht handeln, „Sollte(n) … nicht“, „Solange … nicht/fehlt/aussteht“, „Bis zu“ + Handlung, „um … zu verhindern/vermeiden“). Der Empfänger muss den Nachteil selbst verhindern oder beheben können, „bis zum Ende der Wartung“ zählt nicht. „Automatisch“, „vorübergehend“ und „nur noch“ dürfen dazwischenstehen. Der Nachteil darf ein Hauptwort sein (Verlust, Sperrung, Löschung). Es zählt auch, wenn ein Vorgang „erst nach“ oder „erst wenn“ der Empfänger handelt läuft. Eine reine Verzögerung zählt weiter nicht. Ein „nicht“ bei der Handlung des Empfängers hebt den Nachteil nicht auf.
+- **Dateneingabe/Login:** Pflicht („du musst“, „ist erforderlich“) und Hauptwort („Bestätigung deiner Adresse“). Neue Wörter: Zahlungsinformationen und -daten, Identitäts- und Legitimationsdaten, Mobilfunk- und Telefonnummer, (Re-)Authentifizierung. Ein Wort dazwischen ist erlaubt. Bei Zahlungs- und Identitätsdaten ist kein „dein/Ihr“ nötig, sonst schon. „Karte“ allein zählt nicht.
+- **Zeitdruck:** „30 Minuten gültig“ und „in 24 Stunden“ zählen, wenn die Frist für eine Handlung des Empfängers gilt. Ein „nicht“ bei der Handlung hebt die Eile nicht auf. Ein drängendes Wort zählt nicht, wenn es nur das Angebot, den Absender oder eine Situation beschreibt („Für dringende Reparaturen am Fahrradkeller ist Frau [NAME] zuständig“), weil der Empfänger dadurch nicht aufgefordert wird, selbst schnell zu handeln. „Wir bitten um dringende Rückmeldung“ zählt weiter. Auch „wird dein Konto sofort gesperrt“ zählt allein nicht als Zeitdruck, weil sich die Eile laut Codebuch auf meine Handlung beziehen muss.
+- **Fristen des Absenders:** „Wir antworten innerhalb von 24 Stunden“ und Lieferzeiten zählen jetzt auch in der Regel nicht mehr. Das Codebuch legt das schon so fest. Damit fallen drei bekannte Grenzen vom 24.12. weg.
+- **Fehlendes Komma:** „Wenn du nicht antwortest wird dein Konto gelöscht“ wird jetzt als Drohung erkannt. Bisher war das eine bekannte Grenze.
+- **Weiter wie bisher:** „Um eine Sperrung zu vermeiden“ zählt nur, wenn im selben oder im vorigen Satz steht, was gesperrt wird. „Bestätigung deiner Adresse“ ganz allein zählt nicht als Aufforderung. Passwort, PIN, TAN und Kartendaten zählen auch ohne „dein“ (L8).
+- **Gewinn:** neue Wörter Geldpreis und Cashback. Neue Handlungen für eine Prämie oder Förderung: abschließen, einzahlen, bezahlen. Bei einer Rückerstattung zählt auch, wenn man Daten bestätigen soll, um sie zu bekommen.
+- **Anrede:** keine Änderung. Eine Anrede nach Zeile fünf bleibt eine bekannte Grenze, weil nur eine Nachricht betroffen ist.
+- **Rechtschreibung:** nur eindeutige, häufige Muster aus allgemeinem Deutschwissen: Pflichtkommas, Bindestriche, Abkürzungspunkte, Leerzeichen.
+- **Bekannte Grenzen:** „das Profil“ ohne „dein“, ein Login, der nur aus dem Zusammenhang erkennbar ist, eine Anrede nach Zeile fünf, einzelne Tippfehler. „Hallo.Wir“ (kein Leerzeichen nach dem Punkt) und „Email“ statt „E-Mail“ erkennt die Regel nicht, die Definition im Codebuch bleibt bestehen. „Komm in zwei Stunden zur Probe“ wird als Zeitdruck gemeldet, obwohl es ein Zeitpunkt und keine Frist ist.
+- **Welche Fassung gilt:** Das steht erst nach der Vergleichsmessung fest (`src/vergleich.py`, erste Fassung ist Commit aa12067). Die Messung ist noch nicht gelaufen.
+
+**Labels:**
+- R06, Zeitdruck: nach dem Codebuch geprüft und unverändert. Das drängende Wort beschreibt nur eine Situation. Ich werde dadurch nicht aufgefordert, selbst schnell zu handeln.
+- **Label geändert, vor der zweiten Messung:**
+
+| Kennung | Signal | Änderung | Grund |
+|---|---|---|---|
+| N19 | Drohung | „vorhanden“ → „nicht vorhanden“ | Es wird nur beschrieben, welchen Funktionsumfang ich behalten kann. Ein konkreter Nachteil wird nicht ausdrücklich genannt, und es handelt sich nicht um ein auslaufendes Abo. Der Beleg ist jetzt leer. |
+
+- Beide Fassungen der Regeln werden mit denselben korrigierten Labels verglichen. Die Zahlen der ersten Messung bleiben stehen, sie gelten für die Labels davor.
+- Drohung: Die Zahl der Labels „vorhanden“ passt zur Dokumentation. Stand 09.12.: 16 echte Mails. N07 kam am 27.12. weg, N15 am 28.12. dazu, also weiter 16. Mit dem Vergleichspaar V04B waren es 17 von 50 in der ersten Messung. Durch die Änderung an N19 sind es in der zweiten Messung 16.
+
+## 2026-12-28 – Elf Klarstellungen im Codebuch
+
+- **Entscheidung:** Ich übernehme elf Klarstellungen ins Codebuch. Claude Code hat sie zu meinen Entscheidungen der Verbesserungsrunde vorgeschlagen. Zwei habe ich geändert: Die Klarstellung zu Vorgängen, die erst nach der Handlung laufen, bekommt keinen Beispielsatz. Bei den Prämien steht zusätzlich, dass eine Ware, die man einfach kauft, keine Prämie ist.
+- **Betroffene Abschnitte:** 1 Zeitdruck (drei), 2 Drohung (drei), 3 Dateneingabe oder Login (zwei), 5 Gewinn (zwei), 6 Rechtschreibung (eine).
+- **Labels:** Vor der Vergleichsmessung suche ich mit `src/suche_klarstellungen.py` die Entwicklungsnachrichten, die betroffen sein könnten, und prüfe ihre Labels selbst. Das Ergebnis ist noch offen.
+- **Beispielsatz ersetzt:** Ein Beispielsatz zu Zeitdruck war nicht unabhängig von einer Mail entstanden. Er kam von Claude im Chat, nachdem ich eine Mail beschrieben hatte. Er ist überall durch einen anderen Satz ersetzt.

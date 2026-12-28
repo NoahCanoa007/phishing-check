@@ -745,7 +745,7 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 ## 2026-12-28 – Erste Messung vorbereitet
 
 **Tool:** Claude Code (Claude Opus 5.6); Claude im Browser-Chat
-**Dauer:** noch offen
+**Dauer:** ca. 45 Minuten zusammen mit dem nächsten Eintrag (seit dem Mittag, geschätzt)
 
 **Was die KI gemacht hat:**
 - Das Messprogramm für die Entwicklungsmappe und die Suche nach „ab sofort“ vollständig geschrieben. Beide geben nur Zahlen und Kennungen aus
@@ -759,14 +759,14 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 
 **Geprüft / korrigiert:**
 - Alle Tests: 353 grün, 7 bekannte Grenzen (`xfail`)
-- Noch offen: Die 9 Tests zum Zählen und die 7 Tests zum Messen habe ich noch nicht geprüft
+- Die 9 Tests zum Zählen und die 7 Tests zum Messen passen, geprüft anhand der Beschreibungen
 
 **Dateien:** `src/messung.py`, `src/suche_ab_sofort.py`, `tests/test_messung.py`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
 
 ## 2026-12-28 – Phase 2: erste Messung und Diagnoseprogramm
 
 **Tool:** Claude Code (Claude Opus 5.6)
-**Dauer:** noch offen
+**Dauer:** im vorigen Eintrag enthalten
 
 **Was die KI gemacht hat:**
 - Meine Messwerte nachgerechnet und mit Precision und Recall in `results/messung_entwicklung.md` eingetragen
@@ -779,6 +779,31 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 
 **Geprüft / korrigiert:**
 - Alle Tests: 398 grün, 7 bekannte Grenzen (`xfail`)
-- Noch offen: Die 45 Tests zur Diagnose habe ich noch nicht geprüft
+- Die 45 Tests zur Diagnose passen für die erste Fassung der Regeln
 
 **Dateien:** `results/messung_entwicklung.md`, `src/diagnose.py`, `tests/test_diagnose.py`, `AI_USAGE.md`
+
+## 2026-12-28 – Phase 2: Verbesserungsrunde
+
+**Tool:** Claude Code (Claude Opus 5.6); Claude im Browser-Chat
+**Dauer:** ca. 30 Minuten, zusätzlich zu den ca. 45 Minuten davor (geschätzt)
+
+**Was die KI gemacht hat:**
+- Claude im Browser-Chat: die Diagnose eingeordnet, aus meinen Beobachtungen allgemeine Formen gemacht und Empfehlungen gegeben, danach auch zu den offenen Fragen von Claude Code. Ein Beispielsatz von Claude im Browser-Chat war nach meiner Beschreibung einer Mail entstanden und wurde ersetzt
+- Claude Code: elf Klarstellungen fürs Codebuch vorgeschlagen und eingetragen, dazu ein Suchprogramm geschrieben, das mögliche betroffene Labels nur als Kennungen nennt
+- Claude Code: die Änderungen an den Regeln für Zeitdruck, Drohung, Login, Gewinn und Rechtschreibung vollständig geschrieben, die genauen Wortlisten und Ausnahmen festgelegt, die Diagnose angepasst und das Vergleichsprogramm für beide Fassungen geschrieben
+- Claude Code: alle Testsätze und harmlosen Gegenproben erfunden und vor den Änderungen geschrieben. Die echte Mappe wurde nicht geöffnet und nichts gemessen
+
+**Meine Eigenleistung:**
+- Die Diagnose selbst gestartet, die Fehler angesehen und die übersehenen Fehlerarten bei der Rechtschreibung gezählt
+- Entschieden, welche Formen in die Runde kommen, welche bekannte Grenzen bleiben und dass Anrede nicht geändert wird
+- Die acht offenen Fragen von Claude Code beantwortet
+- Die elf Klarstellungen fürs Codebuch angenommen, zwei davon geändert
+- Bemerkt, dass ein Beispielsatz nicht unabhängig von einer Mail war, und einen Ersatz vorgegeben
+- Das Zeitdruck-Label von R06 nach dem Codebuch geprüft (unverändert) und das Drohungs-Label von N19 geändert und begründet
+
+**Geprüft / korrigiert:**
+- Alle Tests: 573 grün, 10 bekannte Grenzen (`xfail`)
+- Die neuen Testsätze passen für mich grundsätzlich. Einen Testsatz mit fehlendem Komma habe ich korrigieren lassen und eine Gegenprobe zum Namen „Max“ verlangt
+
+**Dateien:** `src/rules.py`, `src/diagnose.py`, `src/messung.py`, `src/vergleich.py`, `src/suche_klarstellungen.py`, `tests/test_suche_klarstellungen.py`, `WARNSIGNALE.md`, `tests/test_phase2.py`, `tests/test_diagnose.py`, `tests/test_vergleich.py`, `ENTSCHEIDUNGEN.md`, `REGELAENDERUNGEN.md`, `AI_USAGE.md`

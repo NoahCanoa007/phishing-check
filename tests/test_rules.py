@@ -190,7 +190,6 @@ def test_verneinung_nicht_sofort_ist_nicht_vorhanden():
 # --- f) Frist für den Absender, Wartung, Lieferung, "zeitnah" ---
 
 
-@pytest.mark.xfail(reason="Die Regel erkennt nicht, ob die Frist für den Absender oder den Empfänger gilt.")
 def test_frist_fuer_den_absender_ist_nicht_vorhanden():
     # Abgrenzung: Die Frist gilt für den Absender, nicht für den Empfänger
     text = "Wir antworten Ihnen innerhalb von 24 Stunden."
@@ -203,7 +202,6 @@ def test_wartung_mit_zeitangabe_ist_nicht_vorhanden():
     pruefe_nicht_vorhanden(BETREFF, text)
 
 
-@pytest.mark.xfail(reason="Die Regel erkennt nicht, dass eine Lieferzeit keine Frist für den Empfänger ist.")
 def test_lieferung_mit_zeitangabe_ist_nicht_vorhanden():
     # Abgrenzung: Zeitangabe zu einer Lieferung erzeugt keinen Handlungsdruck
     text = "Die Lieferung erfolgt innerhalb von 24 Stunden."
@@ -306,7 +304,6 @@ def test_im_laufe_des_morgigen_tages_ist_vorhanden():
     text = "Hallo [NAME], bitte überweise im Laufe des morgigen Tages den Teilnahmebeitrag für das Fußballturnier."
     pruefe_vorhanden(BETREFF, text, "im Laufe des morgigen Tages")
 
-@pytest.mark.xfail(reason="Die Regel erkennt nicht, ob die Frist für den Absender oder den Empfänger gilt.")
 def test_absender_spaetestens_morgen_ist_nicht_vorhanden():
     # Die Frist gilt nur für den Absender
     text = "Hallo [NAME], wir schicken dir spätestens morgen den neuen Trainingsplan."

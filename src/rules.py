@@ -223,7 +223,7 @@ GELD = (
 )
 
 # W3: Sachpreise. "Preise" darf nicht als "Reise" zählen, deshalb (?<!\w) davor.
-SACHPREIS = r"(?:Fahrr(?:a|ä)d(?:er|ern|s)?|Kopfhörern?|Smartphones?|Tablets?|Reisen?|Trinkflaschen?)"
+SACHPREIS = r"(?:Fahrr(?:a|ä)d(?:er|ern|s)?|Kopfhörern?|Smartphones?|Tablets?|Reisen?|Trinkflaschen?|Geldpreis(?:e|en|es)?)"
 GUTSCHEIN = r"(?:[\w-]*Gutschein(?:e|en|s)?)"
 EINTRITT = r"(?:Eintrittskarten?|Tickets?)"
 PREIS = r"(?:" + GELD + r"|(?<!\w)(?:" + SACHPREIS + "|" + GUTSCHEIN + "|" + EINTRITT + r")(?!\w))"
@@ -233,7 +233,7 @@ PREIS = r"(?:" + GELD + r"|(?<!\w)(?:" + SACHPREIS + "|" + GUTSCHEIN + "|" + EIN
 # Belohnung bekommt ("Nach der Registrierung erhältst du dein Ticket").
 PRAEMIE = suchmuster(
     r"(?:" + GELD + r"|(?<!\w)(?:" + SACHPREIS + "|" + GUTSCHEIN
-    + r"|Prämien?|Rabatte?|Bonus|Cashback|Guthaben|Belohnung(?:en)?)(?!\w))"
+    + r"|Prämien?|Rabatte?|Bonus|Cash-?back|Guthaben|Belohnung(?:en)?)(?!\w))"
 )
 
 # W7: Sich etwas holen oder sichern
@@ -252,8 +252,17 @@ ANGEBOT = suchmuster(
 
 # W8, W10: Handlungen, für die man eine Prämie bekommt. Bei "empfehlen" muss der
 # Empfänger selbst empfehlen: "wir empfehlen dir" zählt nicht.
+# "ab" und "ein" gehören nur zum Verb, wenn danach der Satzteil endet
+VERB_ENDE = r"(?=\s*(?:[.,!?:;]|$|und(?!\w)|oder(?!\w)|um(?!\w)))"
+# Phase 2: etwas abschließen, Geld einzahlen oder bezahlen. "zum Abschluss" ist keine Handlung.
+BEZAHLEN = (
+    r"(?<!\w)(?:(?:schließe?|schließt|schließen " + SIE + r")(?!\w)[^,]*? ab" + VERB_ENDE
+    + r"|abschließen|abschließt|(?<!zum\s)Abschluss"
+    r"|(?:zahle?|zahlt|zahlen " + SIE + r")(?!\w)[^,]*? ein" + VERB_ENDE + r"|einzahlen|einzahlst|einzahlt|Einzahlung"
+    r"|bezahle|bezahlst|bezahlen|Bezahlung|zahle|zahlst|zahlen " + SIE + r"|Zahlung)(?!\w)"
+)
 HANDLUNG = suchmuster(
-    r"(?<!\w)(?:Teilnahme(?: an \w+ \w*Umfrage)?|(?:nimm|nehmt|nehmen " + SIE + r")(?!\w)[^,]*?teil"
+    BEZAHLEN + r"|(?<!\w)(?:Teilnahme(?: an \w+ \w*Umfrage)?|(?:nimm|nehmt|nehmen " + SIE + r")(?!\w)[^,]*?teil"
     r"|teilnehmen|teilnimmst|teilnehmt|\w*Umfrage"
     r"|(?:lade|ladet|laden " + SIE + r")(?!\w)[^,]*?herunter|herunterladen|herunterlädst|herunterladet"
     r"|registriere|registrierst|registriert euch|registrieren|Registrierung"
@@ -330,9 +339,7 @@ BEANTRAGEN = suchmuster(
 )
 
 # Fall 7: Rückerstattung, die noch bereitsteht (W16, W17, W18)
-RUECKERSTATTUNG = suchmuster(r"(?<!\w)\w*(?:Rückerstattung|Erstattung|Rückzahlung|Gutschrift|Guthaben)(?:en|s)?(?!\w)")
-# "ab" und "an" gehören nur zum Verb, wenn danach der Satzteil endet
-VERB_ENDE = r"(?=\s*(?:[.,!?:;]|$|und(?!\w)|oder(?!\w)|um(?!\w)))"
+RUECKERSTATTUNG = suchmuster(r"(?<!\w)\w*(?:Rückerstattung|Erstattung|Rückzahlung|Gutschrift|Guthaben|Cash-?back)(?:en|s)?(?!\w)")
 STEHT_BEREIT = suchmuster(
     r"(?<!\w)(?:steh(?:t|en)(?!\w)[^,]*?bereit|bereitsteh(?:t|en)|abrufen|abzurufen|abgerufen werden"
     r"|abholen|abzuholen|abgeholt werden|anfordern|anzufordern|angefordert werden|beantragen|beantragt werden"
@@ -345,6 +352,15 @@ STEHT_BEREIT = suchmuster(
 # (nicht "Kuchen für 5 Euro steht zur Abholung bereit"; f.r steht für "für")
 BETRAG_BEREIT = suchmuster(r"(?<!f.r\s)(?<!fuer\s)" + GELD + r" steh(?:t|en) (?:zur Abholung|zum Abruf) bereit(?!\w)")
 UM_ZU_ERHALTEN = suchmuster(r"(?<!\w)um [^,]*?" + RUECKERSTATTUNG.pattern + r"[^,]*? zu (?:erhalten|bekommen)(?!\w)")
+
+# Phase 2: Der Empfänger soll seine Daten angeben, um die Rückerstattung zu bekommen:
+# "damit wir deine Rückerstattung auszahlen können", "für die Auszahlung deiner Rückerstattung"
+DAMIT_AUSZAHLEN = suchmuster(
+    r"(?<!\w)(?:damit [^,]*?" + RUECKERSTATTUNG.pattern + r"[^,]*? (?:auszahlen|überweisen|erstatten|gutschreiben|veranlassen"
+    r"|ausgezahlt|überwiesen|gutgeschrieben|erhältst|erhalten|bekommst|bekommen)"
+    r"|für (?:die|deine|(?-i:Ihre|IHRE)|eure) (?:(?:Auszahlung|Überweisung) (?:der|deiner|(?-i:Ihrer|IHRER)|eurer) )?"
+    + RUECKERSTATTUNG.pattern + r")(?!\w)"
+)
 
 # W15, W16: Geholt oder beantragt werden soll das Geld selbst und nicht etwas anderes
 # ("deine Noten", "einen Platz"). GEHOERT_DAZU sind Wörter, die noch zum Geld passen.
@@ -394,6 +410,13 @@ KAUFPREIS = suchmuster(
     r"(?<!\w)(?:für|zum Preis von|kostet|kosten) (?:nur |einmalig |je |jeweils |zusammen )?(?P<geld>" + GELD + r")"
 )
 
+# Phase 2: Was der Empfänger selbst einzahlt oder bezahlt, ist auch keine Prämie
+GEZAHLT = suchmuster(
+    r"(?<!\w)(?:(?:be)?zahle?|(?:be)?zahlst|(?:be)?zahlt|(?:be)?zahlen " + SIE + r"|(?:Ein|Be)?zahlung (?:von|über)) (?:\w+ ){0,2}?(?P<geld>" + GELD + r")"
+)
+GEZAHLT_DANACH = suchmuster(r"(?P<geld>" + GELD + r") (?:einzahl|bezahl|zahl)\w*")
+ZUM_BEZAHLEN = suchmuster(BEZAHLEN)
+
 # W20: Der Satz bricht ab, obwohl es um Gewinn oder Rückerstattung geht
 GEWINN_HINWEIS = suchmuster(
     r"(?:" + RUECKERSTATTUNG.pattern + r"|(?<!\w)(?:gewinne|gewinnst|gewinnen|gewinnt ihr|ihr gewinnt|Gewinnchancen?|\w*Verlosung|verlosen|verlost)(?!\w)"
@@ -425,20 +448,23 @@ MEINER = r"(?<!\w)(?:deine[mnrs]?|(?-i:Ihre[mnrs]?|IHRE[MNRS]?)|eure[mnrs]?|dein
 # "in deinem Konto" nennt nur den Ort, dort wird nichts angegeben. Python erlaubt in
 # (?<!...) nur Muster mit fester Länge, deshalb ber für "über" und f.r für "für".
 KEIN_ORT = r"(?<!in\s)(?<!an\s)(?<!auf\s)(?<!bei\s)(?<!unter\s)(?<!ber\s)(?<!von\s)(?<!aus\s)(?<!f.r\s)(?<!fuer\s)(?<!zu\s)"
-ADJEKTIV = r"(?:\w+e[nrsm]? ){0,2}"
+# Zwischen "deine" und den Daten dürfen bis zu zwei Eigenschaftswörter stehen ("deine
+# neue Adresse"). Phase 2: oder ein anderes kleingeschriebenes Wort und höchstens ein
+# Eigenschaftswort ("deine aktuell hinterlegte Adresse"), aber nicht "und" oder "oder".
+ADJEKTIV = r"(?:(?:\w+e[nrsm]? ){0,2}|(?!(?:und|oder)(?!\w))(?-i:[^\WA-ZÄÖÜ])\w* (?:\w+e[nrsm]? )?)"
 
 # L8, L12, L15: eigene Daten. "Unterlagen" und "Einstellungen" fehlen absichtlich.
 DATEN_GENAU = (
-    r"(?:E-?Mail-?Adressen?|Kundennummer|Mitgliedsnummer|Kontonummer|Telefonnummer|Geburtsdatum"
+    r"(?:E-?Mail-?Adressen?|Kundennummer|Mitgliedsnummer|Kontonummer|Telefonnummer|Mobilfunknummer|Geburtsdatum"
     r"|(?-i:IBAN)|Identität)"
 )
 DATEN = (
-    r"(?:" + DATEN_GENAU + r"|[\w-]*(?:Daten|Angaben?|Adressen?|Profils?|Ausweis(?:es)?)|Passw(?:o|ö)rt(?:er|s)?"
+    r"(?:" + DATEN_GENAU + r"|[\w-]*(?:Daten|Zahlungsinformationen|Angaben?|Adressen?|Profils?|Ausweis(?:es)?)|Passw(?:o|ö)rt(?:er|s)?"
     r"|(?-i:PIN|TAN)|(?:Bestätigungs|Sicherheits|Anmelde)-?codes?)(?!\w)"
 )
 # Diese Daten brauchen kein "deine" oder "Ihre" davor
 DATEN_OHNE_DEIN = (
-    r"(?<![\w-])(?:\w*Kartendaten|Zahlungsdaten|Passwort|(?:\w+-)?(?-i:PIN|TAN)"
+    r"(?<![\w-])(?:\w*Kartendaten|Zahlungsdaten|Zahlungsinformationen|Identitätsdaten|Legitimationsdaten|Passwort|(?:\w+-)?(?-i:PIN|TAN)"
     r"|(?:Bestätigungs|Sicherheits|Anmelde)-?code)(?!\w)"
 )
 # Kurzform ohne Artikel: "Bitte E-Mail-Adresse bestätigen", "mit Kundennummer"
@@ -535,6 +561,11 @@ ANMELDEN = [
 EINLOGGEN = [
     (befehl("logge? dich", "loggt euch", "loggen") + r"(?: sich)?", "ein", "einloggen", "einzuloggen", "eingeloggt", "Log-?in"),
 ]
+# Phase 2: "(Re-)Authentifizierung" zählt wie ein Login, "Zwei-Faktor-Authentifizierung" nicht
+AUTHENTIFIZIEREN = [
+    (befehl("(?:re-?)?authentifiziere dich", "(?:re-?)?authentifiziert euch", "(?:re-?)?authentifizieren") + r"(?: sich)?", "",
+     "(?:re-?)?authentifizieren", "zu (?:re-?)?authentifizieren", "(?:re-?)?authentifiziert", r"(?<!-)(?:Re-?)?Authentifizierung"),
+]
 REGISTRIEREN = [
     (befehl("registriere dich", "registriert euch", "registrieren") + r"(?: sich)?", "", "registrieren", "zu registrieren", "registriert", "Registrierung"),
 ]
@@ -600,6 +631,40 @@ def aufforderungen(taetigkeiten, objekt=""):
     return [(art, suchmuster(muster)) for art, muster in formen]
 
 
+# Phase 2: Diese Befehle führen zu einer Seite, auf der man etwas eingibt
+KLICKEN = befehl("(?:klicke?|tippe|nutze|verwende|öffne|besuche|folge)", "(?:klickt|tippt|nutzt|verwendet|öffnet|besucht|folgt)",
+                 "(?:klicken|tippen|nutzen|verwenden|öffnen|besuchen|folgen)")
+# "dass du deine Adresse bestätigst": Tätigkeiten aus L9 am Ende eines Nebensatzes
+VERB_AM_ENDE = (
+    r"(?<!\w)(?:bestätigst|verifizierst|hochlädst|aktualisierst|eingibst|angibst|änderst|mitteilst|nennst|ergänzt"
+    r"|vervollständigst|sendest|schickst|" + "|".join(taetigkeit[2] for taetigkeit in TAETIGKEITEN) + r")(?!\w)"
+)
+
+
+def hauptwort_formen(hauptwort, ziel):
+    """Baut Aufforderungen, in denen die Tätigkeit ein Hauptwort ist (Phase 2).
+
+    Ein Hauptwort allein ("Die Bestätigung deiner Adresse ist da") reicht nicht,
+    es muss immer noch eine Pflicht, eine Bitte oder ein Befehl dabeistehen.
+    """
+    nomen = r"(?<!\w)" + hauptwort + " " + ziel
+    muss = r"(?<!\w)(?:muss|müssen)(?!\w)"
+    erfolgen = r"(?<!\w)(?:erfolgen|(?:durchgeführt|abgeschlossen|vorgenommen) werden)(?!\w)"
+    zur = r"(?<!\w)(?:zur|für die) " + hauptwort + " " + ziel
+    formen = [
+        # "Die Bestätigung deiner Adresse muss bis Montag erfolgen"
+        ("passiv", nomen + LUECKE + muss + LUECKE + erfolgen),
+        # "Wir bitten um Bestätigung deiner Adresse"
+        ("bitten", r"(?<!\w)bitten (?:\w+ ){0,2}um (?:\w+e[nr]? ){0,2}" + nomen),
+        # "Zur Bestätigung deiner Adresse klicke hier", "Klicke hier zur Bestätigung deiner Adresse"
+        ("befehl", zur + LUECKE + KLICKEN),
+        ("befehl", KLICKEN + LUECKE + zur),
+        # "Führe die Bestätigung deiner Adresse durch"
+        ("befehl", befehl("führe?", "führt", "führen") + LUECKE + nomen + LUECKE + r"(?<!\w)durch" + VERBTEIL_ENDE),
+    ]
+    return [(art, suchmuster(muster)) for art, muster in formen]
+
+
 # L18: So sieht es aus, wenn ein Satz abbricht
 ABBRUCH = r"\s*(?:\.{3,}|…|\[\.\.\.\]|\[…\]|\[unleserlich\])"
 
@@ -613,6 +678,12 @@ LOGIN_AUFFORDERUNGEN = (
     + aufforderungen(WAEHLEN, NEUES_PASSWORT)
     + aufforderungen(EINLOGGEN)
     + aufforderungen(KONTO_ERSTELLEN, KONTO)
+    + aufforderungen(AUTHENTIFIZIEREN)
+    + hauptwort_formen(r"(?:" + "|".join(taetigkeit[5] for taetigkeit in TAETIGKEITEN) + ")",
+                       r"(?:" + MEINER + " " + ADJEKTIV + DATEN + "|(?:der |dieser )?" + DATEN_OHNE_DEIN + ")")
+    + hauptwort_formen("(?:Bestätigung|Verifizierung)", MEINER + " " + ADJEKTIV + r"[\w-]*Kontos?(?!\w)")
+    # "Es ist erforderlich, dass du deine Adresse bestätigst"
+    + [("notwendig", suchmuster(NOTWENDIG + r",? dass (?:du|" + SIE + r"|ihr)(?!\w)" + LUECKE + EIGENE_DATEN + LUECKE + VERB_AM_ENDE))]
     + [("befehl", suchmuster(EINLOGGEN[0][0] + r"(?=" + ABBRUCH + r")"))]
 )
 # Diese brauchen im selben Satz noch einen Bezug (L4, L5)
@@ -693,8 +764,8 @@ GESPERRT = (
 )
 SPERREN = r"(?:sperren|einschränken|deaktivieren|löschen|schließen|aussetzen|blockieren|kündigen|beenden|stilllegen|pausieren)"
 SPERRUNG = (
-    r"(?:Sperrung|Sperre|Einschränkung|Deaktivierung|Löschung|Schließung|Aussetzung|Blockierung"
-    r"|Kündigung|Beendigung|Stilllegung|Pausierung)(?!\w)"
+    r"(?:Sperre|(?:Sperrung|Einschränkung|Deaktivierung|Löschung|Schließung|Aussetzung|Blockierung"
+    r"|Kündigung|Beendigung|Stilllegung|Pausierung)(?:en)?)(?!\w)"
 )
 
 # D10: Gebühr oder Strafe. Hier reicht das Wort selbst als Beleg.
@@ -748,7 +819,7 @@ def passiv_formen(gegenstand, partizip):
 def wir_formen(gegenstand, grundform):
     """Baut "sperren wir dein Konto" und "müssen wir dein Konto sperren"."""
     return [
-        r"(?<!\w)(?:" + grundform + " wir|wir " + grundform + ") " + gegenstand,
+        r"(?<!\w)(?:" + grundform + " wir|wir " + grundform + r")(?: \w+){0,2}? " + gegenstand,
         r"(?<!\w)(?:(?:werden|" + MODAL + r") wir|wir (?:werden|" + MODAL + r")|wir) " + gegenstand
         + MITTE + grundform + r"(?!\w)",
     ]
@@ -762,8 +833,13 @@ SPERRE_FORMEN = passiv_formen(DEIN_GEGENSTAND, GESPERRT) + wir_formen(DEIN_GEGEN
     # "dein bereits gesperrtes Bibliothekskonto"
     DEIN_ODER_DER + r" (?:\w+ )?" + GESPERRT + r"e[nrsm]? " + GEGENSTAND,
     # "Sperrung deines Kontos", "Kontosperrung"
-    r"(?<!\w)" + SPERRUNG + " " + DEIN_GEGENSTAND,
+    r"(?<!\w)" + SPERRUNG + " (?:von |für |bei )?" + DEIN_GEGENSTAND,
     r"(?<!\w)(?:Konto|Zugangs|Profil|Karten|Abo|App)-?" + SPERRUNG,
+    # Phase 2: "kannst du deine App nur noch eingeschränkt nutzen", "steht dir dein Konto
+    # nur eingeschränkt zur Verfügung"
+    DU_KANNST + r"(?: \w+){0,2}? " + DEIN_GEGENSTAND + MITTE + r"eingeschränkt nutzen(?!\w)",
+    r"(?<!\w)steht(?: \w+){0,2}? " + DEIN_GEGENSTAND + MITTE + r"eingeschränkt zur Verfügung(?!\w)",
+    DEIN_GEGENSTAND + MITTE + r"steht" + MITTE + r"eingeschränkt zur Verfügung(?!\w)",
 ]
 ABBRUCH_FORMEN = passiv_formen(DEIN_VORGANG, r"(?:abgebrochen|storniert)") + wir_formen(DEIN_VORGANG, "(?:abbrechen|stornieren)") + [
     r"(?<!\w)brechen wir " + DEIN_VORGANG + MITTE + r"ab(?!\w)",
@@ -771,7 +847,7 @@ ABBRUCH_FORMEN = passiv_formen(DEIN_VORGANG, r"(?:abgebrochen|storniert)") + wir
 ]
 NICHT_BEARBEITET_FORMEN = passiv_formen(DEIN_VORGANG, "nicht bearbeitet") + wir_formen(DEIN_VORGANG, "nicht bearbeiten")
 VERLUST_FORMEN = [
-    VERFAELLT + " " + DEIN_VORTEIL,
+    VERFAELLT + r"(?: \w+){0,2}? " + DEIN_VORTEIL,
     DEIN_VORTEIL + MITTE + VERFAELLT,
     r"(?<!\w)" + MODAL + " " + DEIN_VORTEIL + MITTE + VERFAELLT,
     DU_VERLIERST + r"(?: \w+){0,2}? (?:" + DEIN_VORTEIL + "|" + DEIN_GEGENSTAND + ")",
@@ -782,11 +858,37 @@ VERLUST_FORMEN = [
     r"(?<!\w)(?:geht|gehen) " + DEIN_GEGENSTAND + MITTE + r"verloren(?!\w)",
     DEIN_GEGENSTAND + MITTE + "(?:geht|gehen)" + MITTE + r"verloren(?!\w)",
     DEIN_GEGENSTAND + MITTE + r"verloren (?:geht|gehen)(?!\w)",
+    # Phase 2: der Nachteil als Hauptwort, "Verlust deines Kurszugangs"
+    r"(?<!\w)(?:Verlust|Verfall) " + MEINER + " " + KLEIN
+    + r"[\w-]*(?:Konto|Zugang|Zugriff|Profil|Mitgliedschaft|Abonnement|Abo|Anspruch|Guthaben|Gutschein|Vorteil|Platz|Punkt)(?:e?[sn])?(?!\w)",
 ]
 # D9: "nicht mehr nutzen" enthält sein eigenes "nicht"
 NICHT_MEHR_FORMEN = [
     DU_KANNST + MITTE + r"nicht mehr (?:\w+ )?nutzen(?!\w)",
     r"(?<!\w)(?:du|" + SIE + "|ihr)" + MITTE + r"nicht mehr (?:\w+ )?nutzen (?:kannst|können|könnt)(?!\w)",
+]
+# Phase 2: Was der Empfänger tun soll, als Hauptwort. "Bestätigung durch unser Team"
+# macht nicht der Empfänger, "Prüfung" fehlt deshalb ganz.
+HANDLUNG_ALS_WORT = (
+    r"(?<!\w)(?:Bestätigung|Rückmeldung|Antwort|Bezahlung|Zahlung|Begleichung|Aktualisierung|Verifizierung"
+    r"|(?:Re-?)?Authentifizierung|Registrierung|Anmeldung|Angaben?|Eingabe|Reaktion|Zustimmung|Rückgabe|Verlängerung"
+    r"|Legitimation|Identifizierung)(?!\w)(?! (?:vom|seitens|unsere[rs]?)(?!\w))"
+    r"(?! (?:durch|von) (?!(?:dich|dir|euch|Ihnen|" + SIE + r")(?!\w)))"
+)
+DEINE_HANDLUNG = r"(?:(?!(?:und|oder|unsere?[rnms]?)(?!\w))\w+ ){0,2}?" + HANDLUNG_ALS_WORT
+# Phase 2: Der Vorgang läuft erst, wenn der Empfänger handelt
+LAEUFT = r"(?:bearbeitet|weiterbearbeitet|fortgesetzt|abgeschlossen|ausgeführt|zugestellt|ausgeliefert|verschickt|versendet)(?!\w)(?: werden(?!\w))?"
+WIRD_ODER_KANN = r"(?<!\w)(?:wird|werden|kann|können)(?!\w)"
+ERST_NACH_FORMEN = [
+    # "Deine Anmeldung wird erst nach deiner Rückmeldung bearbeitet"
+    DEIN_VORGANG + MITTE + WIRD_ODER_KANN + MITTE + "erst nach " + DEINE_HANDLUNG + MITTE + LAEUFT,
+    WIRD_ODER_KANN + " " + DEIN_VORGANG + MITTE + "erst nach " + DEINE_HANDLUNG + MITTE + LAEUFT,
+    r"(?<!\w)erst nach " + DEINE_HANDLUNG + MITTE + WIRD_ODER_KANN + " " + DEIN_VORGANG + MITTE + LAEUFT,
+]
+ERST_WENN_FORMEN = [
+    # "Dein Antrag wird erst bearbeitet, wenn du antwortest", "Erst wenn du ..., wird dein Antrag bearbeitet"
+    DEIN_VORGANG + MITTE + WIRD_ODER_KANN + MITTE + LAEUFT,
+    WIRD_ODER_KANN + " " + DEIN_VORGANG + MITTE + LAEUFT,
 ]
 # D8, D18: Das Ende eines Abos zählt nur zusammen mit einer Verbindung
 DEIN_ABO = DEIN_ODER_DER + " " + KLEIN + r"[\w-]*Abo(?:nnement)?(?!\w)"
@@ -821,6 +923,7 @@ NACHTEILE = [
     for gruppe, formen in [
         ("sperre", SPERRE_FORMEN), ("abbruch", ABBRUCH_FORMEN), ("nicht bearbeitet", NICHT_BEARBEITET_FORMEN),
         ("verlust", VERLUST_FORMEN), ("nicht mehr", NICHT_MEHR_FORMEN), ("abo", ABO_FORMEN),
+        ("erst nach", ERST_NACH_FORMEN), ("erst wenn", ERST_WENN_FORMEN),
         ("gebühr", [GEBUEHR]), ("recht", [RECHT] + RECHT_VERB_FORMEN),
     ]
     for muster in formen
@@ -846,6 +949,47 @@ KEINE_RUECKMELDUNG = suchmuster(
 )
 OHNE_DEINE = suchmuster(r"(?<!\w)ohne " + MEINER + r" (?:\w+ )?(?:Bestätigung|Rückmeldung)(?!\w)")
 UM_VERHINDERN = suchmuster(r"(?<!\w)um [^,;:]*?zu (?:verhindern|vermeiden)(?!\w)")
+# Phase 2: "um eine Sperrung zu vermeiden" zählt nur, wenn im selben oder im vorigen Satz
+# steht, was gesperrt wird (D7)
+NUR_SPERRUNG = suchmuster(r"(?<!\w)um (?:\w+ ){0,3}?(?P<nachteil>" + SPERRUNG + r") zu (?:verhindern|vermeiden)(?!\w)")
+EIGENER_GEGENSTAND = suchmuster(MEINER + " " + KLEIN + GEGENSTAND)
+
+# Phase 2: Neue Verbindungen im selben Satzteil. "auch ohne Rückmeldung" kann der
+# Empfänger nicht verhindern.
+OHNE_HANDLUNG = suchmuster(r"(?<!\w)(?<!auch\s)ohne " + DEINE_HANDLUNG)
+BEI_NICHT = suchmuster(
+    r"(?<!\w)bei (?:(?:\w+ )?(?:(?:fehlend|ausbleibend|ausstehend|unterlassen|versäumt)|nicht (?:\w+ )?(?:erfolgt|erhalten|eingegangen|abgegeben))e[nrsm]? "
+    + DEINE_HANDLUNG + r"|(?:Nichtbeachtung|Nichtzahlung|Nichtbestätigung)(?!\w)"
+    r"|(?:Ausbleiben|Fehlen) " + DEINE_HANDLUNG + ")"
+)
+BIS_ZU = suchmuster(r"(?<!\w)bis (?:zur|zu|zum (?:Eingang|Abschluss|Erhalt)) " + DEINE_HANDLUNG)
+OHNE_ZU_HANDELN = (OHNE_HANDLUNG, BEI_NICHT, BIS_ZU)
+
+# Phase 2: "Wenn/Falls/Sollte/Solange ... nicht" oder "... fehlt"
+BEDINGUNG_AM_ANFANG = re.compile(r"\s*(?:und |oder )?(?:wenn|falls|sofern|sollte(?:n|st|t)?|solange)\b", re.IGNORECASE)
+SOLLTE_SOLANGE = re.compile(r"\s*(?:und |oder )?(?:sofern|sollte(?:n|st|t)?|solange)\b", re.IGNORECASE)
+FEHLT = suchmuster(r"(?<!\w)(?:fehlt|fehlen|ausbleibt|ausbleiben|aussteht|ausstehen|unterbleibt|unterbleiben|versäumst|versäumen|versäumt)(?!\w)")
+DU_SELBST = suchmuster(r"(?<!\w)(?:du|" + SIE + r"|ihr)(?!\w)")
+EINE_HANDLUNG = suchmuster(HANDLUNG_ALS_WORT)
+DEINE_DATEN = suchmuster(MEINER + " " + ADJEKTIV + DATEN)
+WIR = re.compile(r"\bwir\b", re.IGNORECASE)
+WIR_ERHALTEN = re.compile(r"\b(?:erhalten|bekommen)\b", re.IGNORECASE)
+# "Falls keine Anmeldung nötig ist" verlangt nichts
+NICHT_NOETIG = suchmuster(r"(?<!\w)(?:nötig|notwendig|erforderlich|möglich)(?!\w)")
+# "Solange deine Adresse nicht bestätigt ist": Das kann nur der Empfänger ändern
+NICHT_BESTAETIGT = suchmuster(
+    MEINER + " " + ADJEKTIV + "(?:" + DATEN + r"|[\w-]*Konto(?!\w))" + MITTE
+    + r"nicht (?:\w+ )?(?:bestätigt|verifiziert|aktualisiert|ergänzt|vervollständigt|angegeben) (?:ist|sind|wurde|wurden|wird|werden)(?!\w)"
+)
+
+# Phase 2: Hier fehlt ein Komma ("Wenn du nicht antwortest wird ...", "... gesperrt wenn du ...").
+# Die Gruppe "luecke" ist das Leerzeichen, an dem das Komma stehen müsste.
+KOMMA_NACH_BEDINGUNG = suchmuster(
+    r"(?:^|(?<=[,;:]\s))(?:wenn|falls|sofern|solange|sollte(?:n|st|t)?)(?!\w)[^,;:]*?"
+    r"(?:(?<!\w)du(?!\w)[^,;:]*?(?-i:[^\WA-ZÄÖÜ])\w*st|" + SIE + r"(?!\w)[^,;:]*?(?-i:[^\WA-ZÄÖÜ])\w*n|fehlt|ausbleibt|aussteht|erfolgt)"
+    r"(?P<luecke>\s)(?=(?:wird|werden|bleibt|verfällt|verfallen|erlischt|kannst|können|kann|müssen|verlierst|verlieren|\w+en wir)(?!\w))"
+)
+KOMMA_VOR_BEDINGUNG = suchmuster(r"(?<=\w)(?P<luecke>\s)(?=(?:wenn|falls|sofern|solange)(?!\w))")
 DAMIT = re.compile(r"\s*damit\b", re.IGNORECASE)
 
 # Verbindungen, die sich auf einen Nachteil in der Nähe beziehen (D1, D4)
@@ -870,6 +1014,7 @@ ZUM_BEHEBEN = suchmuster(
     r"(?:(?<!\w)zur (?:Freischaltung|Entsperrung|Reaktivierung|Wiederherstellung)(?!\w)"
     r"|(?<!\w)(?:damit|um) [^,;:]*?(?<!\w)" + BEHEBEN + ")"
 )
+ERST = re.compile(r"\berst\b", re.IGNORECASE)
 ERST_WENN = suchmuster(r"(?<!\w)erst(?!\w)[^,;:]*?,? ?(?<!\w)(?:wenn|nach)(?!\w)")
 NUR_BEHEBEN = suchmuster(r"(?<!\w)" + BEHEBEN)
 
@@ -932,10 +1077,13 @@ ALTE_WOERTER = ["daß", "muß", "mußt", "müßt", "läßt", "wußte", "bißchen
 # R10: Diese Hauptwörter müssen großgeschrieben sein
 HAUPTWOERTER = "noten|daten|adresse|konto|termin|rechnung|passwort|kurs"
 # R11: falsch getrennte Wörter
-GETRENNTE_WOERTER = "Mitglieds +konto|Mitglieds +nummer|Kunden +nummer|Kurs +portal|Noten +heft"
+GETRENNTE_WOERTER = (
+    "Mitglieds +konto|Mitglieds +nummer|Kunden +nummer|Kurs +portal|Noten +heft"
+    r"|Mitglieds +(?:Konto|Karte|Ausweis|Nummer(?! *\d))|(?:deine|Ihre|eure) +Kunden +Nummer"
+)
 
 # R6: Vor diesen Wörtern steht normalerweise ein Komma ...
-NEBENSATZ_WOERTER = "ob|dass|weil|wenn|obwohl"
+NEBENSATZ_WOERTER = "ob|dass|weil|wenn|obwohl|falls|sobald|bevor|nachdem|sodass"
 # ... außer direkt nach diesen Wörtern ("und dass", "auch wenn")
 KEIN_KOMMA_NACH = re.compile(
     r"(?<!\w)(?:und|oder|aber|sondern|denn|als|auch|nur|selbst|außer|besonders|erst|immer"
@@ -951,6 +1099,12 @@ SATZANFANG_OHNE_KOMMA = re.compile(
 WEDER_NOCH = re.compile(r"(?<!\w)weder(?:\s[^.!?]*\snoch)?$", re.IGNORECASE)
 # ... und außer bei "eben weil" und "schon weil"
 AUSNAHME_VOR_WEIL = ["eben", "schon"]
+# ... und bei "kurz bevor", "zwei Tage nachdem" oder "je nachdem"
+AUSNAHME_VOR_BEVOR = re.compile(
+    r"(?<!\w)(?:noch|schon|lange?|unmittelbar|direkt|gleich|bereits|je|später|früher"
+    r"|Sekunden?|Minuten?|Stunden?|Tage?|Wochen?|Monate?|Jahre?)$", re.IGNORECASE)
+# Kurze Einschübe wie "falls möglich" dürfen ohne Komma stehen
+KURZER_EINSCHUB = re.compile(r"\s+(?:möglich|nötig|notwendig|erforderlich|gewünscht|vorhanden|als\s+möglich)(?!\w)")
 # Findet ein Wort und danach, in derselben Zeile, "ob", "dass" usw. ohne Komma
 KOMMA_FEHLT = re.compile(r"(?P<davor>\w+)[ \t]+(?P<wort>" + NEBENSATZ_WOERTER + r")(?!\w)")
 
@@ -976,6 +1130,33 @@ FEHLER_MUSTER = [
     re.compile(r"(?<!\w)(?:[Dd]er|[Dd]ie|[Dd]as|[Dd]eine?|Ihre?)\s+(?:" + HAUPTWOERTER + r")(?![\w-])"),
     # R11: falsch getrennte Wörter ("Mitglieds konto")
     re.compile(r"(?<!\w)(?:" + GETRENNTE_WOERTER + r")(?!\w)"),
+    # Phase 2, Komma: "nicht im Saal sondern im Garten". "wir sondern" ist ein Verb.
+    re.compile(r"(?<!\w)(?!(?:[Ss]ie|[Ww]ir)\s)\w+[ \t]+sondern(?!\w)"),
+    # Phase 2, Komma: "Komm vorbei um deine Noten abzuholen". Nicht bei "rund um die Uhr",
+    # "bitten um ..." oder "es geht um ...". Die Grundform mit "zu" steht am Ende.
+    re.compile(r"(?<!\w)(?!(?:rund|und|oder|nicht|nur|auch|sowie|statt|als|es|sich|uns|geht|[Bb]itten?|sorgen|kümmern|bewerben)\s)\w+[ \t]+um[ \t]+"
+               r"(?:deine?[nmrs]?|Ihre?[nmrs]?|eure?[nmrs]?|euer|den|die|das|eine?[nmrs]?)[ \t]+(?!(?:Uhr|Ecke|Welt|Wette)(?!\w)|\d)"
+               r"[^.,;:!?\n]{1,80}?[ \t](?:zu[ \t]+[a-zäöüß]+n|(?:ab|an|auf|aus|ein|mit|vor|zurück|weiter|frei|hoch|herunter|teil|nach)zu[a-zäöüß]+n)"
+               r"(?=\s*(?:[.,!?;:)]|$)|\s+(?:und|oder)\s)"),
+    # Phase 2, Komma: "Wenn du Fragen hast ist ..." Nach "du ... hast" beginnt mit "ist" oder
+    # "wird" ein neuer Satzteil
+    re.compile(r"(?<!\w)(?:[Ww]enn|[Ff]alls|[Ss]obald|[Ss]olange)[ \t]+(?:du[ \t]+(?:[^,.;:!?\n]*?[ \t])?[a-zäöüß]+st"
+               r"|Sie[ \t]+(?:[^,.;:!?\n]*?[ \t])?[a-zäöüß]+en)[ \t]+(?:ist|sind|wird)(?!\w)"),
+    # Phase 2, Bindestrich: "E-Mail Adresse", "E Mail", "PDF Datei" (nicht "per SMS Codes schicken")
+    re.compile(r"(?<!\w)E-Mail[ \t]+(?:Adressen?|Konto|Konten|Postfach|Programm|Anhang|Verteiler|Nachricht(?:en)?)(?!\w)|(?<!\w)E[ \t]Mails?(?!\w)"),
+    re.compile(r"(?<![\w-])(?<![Pp]er\s)(?<!via\s)(?<!als\s)(?:PDF|QR|SMS|PIN|TAN|SEPA|USB|ID|WLAN|SIM|EC|IBAN)[ \t]+"
+               r"(?:Datei(?:en)?|Dokumente?|Anhang|Codes?|Karten?|Nummern?|Nachricht(?:en)?|Sticks?|Kabel|Lastschrift(?:en)?|Mandat|Überweisung|Eingabe|Passwort)(?!\w)"),
+    # Phase 2, Bindestrich: "einen 10 Euro Gutschein", "dein Online Konto", "Zwei Faktor Authentifizierung"
+    re.compile(r"(?<!\w)(?:[Ee]inen?|[Ee]ine[mrs]?|[Dd]eine?[nmrs]?|Ihre?[nmrs]?|[Dd]er|[Dd]en|[Dd]em)[ \t]+\d+[ \t]*(?:Euro|€)[ \t]+(?:Gutschein|Rabatt|Bonus|Guthaben|Prämie)(?!\w)"),
+    re.compile(r"(?<=[a-zäöüß][ \t])Online[ \t]+(?:Konto|Formular|Kurs|Shop|Banking|Portal|Zugang|Umfrage|Termin)(?!\w)"),
+    re.compile(r"(?<!\w)(?:Zwei|2)(?:[ \t]+Faktor[ \t-]+|-Faktor[ \t]+)(?:Authentifizierung|Authentisierung)(?!\w)"),
+    # Phase 2, Leerzeichen: "Sicherheits Hinweise" (nicht "Jungs"), "18Uhr", "( auch alte)"
+    re.compile(r"(?<![\w-])(?!\w*(?:[Jj]ungs|[Ss]prungs|[Ss]chwungs)[ \t])\w{2,}(?:ungs|heits|keits|schafts|täts)[ \t]+[A-ZÄÖÜ][a-zäöüß]+(?!\w)"),
+    re.compile(r"(?<![\w.,:])\d+(?:[.,:]\d+)?(?:Uhr|Euro)(?!\w)"),
+    re.compile(r"\([ \t]+\w{2,}|\w{2,}[ \t]+\)"),
+    # Phase 2, Punkt: "ca 30 Minuten", "z.B einen Stift"
+    re.compile(r"(?<![\w./@-])(?:bzw|ca|evtl|ggf|etc|zzgl|Std|max)(?![\w./@-])"),
+    re.compile(r"(?<![\w.])(?:z\.[ \t]?B|d\.[ \t]?h|u\.[ \t]?a|v\.[ \t]?a)(?![\w.])"),
     # R14: Abkürzungen ohne Punkt
     re.compile(r"(?<![\w.])(?:v a|zB)(?!\w)|(?<!\w)(?:Nr|usw|[Ii]nkl)(?![\w.])"),
 ]
@@ -985,9 +1166,154 @@ NUR_UNLESERLICH = re.compile(r"(?:\[unleserlich\][\s.,;:!?…]*)+")
 
 
 ZAHLWOERTER = {
-    "einer": 1, "einem": 1, "zwei": 2, "drei": 3, "vier": 4, "fünf": 5, "sechs": 6,
+    "eine": 1, "einen": 1, "einer": 1, "einem": 1, "zwei": 2, "drei": 3, "vier": 4, "fünf": 5, "sechs": 6,
     "sieben": 7, "acht": 8, "neun": 9, "zehn": 10, "elf": 11, "zwölf": 12,
 }
+
+
+# --- Muster für Signal 1 (Zeitdruck), ergänzt in Phase 2 ---
+
+FRIST_ZAHL = r"(?<![\w.,])(?P<zahl>\d+|" + "|".join(ZAHLWOERTER) + ")"
+# "30 Minuten gültig", "gültig für 24 Stunden"
+FRIST_GUELTIG = [
+    suchmuster(FRIST_ZAHL + r" (?P<einheit>Stunden?|Tage?|Minuten?) (?:lang )?gültig(?!\w)"),
+    suchmuster(r"(?<!\w)gültig (?:nur )?für (?:die nächsten )?" + FRIST_ZAHL + r" (?P<einheit>Stunden?|Tage?|Minuten?)(?!\w)"),
+]
+# "in 24 Stunden". "in zwei Tagen" ist meistens ein Termin und zählt nicht.
+FRIST_IN = suchmuster(r"(?<!\w)in (?:den nächsten )?" + FRIST_ZAHL + r" (?P<einheit>Stunden?|Minuten?)(?!\w)")
+# "Versuche es in 24 Stunden wieder" ist eine Wartezeit und keine Frist
+WARTEZEIT = suchmuster(r"(?<!\w)(?:wieder|erneut|noch ?mal|noch einmal)(?!\w)")
+# Was "30 Minuten gültig" ist, muss etwas sein, womit der Empfänger handelt
+MITTEL = suchmuster(r"(?<!\w)[\w-]*(?:Links?|Codes?|Button|Schaltfläche|Formular|Einladung|Zugang|Passwort|Angebot|Gutschein|(?-i:PIN|TAN))(?!\w)")
+BEACHTE = suchmuster(r"(?<!\w)beachten?(?!\w)(?: " + SIE + ")?")
+
+# Nur diese Wörter können auch das Angebot, den Absender oder eine Situation beschreiben
+DRAENGENDES_WORT = re.compile(r"(?:sofort|umgehend|unverz|dringend)", re.IGNORECASE)
+# Das Angebot: "sofort lieferbar", "sofortige Lieferung", "Sofort-Hilfe"
+ANGEBOT_DANACH = suchmuster(
+    r"(?:-\w| (?:\w+ )?(?:lieferbar|verfügbar|erhältlich|abrufbar|nutzbar|einsatzbereit|einlösbar|gültig|wirksam)(?!\w)"
+    r"| (?:Lieferung|Versand|Verfügbarkeit|Wirkung|Nutzung|Auszahlung)(?!\w))"
+)
+# "Du kannst sofort loslegen"
+DU_DARFST = suchmuster(DU_KANNST)
+NUR = re.compile(r"\bnur\b", re.IGNORECASE)
+# Eine Situation: "für dringende Reparaturen"
+SITUATION = r" (?:Fall|Fälle|Fällen|Fragen?|Anliegen|Notfall|Notfälle|Notfällen|Problem|Probleme|Problemen|Angelegenheit(?:en)?|Situation(?:en)?|Rückfragen?|Reparatur(?:en)?)(?!\w)"
+SITUATION_DANACH = suchmuster(SITUATION)
+IN_ODER_BEI = re.compile(r"\b(?:in|im|bei|für)(?:\s+(?:sehr|besonders|ganz))?\s*$", re.IGNORECASE)
+# Der Absender: "Wir melden uns umgehend", "wird umgehend bearbeitet" ...
+WIR_ODER_ICH = re.compile(r"\b(?:wir|ich)\b", re.IGNORECASE)
+WIRD_GEMACHT = re.compile(r"\b(?:wird|werden(?!\s+(?-i:Sie|SIE)\b))\b", re.IGNORECASE)
+# ... aber nicht, wenn er etwas vom Empfänger will: "Wir benötigen umgehend ..."
+VERLANGT_ETWAS = suchmuster(
+    r"(?<!\w)(?:bitten?|gebeten|brauchen?|gebraucht|benötigen?|benötigt|erwarten?|erwartet|fordern?|gefordert|auffordern"
+    r"|aufgefordert|verlang(?:en|t)|empfehlen|raten|muss|müssen|musst|erforderlich|notwendig|nötig|Zeit)(?!\w)"
+)
+# Auch eine Lieferung ist Sache des Absenders: "Die Lieferung erfolgt innerhalb von 24 Stunden"
+LIEFERUNG = suchmuster(r"(?<!\w)(?:Lieferung|Zustellung|Versand)(?!\w)[^,;:]*? erfolgt(?!\w)")
+# Bei "wird innerhalb von 24 Stunden gesperrt" oder "wir reservieren deinen Platz bis morgen"
+# bleibt dem Empfänger trotzdem nur diese Zeit
+NUR_BIS_DAHIN = suchmuster(
+    r"(?<!\w)(?:" + GESPERRT + "|" + SPERREN + r"|verfällt|verfallen|frei|freihalten|freigehalten|reservier\w*|offen|weitergegeben)(?!\w)"
+)
+LETZTE = re.compile(r"letzte", re.IGNORECASE)
+# "Wenn du nicht sofort antwortest, ist das kein Problem" macht keinen Druck
+KEIN_DRUCK = suchmuster(r"(?<!\w)(?:kein Problem|nicht schlimm|nichts|in Ordnung|okay)(?!\w)")
+
+
+def satz_mit_stelle(feld, stelle):
+    """Sucht den Satz, in dem eine Stelle des Feldes liegt.
+
+    Gibt alle Sätze, die Nummer des Satzes und seinen Anfang im Feld zurück.
+    """
+    saetze = saetze_finden(feld)
+    anfang = 0
+    for nummer, satz in enumerate(saetze):
+        anfang = feld.find(satz, anfang)
+        if stelle < anfang + len(satz):
+            break
+        anfang += len(satz)
+    return saetze, nummer, anfang
+
+
+def nicht_gehoert_zur_handlung(feld, start, ende):
+    """Prüft bei "nicht umgehend", ob ein Nichthandeln gemeint ist (Phase 2).
+
+    "Wenn du nicht umgehend antwortest, ..." macht Druck, "Du musst nicht
+    umgehend antworten" dagegen nicht.
+    """
+    saetze, nummer, anfang = satz_mit_stelle(feld, start)
+    satz = saetze[nummer]
+    teil_start, teil_ende = satzteil_grenzen(satz, start - anfang, ende - anfang)
+    return verlangt_durch_bedingung(satz[teil_start:teil_ende]) and not KEIN_DRUCK.search(satz[teil_ende:])
+
+
+def beschreibt_nur(feld, start, ende):
+    """Prüft, ob ein drängendes Wort nur das Angebot, den Absender oder eine
+    Situation beschreibt (Phase 2). Dann soll der Empfänger nichts schnell tun.
+
+    Bei einer Frist ("innerhalb von 24 Stunden", "bis morgen") geht es nur um den Absender.
+    """
+    if LETZTE.match(feld[start:ende]):          # "letzte Chance" gilt immer dem Empfänger
+        return False
+    ist_frist = not DRAENGENDES_WORT.match(feld[start:ende])
+    if not ist_frist and ANGEBOT_DANACH.match(feld[ende:]):
+        return True
+
+    saetze, nummer, anfang = satz_mit_stelle(feld, start)
+    satz = saetze[nummer]
+    start, ende = start - anfang, ende - anfang         # ab hier: Stellen im Satz
+    teil_start, teil_ende = satzteil_grenzen(satz, start, ende)
+    satzteil = satz[teil_start:teil_ende]
+
+    if not ist_frist and SITUATION_DANACH.match(satz[ende:]):
+        return bool(IN_ODER_BEI.search(satz[:start])) or not hat_aufforderung(satzteil)
+
+    # "Du kannst sofort loslegen" ist ein Angebot, "du kannst nur sofort ..." nicht
+    if not ist_frist and DU_DARFST.search(satzteil) and not NUR.search(satzteil) and not hat_aufforderung(satzteil):
+        return True
+
+    # "Falls wir ... keine Rückmeldung erhalten": Hier soll der Empfänger handeln
+    if BEDINGUNG_AM_ANFANG.match(satzteil) or (ist_frist and NUR_BIS_DAHIN.search(satzteil)):
+        return False
+
+    # Nach "und" kann eine neue Aussage beginnen: "Bestätige ... und wir antworten umgehend"
+    aussage_start = teil_start
+    for und in UND_ODER.finditer(satz, teil_start, start):
+        aussage_start = und.end()
+    for stueck in (satzteil, satz[aussage_start:teil_ende]):
+        absender = WIR_ODER_ICH.search(stueck) or WIRD_GEMACHT.search(stueck) or LIEFERUNG.search(stueck)
+        if absender and not VERLANGT_ETWAS.search(stueck) and not hat_aufforderung(stueck):
+            return True
+    return False
+
+
+def fristen_mit_handlung(feld):
+    """Sammelt die Fristen aus Phase 2 als (start, beleg).
+
+    Sie zählen nur, wenn der Empfänger in dieser Zeit etwas tun soll.
+    """
+    funde = []
+    for muster in FRIST_GUELTIG + [FRIST_IN]:
+        for fund in muster.finditer(feld):
+            if not frist_ist_kurz(fund.group("zahl"), fund.group("einheit")):
+                continue
+            saetze, nummer, anfang = satz_mit_stelle(feld, fund.start())
+            satz = saetze[nummer]
+            if muster is FRIST_IN:
+                # Die Aufforderung muss im selben Satzteil stehen: "Antworte in 24 Stunden"
+                teil_start, teil_ende = satzteil_grenzen(satz, fund.start() - anfang, fund.end() - anfang)
+                satzteil = satz[teil_start:teil_ende]
+                zaehlt = hat_aufforderung(satzteil) and not WARTEZEIT.search(satzteil)
+            else:
+                # "Klicke auf den Link. Er ist 30 Minuten gültig." Der Satz davor oder danach reicht.
+                umgebung = saetze[max(0, nummer - 1):nummer + 2]
+                zaehlt = any(hat_aufforderung(BEACHTE.sub(" ", nachbar)) for nachbar in umgebung)
+                zaehlt = zaehlt and MITTEL.search(" ".join(saetze[max(0, nummer - 1):nummer + 1]))
+                zaehlt = zaehlt and not ist_verneint(satz, [(fund.start() - anfang, fund.end() - anfang)])
+            if zaehlt:
+                funde.append((fund.start(), fund.group()))
+    return funde
 
 
 def frist_ist_kurz(zahl, einheit):
@@ -1036,10 +1362,11 @@ def zeitdruck(betreff, text):
     felder.append(text)
 
     for feld in felder:
+        gueltig = fristen_mit_handlung(feld)        # Phase 2: Liste aus (start, beleg)
         for treffer in re.finditer(r"\b(sofort(ig(e|en|er|es|em))?|umgehend(e|en|er|es|em)?|unverzüglich(e|en|er|es|em)?|dringend(e|en|er|es|em)?|letzte\s+Chance|letzte\s+Erinnerung|noch\s+heute|bis\s+morgen|bis\s+heute\s+Abend|spätestens\s+heute|spätestens\s+morgen|im\s+Laufe\s+des\s+heutigen\s+Tages|im\s+Laufe\s+des\s+morgigen\s+Tages|(innerhalb\s+von|innerhalb\s+der\s+nächsten|binnen)\s+(?P<zahl>\d+|einer|einem|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)\s+(?P<einheit>Stunde|Stunden|Tag|Tage|Tagen|Minute|Minuten))\b", feld, re.IGNORECASE):
             davor = feld[:treffer.start()]
             davor = " ".join(davor.split())
-            if davor.lower().endswith("nicht"):
+            if davor.lower().endswith("nicht") and not nicht_gehoert_zur_handlung(feld, treffer.start(), treffer.end()):
                 continue
             # "ab sofort" sagt nur, ab wann etwas gilt
             if treffer.group().lower() == "sofort" and re.search(r"\bab$", davor.lower()):
@@ -1056,13 +1383,73 @@ def zeitdruck(betreff, text):
                 continue
             if treffer.group("zahl") and not frist_ist_kurz(treffer.group("zahl"), treffer.group("einheit")):
                 continue
-            return VORHANDEN, treffer.group()
+            # Phase 2: "sofort lieferbar", "Wir melden uns umgehend", "für dringende Reparaturen"
+            if beschreibt_nur(feld, treffer.start(), treffer.end()):
+                continue
+            gueltig.append((treffer.start(), treffer.group()))
+        if gueltig:
+            return VORHANDEN, min(gueltig)[1]       # der erste Treffer im Feld
 
     for feld in felder:
         if re.search(r"\b(innerhalb\s+von|innerhalb\s+der\s+nächsten|binnen|bis|spätestens)\b\s*(\[unleserlich\]|[\s.,!?:…]*$)", feld, re.IGNORECASE):
             return NICHT_BEURTEILBAR, ""
     
     return NICHT_VORHANDEN, ""
+
+
+def kommas_ergaenzen(satz):
+    """Setzt vor oder nach einer Bedingung ein vergessenes Komma (Phase 2).
+
+    Das Komma ersetzt ein Leerzeichen. So bleiben alle Positionen gleich, und der
+    Beleg kommt später trotzdem aus dem Originalsatz.
+    """
+    for muster in (KOMMA_NACH_BEDINGUNG, KOMMA_VOR_BEDINGUNG):
+        for fund in muster.finditer(satz):
+            stelle = fund.start("luecke")
+            # "auch wenn" und "erst wenn" gehören zusammen
+            if muster is KOMMA_VOR_BEDINGUNG and KEIN_KOMMA_NACH.search(satz[:stelle]):
+                continue
+            satz = satz[:stelle] + "," + satz[stelle + 1:]
+    return satz
+
+
+def verlangt_durch_bedingung(satzteil):
+    """Prüft, ob ein Satzteil sagt: "wenn der Empfänger nicht handelt" (Phase 2).
+
+    Beispiele: "Sollten Sie nicht antworten", "Solange deine Rückmeldung fehlt"
+    """
+    if not BEDINGUNG_AM_ANFANG.match(satzteil):
+        return False
+    if NICHT_BESTAETIGT.search(satzteil):
+        return True
+    if KEINE_HANDLUNG.search(satzteil) or NICHT_NOETIG.search(satzteil):
+        return False
+    if not VERNEINUNG.search(satzteil) and not FEHLT.search(satzteil):
+        return False
+    if WIR.search(satzteil):        # "Falls wir keine Rückmeldung von dir erhalten"
+        return bool(EINE_HANDLUNG.search(satzteil) and WIR_ERHALTEN.search(satzteil))
+    if EINE_HANDLUNG.search(satzteil) or (FEHLT.search(satzteil) and DEINE_DATEN.search(satzteil)):
+        return True
+    return bool(DU_SELBST.search(satzteil) and VERNEINUNG.search(satzteil))
+
+
+def benachbarte_satzteile(satz, teil_start, teil_ende):
+    """Gibt den Satzteil davor und den danach zurück ("" heißt: es gibt keinen)."""
+    davor, danach = "", ""
+    if teil_start > 0:
+        anfang, schluss = satzteil_grenzen(satz, teil_start - 1, teil_start - 1)
+        davor = satz[anfang:schluss]
+    if teil_ende < len(satz):
+        anfang, schluss = satzteil_grenzen(satz, teil_ende + 1, teil_ende + 1)
+        danach = satz[anfang:schluss]
+    return davor, danach
+
+
+def handlung_ist_bedingung(satzteil):
+    """Prüft bei "erst ..., wenn ...", ob der Empfänger handeln muss (Phase 2)."""
+    if KEINE_HANDLUNG.search(satzteil) or WIR.search(satzteil):
+        return False
+    return bool(DU_SELBST.search(satzteil) or EINE_HANDLUNG.search(satzteil))
 
 
 def satzteil_grenzen(satz, start, ende):
@@ -1100,20 +1487,29 @@ def nachteile_finden(satz, davor=""):
             if worum.search(davor + " " + satz[:fund.start()]):
                 funde.append((fund, gruppe))
 
+    # Phase 2: "um eine Sperrung zu vermeiden", wenn klar ist, was gesperrt wird
+    stellen = [(fund.start(), fund.end(), gruppe) for fund, gruppe in funde]
+    for fund in NUR_SPERRUNG.finditer(satz):
+        if EIGENER_GEGENSTAND.search(davor + " " + satz):
+            stellen.append((fund.start("nachteil"), fund.end("nachteil"), "sperre"))
+
     nachteile = []
-    for fund, gruppe in funde:
-        start, ende = fund.span()
+    for start, ende, gruppe in stellen:
         teil_start, teil_ende = satzteil_grenzen(satz, start, ende)
         satzteil = satz[teil_start:teil_ende]
         if WARTUNG.search(satzteil):                                 # D20
             continue
         if gruppe == "gebühr" and KEINE_STRAFE.search(satzteil):     # D10
             continue
-        if BEDINGUNG.search(satz[teil_start:start]):                 # "Falls dein Konto gesperrt wird"
+        if gruppe == "erst wenn" and not ERST.search(satz):          # "Dein Antrag wird bearbeitet" ist kein Nachteil
+            continue
+        if BEDINGUNG.search(satz[teil_start:start]) or SOLLTE_SOLANGE.match(satzteil):   # "Falls dein Konto gesperrt wird"
             continue
         pruefsatz = satz
         if gruppe in ("nicht mehr", "nicht bearbeitet"):             # D9: das eigene "nicht" zählt nicht
             pruefsatz = ausblenden(satz, start, ende)
+        for phrase in BEI_NICHT.finditer(satz):                      # "Bei nicht erfolgter Rückmeldung wird ..."
+            pruefsatz = ausblenden(pruefsatz, phrase.start(), phrase.end())
         nachteile.append((start, ende, gruppe, ist_verneint(pruefsatz, [(start, ende)])))
     # der erste Nachteil zuerst, bei gleichem Anfang der längere
     return sorted(nachteile, key=lambda nachteil: (nachteil[0], -nachteil[1]))
@@ -1149,6 +1545,16 @@ def ist_verknuepft(saetze, nummer, nachteil):
     if verneint:
         return bool(DAMIT.match(satzteil)) and hat_aufforderung(ausblenden(satz, teil_start, teil_ende))
 
+    davor, danach = benachbarte_satzteile(satz, teil_start, teil_ende)
+
+    # Phase 2: Der Vorgang läuft erst, wenn der Empfänger handelt
+    if gruppe == "erst nach":
+        return True
+    if gruppe == "erst wenn":
+        if ERST.search(satzteil) and re.match(r"\s*(?:wenn|sobald|nachdem)\b", danach, re.IGNORECASE):
+            return handlung_ist_bedingung(danach)
+        return bool(re.match(r"\s*erst\s+(?:wenn|nachdem)\b", davor, re.IGNORECASE)) and handlung_ist_bedingung(davor)
+
     # "um eine Sperrung deines Kontos zu verhindern"
     for fund in UM_VERHINDERN.finditer(satz):
         if fund.start() <= start and ende <= fund.end():
@@ -1166,19 +1572,19 @@ def ist_verknuepft(saetze, nummer, nachteil):
     if not hat_aufforderung(satzteil):
         if OHNE_DEINE.search(satzteil):
             return True
-        nachbarn = []
-        if teil_start > 0:
-            anfang, schluss = satzteil_grenzen(satz, teil_start - 1, teil_start - 1)
-            nachbarn.append(satz[anfang:schluss])
-        if teil_ende < len(satz):
-            anfang, schluss = satzteil_grenzen(satz, teil_ende + 1, teil_ende + 1)
-            nachbarn.append(satz[anfang:schluss])
-        for nachbar in nachbarn:
+        for nachbar in (davor, danach):
             if WENN.match(nachbar) and KEINE_RUECKMELDUNG.search(nachbar):
                 return True
             if (WENN.match(nachbar) and EMPFAENGER.search(nachbar) and VERNEINUNG.search(nachbar)
                     and not KEINE_HANDLUNG.search(nachbar)):
                 return True
+
+    # Phase 2: "Ohne Bestätigung ...", "Bei fehlender ...", "Bis zur ...", "Sollten Sie nicht ..."
+    neue_verbindung = any(muster.search(satzteil) for muster in OHNE_ZU_HANDELN)
+    neue_verbindung = neue_verbindung or verlangt_durch_bedingung(davor) or verlangt_durch_bedingung(danach)
+    # D23: "Ohne Anmeldung fallen Gebühren an" ist eine allgemeine Regel
+    if neue_verbindung and (gruppe not in ("gebühr", "recht") or EMPFAENGER.search(satz)):
+        return True
 
     # Bezug im selben Satz oder in einem direkt benachbarten Satz (D1)
     for nachbarsatz in saetze[max(0, nummer - 1):nummer + 2]:
@@ -1211,12 +1617,13 @@ def drohung(betreff, text):
     abgebrochen = False
     for feld in felder:
         saetze = saetze_finden(feld)
+        mit_kommas = [kommas_ergaenzen(satz) for satz in saetze]     # Phase 2, nur zum Prüfen
         for nummer, satz in enumerate(saetze):
             davor = saetze[nummer - 1] if nummer > 0 else ""
-            for nachteil in nachteile_finden(satz, davor):
+            for nachteil in nachteile_finden(mit_kommas[nummer], davor):
                 start, ende, gruppe, verneint = nachteil
-                verknuepft = ist_verknuepft(saetze, nummer, nachteil)
-                if feld is not text and not verneint:
+                verknuepft = ist_verknuepft(mit_kommas, nummer, nachteil)
+                if feld is not text and not verneint and not gruppe.startswith("erst"):
                     verknuepft = verknuepft or any(bezieht_sich_auf(erster, gruppe) for erster in erste_saetze)
                 if verknuepft:
                     return VORHANDEN, satz[start:ende]      # D21: nur der Nachteil
@@ -1629,9 +2036,24 @@ def gewinn_stellen(satz):
     for fund in KAUFPREIS.finditer(satz):
         if not NUR_GUTSCHEIN.search(fund.group("geld")):
             ohne_kaufpreis = ausblenden(ohne_kaufpreis, fund.start("geld"), fund.end("geld"))
+    for muster in (GEZAHLT, GEZAHLT_DANACH):
+        for fund in muster.finditer(satz):
+            ohne_kaufpreis = ausblenden(ohne_kaufpreis, fund.start("geld"), fund.end("geld"))
     stellen = kleinster_ausschnitt(ohne_kaufpreis, [HANDLUNG, ANGEBOT, PRAEMIE])
     if stellen:
         treffer.append(stellen)
+    # Phase 2: Förderung fürs Abschließen, Einzahlen oder Bezahlen. "ein Platz in der
+    # Förderung" ist kein Geld, deshalb wird das vorher ausgeblendet.
+    ohne_ort = satz
+    for fund in IN_DER_FOERDERUNG.finditer(satz):
+        ohne_ort = ausblenden(ohne_ort, fund.start(), fund.end())
+    stellen = kleinster_ausschnitt(ohne_ort, [ZUM_BEZAHLEN, ANGEBOT, FOERDERUNG])
+    if stellen:
+        treffer.append(stellen)
+    # Phase 2: Daten angeben, um eine Rückerstattung zu bekommen
+    for fund in DAMIT_AUSZAHLEN.finditer(satz):
+        for stelle in login_stellen(satz):
+            treffer.append([stelle, fund.span()])
     # Fall 3 bis 7: Mehrere Wörter müssen zusammen im Satz stehen (W1)
     for muster_liste in [
         [PERSOENLICH, NUR_GUTSCHEIN, NUR_GELD],        # persönlicher Gutschein mit Wert
@@ -1717,6 +2139,10 @@ def fehler_stellen(feld):
         if KEIN_KOMMA_NACH.search(davor) or SATZANFANG_OHNE_KOMMA.search(davor) or WEDER_NOCH.search(davor):
             continue
         if fund.group("wort") == "weil" and fund.group("davor").lower() in AUSNAHME_VOR_WEIL:
+            continue
+        if fund.group("wort") in ("bevor", "nachdem") and AUSNAHME_VOR_BEVOR.search(davor):
+            continue
+        if fund.group("wort") in ("falls", "sobald") and KURZER_EINSCHUB.match(feld[fund.end():]):
             continue
         stellen.append(fund.span())
     return stellen

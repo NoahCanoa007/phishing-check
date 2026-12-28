@@ -90,10 +90,13 @@ def mappe_lesen(pfad, anzahl):
     return nachrichten, labels
 
 
-def regeln_anwenden(nachrichten):
-    """Wendet alle sechs Regeln an. Ausgabe: {Warnsignal: {Kennung: Label}}"""
-    ergebnisse = {signal: {} for signal in REGELN}
-    for signal, regel in REGELN.items():
+def regeln_anwenden(nachrichten, regeln=REGELN):
+    """Wendet alle sechs Regeln an. Ausgabe: {Warnsignal: {Kennung: Label}}
+
+    Ohne zweite Angabe sind es die aktuellen Regeln.
+    """
+    ergebnisse = {signal: {} for signal in regeln}
+    for signal, regel in regeln.items():
         for kennung, (betreff, text) in nachrichten.items():
             try:
                 label, _beleg = regel(betreff, text)  # der Beleg wird nie ausgegeben

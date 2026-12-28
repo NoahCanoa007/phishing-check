@@ -83,6 +83,7 @@ ZEITDRUCK_AUSNAHMEN = [
     ("früherer Versand", re.compile(r"\b(?:verschickt|gesendet|versendet|abgeschickt)\b", re.IGNORECASE)),
 ]
 FRISTZAHL = r"(?:\d+|" + "|".join(rules.ZAHLWOERTER) + r")"
+DRAENGENDES_WORT = re.compile(r"\b(?:sofort|umgehend|unverzüglich|dringend)\w*", re.IGNORECASE)
 ZEITDRUCK_ARTEN = [
     ("Frist mit Zahl in unbekannter Form",
      rules.suchmuster(r"(?<!\w)" + FRISTZAHL + r"[\s-]*(?:h|Std|Stunden?|Tag(?:e|en)?|Minuten?|Werktag(?:e|en)?)(?!\w)")),
@@ -104,6 +105,13 @@ def zeitdruck_schritt(ort, beleg):
     for name, muster in ZEITDRUCK_AUSNAHMEN:
         if muster.search(ort.satz) and meldet(muster.sub(" ", ort.satz)):
             return 3, "durch Ausnahme verworfen: " + name
+    for fund in DRAENGENDES_WORT.finditer(ort.satz):
+        if rules.beschreibt_nur(ort.satz, fund.start(), fund.end()):
+            return 3, "durch Ausnahme verworfen: Wort beschreibt nur Angebot, Absender oder Situation"
+    for muster in rules.FRIST_GUELTIG + [rules.FRIST_IN]:
+        fund = muster.search(ort.satz)
+        if fund and rules.frist_ist_kurz(fund.group("zahl"), fund.group("einheit")):
+            return 2, "Frist gefunden, aber keine Handlung des Empfängers dazu erkannt"
     if meldet(re.sub(r"\b" + FRISTZAHL + r"\b", "1", ort.satz, flags=re.IGNORECASE)):
         return 2, "Frist gefunden, aber länger als 48 Stunden"
     for name, muster in ZEITDRUCK_ARTEN:
@@ -121,6 +129,7 @@ DROHUNG_WORT = rules.suchmuster(
 VERBINDUNGEN = [
     rules.SONST, rules.UM_VERHINDERN, rules.UM_DAS_VERHINDERN, rules.UM_ZU_BEHALTEN, rules.ZUM_BEHEBEN,
     rules.ERST_WENN, rules.OHNE_DEINE, rules.KEINE_RUECKMELDUNG, *rules.UM_DIESE_VERHINDERN.values(),
+    *rules.OHNE_ZU_HANDELN,
 ]
 
 
@@ -128,14 +137,18 @@ def hat_verbindung(satz):
     """Steht im Satz eine Verbindung wie "sonst" oder "wenn du nicht ..."?"""
     if any(muster.search(satz) for muster in VERBINDUNGEN):
         return True
+    if any(rules.verlangt_durch_bedingung(teil) for teil in satz.split(",")):
+        return True
     return bool(re.search(r"\b(?:wenn|falls|damit)\b", satz, re.IGNORECASE) and rules.VERNEINUNG.search(satz))
 
 
 def drohung_schritt(ort, beleg):
     """Fehlt der Nachteil, die Verbindung oder die Aufforderung?"""
-    nachteile = rules.nachteile_finden(ort.satz, ort.davor)
+    nachteile = rules.nachteile_finden(rules.kommas_ergaenzen(ort.satz), ort.davor)
     if not nachteile:
         for gruppe, muster in rules.NACHTEILE:
+            if gruppe == "erst wenn":       # ohne "erst" ist das nur ein normaler Vorgang
+                continue
             fund = muster.search(ort.satz)
             if fund:
                 anfang, schluss = rules.satzteil_grenzen(ort.satz, fund.start(), fund.end())
@@ -144,7 +157,7 @@ def drohung_schritt(ort, beleg):
                     return 2, "durch Ausnahme verworfen: Wartung"
                 if gruppe == "gebühr" and rules.KEINE_STRAFE.search(satzteil):
                     return 2, "durch Ausnahme verworfen: Preiserhöhung oder Gebühr, die wegfällt"
-                return 2, "durch Ausnahme verworfen: „wenn“ oder „falls“ vor dem Nachteil"
+                return 2, "durch Ausnahme verworfen: „wenn“, „falls“ oder „sollte“ vor dem Nachteil"
         if any(muster.search(ort.satz) for _, muster, _ in rules.NACHTEILE_MIT_ER):
             return 2, "Nachteil mit „es“ gefunden, aber unklar, worum es geht"
         if DROHUNG_WORT.search(ort.satz):
@@ -169,7 +182,7 @@ def drohung_schritt(ort, beleg):
 # --- 3 Dateneingabe oder Login ---
 
 ALLE_TAETIGKEITEN = (rules.TAETIGKEITEN + rules.ANTWORTEN + rules.WAEHLEN + rules.ANMELDEN + rules.EINLOGGEN
-                     + rules.REGISTRIEREN + rules.KONTO_ERSTELLEN)
+                     + rules.REGISTRIEREN + rules.AUTHENTIFIZIEREN + rules.KONTO_ERSTELLEN)
 # Aus jeder Tätigkeit: Befehl, Grundform, Form mit "zu", Partizip und Hauptwort
 TAETIGKEIT_WORT = rules.suchmuster(
     "|".join(t[0] for t in ALLE_TAETIGKEITEN)
@@ -298,6 +311,10 @@ FEHLERARTEN = [
     ("zusammengeklebte Wörter", re.compile(r"[a-zäöüß]{2}[A-ZÄÖÜ][a-zäöüß]")),
     ("fehlendes Komma vor einem Nebensatz", re.compile(
         r"[^\W\d_]\s+(?:dass|weil|wenn|ob|obwohl|damit|falls|sobald|bevor|nachdem|sodass)\b")),
+    ("fehlendes Komma vor „sondern“ oder „um … zu“", re.compile(r"[^\W\d_]\s+(?:sondern\b|um\s.*\bzu)")),
+    ("fehlender Bindestrich", re.compile(
+        r"\b(?:E-Mail|PDF|QR|SMS|PIN|TAN|SEPA|USB|ID|WLAN|SIM|EC|IBAN|Online|Euro|Faktor)\s+[A-ZÄÖÜ]|\bE Mail")),
+    ("Punkt bei einer Abkürzung fehlt", re.compile(r"\b(?:bzw|ca|evtl|ggf|etc|zzgl|usw|Nr|inkl|Std|max|z\.\s?B|d\.\s?h|u\.\s?a|v\.\s?a)(?![\w.])")),
     ("„sie“ oder „ihr“ klein geschrieben, falls als Anrede gemeint", re.compile(r"\b(?:sie|ihnen|ihre?[nmrs]?)\b")),
     ("Hauptwort klein geschrieben", re.compile(
         r"\b(?:[Dd]er|[Dd]ie|[Dd]as|[Dd]en|[Dd]em|[Dd]eine?[nmrs]?|Ihre?[nmrs]?|[Ee]ine?[nmrs]?)\s+[a-zäöü]\w+[.,!?]?$")),
@@ -354,12 +371,12 @@ def fehlalarm_erklaeren(signal, betreff, text):
     if signal == "Rechtschreibung":
         return "ausgelöst durch ein Fehlermuster", fehlerart(beleg)
     if signal == "Drohung":
-        gruppen = [n[2] for ort in mit_beleg for n in rules.nachteile_finden(ort.satz, ort.davor)]
+        gruppen = [n[2] for ort in mit_beleg for n in rules.nachteile_finden(rules.kommas_ergaenzen(ort.satz), ort.davor)]
         return "ausgelöst durch einen Nachteil", "Gruppe " + gruppen[0] if gruppen else ""
     if signal != "Zeitdruck":
         return "ausgelöst durch einen Treffer im Text oder Betreff", ""
 
-    if re.search(r"(?:Stunden?|Tag(?:e|en)?|Minuten?)$", beleg, re.IGNORECASE):
+    if re.search(r"(?:Stunden?|Tag(?:e|en)?|Minuten?|gültig)$", beleg, re.IGNORECASE):
         art = "Frist mit Zahl"
     elif beleg.lower().startswith("letzte"):
         art = "„letzte Chance“ oder „letzte Erinnerung“"
@@ -367,7 +384,8 @@ def fehlalarm_erklaeren(signal, betreff, text):
         art = "feste Wendung mit „heute“ oder „morgen“"
     else:
         art = "drängendes Wort"
-    # Die Regel prüft nicht, ob der Empfänger etwas tun soll. Das zeigt der Zusatz.
+    # Bei den meisten Wendungen prüft die Regel nicht, ob der Empfänger etwas tun soll.
+    # Das zeigt der Zusatz.
     if any(rules.hat_aufforderung(ort.satz) for ort in mit_beleg):
         return "ausgelöst durch: " + art, "im selben Satz steht eine Aufforderung"
     return "ausgelöst durch: " + art, "im selben Satz keine Aufforderung erkannt"
