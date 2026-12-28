@@ -984,7 +984,10 @@ FEHLER_MUSTER = [
 NUR_UNLESERLICH = re.compile(r"(?:\[unleserlich\][\s.,;:!?…]*)+")
 
 
-ZAHLWOERTER = {"einer": 1, "einem": 1, "zwei": 2}
+ZAHLWOERTER = {
+    "einer": 1, "einem": 1, "zwei": 2, "drei": 3, "vier": 4, "fünf": 5, "sechs": 6,
+    "sieben": 7, "acht": 8, "neun": 9, "zehn": 10, "elf": 11, "zwölf": 12,
+}
 
 
 def frist_ist_kurz(zahl, einheit):
@@ -1033,10 +1036,13 @@ def zeitdruck(betreff, text):
     felder.append(text)
 
     for feld in felder:
-        for treffer in re.finditer(r"\b(sofort(ig(e|en|er|es|em))?|umgehend(e|en|er|es|em)?|unverzüglich(e|en|er|es|em)?|dringend(e|en|er|es|em)?|letzte Chance|letzte Erinnerung|noch heute|bis morgen|bis heute Abend|spätestens heute|spätestens morgen|im Laufe des heutigen Tages|im Laufe des morgigen Tages|(innerhalb von|innerhalb der nächsten|binnen) (?P<zahl>\d+|einer|einem|zwei) (?P<einheit>Stunde|Stunden|Tag|Tage|Tagen|Minute|Minuten))\b", feld, re.IGNORECASE):
+        for treffer in re.finditer(r"\b(sofort(ig(e|en|er|es|em))?|umgehend(e|en|er|es|em)?|unverzüglich(e|en|er|es|em)?|dringend(e|en|er|es|em)?|letzte\s+Chance|letzte\s+Erinnerung|noch\s+heute|bis\s+morgen|bis\s+heute\s+Abend|spätestens\s+heute|spätestens\s+morgen|im\s+Laufe\s+des\s+heutigen\s+Tages|im\s+Laufe\s+des\s+morgigen\s+Tages|(innerhalb\s+von|innerhalb\s+der\s+nächsten|binnen)\s+(?P<zahl>\d+|einer|einem|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)\s+(?P<einheit>Stunde|Stunden|Tag|Tage|Tagen|Minute|Minuten))\b", feld, re.IGNORECASE):
             davor = feld[:treffer.start()]
             davor = " ".join(davor.split())
             if davor.lower().endswith("nicht"):
+                continue
+            # "ab sofort" sagt nur, ab wann etwas gilt
+            if treffer.group().lower() == "sofort" and re.search(r"\bab$", davor.lower()):
                 continue
             if treffer.group().lower() == "dringend" and re.search(r"\b(empfehle|empfehlen|empfiehlt)( (ihnen|dir|euch|wir|ich)){0,2}$", davor.lower()):
                 continue
@@ -1044,14 +1050,16 @@ def zeitdruck(betreff, text):
             danach = " ".join(danach.split())
             if treffer.group().lower() == "dringend" and danach.lower().startswith(("empfehlen", "empfohlen", "zu empfehlen")):
                 continue
-            if treffer.group().lower() == "letzte erinnerung" and davor.lower().endswith(("unsere", "meine")) and re.search(r"^[^.!?:]*\b(verschickt|gesendet|versendet|abgeschickt)\b", danach.lower()):
+            # Zeilenumbruch oder mehrere Leerzeichen im Treffer für den Vergleich vereinheitlichen
+            wendung = " ".join(treffer.group().lower().split())
+            if wendung == "letzte erinnerung" and davor.lower().endswith(("unsere", "meine")) and re.search(r"^[^.!?:]*\b(verschickt|gesendet|versendet|abgeschickt)\b", danach.lower()):
                 continue
             if treffer.group("zahl") and not frist_ist_kurz(treffer.group("zahl"), treffer.group("einheit")):
                 continue
             return VORHANDEN, treffer.group()
 
     for feld in felder:
-        if re.search(r"\b(innerhalb von|innerhalb der nächsten|binnen|bis|spätestens)\b\s*(\[unleserlich\]|[\s.,!?:…]*$)", feld, re.IGNORECASE):
+        if re.search(r"\b(innerhalb\s+von|innerhalb\s+der\s+nächsten|binnen|bis|spätestens)\b\s*(\[unleserlich\]|[\s.,!?:…]*$)", feld, re.IGNORECASE):
             return NICHT_BEURTEILBAR, ""
     
     return NICHT_VORHANDEN, ""

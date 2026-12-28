@@ -369,3 +369,81 @@ def test_umgehend_mit_abgebrochener_frist_ist_vorhanden():
     # Klares Zeitdruck-Wort, danach bricht die Frist ab
     text = "Bitte bestätige deine Teilnahme am Schulfest umgehend bis ..."
     pruefe_vorhanden(BETREFF, text, "umgehend")
+
+
+# --- k) Leerzeichen und Zeilenumbrüche in einer Wendung (28.12.) ---
+
+
+def test_wendung_noch_heute_mit_zeilenumbruch_ist_vorhanden():
+    # Der Zeilenumbruch ändert nichts an der Bedeutung
+    text = "Bitte bring das Notenheft noch\nheute mit."
+    pruefe_vorhanden(BETREFF, text, "noch\nheute")
+
+
+def test_wendung_frist_mit_leerzeichen_und_zeilenumbruch_ist_vorhanden():
+    # Doppeltes Leerzeichen und Zeilenumbruch in derselben Frist
+    text = "Gib das Buch bitte innerhalb  von 24\nStunden zurück."
+    pruefe_vorhanden(BETREFF, text, "innerhalb  von 24\nStunden")
+
+
+def test_wendung_letzte_erinnerung_frueherer_versand_ist_nicht_vorhanden():
+    # Gegenprobe: Der frühere Versand zählt auch mit Zeilenumbruch nicht
+    text = "Unsere letzte\nErinnerung haben wir gestern verschickt."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_wendung_unleserliche_frist_mit_zeilenumbruch_ist_nicht_beurteilbar():
+    # Die Frist fängt an, ihr Ende ist unleserlich
+    text = "Bitte gib das Buch innerhalb\nvon [unleserlich] zurück."
+    pruefe_nicht_beurteilbar(BETREFF, text)
+
+
+# --- l) Zahlwörter drei bis zwölf (28.12.) ---
+
+
+@pytest.mark.parametrize(
+    "zahlwort",
+    ["drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"],
+)
+def test_zahlwort_mit_stunden_ist_vorhanden(zahlwort):
+    # Drei bis zwölf Stunden liegen unter der Grenze von 48 Stunden
+    text = f"Bitte melde dich innerhalb von {zahlwort} Stunden zum Turnier an."
+    pruefe_vorhanden(BETREFF, text, f"innerhalb von {zahlwort} Stunden")
+
+
+def test_zahlwort_am_satzanfang_mit_binnen_ist_vorhanden():
+    # Großer Buchstabe am Satzanfang, anderer Frist-Anfang
+    text = "Binnen sechs Stunden musst du den Notenständer zurückbringen."
+    pruefe_vorhanden(BETREFF, text, "Binnen sechs Stunden")
+
+
+def test_zahlwort_zwoelf_tage_ist_nicht_vorhanden():
+    # Gegenprobe: Die Obergrenze von zwei Tagen bleibt
+    text = "Bitte gib das Buch innerhalb von zwölf Tagen in der Bücherei ab."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+# --- m) "ab sofort" (28.12.) ---
+
+
+def test_ab_sofort_ist_nicht_vorhanden():
+    # "Ab sofort" sagt nur, ab wann etwas gilt
+    text = "Ab sofort findet die Chorprobe im Musikraum statt."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_ab_sofort_mit_zeilenumbruch_ist_nicht_vorhanden():
+    text = "Die neuen Öffnungszeiten der Bücherei gelten ab\nsofort."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_ab_sofort_mit_anderem_zeitdruck_ist_vorhanden():
+    # Gegenprobe: Nach "ab sofort" wird weitergesucht
+    text = "Ab sofort gibt es neue Vereinsausweise. Bitte schick uns umgehend ein Foto."
+    pruefe_vorhanden(BETREFF, text, "umgehend")
+
+
+def test_wort_auf_ab_vor_sofort_ist_vorhanden():
+    # Gegenprobe: "Stab" endet auf "ab", ist aber nicht das Wort "ab"
+    text = "Bitte bring den Stab sofort in die Turnhalle zurück."
+    pruefe_vorhanden(BETREFF, text, "sofort")
