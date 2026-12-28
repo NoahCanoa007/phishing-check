@@ -18,13 +18,13 @@ from src.messung import ANZAHL_NACHRICHTEN, MAPPE, REGELN, mappe_lesen, regeln_a
 ERSTE_FASSUNG = "aa12067"       # Commit mit der ersten Fassung der Regeln
 
 
-def erste_fassung_laden():
-    """Lädt die Regeln aus dem alten Commit. Ausgabe: wie REGELN in messung.py"""
+def fassung_laden(commit):
+    """Lädt die Regeln aus einem alten Commit. Ausgabe: wie REGELN in messung.py"""
     # "git show" gibt den alten Inhalt der Datei aus, ohne etwas im Projekt zu ändern
-    ausgabe = subprocess.run(["git", "show", ERSTE_FASSUNG + ":src/rules.py"], capture_output=True)
+    ausgabe = subprocess.run(["git", "show", commit + ":src/rules.py"], capture_output=True)
     if ausgabe.returncode != 0:
-        sys.exit("Abbruch: Die erste Fassung wurde in Git nicht gefunden.")
-    modul = types.ModuleType("rules_erste_fassung")             # ein leeres Modul ...
+        sys.exit(f"Abbruch: Der Commit {commit} wurde in Git nicht gefunden.")
+    modul = types.ModuleType("alte_regeln")                     # ein leeres Modul ...
     exec(ausgabe.stdout.decode("utf-8"), modul.__dict__)        # ... in dem der alte Code läuft
     # Die Funktionen heißen in beiden Fassungen gleich
     return {signal: getattr(modul, regel.__name__) for signal, regel in REGELN.items()}
@@ -45,7 +45,7 @@ def unterschied(liste, andere):
 def vergleichen(pfad, anzahl):
     """Misst beide Fassungen und gibt für jedes Warnsignal den Vergleich aus."""
     nachrichten, labels = mappe_lesen(pfad, anzahl)
-    ergebnisse_erste = regeln_anwenden(nachrichten, erste_fassung_laden())
+    ergebnisse_erste = regeln_anwenden(nachrichten, fassung_laden(ERSTE_FASSUNG))
     ergebnisse_neue = regeln_anwenden(nachrichten)
 
     print(f"Vergleich über {len(nachrichten)} Nachrichten, beide Fassungen mit denselben Labels")

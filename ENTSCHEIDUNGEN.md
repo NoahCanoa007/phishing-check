@@ -848,7 +848,7 @@ Eine Runde für alle Signale, festgelegt nach der ersten Messung und der Diagnos
 - **Anrede:** keine Änderung. Eine Anrede nach Zeile fünf bleibt eine bekannte Grenze, weil nur eine Nachricht betroffen ist.
 - **Rechtschreibung:** nur eindeutige, häufige Muster aus allgemeinem Deutschwissen: Pflichtkommas, Bindestriche, Abkürzungspunkte, Leerzeichen.
 - **Bekannte Grenzen:** „das Profil“ ohne „dein“, ein Login, der nur aus dem Zusammenhang erkennbar ist, eine Anrede nach Zeile fünf, einzelne Tippfehler. „Hallo.Wir“ (kein Leerzeichen nach dem Punkt) und „Email“ statt „E-Mail“ erkennt die Regel nicht, die Definition im Codebuch bleibt bestehen. „Komm in zwei Stunden zur Probe“ wird als Zeitdruck gemeldet, obwohl es ein Zeitpunkt und keine Frist ist.
-- **Welche Fassung gilt:** Das steht erst nach der Vergleichsmessung fest (`src/vergleich.py`, erste Fassung ist Commit aa12067). Die Messung ist noch nicht gelaufen.
+- **Welche Fassung gilt:** Das steht erst nach der Vergleichsmessung fest (`src/vergleich.py`, erste Fassung ist Commit aa12067). Das Ergebnis steht im Eintrag „Phase 2: Ergebnis und gültige Fassungen“.
 
 **Labels:**
 - R06, Zeitdruck: nach dem Codebuch geprüft und unverändert. Das drängende Wort beschreibt nur eine Situation. Ich werde dadurch nicht aufgefordert, selbst schnell zu handeln.
@@ -865,5 +865,32 @@ Eine Runde für alle Signale, festgelegt nach der ersten Messung und der Diagnos
 
 - **Entscheidung:** Ich übernehme elf Klarstellungen ins Codebuch. Claude Code hat sie zu meinen Entscheidungen der Verbesserungsrunde vorgeschlagen. Zwei habe ich geändert: Die Klarstellung zu Vorgängen, die erst nach der Handlung laufen, bekommt keinen Beispielsatz. Bei den Prämien steht zusätzlich, dass eine Ware, die man einfach kauft, keine Prämie ist.
 - **Betroffene Abschnitte:** 1 Zeitdruck (drei), 2 Drohung (drei), 3 Dateneingabe oder Login (zwei), 5 Gewinn (zwei), 6 Rechtschreibung (eine).
-- **Labels:** Vor der Vergleichsmessung suche ich mit `src/suche_klarstellungen.py` die Entwicklungsnachrichten, die betroffen sein könnten, und prüfe ihre Labels selbst. Das Ergebnis ist noch offen.
+- **Labels:** Vor der Vergleichsmessung suche ich mit `src/suche_klarstellungen.py` die Entwicklungsnachrichten, die betroffen sein könnten, und prüfe ihre Labels selbst. Das Ergebnis steht im Eintrag „Phase 2: Ergebnis und gültige Fassungen“.
 - **Beispielsatz ersetzt:** Ein Beispielsatz zu Zeitdruck war nicht unabhängig von einer Mail entstanden. Er kam von Claude im Chat, nachdem ich eine Mail beschrieben hatte. Er ist überall durch einen anderen Satz ersetzt.
+
+## 2026-12-28 – Phase 2: Ergebnis und gültige Fassungen
+
+- **Gültige Fassung je Signal:** nach meiner Festlegung vor der Messung (höherer F1-Wert über alle 50 Entwicklungsmails, bei Gleichstand die erste Fassung).
+
+| Signal | Es gilt | Commit |
+|---|---|---|
+| Zeitdruck | neue Fassung | `c3da6eb` |
+| Drohung | neue Fassung | `c3da6eb` |
+| Dateneingabe/Login | neue Fassung | `c3da6eb` |
+| Unpersönliche Anrede | erste Fassung (Gleichstand) | `aa12067` |
+| Gewinn | erste Fassung (Gleichstand) | `aa12067` |
+| Rechtschreibung | neue Fassung | `c3da6eb` |
+
+- **Umsetzung:** Claude Code hat die Fassungen in `src/rules.py` zusammengesetzt. Bei Anrede hatte sich in der Verbesserungsrunde nichts geändert. Bei Gewinn sind die Änderungen der Runde zurückgenommen.
+- **Codebuch:** bleibt die Definition, auch wenn eine Regel etwas davon nicht erkennt.
+- **Neue bekannte Grenzen bei Gewinn:** Nach dem Codebuch sind diese Formen „vorhanden“, die Regel übersieht sie: „Geldpreis“, bereitstehendes Cashback („Dein Cashback wartet auf dich“), Abschließen, Einzahlen oder Bezahlen als Handlung für eine Prämie oder Förderung, Daten bestätigen für eine Rückerstattung. Die sieben Testsätze dazu stehen als `xfail` in `tests/test_phase2.py`.
+- **Labels:** Ich habe 12 Kennungen am neuen Codebuch geprüft. Alle bleiben unverändert.
+
+| Signal | Geprüfte Kennungen |
+|---|---|
+| Zeitdruck | N02, N05, N12, N14, N16, R02, R12, K28 |
+| Dateneingabe/Login | N15 |
+| Gewinn | R06, K11, K27 |
+
+- **Keine weitere Verbesserungsrunde.** Die Regeln bleiben so.
+- **Kontrolle:** `src/pruefe_fassung.py` vergleicht bei allen 50 Entwicklungsmails Label und Beleg jeder Regel mit ihrer gewählten Fassung. Ich starte das Programm selbst. Das Ergebnis ist noch offen.

@@ -4,7 +4,7 @@ from openpyxl import Workbook
 from src.evaluate import NICHT_BERECHENBAR
 from src.messung import REGELN
 from src.rules import NICHT_VORHANDEN, VORHANDEN
-from src.vergleich import erste_fassung_laden, fassung_waehlen, vergleichen
+from src.vergleich import ERSTE_FASSUNG, fassung_laden, fassung_waehlen, vergleichen
 
 # Alle Sätze, Kennungen und Labels sind erfunden. Die echte Mappe wird nie geöffnet.
 NACHRICHTEN = {
@@ -52,7 +52,7 @@ def test_der_hoehere_f1_wert_entscheidet(erste, neue, fassung):
 
 def test_erste_fassung_ist_wirklich_die_alte():
     text = NACHRICHTEN["X01"][1]
-    erste = erste_fassung_laden()
+    erste = fassung_laden(ERSTE_FASSUNG)
     assert set(erste) == set(REGELN)
     assert erste["Drohung"]("Probe", text)[0] == NICHT_VORHANDEN
     assert REGELN["Drohung"]("Probe", text)[0] == VORHANDEN

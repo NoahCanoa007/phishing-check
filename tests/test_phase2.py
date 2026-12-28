@@ -62,18 +62,6 @@ ERKANNT = [
     ("Zeitdruck", "Bitte sag Bescheid, wir reservieren deinen Platz bis morgen.", "bis morgen"),
     ("Zeitdruck", "Bitte antworte noch heute und wir melden uns morgen.", "noch heute"),
 
-    # Gewinn
-    ("Gewinn", "Gewinne einen Geldpreis beim Vereinsquiz.", "Gewinne einen Geldpreis"),
-    ("Gewinn", "Dein Cashback wartet auf dich.", "Cashback wartet auf dich"),
-    ("Gewinn", "Schließe ein Abo der Vereinszeitung ab und erhalte 20 Euro Bonus.",
-     "Schließe ein Abo der Vereinszeitung ab und erhalte 20 Euro"),
-    ("Gewinn", "Zahle 50 Euro ein und sichere dir einen Bonus.", "Zahle 50 Euro ein und sichere dir einen Bonus"),
-    ("Gewinn", "Bezahle mit der Vereinskarte und du erhältst 5 Euro Cashback.",
-     "Bezahle mit der Vereinskarte und du erhältst 5 Euro"),
-    ("Gewinn", "Schließe den Musikkurs ab und erhalte einen Zuschuss.", "Schließe den Musikkurs ab und erhalte einen Zuschuss"),
-    ("Gewinn", "Bestätige deine Daten, damit wir deine Rückerstattung auszahlen können.",
-     "Bestätige deine Daten, damit wir deine Rückerstattung auszahlen"),
-
     # Rechtschreibung: Pflichtkommas
     ("Rechtschreibung", "Sag uns Bescheid falls du später kommst.", "Bescheid falls"),
     ("Rechtschreibung", "Ruf uns bitte an bevor du losfährst.", "an bevor"),
@@ -176,6 +164,28 @@ def test_harmlose_gegenprobe(signal, text):
 
 
 # --- Bekannte Grenzen (Entscheidung vom 28.12.) ---
+
+
+# Gewinn: Hier gilt die erste Fassung (Gleichstand bei F1, Entscheidung vom 28.12.). Nach dem
+# Codebuch sind diese Sätze "vorhanden", die Regel übersieht sie. (Text, richtiger Beleg)
+GEWINN_GRENZEN = [
+    ("Gewinne einen Geldpreis beim Vereinsquiz.", "Gewinne einen Geldpreis"),
+    ("Dein Cashback wartet auf dich.", "Cashback wartet auf dich"),
+    ("Schließe ein Abo der Vereinszeitung ab und erhalte 20 Euro Bonus.",
+     "Schließe ein Abo der Vereinszeitung ab und erhalte 20 Euro"),
+    ("Zahle 50 Euro ein und sichere dir einen Bonus.", "Zahle 50 Euro ein und sichere dir einen Bonus"),
+    ("Bezahle mit der Vereinskarte und du erhältst 5 Euro Cashback.",
+     "Bezahle mit der Vereinskarte und du erhältst 5 Euro"),
+    ("Schließe den Musikkurs ab und erhalte einen Zuschuss.", "Schließe den Musikkurs ab und erhalte einen Zuschuss"),
+    ("Bestätige deine Daten, damit wir deine Rückerstattung auszahlen können.",
+     "Bestätige deine Daten, damit wir deine Rückerstattung auszahlen"),
+]
+
+
+@pytest.mark.xfail(reason="Bei Gewinn gilt die erste Fassung. Sie kennt diese Formen aus dem Codebuch nicht.")
+@pytest.mark.parametrize("text, beleg", GEWINN_GRENZEN)
+def test_gewinn_form_aus_dem_codebuch(text, beleg):
+    assert REGELN["Gewinn"]("Probe", text) == (VORHANDEN, beleg)
 
 
 @pytest.mark.xfail(reason="„Das Profil“ zählt nur mit „dein“ oder „Ihr“ als eigene Daten.")

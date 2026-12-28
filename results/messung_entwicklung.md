@@ -19,3 +19,23 @@ Hier stehen nur Zahlen, keine Mailtexte. Die Werte dienen der Entwicklung der Re
 | 6 Rechtschreibung oder Grammatik | 2 | 0 | 20 | 28 | 1,00 | 0,09 | 0,17 |
 
 TP = richtig gemeldet, FP = Fehlalarm, FN = übersehen, TN = richtig nicht gemeldet. Die Regeln haben sich nie enthalten, die Abdeckung ist also bei allen Signalen 1,00.
+
+## Zweite Messung: beide Fassungen im Vergleich (28.12.2026)
+
+- **Nachrichten:** dieselben 50 Entwicklungsmails
+- **Erste Fassung:** Commit `aa12067`
+- **Neue Fassung:** Commit `c3da6eb` (nach der Verbesserungsrunde)
+- **Programm:** `src/vergleich.py`, von mir gestartet
+- **Labels:** beide Fassungen mit denselben Labels. Vor dieser Messung wurde N19 bei Drohung auf „nicht vorhanden“ geändert. Deshalb hat die erste Fassung bei Drohung jetzt F1 = 0,22 statt 0,21.
+- **Regel für die Auswahl:** Es gilt die Fassung mit dem höheren F1-Wert. Bei Gleichstand bleibt die erste Fassung (vorher festgelegt).
+
+| Warnsignal | Ergebnis | Es gilt |
+|---|---|---|
+| 1 Zeitdruck | neue Fassung besser | neue Fassung |
+| 2 Drohung | neue Fassung besser | neue Fassung |
+| 3 Dateneingabe oder Login | neue Fassung besser | neue Fassung |
+| 4 Unpersönliche Anrede | Gleichstand | erste Fassung |
+| 5 Gewinn oder Belohnung | Gleichstand | erste Fassung |
+| 6 Rechtschreibung oder Grammatik | neue Fassung besser | neue Fassung |
+
+Die Tabelle mit TP, FP, FN, TN, Precision, Recall und F1 fehlt hier noch und wird nachgetragen.

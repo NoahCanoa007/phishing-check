@@ -807,3 +807,24 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Die neuen Testsätze passen für mich grundsätzlich. Einen Testsatz mit fehlendem Komma habe ich korrigieren lassen und eine Gegenprobe zum Namen „Max“ verlangt
 
 **Dateien:** `src/rules.py`, `src/diagnose.py`, `src/messung.py`, `src/vergleich.py`, `src/suche_klarstellungen.py`, `tests/test_suche_klarstellungen.py`, `WARNSIGNALE.md`, `tests/test_phase2.py`, `tests/test_diagnose.py`, `tests/test_vergleich.py`, `ENTSCHEIDUNGEN.md`, `REGELAENDERUNGEN.md`, `AI_USAGE.md`
+
+## 2026-12-28 – Phase 2: Ergebnis der Vergleichsmessung
+
+**Tool:** Claude Code (Claude Opus 5.6)
+**Dauer:** noch nicht eingetragen
+
+**Was die KI gemacht hat:**
+- Claude Code: die gültigen Fassungen der Regeln nach meiner Festlegung zusammengesetzt (Gewinn zurück auf die erste Fassung) und die neuen bekannten Grenzen als Tests markiert
+- Claude Code: das Kontrollprogramm `src/pruefe_fassung.py` mit Tests geschrieben. Die echte Mappe wurde nicht geöffnet
+- Claude Code: Ergebnis und Entscheidungen dokumentiert
+
+**Meine Eigenleistung:**
+- Schon vor der ersten Messung festgelegt, welcher Wert entscheidet und was bei Gleichstand gilt
+- Die Vergleichsmessung selbst gestartet
+- 12 Labels am neuen Codebuch geprüft (alle unverändert)
+- Entschieden, dass es keine weitere Verbesserungsrunde gibt
+
+**Geprüft / korrigiert:**
+- Alle Tests: 569 grün, 17 bekannte Grenzen (`xfail`)
+
+**Dateien:** `src/rules.py`, `src/vergleich.py`, `src/pruefe_fassung.py`, `tests/test_phase2.py`, `tests/test_vergleich.py`, `tests/test_pruefe_fassung.py`, `results/messung_entwicklung.md`, `ENTSCHEIDUNGEN.md`, `REGELAENDERUNGEN.md`, `AI_USAGE.md`

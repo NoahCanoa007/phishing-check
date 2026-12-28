@@ -223,7 +223,7 @@ GELD = (
 )
 
 # W3: Sachpreise. "Preise" darf nicht als "Reise" zählen, deshalb (?<!\w) davor.
-SACHPREIS = r"(?:Fahrr(?:a|ä)d(?:er|ern|s)?|Kopfhörern?|Smartphones?|Tablets?|Reisen?|Trinkflaschen?|Geldpreis(?:e|en|es)?)"
+SACHPREIS = r"(?:Fahrr(?:a|ä)d(?:er|ern|s)?|Kopfhörern?|Smartphones?|Tablets?|Reisen?|Trinkflaschen?)"
 GUTSCHEIN = r"(?:[\w-]*Gutschein(?:e|en|s)?)"
 EINTRITT = r"(?:Eintrittskarten?|Tickets?)"
 PREIS = r"(?:" + GELD + r"|(?<!\w)(?:" + SACHPREIS + "|" + GUTSCHEIN + "|" + EINTRITT + r")(?!\w))"
@@ -233,7 +233,7 @@ PREIS = r"(?:" + GELD + r"|(?<!\w)(?:" + SACHPREIS + "|" + GUTSCHEIN + "|" + EIN
 # Belohnung bekommt ("Nach der Registrierung erhältst du dein Ticket").
 PRAEMIE = suchmuster(
     r"(?:" + GELD + r"|(?<!\w)(?:" + SACHPREIS + "|" + GUTSCHEIN
-    + r"|Prämien?|Rabatte?|Bonus|Cash-?back|Guthaben|Belohnung(?:en)?)(?!\w))"
+    + r"|Prämien?|Rabatte?|Bonus|Cashback|Guthaben|Belohnung(?:en)?)(?!\w))"
 )
 
 # W7: Sich etwas holen oder sichern
@@ -252,17 +252,8 @@ ANGEBOT = suchmuster(
 
 # W8, W10: Handlungen, für die man eine Prämie bekommt. Bei "empfehlen" muss der
 # Empfänger selbst empfehlen: "wir empfehlen dir" zählt nicht.
-# "ab" und "ein" gehören nur zum Verb, wenn danach der Satzteil endet
-VERB_ENDE = r"(?=\s*(?:[.,!?:;]|$|und(?!\w)|oder(?!\w)|um(?!\w)))"
-# Phase 2: etwas abschließen, Geld einzahlen oder bezahlen. "zum Abschluss" ist keine Handlung.
-BEZAHLEN = (
-    r"(?<!\w)(?:(?:schließe?|schließt|schließen " + SIE + r")(?!\w)[^,]*? ab" + VERB_ENDE
-    + r"|abschließen|abschließt|(?<!zum\s)Abschluss"
-    r"|(?:zahle?|zahlt|zahlen " + SIE + r")(?!\w)[^,]*? ein" + VERB_ENDE + r"|einzahlen|einzahlst|einzahlt|Einzahlung"
-    r"|bezahle|bezahlst|bezahlen|Bezahlung|zahle|zahlst|zahlen " + SIE + r"|Zahlung)(?!\w)"
-)
 HANDLUNG = suchmuster(
-    BEZAHLEN + r"|(?<!\w)(?:Teilnahme(?: an \w+ \w*Umfrage)?|(?:nimm|nehmt|nehmen " + SIE + r")(?!\w)[^,]*?teil"
+    r"(?<!\w)(?:Teilnahme(?: an \w+ \w*Umfrage)?|(?:nimm|nehmt|nehmen " + SIE + r")(?!\w)[^,]*?teil"
     r"|teilnehmen|teilnimmst|teilnehmt|\w*Umfrage"
     r"|(?:lade|ladet|laden " + SIE + r")(?!\w)[^,]*?herunter|herunterladen|herunterlädst|herunterladet"
     r"|registriere|registrierst|registriert euch|registrieren|Registrierung"
@@ -339,7 +330,9 @@ BEANTRAGEN = suchmuster(
 )
 
 # Fall 7: Rückerstattung, die noch bereitsteht (W16, W17, W18)
-RUECKERSTATTUNG = suchmuster(r"(?<!\w)\w*(?:Rückerstattung|Erstattung|Rückzahlung|Gutschrift|Guthaben|Cash-?back)(?:en|s)?(?!\w)")
+RUECKERSTATTUNG = suchmuster(r"(?<!\w)\w*(?:Rückerstattung|Erstattung|Rückzahlung|Gutschrift|Guthaben)(?:en|s)?(?!\w)")
+# "ab" und "an" gehören nur zum Verb, wenn danach der Satzteil endet
+VERB_ENDE = r"(?=\s*(?:[.,!?:;]|$|und(?!\w)|oder(?!\w)|um(?!\w)))"
 STEHT_BEREIT = suchmuster(
     r"(?<!\w)(?:steh(?:t|en)(?!\w)[^,]*?bereit|bereitsteh(?:t|en)|abrufen|abzurufen|abgerufen werden"
     r"|abholen|abzuholen|abgeholt werden|anfordern|anzufordern|angefordert werden|beantragen|beantragt werden"
@@ -352,15 +345,6 @@ STEHT_BEREIT = suchmuster(
 # (nicht "Kuchen für 5 Euro steht zur Abholung bereit"; f.r steht für "für")
 BETRAG_BEREIT = suchmuster(r"(?<!f.r\s)(?<!fuer\s)" + GELD + r" steh(?:t|en) (?:zur Abholung|zum Abruf) bereit(?!\w)")
 UM_ZU_ERHALTEN = suchmuster(r"(?<!\w)um [^,]*?" + RUECKERSTATTUNG.pattern + r"[^,]*? zu (?:erhalten|bekommen)(?!\w)")
-
-# Phase 2: Der Empfänger soll seine Daten angeben, um die Rückerstattung zu bekommen:
-# "damit wir deine Rückerstattung auszahlen können", "für die Auszahlung deiner Rückerstattung"
-DAMIT_AUSZAHLEN = suchmuster(
-    r"(?<!\w)(?:damit [^,]*?" + RUECKERSTATTUNG.pattern + r"[^,]*? (?:auszahlen|überweisen|erstatten|gutschreiben|veranlassen"
-    r"|ausgezahlt|überwiesen|gutgeschrieben|erhältst|erhalten|bekommst|bekommen)"
-    r"|für (?:die|deine|(?-i:Ihre|IHRE)|eure) (?:(?:Auszahlung|Überweisung) (?:der|deiner|(?-i:Ihrer|IHRER)|eurer) )?"
-    + RUECKERSTATTUNG.pattern + r")(?!\w)"
-)
 
 # W15, W16: Geholt oder beantragt werden soll das Geld selbst und nicht etwas anderes
 # ("deine Noten", "einen Platz"). GEHOERT_DAZU sind Wörter, die noch zum Geld passen.
@@ -409,13 +393,6 @@ KOSTEN_NACH_BETRAG = suchmuster(r"(?P<geld>" + GELD + r")\s+" + KOSTEN)
 KAUFPREIS = suchmuster(
     r"(?<!\w)(?:für|zum Preis von|kostet|kosten) (?:nur |einmalig |je |jeweils |zusammen )?(?P<geld>" + GELD + r")"
 )
-
-# Phase 2: Was der Empfänger selbst einzahlt oder bezahlt, ist auch keine Prämie
-GEZAHLT = suchmuster(
-    r"(?<!\w)(?:(?:be)?zahle?|(?:be)?zahlst|(?:be)?zahlt|(?:be)?zahlen " + SIE + r"|(?:Ein|Be)?zahlung (?:von|über)) (?:\w+ ){0,2}?(?P<geld>" + GELD + r")"
-)
-GEZAHLT_DANACH = suchmuster(r"(?P<geld>" + GELD + r") (?:einzahl|bezahl|zahl)\w*")
-ZUM_BEZAHLEN = suchmuster(BEZAHLEN)
 
 # W20: Der Satz bricht ab, obwohl es um Gewinn oder Rückerstattung geht
 GEWINN_HINWEIS = suchmuster(
@@ -2036,24 +2013,9 @@ def gewinn_stellen(satz):
     for fund in KAUFPREIS.finditer(satz):
         if not NUR_GUTSCHEIN.search(fund.group("geld")):
             ohne_kaufpreis = ausblenden(ohne_kaufpreis, fund.start("geld"), fund.end("geld"))
-    for muster in (GEZAHLT, GEZAHLT_DANACH):
-        for fund in muster.finditer(satz):
-            ohne_kaufpreis = ausblenden(ohne_kaufpreis, fund.start("geld"), fund.end("geld"))
     stellen = kleinster_ausschnitt(ohne_kaufpreis, [HANDLUNG, ANGEBOT, PRAEMIE])
     if stellen:
         treffer.append(stellen)
-    # Phase 2: Förderung fürs Abschließen, Einzahlen oder Bezahlen. "ein Platz in der
-    # Förderung" ist kein Geld, deshalb wird das vorher ausgeblendet.
-    ohne_ort = satz
-    for fund in IN_DER_FOERDERUNG.finditer(satz):
-        ohne_ort = ausblenden(ohne_ort, fund.start(), fund.end())
-    stellen = kleinster_ausschnitt(ohne_ort, [ZUM_BEZAHLEN, ANGEBOT, FOERDERUNG])
-    if stellen:
-        treffer.append(stellen)
-    # Phase 2: Daten angeben, um eine Rückerstattung zu bekommen
-    for fund in DAMIT_AUSZAHLEN.finditer(satz):
-        for stelle in login_stellen(satz):
-            treffer.append([stelle, fund.span()])
     # Fall 3 bis 7: Mehrere Wörter müssen zusammen im Satz stehen (W1)
     for muster_liste in [
         [PERSOENLICH, NUR_GUTSCHEIN, NUR_GELD],        # persönlicher Gutschein mit Wert
