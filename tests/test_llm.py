@@ -25,9 +25,8 @@ FEHLERZEILE = fehlerzeile("X02")
 
 @pytest.fixture(autouse=True)
 def erfundene_einstellungen(monkeypatch):
-    monkeypatch.setattr(llm, "DENKAUFWAND", "medium")
-    monkeypatch.setattr(prompt, "JSON_FORMAT", {"type": "object"})
-    monkeypatch.setattr(prompt, "prompt_bauen", lambda betreff, text: f"{betreff} | {text}")
+    monkeypatch.setitem(prompt.ANWEISUNGEN, "prompt2", "Erfundene zweite Fassung.")
+    monkeypatch.setattr(prompt, "GUELTIGE_FASSUNG", "prompt1")
 
 
 @pytest.fixture
@@ -102,14 +101,42 @@ def test_kostengrenze(tmp_path):
     assert client.aufrufe == []
 
 
-@pytest.mark.parametrize("wo, name, wert", [
-    (llm, "DENKAUFWAND", None),
-    (prompt, "JSON_FORMAT", None),
-])
-def test_fehlende_entscheidung_stoppt(monkeypatch, wo, name, wert):
-    monkeypatch.setattr(wo, name, wert)
+def test_jeder_lauf_benutzt_die_richtige_fassung(monkeypatch):
+    monkeypatch.setattr(prompt, "GUELTIGE_FASSUNG", "prompt2")
+    assert llm.fassung_waehlen("prompt1") == "prompt1"
+    for lauf in ("prompt2", "marker", "kontrolle", "test1"):
+        assert llm.fassung_waehlen(lauf) == "prompt2"
+
+
+def test_ohne_gueltige_fassung_keine_testmenge(monkeypatch, tmp_path):
+    monkeypatch.setattr(prompt, "GUELTIGE_FASSUNG", None)
+    client = Attrappe()
+    for lauf in ("test1", "marker"):
+        with pytest.raises(SystemExit):
+            llm.senden(lauf, client, NACHRICHTEN, ["X01"], tmp_path, frage=lambda _: "senden")
+    assert client.aufrufe == []
+
+
+def test_testlaeufe_nur_der_reihe_nach(tmp_path):
+    """Der erste Durchlauf zählt, deshalb muss test1 auch wirklich zuerst gesendet werden."""
+    client = Attrappe()
     with pytest.raises(SystemExit):
-        llm.koerper_bauen("Probe", "Hallo Mia")
+        llm.senden("test2", client, NACHRICHTEN, ["X01"], tmp_path, frage=lambda _: "senden")
+    assert client.aufrufe == []
+
+
+def test_testmenge_bleibt_vor_dem_einfrieren_zu(monkeypatch):
+    def noch_nicht():
+        raise SystemExit("noch nicht eingefroren")
+
+    def verboten():
+        raise AssertionError("Die Testmappe darf nicht geöffnet werden.")
+
+    monkeypatch.setattr(llm, "einfrieren_pruefen", noch_nicht)
+    monkeypatch.setattr(llm, "testmenge_lesen", verboten)
+    for befehl in ("vorschau", "senden"):
+        with pytest.raises(SystemExit):
+            llm.main([befehl, "test1"])
 
 
 # --- Abholen ---
@@ -292,14 +319,6 @@ def test_schluessel_lesen(tmp_path):
         llm.schluessel_lesen(datei)
     with pytest.raises(SystemExit):
         llm.schluessel_lesen(tmp_path / "fehlt")
-
-
-def test_codebuch_enthaelt_nur_die_sechs_signale():
-    codebuch = prompt.codebuch_lesen()
-    assert codebuch.startswith("## Allgemeine Regeln")
-    assert "### 1. Zeitdruck" in codebuch
-    assert "### 6. Rechtschreib" in codebuch
-    assert "### 7." not in codebuch
 
 
 def test_echtes_paket_kennt_unsere_angaben(tmp_path):

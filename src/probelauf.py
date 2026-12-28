@@ -3,7 +3,8 @@
 OpenAI wird durch eine Attrappe ersetzt. Weder die Mappe noch .env werden geöffnet, alle
 Dateien liegen in einem Ordner, der am Ende wieder verschwindet. Geprüft wird der ganze
 Weg: freigeben, senden, abholen, wiederholen, auswerten, Prompt wählen, Marker messen,
-löschen. Ob das echte Modell brauchbar antwortet, zeigt der Probelauf nicht.
+Testläufe auswerten, löschen. Benutzt wird der echte Prompt aus src/prompt.py. Ob das
+echte Modell brauchbar antwortet, zeigt der Probelauf nicht.
 
 Start: .venv\\Scripts\\python.exe -m src.probelauf
 """
@@ -20,6 +21,7 @@ from src.marker import marker_auswerten
 from src.messung import REGELN
 from src.prompttest import prompttest
 from src.rules import NICHT_VORHANDEN, VORHANDEN
+from src.testlauf import testlauf_auswerten
 from src.wiederholung import endergebnis, versuche_lesen, wiederholen
 
 NACHRICHTEN = {
@@ -33,6 +35,18 @@ NACHRICHTEN = {
 FREIGEGEBEN = ["X01", "X02", "X03", "X04", "X05"]
 ZEITDRUCK = ("X01", "X02")          # bei diesen Nachrichten ist Zeitdruck „vorhanden“
 
+# Erfundene Testmenge: vier „echte“ Nachrichten und ein Vergleichspaar. X14 wird nicht freigegeben.
+TESTMENGE = {
+    "X11": ("Schachclub", "Hallo Mia, bitte gib uns umgehend Bescheid."),
+    "X12": ("Musikschule", "Hallo Ben, der Unterricht beginnt um zehn Uhr."),
+    "K10": ("Theater", "Hallo Ida, die Karten liegen an der Kasse."),
+    "X14": ("Privat", "Hallo Jan, diese Nachricht ist nicht freigegeben."),
+    "V01A": ("Turnverein", "Hallo Tom, bitte bring die Matten mit."),
+    "V01B": ("Turnverein", "Hallo Tom, bitte bring die Matten noch heute mit."),
+}
+TEST_FREIGEGEBEN = ["X11", "X12", "K10", "V01A", "V01B"]
+TEST_ZEITDRUCK = ("X11", "V01B")
+
 
 def pruefe(name, stimmt):
     print(f"  {'OK    ' if stimmt else 'FEHLER'} {name}")
@@ -40,19 +54,24 @@ def pruefe(name, stimmt):
         sys.exit("Der Probelauf ist gescheitert.")
 
 
-def batch(lauf, client, ordner, gut, fehler=()):
+def labels_bauen(nachrichten, mit_zeitdruck):
+    labels = {s: {k: NICHT_VORHANDEN for k in nachrichten} for s in REGELN}
+    for kennung in mit_zeitdruck:
+        labels["Zeitdruck"][kennung] = VORHANDEN
+    return labels
+
+
+def batch(lauf, client, ordner, gut, fehler=(), nachrichten=NACHRICHTEN, liste="freigabe.txt"):
     """Ein Lauf von senden bis abholen. gut = {Kennung: Antwort}"""
     print(f"\n=== Lauf {lauf} ===")
-    freigegeben = freigabe_lesen(ordner / "freigabe.txt", NACHRICHTEN)
-    llm.senden(lauf, client, NACHRICHTEN, freigegeben, ordner, frage=lambda _: "senden")
+    freigegeben = freigabe_lesen(ordner / liste, nachrichten)
+    llm.senden(lauf, client, nachrichten, freigegeben, ordner, frage=lambda _: "senden")
     client.fertig([zeile(k, a) for k, a in gut.items()], [fehlerzeile(k) for k in fehler])
     pruefe("Antworten vollständig gespeichert", llm.abholen(lauf, client, ordner))
 
 
 def probelauf(ordner):
-    labels = {s: {k: NICHT_VORHANDEN for k in NACHRICHTEN} for s in REGELN}
-    for kennung in ZEITDRUCK:
-        labels["Zeitdruck"][kennung] = VORHANDEN
+    labels = labels_bauen(NACHRICHTEN, ZEITDRUCK)
     freigeben(FREIGEGEBEN, ordner / "freigabe.txt", NACHRICHTEN)
     client = Attrappe()
     sofort, erinnerung = koerper(zeitdruck="sofort"), koerper(zeitdruck="Letzte Erinnerung")
@@ -89,27 +108,36 @@ def probelauf(ordner):
     pruefe("Bei OpenAI gelöscht", llm.loeschen("kontrolle", client, ordner))
     pruefe("Marker-Messung stimmt", marker_auswerten("prompt2", NACHRICHTEN, labels, ordner)
            == {"marker": 1, "kontrolle": 0})
+
+    # Testmenge: Das Modell übersieht X11 im ersten Durchlauf und findet es in den anderen
+    freigeben(TEST_FREIGEGEBEN, ordner / "freigabe_test.txt", TESTMENGE)
+    richtig = {"X11": koerper(zeitdruck="umgehend"), "X12": koerper(), "K10": koerper(),
+               "V01A": koerper(), "V01B": koerper(zeitdruck="noch heute")}
+    for lauf, antworten in (("test1", {**richtig, "X11": koerper()}), ("test2", richtig),
+                            ("test3", richtig)):
+        batch(lauf, client, ordner, antworten, (), TESTMENGE, "freigabe_test.txt")
+        pruefe("Bei OpenAI gelöscht", llm.loeschen(lauf, client, ordner))
+    ergebnis = testlauf_auswerten(TESTMENGE, labels_bauen(TESTMENGE, TEST_ZEITDRUCK), ordner)
+    pruefe("Der erste Durchlauf zählt, nicht der beste",
+           ergebnis["F1"]["Regeln"]["Zeitdruck"] == 1 and ergebnis["F1"]["Modell"]["Zeitdruck"] == 0)
+    pruefe("Beide Verfahren erkennen das Paar", ergebnis["Paare"] == {"Regeln": 1, "Modell": 1})
+    pruefe("Schwankung gezählt", ergebnis["gleich"]["Zeitdruck"] == 2)
     pruefe("Keine Datei übrig", client.dateien == {})
 
 
 def main():
-    eigener = prompt.JSON_FORMAT is not None
-    if eigener:
-        try:
-            prompt.prompt_bauen("Probe", "Hallo Mia")
-        except NotImplementedError:
-            eigener = False
-    alt = prompt.JSON_FORMAT, prompt.prompt_bauen
-    if not eigener:                     # Platzhalter, solange dein Prompt noch fehlt
-        prompt.JSON_FORMAT = {"type": "object"}
-        prompt.prompt_bauen = lambda betreff, text: f"PLATZHALTER | {betreff} | {text}"
+    # prompt2 und die gültige Fassung gibt es erst nach dem Prompt-Test. Für den Probelauf
+    # werden sie kurz ersetzt und danach zurückgestellt.
+    alt = prompt.ANWEISUNGEN["prompt2"], prompt.GUELTIGE_FASSUNG
+    if prompt.ANWEISUNGEN["prompt2"] is None:
+        prompt.ANWEISUNGEN["prompt2"] = prompt.ANWEISUNGEN["prompt1"] + "\n(nur für den Probelauf)"
+    prompt.GUELTIGE_FASSUNG = "prompt2"
     try:
         with tempfile.TemporaryDirectory() as ordner:
             probelauf(Path(ordner))
     finally:
-        prompt.JSON_FORMAT, prompt.prompt_bauen = alt
-    print("\nProbelauf bestanden, nichts wurde gesendet. Benutzt wurde",
-          "dein Prompt." if eigener else "ein Platzhalter, weil dein Prompt noch fehlt.")
+        prompt.ANWEISUNGEN["prompt2"], prompt.GUELTIGE_FASSUNG = alt
+    print("\nProbelauf mit deinem Prompt bestanden, nichts wurde gesendet.")
 
 
 if __name__ == "__main__":

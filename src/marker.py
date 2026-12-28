@@ -7,25 +7,28 @@ gleich. Verglichen wird mit dem Lauf der gültigen Prompt-Fassung.
 Der Lauf „kontrolle“ fragt dieselben Mails mit unverändertem Betreff noch einmal. Er
 zeigt, wie stark die Antworten auch ohne Änderung schwanken.
 
-Start (mit der gültigen Prompt-Fassung):
-    .venv\\Scripts\\python.exe -m src.marker prompt1
+Ist „neu minus weg“ beim Marker größer als bei der Kontrolle, deutet das auf einen
+Einfluss hin.
+
+Start: .venv\\Scripts\\python.exe -m src.marker
 """
 import json
 import sys
 
 from src.evidence import beleg_vorhanden
-from src.llm import ORDNER, koerper_bauen, nachrichten_auswaehlen
+from src.llm import ORDNER, fassung_waehlen, nachrichten_auswaehlen
 from src.messung import ANZAHL_NACHRICHTEN, MAPPE, REGELN, mappe_lesen
+from src.prompt import koerper_bauen
 from src.rules import NICHT_VORHANDEN, VORHANDEN
 from src.wiederholung import ENTHALTUNG, endergebnis
 
 
-def gleiche_anfrage_pruefen(lauf, nachrichten, kennungen, ordner):
+def gleiche_anfrage_pruefen(lauf, fassung, nachrichten, kennungen, ordner):
     """Der Lauf muss mit dem heutigen Prompt und den heutigen Texten gemacht sein."""
     zeilen = (ordner / lauf / "anfragen.jsonl").read_text(encoding="utf-8").splitlines()
     gesendet = {a["custom_id"]: a["body"] for a in map(json.loads, zeilen)}
     for kennung in kennungen:
-        soll = koerper_bauen(*nachrichten[kennung])
+        soll = koerper_bauen(*nachrichten[kennung], fassung)
         # Die erlaubte Antwortlänge darf sich nach dem Prompt-Test ändern
         for feld in ("model", "input", "reasoning", "text"):
             if gesendet[kennung][feld] != soll[feld]:
@@ -64,9 +67,7 @@ def fehlalarme(antworten, labels, kennungen):
 def marker_auswerten(basis, nachrichten, labels, ordner=ORDNER):
     """Ausgabe: {Lauf: neu minus weg}, über alle Signale zusammen"""
     vorher = endergebnis(basis, ordner)
-    laeufe = [l for l in ("marker", "kontrolle") if (ordner / l / "stand.json").exists()]
-    if "marker" not in laeufe:
-        sys.exit("Abbruch: Der Lauf marker fehlt noch.")
+    laeufe = ["marker", "kontrolle"]
     antworten = {lauf: endergebnis(lauf, ordner) for lauf in laeufe}
 
     # Nur Mails, die in allen Läufen eine brauchbare Antwort haben
@@ -76,7 +77,8 @@ def marker_auswerten(basis, nachrichten, labels, ordner=ORDNER):
     kennungen = [k for k in gefragt
                  if not any(a[k] is ENTHALTUNG for a in [vorher, *antworten.values()])]
     for lauf in [basis] + laeufe:
-        gleiche_anfrage_pruefen(lauf, nachrichten_auswaehlen(lauf, nachrichten), kennungen, ordner)
+        gleiche_anfrage_pruefen(lauf, basis, nachrichten_auswaehlen(lauf, nachrichten),
+                                kennungen, ordner)
 
     print(f"Verglichen mit {basis}: {len(kennungen)} Mails, "
           f"{len(gefragt) - len(kennungen)} ohne brauchbare Antwort weggelassen")
@@ -98,6 +100,4 @@ def marker_auswerten(basis, nachrichten, labels, ordner=ORDNER):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] not in (["prompt1"], ["prompt2"]):
-        sys.exit("Abbruch: Bitte die gültige Prompt-Fassung angeben: prompt1 oder prompt2")
-    marker_auswerten(sys.argv[1], *mappe_lesen(MAPPE, ANZAHL_NACHRICHTEN))
+    marker_auswerten(fassung_waehlen("marker"), *mappe_lesen(MAPPE, ANZAHL_NACHRICHTEN))

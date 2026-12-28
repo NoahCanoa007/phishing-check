@@ -91,9 +91,9 @@ def test_probelauf_ohne_verbindung(monkeypatch, capsys):
     monkeypatch.setattr("src.llm.schluessel_lesen", verboten)
     probelauf.main()
     ausgabe = capsys.readouterr().out
-    assert "Probelauf bestanden, nichts wurde gesendet." in ausgabe
+    assert "Probelauf mit deinem Prompt bestanden, nichts wurde gesendet." in ausgabe
     assert "FEHLER" not in ausgabe
-    for betreff, text in probelauf.NACHRICHTEN.values():
+    for _betreff, text in [*probelauf.NACHRICHTEN.values(), *probelauf.TESTMENGE.values()]:
         assert text not in ausgabe
         for wort in ("Kuchenliste", "Notenhefte", "Vereinsfest", "Aula", "Halle"):
             assert wort not in ausgabe

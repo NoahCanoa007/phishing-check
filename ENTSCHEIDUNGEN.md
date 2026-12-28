@@ -763,7 +763,7 @@ Festgelegt vor dem ersten Testlauf. Enthält die fünf Entscheidungen zur Auswer
 - **Getrennt ausgewertet:** Test- und Entwicklungsmenge (Hauptergebnis ist die Testmenge), echte Nachrichten und Vergleichspaare. Ein Paar gilt als erkannt, wenn das Zielsignal in Variante B „vorhanden“ und in Variante A „nicht vorhanden“ ist. Eine Enthaltung bei A reicht nicht.
 - **Zusätzlich** eine Auswertung ohne K10, K16, K17, K19 und K35 (Eintrag vom 06.12.).
 - **Formeln:** Ich schreibe sie selbst. Ich möchte nachvollziehen können, wie die Ergebnisse berechnet werden, und die Formeln später der Jury selbst erklären können. Das ersetzt die Erlaubnis vom 25.12. Precision, Recall und F1 schreibe ich vor dem Prompt-Test, weil ich den F1-Wert für die Auswahl der Fassung schon vor dem Einfrieren brauche. Nur der Rest der Auswertung darf später kommen.
-- **Meine Vermutung:** noch offen, wird vor dem Einfrieren eingetragen.
+- **Meine Vermutung:** noch offen, wird vor dem Einfrieren eingetragen. (Am selben Abend eingetragen, siehe „Prompt, JSON-Format und Vermutung“.)
 
 ## 2026-12-28 – Ablauf der Testmenge und neue Termine
 
@@ -980,4 +980,35 @@ Festgelegt vor dem Einfrieren und vor der ersten Anfrage an das Modell.
 - **Deutung:** Ist „neu minus weg“ größer als 0, spricht das dafür, dass der Marker Meldungen auslöst. Ist die Zahl 0 oder kleiner, zeigt die Messung keinen solchen Einfluss. Das beweist aber nicht, dass es keinen gibt.
 - **Folgen:** Das Ergebnis ändert weder Prompt noch Regeln noch Labels. Es wird nur berichtet.
 - **Grenzen:** Es sind wenige Mails, fast alle legitim. Mit dem Betreff fallen auch echte Informationen weg. Die Antworten des Modells schwanken auch ohne Änderung.
-- **Noch offen, Vorschlag von Claude Code:** Ein Kontrolllauf fragt dieselben Mails mit unverändertem Betreff noch einmal. So sieht man, wie viel nur Schwankung ist. Dann spräche nur ein größerer Wert als im Kontrolllauf für einen Einfluss. Ich entscheide das vor dem Einfrieren.
+- **Kontrolllauf (von mir entschieden am 28.12.):** Ja. Dieselben Mails werden auch einmal mit unverändertem Betreff gefragt, alle anderen Bedingungen bleiben gleich. So sieht man, wie viel nur Schwankung ist. Für einen Einfluss des Markers spricht deshalb nur ein größerer Wert als im Kontrolllauf.
+- Die Ergebnisse werden getrennt von der Hauptauswertung betrachtet.
+
+## 2026-12-28 – Prompt, JSON-Format und Vermutung
+
+Festgelegt, bevor irgendeine Anfrage an das Modell gesendet wurde.
+
+- **Anweisungen:** von mir formuliert, wörtlich in `src/prompt.py`. Aufbau und Leitfragen kamen von Claude.
+- **Reihenfolge:** Anweisungen, Codebuch, Nachricht. Betreff und Text sind klar gekennzeichnet und voneinander getrennt.
+- **Codebuch im Prompt:** die Signale 1 bis 6 vollständig und wörtlich aus `WARNSIGNALE.md`, dazu die allgemeinen Hinweise zu Webadressen ([LINK]), fehlendem Betreff und Markern. Weg bleiben die Einleitung, meine Arbeitshinweise und die Signale 7 und 8. Das ändert den Eintrag „Sprachmodell“, nach dem alle allgemeinen Regeln in den Prompt sollten.
+- **Neutraler Prompt:** Das Wort „Phishing“ kommt im gesendeten Text nicht vor, außer es steht in einer Nachricht selbst. Ein Test prüft das. Das Modell sieht auch keine Kennung, denn R, K, N und V könnten die Klasse verraten. Die Kennung steht nur außen an der Anfrage, damit die Antworten zugeordnet werden können.
+- **Mein Grund:** Ich möchte vermeiden, dass das Modell von Anfang an davon ausgeht, dass die Nachricht verdächtig ist und dadurch mehr Warnsignale erkennt, als tatsächlich vorhanden sind.
+- **Einschränkung (Hinweis von Claude Code):** Weil das Codebuch wörtlich im Prompt steht, kommen dort einmal „Radar-Beitrag“ und einige Hinweise auf „legitime“ oder „echte“ Mails vor. Auch das Wort „Warnsignale“ ist nicht neutral.
+- **JSON-Format:** für jedes der sechs Signale genau zwei Felder, Label (nur die drei erlaubten Werte) und Beleg (Text, sonst leer). Keine weiteren Felder. Technisch umgesetzt von Claude Code.
+- **Freigabe:** Alle 50 Entwicklungsmails sind geprüft und freigegeben. Nichts wurde ersetzt oder ausgeschlossen.
+
+**Meine Vermutung** (aufgeschrieben am 28.12.2026, vor dem ersten Ergebnis des Modells):
+
+> Ich vermute, dass das Sprachmodell insgesamt einen höheren durchschnittlichen F1-Wert erreichen wird als meine selbst entwickelten Regeln. Das liegt vor allem daran, dass das Sprachmodell Zusammenhänge und unterschiedliche Formulierungen erkennen kann, während meine Regeln auf vorher festgelegte Wörter und Satzstrukturen angewiesen sind.
+>
+> Den größten Unterschied erwarte ich bei der Rechtschreibung und Grammatik, weil es sehr viele unterschiedliche Fehler gibt, die ich mit meinen Regeln unmöglich alle abdecken kann. Auch bei Drohungen vermute ich einen Vorteil für das Sprachmodell, da der Zusammenhang zwischen einer Handlung und einem Nachteil teilweise nur indirekt erkennbar ist.
+>
+> Bei der unpersönlichen Anrede könnte ich mir dagegen vorstellen, dass meine Regeln genauso gut oder sogar besser abschneiden, weil sich dieses Signal vergleichsweise eindeutig anhand bestimmter Begrüßungen und Platzhalter erkennen lässt.
+
+## 2026-12-28 – Testlauf: technische Sicherungen
+
+Von Claude Code umgesetzt und nur mit erfundenen Daten getestet. Die Testmappe wurde nicht geöffnet.
+
+- **Einfrieren:** Die Testmenge lässt sich mit den Programmen erst öffnen, wenn es in Git die Markierung `eingefroren` gibt und sich Codebuch, Regeln, Prompt, Einstellungen, Einlesen, Wiederholung, Kennzahlen und Beleg-Prüfer seitdem nicht geändert haben (`src/testmenge.py`).
+- **Freigabe und Prüfsummen:** Die Testmails haben eine eigene Freigabeliste. Vor dem Senden werden die Prüfsummen von Mappe und Liste festgehalten. Ändert sich danach eine der beiden Dateien, bricht das Programm ab.
+- **Reihenfolge:** test2 lässt sich erst nach test1 senden, test3 erst nach test2, und alle drei bekommen dieselben Nachrichten. Das Hauptergebnis kommt immer aus test1.
+- **Auswertung (`src/testlauf.py`):** nach dem Auswertungsplan. Echte Nachrichten sind das Hauptergebnis, Vergleichspaare stehen getrennt. Von einem Paar müssen beide Nachrichten freigegeben sein, sonst wird es nicht gewertet und genannt.

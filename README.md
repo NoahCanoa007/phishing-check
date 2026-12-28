@@ -39,8 +39,8 @@ Grundlage ist ein eigenes Codebuch ([`WARNSIGNALE.md`](WARNSIGNALE.md)). Es gilt
 | Datensatz (Auswahl, Anonymisierung, Labels) | 🔄 in Arbeit (Entwicklungsmenge gelabelt, Testmenge noch ungeöffnet) |
 | Regel-Engine (`src/rules.py`) | 🔄 alle 6 Signale umgesetzt, Verbesserungsrunde abgeschlossen, noch nicht eingefroren |
 | Domain-Prüfung (`src/domains.py`) | ⏳ Ausblick (Testliste `data/domains.csv` fertig) |
-| Anbindung Sprachmodell (`src/llm.py`) | 🔄 in Arbeit (Programm fertig, Prompt offen) |
-| Auswertung (`src/evaluate.py`) | 🔄 in Arbeit (Kennzahlen je Signal fertig) |
+| Anbindung Sprachmodell (`src/llm.py`) | 🔄 in Arbeit (Programm und erster Prompt fertig, noch nichts gesendet) |
+| Auswertung (`src/evaluate.py`) | 🔄 in Arbeit (Programme fertig, Ergebnisse offen) |
 | Erweiterungen: Links, Dateianhänge, E-Mail-Dateien, Web-App | ⏳ Ausblick |
 
 ## Starten (Windows, PowerShell)

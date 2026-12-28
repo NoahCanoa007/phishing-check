@@ -14,6 +14,11 @@ from src.messung import ANZAHL_NACHRICHTEN, KENNUNG, MAPPE, mappe_lesen
 LISTE = Path("privat") / "freigabe_entwicklung.txt"
 
 
+def gibt_es(kennung, bekannte):
+    """Mit bekannte=None wird nur geprüft, ob das wie eine Kennung aussieht."""
+    return bool(KENNUNG.fullmatch(kennung)) and (bekannte is None or kennung in bekannte)
+
+
 def freigabe_lesen(pfad, bekannte):
     """Gibt die freigegebenen Kennungen zurück. Ohne Datei ist nichts freigegeben."""
     if not pfad.exists():
@@ -24,7 +29,7 @@ def freigabe_lesen(pfad, bekannte):
         kennung = zeile.strip()
         if kennung == "":
             continue
-        if not KENNUNG.fullmatch(kennung) or kennung not in bekannte:
+        if not gibt_es(kennung, bekannte):
             sys.exit(f"Abbruch: Freigabeliste, Zeile {nr}: Diese Kennung gibt es nicht.")
         if kennung not in freigegeben:
             freigegeben.append(kennung)
@@ -34,7 +39,7 @@ def freigabe_lesen(pfad, bekannte):
 def freigeben(neue, pfad, bekannte):
     """Trägt Kennungen in die Liste ein. Ist eine falsch, wird nichts eingetragen."""
     for kennung in neue:
-        if kennung not in bekannte:
+        if not gibt_es(kennung, bekannte):
             sys.exit("Abbruch: Mindestens eine Kennung gibt es nicht. Nichts wurde eingetragen.")
     liste = freigabe_lesen(pfad, bekannte)
     for kennung in neue:

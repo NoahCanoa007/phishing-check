@@ -1,7 +1,7 @@
 import openai
 import pytest
 
-from src import llm, prompt
+from src import llm
 from src.attrappe import KAPUTT, VERWEIGERT, Attrappe, fehlerzeile, koerper, netzfehler, zeile
 from src.wiederholung import (ENTHALTUNG, endergebnis, noch_offen, probleme_ausgeben,
                               versuche_lesen, wiederholen)
@@ -30,11 +30,8 @@ def test_wann_noch_einmal_gefragt_wird(arten, offen):
 
 
 @pytest.fixture
-def lauf(tmp_path, monkeypatch):
+def lauf(tmp_path):
     """Gibt eine Funktion zurück, die einen Lauf mit einer Batch-Antwort anlegt."""
-    monkeypatch.setattr(prompt, "JSON_FORMAT", {"type": "object"})
-    monkeypatch.setattr(prompt, "prompt_bauen", lambda betreff, text: f"{betreff} | {text}")
-
     def anlegen(gut=(), fehler=(), direkt=()):
         client = Attrappe()
         llm.senden("prompt1", client, NACHRICHTEN, ["X01"], tmp_path, frage=lambda _: "senden")

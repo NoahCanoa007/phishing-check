@@ -41,7 +41,7 @@ def kennung_pruefen(wert, blatt, zeile):
 
 
 def mappe_lesen(pfad, anzahl):
-    """Liest Nachrichten und Labels.
+    """Liest Nachrichten und Labels. Mit anzahl=None wird die Anzahl nicht geprüft.
 
     Ausgabe: nachrichten = {Kennung: (Betreff, Text)}
              labels = {Warnsignal: {Kennung: Label}}
@@ -82,7 +82,7 @@ def mappe_lesen(pfad, anzahl):
         labels[signal][kennung] = label
     mappe.close()
 
-    if len(nachrichten) != anzahl:
+    if anzahl is not None and len(nachrichten) != anzahl:
         sys.exit(f"Abbruch: {len(nachrichten)} Nachrichten gefunden, erwartet sind {anzahl}.")
     for signal in REGELN:
         if set(labels[signal]) != set(nachrichten):

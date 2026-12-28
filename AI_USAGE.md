@@ -853,3 +853,27 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Alle Tests: 660 grün, 17 bekannte Grenzen (`xfail`). Fünf absichtlich eingebaute Fehler wurden alle bemerkt
 
 **Dateien:** `src/llm.py`, `src/ki_antwort.py`, `src/freigabe.py`, `src/prompt.py`, `src/wiederholung.py`, `src/prompttest.py`, `src/marker.py`, `src/attrappe.py`, `src/probelauf.py`, `src/evaluate.py`, `tests/test_llm.py`, `tests/test_wiederholung.py`, `tests/test_prompttest.py`, `tests/test_ki_antwort.py`, `tests/test_freigabe.py`, `requirements.txt`, `README.md`, `results/messung_entwicklung.md`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
+
+## 2026-12-28 – Prompt, Vermutung und Testlauf
+
+**Tool:** Claude Code (Claude Opus 5.6); Claude (Aufbau und Leitfragen zum Prompt)
+**Dauer:** noch nicht eingetragen
+
+**Was die KI gemacht hat:**
+- Claude: Aufbau und Leitfragen für den Prompt
+- Claude Code: meine Anweisungen wörtlich übernommen, das Codebuch und die Nachricht eingebaut und das JSON-Format technisch umgesetzt
+- Claude Code: Anweisungen und Codebuch auf Widersprüche geprüft
+- Claude Code: den Testlauf für die Testmenge mit Sicherungen und Auswertung geschrieben, dazu alle Tests mit erfundenen Daten. Es wurde nichts an OpenAI gesendet und die Testmappe nicht geöffnet
+
+**Meine Eigenleistung:**
+- Die Anweisungen im Prompt selbst formuliert
+- Entschieden, was vom Codebuch in den Prompt kommt, dass „Phishing“ und die Kennungen nicht vorkommen und welche Felder die Antwort hat
+- Meine Vermutung vor dem ersten Ergebnis aufgeschrieben
+- Alle 50 Entwicklungsmails auf persönliche Angaben geprüft und freigegeben
+- Den Kontrolllauf für die Marker-Messung beschlossen
+
+**Geprüft / korrigiert:**
+- Alle Tests: 685 grün, 17 bekannte Grenzen (`xfail`)
+- Kompletter Probelauf mit meinem Prompt und einer Attrappe: bestanden
+
+**Dateien:** `src/prompt.py`, `src/testmenge.py`, `src/testlauf.py`, `src/llm.py`, `src/marker.py`, `src/wiederholung.py`, `src/freigabe.py`, `src/messung.py`, `src/probelauf.py`, `tests/test_prompt.py`, `tests/test_testmenge.py`, `tests/test_llm.py`, `tests/test_wiederholung.py`, `tests/test_prompttest.py`, `results/prompt1_beispiel.txt`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`

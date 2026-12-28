@@ -11,7 +11,7 @@ import json
 import sys
 
 from src.ki_antwort import AUSFALL, FORMATFEHLER, OK, SCHLUESSEL, VERWEIGERUNG
-from src.llm import (LAEUFE, ORDNER, direkt_fragen, json_lesen, json_schreiben,
+from src.llm import (LAEUFE, ORDNER, TESTLAEUFE, direkt_fragen, json_lesen, json_schreiben,
                      lokal_vollstaendig, sicher_starten, stand_lesen, verbindung)
 from src.rules import NICHT_BEURTEILBAR
 
@@ -98,6 +98,6 @@ def wiederholen(lauf, client, ordner=ORDNER, frage=input):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or sys.argv[1] not in LAEUFE:
-        sys.exit("Abbruch: Bitte einen Lauf angeben: " + " oder ".join(LAEUFE))
+    if len(sys.argv) != 2 or sys.argv[1] not in LAEUFE + TESTLAEUFE:
+        sys.exit("Abbruch: Bitte einen Lauf angeben: " + " ".join(LAEUFE + TESTLAEUFE))
     sicher_starten(lambda: wiederholen(sys.argv[1], verbindung()))

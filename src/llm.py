@@ -7,14 +7,15 @@ Ein „Lauf“ fragt jede freigegebene Nachricht einmal, z. B. prompt1. Alles zu
 Lauf liegt in data/raw/ki/<lauf>/ und kommt nie in Git.
 
 Befehle (davor immer .venv\\Scripts\\python.exe -m):
-    src.llm vorschau            zeigt Anzahl und Kosten, sendet nichts
+    src.llm vorschau prompt1    zeigt Anzahl und Kosten, sendet nichts
     src.llm probe               eine erfundene Nachricht direkt, prüft die Technik
     src.llm senden prompt1      sendet nach einer Rückfrage
     src.llm abholen prompt1     zeigt den Stand, speichert und prüft die Antworten
     src.wiederholung prompt1    fragt nach Verweigerung, Formatfehler oder Ausfall noch einmal
     src.llm loeschen prompt1    löscht die Dateien bei OpenAI und prüft das nach
 
-Weitere Läufe: prompt2 (verbesserter Prompt), marker und kontrolle (src/marker.py).
+Weitere Läufe: prompt2 (verbesserter Prompt), marker und kontrolle (src/marker.py),
+test1 bis test3 (Testmenge, erst nach dem Einfrieren, src/testmenge.py).
 
 Ausgegeben werden nur Zahlen und Kennungen, nie Mailtext.
 """
@@ -31,13 +32,16 @@ from src.freigabe import LISTE, freigabe_lesen
 from src.ki_antwort import AUSFALL, OK, antwort_einordnen, kurzer_grund, zeile_lesen
 from src.messung import ANZAHL_NACHRICHTEN, MAPPE, mappe_lesen
 from src.rules import BETREFF_NICHT_SICHTBAR
+from src.testmenge import einfrieren_pruefen, testmenge_lesen
 
 # --- Einstellungen (ENTSCHEIDUNGEN.md, 2026-12-28) ---
 
-MODELL = "gpt-6.2-sol"
-DENKAUFWAND = "medium"      # mittel
-MAX_AUSGABE = 25_000        # Obergrenze je Antwort in Tokens, das „Nachdenken“ zählt mit
-LAEUFE = ("prompt1", "prompt2", "marker", "kontrolle")      # nur Entwicklungsmenge
+# Modell, Denkaufwand, Prompt und JSON-Format stehen in src/prompt.py
+
+LAEUFE = ("prompt1", "prompt2", "marker", "kontrolle")      # Entwicklungsmenge
+TESTLAEUFE = ("test1", "test2", "test3")                    # Testmenge
+# Diese Läufe brauchen dieselben Nachrichten wie ein früherer Lauf
+VORHER = {"prompt2": "prompt1", "test2": "test1", "test3": "test2"}
 KOSTENGRENZE = 20.0         # US-Dollar für das ganze Projekt
 
 # Nach drei Tagen löscht OpenAI die Dateien von selbst. Ein Batch dauert höchstens
@@ -109,7 +113,7 @@ def hoechstkosten(anfragen):
     """Obergrenze: 1 Token je 2 Zeichen Eingabe, und jede Antwort wird so lang wie erlaubt."""
     zeichen = sum(len(json.dumps(a["body"], ensure_ascii=False)) for a in anfragen)
     return (zeichen / 2 * PREIS_ZWISCHENSPEICHER_ANLEGEN
-            + len(anfragen) * MAX_AUSGABE * PREIS_AUSGABE) / 1_000_000
+            + len(anfragen) * prompt.MAX_AUSGABE * PREIS_AUSGABE) / 1_000_000
 
 
 def kostenliste(ordner):
@@ -138,29 +142,13 @@ def kosten_pruefen(ordner, neu):
 # --- Anfragen bauen ---
 
 
-def koerper_bauen(betreff, text):
-    """Die eigentliche Anfrage an das Modell für eine Nachricht."""
-    if DENKAUFWAND is None:
-        sys.exit("Abbruch: Der Denkaufwand ist noch nicht entschieden (src/llm.py).")
-    if prompt.JSON_FORMAT is None:
-        sys.exit("Abbruch: Das JSON-Format fehlt noch (src/prompt.py).")
-    try:
-        eingabe = prompt.prompt_bauen(betreff, text)
-    except NotImplementedError as fehler:
-        sys.exit(f"Abbruch: {fehler}")
-    return {
-        "model": MODELL,
-        "input": eingabe,
-        "reasoning": {"effort": DENKAUFWAND},
-        "max_output_tokens": MAX_AUSGABE,
-        "store": False,                         # Antwort nicht bei OpenAI aufbewahren
-        "text": {"format": {
-            "type": "json_schema",
-            "name": "warnsignale",
-            "strict": True,                     # Das Format wird technisch erzwungen
-            "schema": prompt.JSON_FORMAT,
-        }},
-    }
+def fassung_waehlen(lauf):
+    """prompt1 und prompt2 benutzen ihre eigene Fassung, alle anderen Läufe die gültige."""
+    if lauf in ("prompt1", "prompt2"):
+        return lauf
+    if prompt.GUELTIGE_FASSUNG is None:
+        sys.exit("Abbruch: Die gültige Prompt-Fassung steht noch nicht fest (src/prompt.py).")
+    return prompt.GUELTIGE_FASSUNG
 
 
 def nachrichten_auswaehlen(lauf, nachrichten):
@@ -179,11 +167,11 @@ def nachrichten_auswaehlen(lauf, nachrichten):
     return auswahl
 
 
-def anfragen_bauen(nachrichten, freigegeben):
+def anfragen_bauen(nachrichten, freigegeben, fassung):
     """Eine Anfrage je freigegebener Nachricht. Alle anderen kommen nicht hinein."""
     return [
         {"custom_id": kennung, "method": "POST", "url": "/v1/responses",
-         "body": koerper_bauen(*nachrichten[kennung])}
+         "body": prompt.koerper_bauen(*nachrichten[kennung], fassung)}
         for kennung in nachrichten if kennung in freigegeben
     ]
 
@@ -211,13 +199,15 @@ def senden(lauf, client, nachrichten, freigegeben, ordner=ORDNER, frage=input):
                      "So wird nichts doppelt bezahlt.")
         # OpenAI hatte die Datei nicht angenommen, keine Nachricht kam beim Modell an
         ziel.rename(ordner / f"{lauf}-abgelehnt-{alt['geloescht'].replace(':', '-')}")
-    anfragen = anfragen_bauen(nachrichten_auswaehlen(lauf, nachrichten), freigegeben)
-    if lauf == "prompt2":
-        erster = stand_lesen(ordner / "prompt1")
-        if set(erster["kennungen"]) != {a["custom_id"] for a in anfragen}:
-            sys.exit("Abbruch: prompt2 muss dieselben Nachrichten bekommen wie prompt1. "
+    nachrichten = nachrichten_auswaehlen(lauf, nachrichten)
+    anfragen = anfragen_bauen(nachrichten, freigegeben, fassung_waehlen(lauf))
+    if lauf in VORHER:
+        if not (ordner / VORHER[lauf] / "stand.json").exists():
+            sys.exit(f"Abbruch: Zuerst muss {VORHER[lauf]} gesendet werden.")
+        if set(stand_lesen(ordner / VORHER[lauf])["kennungen"]) != {a["custom_id"] for a in anfragen}:
+            sys.exit(f"Abbruch: {lauf} muss dieselben Nachrichten bekommen wie {VORHER[lauf]}. "
                      "Die Freigabeliste hat sich geändert. Nichts wurde gesendet.")
-    uebersicht(nachrichten_auswaehlen(lauf, nachrichten), anfragen, ordner)
+    uebersicht(nachrichten, anfragen, ordner)
     if frage(f"Diese {len(anfragen)} Nachrichten an OpenAI senden? Tippe senden: ") != "senden":
         sys.exit("Abgebrochen. Nichts wurde gesendet.")
 
@@ -316,7 +306,7 @@ def abholen(lauf, client, ordner=ORDNER):
     modelle = sorted({a["modell"] for a in antworten.values() if a["modell"]})
     print("Modell laut Antwort:", " ".join(modelle) or "keins")
     laengen = [a["verbrauch"]["output_tokens"] for a in antworten.values() if a["verbrauch"]]
-    print(f"Längste Antwort: {max(laengen, default=0)} von {MAX_AUSGABE} erlaubten Tokens")
+    print(f"Längste Antwort: {max(laengen, default=0)} von {prompt.MAX_AUSGABE} erlaubten Tokens")
     print("In Ordnung:", sum(a["art"] == OK for a in antworten.values()))
     for kennung, a in antworten.items():
         if a["art"] != OK:
@@ -406,7 +396,9 @@ def direkt_fragen(client, koerper, ordner, name):
 
 def probe(client, ordner=ORDNER):
     """Fragt das Modell einmal direkt mit einer erfundenen Nachricht. Prüft nur die Technik."""
-    koerper = koerper_bauen("Chorprobe am Freitag", "Hallo Mia, die Probe beginnt um 17 Uhr in der Aula.")
+    koerper = prompt.koerper_bauen("Chorprobe am Freitag",
+                                   "Hallo Mia, die Probe beginnt um 17 Uhr in der Aula.",
+                                   prompt.GUELTIGE_FASSUNG or "prompt1")
     name = "probe " + datetime.datetime.now().isoformat(timespec="seconds")
     antwort = direkt_fragen(client, koerper, ordner, name)
     print(f"Ergebnis: {antwort['art']} {antwort['grund']}".rstrip()
@@ -426,28 +418,37 @@ def sicher_starten(funktion, *angaben):
         sys.exit(f"Abbruch: Verbindung zu OpenAI gescheitert ({type(fehler).__name__}).")
 
 
+def daten_lesen(lauf):
+    """Ausgabe: (Nachrichten, freigegebene Kennungen) der passenden Menge"""
+    if lauf in TESTLAEUFE:
+        einfrieren_pruefen()                    # sonst Abbruch, die Testmappe bleibt zu
+        nachrichten, _labels, freigegeben = testmenge_lesen()
+        return nachrichten, freigegeben
+    nachrichten, _labels = mappe_lesen(MAPPE, ANZAHL_NACHRICHTEN)
+    return nachrichten, freigabe_lesen(LISTE, nachrichten)
+
+
 def main(angaben):
-    befehl = angaben[0] if angaben else ""
-    if befehl in ("senden", "abholen", "loeschen"):
-        if len(angaben) != 2 or angaben[1] not in LAEUFE:
-            sys.exit("Abbruch: Bitte einen Lauf angeben: " + " oder ".join(LAEUFE))
-    if befehl in ("vorschau", "senden"):
-        nachrichten, _labels = mappe_lesen(MAPPE, ANZAHL_NACHRICHTEN)
-        freigegeben = freigabe_lesen(LISTE, nachrichten)
-    if befehl == "vorschau":
-        uebersicht(nachrichten, anfragen_bauen(nachrichten, freigegeben), ORDNER)
-        print("Nichts wurde gesendet.")
-    elif befehl == "probe":
+    if angaben == ["probe"]:
         probe(verbindung())
+        return
+    if len(angaben) != 2 or angaben[0] not in ("vorschau", "senden", "abholen", "loeschen"):
+        sys.exit("Befehle: probe, oder vorschau, senden, abholen, loeschen mit einem Lauf")
+    befehl, lauf = angaben
+    if lauf not in LAEUFE + TESTLAEUFE:
+        sys.exit("Abbruch: Diesen Lauf gibt es nicht. Möglich: " + " ".join(LAEUFE + TESTLAEUFE))
+    if befehl == "vorschau":
+        nachrichten, freigegeben = daten_lesen(lauf)
+        nachrichten = nachrichten_auswaehlen(lauf, nachrichten)
+        uebersicht(nachrichten, anfragen_bauen(nachrichten, freigegeben, fassung_waehlen(lauf)), ORDNER)
+        print("Nichts wurde gesendet.")
     elif befehl == "senden":
-        senden(angaben[1], verbindung(), nachrichten, freigegeben)
+        nachrichten, freigegeben = daten_lesen(lauf)
+        senden(lauf, verbindung(), nachrichten, freigegeben)
     elif befehl == "abholen":
-        abholen(angaben[1], verbindung())
-    elif befehl == "loeschen":
-        if not loeschen(angaben[1], verbindung()):
-            sys.exit(1)
-    else:
-        sys.exit("Befehle: vorschau, probe, senden, abholen, loeschen")
+        abholen(lauf, verbindung())
+    elif not loeschen(lauf, verbindung()):
+        sys.exit(1)
 
 
 if __name__ == "__main__":
