@@ -762,3 +762,23 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Noch offen: Die 9 Tests zum Zählen und die 7 Tests zum Messen habe ich noch nicht geprüft
 
 **Dateien:** `src/messung.py`, `src/suche_ab_sofort.py`, `tests/test_messung.py`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
+
+## 2026-12-28 – Phase 2: erste Messung und Diagnoseprogramm
+
+**Tool:** Claude Code (Claude Opus 5.6)
+**Dauer:** noch offen
+
+**Was die KI gemacht hat:**
+- Meine Messwerte nachgerechnet und mit Precision und Recall in `results/messung_entwicklung.md` eingetragen
+- Das Diagnoseprogramm vollständig geschrieben. Es nennt für jeden falschen Fall nur Signal, Kennung und den Schritt, an dem die Regel scheitert. Bei Rechtschreibung leitet es die Fehlerart aus meinem Beleg ab, das ist nur eine Vermutung
+- 45 Tests mit erfundenen Sätzen und einer erfundenen Excel-Mappe geschrieben. Die echte Mappe wurde nicht geöffnet, keine Regel wurde geändert
+
+**Meine Eigenleistung:**
+- Die erste Messung selbst gestartet und festgelegt, dass diese Werte als erste Fassung stehen bleiben
+- Vorgegeben, was die Diagnose ausgeben darf und welche Schritte sie bei Drohung unterscheiden soll
+
+**Geprüft / korrigiert:**
+- Alle Tests: 398 grün, 7 bekannte Grenzen (`xfail`)
+- Noch offen: Die 45 Tests zur Diagnose habe ich noch nicht geprüft
+
+**Dateien:** `results/messung_entwicklung.md`, `src/diagnose.py`, `tests/test_diagnose.py`, `AI_USAGE.md`
