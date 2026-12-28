@@ -619,12 +619,14 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Claude Code: eine Wortliste (Befehle ohne „-e“) und sechs kleine Details vorgeschlagen, die ich bestätigt habe (siehe `REGELAENDERUNGEN.md`)
 - Claude Code: mit einem kleinen lokalen Programm in der Entwicklungsmenge nach Mails gesucht, deren Labels betroffen sein könnten (Ausgabe nur Kennungen und Zahlen)
 - Claude Code: einen Katalog mit 49 Fragen und danach 17 Rückfragen gestellt, jeweils mit Empfehlungen; dazu Wortlisten, sieben Codebuch-Änderungen und 15 Testsätze zur Rechtschreibung vorgeschlagen und die neuen Einträge in `ENTSCHEIDUNGEN.md` aus meinen Antworten zusammengestellt
-- Claude Code: zwei kleine lokale Programme für einen zweiten Vergleich der 28 Drohungs-Labels mit ChatGPT geschrieben und mit erfundenen Daten getestet (sie liegen nur lokal; Ergebnis steht noch aus)
+- Claude Code: zwei kleine lokale Programme für zwei Vergleiche (A und B) von 19 Drohungs-Labels mit ChatGPT geschrieben und mit erfundenen Daten getestet (sie liegen nur lokal; Ergebnisse stehen noch aus)
+- Claude Code: den Auftrag für Vergleich B und den Eintrag zu beiden Vergleichen in `ENTSCHEIDUNGEN.md` entworfen, ebenfalls empfohlen, in B dieselben Mails zu nehmen, und zwei Sätze zu den Einschränkungen vorgeschlagen (nichts über echte legitime Mails; am 27.12. waren auch die neun privaten Mails dabei)
 - Claude Code: die Label-Wörter der Entwicklungsmappe gezählt (nur Wörter und Anzahlen, Ergebnis: keine Schreibvarianten)
 - ChatGPT: am 27.12. die 28 Nachrichten zu Drohung geprüft, bevor ich sie selbst noch einmal geprüft habe. Bei N07 wich ChatGPT von meinem Label ab. Ich weiß nicht mehr genau, ob ich bei meiner ersten Prüfung schon von der Abweichung wusste. Bei der erneuten Prüfung am 28.12. wusste ich davon. Ich bin auch nicht sicher, ob ChatGPT am 27.12. meine Labels kannte. Deshalb werte ich diesen Vergleich nicht als unabhängige Prüfung
 - ChatGPT: meine Antworten auf den Fragenkatalog zusammengestellt und meine Begründungen stilistisch, aber nicht inhaltlich umformuliert
 - Claude im Browser-Chat: Tipps zu den drei Verständnisfragen gegeben, den Ersatzsatz für Test Nr. 12 vorgeschlagen und zwei Ergänzungen der Regel empfohlen („keine Rückmeldung“, „weiterhin“)
 - Claude im Browser-Chat: Empfehlungen und Hinweise zu Entscheidungen, Zeitplan und Testsätzen gegeben, die F1-Formel und Testsatz 16 zur Rechtschreibung vorgeschlagen, den Prompt für den Vergleich mit ChatGPT und den Protokolltext zu den Labels formuliert, meine Antworten auf Widersprüche geprüft und ergänzt
+- Claude im Browser-Chat: mir die Möglichkeiten für Vergleich A und B erklärt und empfohlen, in B dieselben Mails zu nehmen, die privaten Mails wegzulassen und die Nummer in N14 zu ersetzen
 - Testsätze (17 neue zu Drohung): 3 aus dem Fragenkatalog, 6 daraus zusammengesetzt oder ergänzt, 5 von Claude Code, 1 mit Ersatzsatz von Claude im Browser-Chat, 2 von Claude Code nach meinen Ergänzungen
 
 **Meine Eigenleistung:**
@@ -633,6 +635,7 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - 28 Entwicklungsmails selbst nachgesehen und das Label von N07 von „vorhanden“ zu „nicht vorhanden“ geändert. Anlass war die Abweichung von ChatGPT, entschieden habe ich selbst
 - Drei Verständnisfragen mit Tipps beantwortet
 - Über die Fragen aus dem Katalog entschieden, meist nach der Empfehlung von Claude Code
+- Über Umfang, private Mails, die Nummer in N14 und die Freigabe für die Vergleiche A und B entschieden, nach den Empfehlungen von Claude; die 19 Texte selbst auf persönliche Angaben geprüft und die Nummer in N14 selbst ersetzt
 
 **Geprüft / korrigiert:**
 - Zwei Fehler der ersten Fassung hat Claude Code mit Tests und erfundenen Probesätzen gefunden und behoben

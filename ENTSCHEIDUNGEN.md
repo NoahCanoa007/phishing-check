@@ -739,3 +739,21 @@ Festgelegt vor dem ersten Testlauf. Enthält die fünf Entscheidungen zur Auswer
 - **Domain-Prüfung:** kommt in den Ausblick. Der Textvergleich hat für meine Forschungsfrage die höchste Priorität. In der Arbeit sage ich offen, dass die Domain-Prüfung in der Anmeldung stand.
 - **Schreibphase:** 05.–09.01., ohne neuen Code; Überarbeiten 10.–11.01. Beides verschiebt sich mit dem Stichtag. Upload spätestens am 14.01.
 - **Termine laut Einladung vom 14.12.:** 12.01. Projektangaben und Antwortbogen, 15.01. schriftliche Arbeit, 17.02. Regionalwettbewerb (nicht 18.–20.02. wie im Eintrag vom 30.11.), 19.02. Feierstunde.
+
+## 2026-12-28 – Zwei Vergleiche mit ChatGPT zum Signal Drohung
+
+Festgelegt vor dem Start der beiden Vergleiche.
+
+- **Zweck:** ChatGPT labelt Entwicklungstexte nur für das Signal Drohung, und ich vergleiche das Ergebnis mit meinen Labels. Bei Abweichungen entscheide ich selbst.
+- **Vergleich A** ist eine ergänzende Blindprüfung. ChatGPT bekommt die allgemeinen Regeln und Abschnitt 2 des Codebuchs.
+- **Vergleich B** ist der wichtigere der zwei ChatGPT-Vergleiche. ChatGPT bekommt das ganze Codebuch im Originalwortlaut. Der Hauptvergleich des Projekts bleibt Regeln gegen Sprachmodell.
+- **Gleiche Texte:** A und B prüfen dieselben Texte in derselben Reihenfolge. Ich möchte beide Ergebnisse direkt vergleichen können, ohne dass unterschiedliche Nachrichten das Ergebnis beeinflussen.
+- **Umfang:** 19 Texte, davon 17 aus dem Phishing-Radar (N01, N02, N04, N06–N18, N20) und zwei selbst geschriebene (V04A, V04B).
+- **Private Mails:** Die neun privaten Mails der Drohungs-Prüfung lasse ich weg. Ich möchte meine privaten Nachrichten schützen und nur die Daten weitergeben, die für den Vergleich notwendig sind.
+- **Freigabe:** Ich habe die 19 Texte selbst auf persönliche Angaben geprüft. In N14 war noch eine Referenznummer offen. Ich habe sie nach meiner Ersetzungsregel durch [NUMMER] ersetzt. Danach habe ich die 19 Texte für A und B an ChatGPT freigegeben. Das ergänzt die Regel zum Datenschutz im Eintrag „Sprachmodell“.
+- **Was ChatGPT nicht bekommt:** meine Labels, meine Belege, die Kennungen und die Ergebnisse der Regeln.
+
+**Einschränkungen:**
+- In A und B sind keine privaten Mails dabei. Die Ergebnisse sagen deshalb nichts darüber aus, wie ChatGPT echte legitime Mails beurteilt.
+- „Blind“ gilt nur zum Teil: ChatGPT hat die Texte schon am 27.12. gesehen, und ich habe das Label von N07 danach geändert.
+- Am 27.12. waren auch die neun privaten Mails dabei. Das lässt sich nicht rückgängig machen.
