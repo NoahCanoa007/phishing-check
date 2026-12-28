@@ -786,7 +786,7 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 ## 2026-12-28 – Phase 2: Verbesserungsrunde
 
 **Tool:** Claude Code (Claude Opus 5.6); Claude im Browser-Chat
-**Dauer:** ca. 30 Minuten, zusätzlich zu den ca. 45 Minuten davor (geschätzt)
+**Dauer:** insgesamt ca. 1 Stunde 15 Minuten (ca. 45 Minuten und danach ca. 30 Minuten, geschätzt)
 
 **Was die KI gemacht hat:**
 - Claude im Browser-Chat: die Diagnose eingeordnet, aus meinen Beobachtungen allgemeine Formen gemacht und Empfehlungen gegeben, danach auch zu den offenen Fragen von Claude Code. Ein Beispielsatz von Claude im Browser-Chat war nach meiner Beschreibung einer Mail entstanden und wurde ersetzt
@@ -811,7 +811,7 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 ## 2026-12-28 – Phase 2: Ergebnis der Vergleichsmessung
 
 **Tool:** Claude Code (Claude Opus 5.6)
-**Dauer:** noch nicht eingetragen
+**Dauer:** keine eigene Zeit angegeben
 
 **Was die KI gemacht hat:**
 - Claude Code: die gültigen Fassungen der Regeln nach meiner Festlegung zusammengesetzt (Gewinn zurück auf die erste Fassung) und die neuen bekannten Grenzen als Tests markiert
@@ -828,3 +828,24 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Alle Tests: 569 grün, 17 bekannte Grenzen (`xfail`)
 
 **Dateien:** `src/rules.py`, `src/vergleich.py`, `src/pruefe_fassung.py`, `tests/test_phase2.py`, `tests/test_vergleich.py`, `tests/test_pruefe_fassung.py`, `results/messung_entwicklung.md`, `ENTSCHEIDUNGEN.md`, `REGELAENDERUNGEN.md`, `AI_USAGE.md`
+
+## 2026-12-28 – Sprachmodell: Entscheidungen und Programm
+
+**Tool:** Claude Code (Claude Opus 5.6) mit dem Subagenten `web-fetch` (Dokumentation von Anthropic und OpenAI lesen)
+**Dauer:** noch nicht eingetragen
+
+**Was die KI gemacht hat:**
+- Claude Code: Fragen mit Möglichkeiten und Empfehlungen gestellt, Preise und Speicherregeln in der Dokumentation nachgelesen und die Kosten geschätzt
+- Claude Code: das Programm zum Senden, Speichern, Einlesen, zur Formatprüfung und zum Löschen vollständig geschrieben, dazu die Freigabeliste und alle Tests mit erfundenen Nachrichten
+- Claude Code: Prompt und JSON-Format nur als `TODO(human)` mit Hinweisen vorbereitet
+- Es wurde nichts an OpenAI gesendet
+
+**Meine Eigenleistung:**
+- Das Modell gewählt und begründet
+- Entschieden, wie private Mails freigegeben werden, dass „vorhanden“ ohne Beleg zählt, was sich in der Prompt-Runde ändern darf, und die Kostenobergrenze festgelegt
+- Festgelegt, wie Daten beim Anbieter gespeichert und gelöscht werden
+
+**Geprüft / korrigiert:**
+- Alle Tests: 618 grün, 17 bekannte Grenzen (`xfail`)
+
+**Dateien:** `src/llm.py`, `src/ki_antwort.py`, `src/freigabe.py`, `src/prompt.py`, `tests/test_llm.py`, `tests/test_ki_antwort.py`, `tests/test_freigabe.py`, `requirements.txt`, `README.md`, `results/messung_entwicklung.md`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`

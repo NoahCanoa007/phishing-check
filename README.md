@@ -37,10 +37,10 @@ Grundlage ist ein eigenes Codebuch ([`WARNSIGNALE.md`](WARNSIGNALE.md)). Es gilt
 | Methodik, Codebuch für 6 Warnsignale | ✅ fertig |
 | Beleg-Prüfer (`src/evidence.py`) mit Tests | ✅ fertig |
 | Datensatz (Auswahl, Anonymisierung, Labels) | 🔄 in Arbeit (Entwicklungsmenge gelabelt, Testmenge noch ungeöffnet) |
-| Regel-Engine (`src/rules.py`) | 🔄 in Arbeit (alle 6 Signale umgesetzt, Verbesserungsrunde offen) |
+| Regel-Engine (`src/rules.py`) | 🔄 alle 6 Signale umgesetzt, Verbesserungsrunde abgeschlossen, noch nicht eingefroren |
 | Domain-Prüfung (`src/domains.py`) | ⏳ Ausblick (Testliste `data/domains.csv` fertig) |
-| Anbindung Sprachmodell (`src/llm.py`) | ⏳ geplant |
-| Auswertung (`src/evaluate.py`) | ⏳ geplant |
+| Anbindung Sprachmodell (`src/llm.py`) | 🔄 in Arbeit (Programm fertig, Prompt offen) |
+| Auswertung (`src/evaluate.py`) | 🔄 in Arbeit (Kennzahlen je Signal fertig) |
 | Erweiterungen: Links, Dateianhänge, E-Mail-Dateien, Web-App | ⏳ Ausblick |
 
 ## Starten (Windows, PowerShell)
@@ -56,7 +56,7 @@ python -m pytest
 
 ## Datenschutz
 
-Das Repository enthält **keine echten E-Mails** und keine kopierten Texte aus dem Phishing-Radar. Rohdaten und persönliche Angaben bleiben lokal und werden von Git ignoriert. Alle Beispiele im Repository sind selbst geschrieben. API-Schlüssel stehen nur in einer lokalen `.env`-Datei.
+Das Repository enthält **keine echten E-Mails** und keine kopierten Texte aus dem Phishing-Radar. Rohdaten und persönliche Angaben werden von Git ignoriert. An das Sprachmodell gehen nur Nachrichten, die ich einzeln auf persönliche Angaben geprüft und freigegeben habe. Alle Beispiele im Repository sind selbst geschrieben. API-Schlüssel stehen nur in einer lokalen `.env`-Datei.
 
 ## KI-Nutzung
 

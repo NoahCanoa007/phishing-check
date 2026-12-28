@@ -38,4 +38,35 @@ TP = richtig gemeldet, FP = Fehlalarm, FN = übersehen, TN = richtig nicht gemel
 | 5 Gewinn oder Belohnung | Gleichstand | erste Fassung |
 | 6 Rechtschreibung oder Grammatik | neue Fassung besser | neue Fassung |
 
-Die Tabelle mit TP, FP, FN, TN, Precision, Recall und F1 fehlt hier noch und wird nachgetragen.
+**Erste Fassung (`aa12067`), mit den Labels nach der Änderung an N19**
+
+| Warnsignal | TP | FP | FN | TN | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|---|
+| 1 Zeitdruck | 11 | 3 | 4 | 32 | 0,79 | 0,73 | 0,76 |
+| 2 Drohung | 2 | 0 | 14 | 34 | 1,00 | 0,12 | 0,22 |
+| 3 Dateneingabe oder Login | 12 | 0 | 13 | 25 | 1,00 | 0,48 | 0,65 |
+| 4 Unpersönliche Anrede | 20 | 0 | 1 | 29 | 1,00 | 0,95 | 0,98 |
+| 5 Gewinn oder Belohnung | 2 | 0 | 4 | 44 | 1,00 | 0,33 | 0,50 |
+| 6 Rechtschreibung oder Grammatik | 2 | 0 | 20 | 28 | 1,00 | 0,09 | 0,17 |
+
+**Neue Fassung (`c3da6eb`)**
+
+| Warnsignal | TP | FP | FN | TN | Precision | Recall | F1 |
+|---|---|---|---|---|---|---|---|
+| 1 Zeitdruck | 11 | 1 | 4 | 34 | 0,92 | 0,73 | 0,81 |
+| 2 Drohung | 6 | 0 | 10 | 34 | 1,00 | 0,38 | 0,55 |
+| 3 Dateneingabe oder Login | 14 | 0 | 11 | 25 | 1,00 | 0,56 | 0,72 |
+| 4 Unpersönliche Anrede | 20 | 0 | 1 | 29 | 1,00 | 0,95 | 0,98 |
+| 5 Gewinn oder Belohnung | 2 | 0 | 4 | 44 | 1,00 | 0,33 | 0,50 |
+| 6 Rechtschreibung oder Grammatik | 4 | 0 | 18 | 28 | 1,00 | 0,18 | 0,31 |
+
+Es gab keine Enthaltungen, die Abdeckung ist überall 1,00.
+
+| Änderung durch die neue Fassung | Kennungen |
+|---|---|
+| Neu erkannt, Drohung | N02, N12, N16, V04B |
+| Neu erkannt, Dateneingabe oder Login | N01, N14 |
+| Neu erkannt, Rechtschreibung | K28, N16 |
+| Weggefallene Fehlalarme, Zeitdruck | R06, N06 |
+| Neue Fehlalarme | keine |
+| Nicht mehr erkannt | keine |

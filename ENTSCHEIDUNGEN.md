@@ -737,6 +737,8 @@ Festgelegt vor dem Regel-Code.
 
 ## 2026-12-28 – Sprachmodell
 
+> **Später am selben Tag geändert:** Modell, Kostenobergrenze und Teile des Datenschutzes. Es gilt der Eintrag „Sprachmodell: Wechsel zu OpenAI“. Der Text hier bleibt als alter Stand stehen.
+
 - **Modell:** Claude Opus 5.6 über die Batch-API, sofern Verfügbarkeit und erwartete Kosten vor dem Einsatz bestätigt sind. Denkaufwand mittel, JSON-Format technisch erzwungen. Ich möchte ein leistungsfähiges Sprachmodell mit meiner Regel-Engine vergleichen, damit ein schwächeres Modell den Vergleich nicht von Anfang an einschränkt. Einschränkung: Claude hat auch bei der Entwicklung des Projekts geholfen.
 - **Kosten:** höchstens 15 US-Dollar insgesamt.
 - **Datenschutz:** Nachrichten gehen erst nach meiner persönlichen Prüfung und Freigabe an die API. Ich möchte beide Verfahren mit denselben Nachrichten vergleichen und gleichzeitig verhindern, dass persönliche Informationen weitergegeben werden. Ausnahme, die schon stattgefunden hat: Die 28 Nachrichten der Drohungs-Prüfung habe ich am 27.12. selbst bei ChatGPT eingegeben.
@@ -894,3 +896,39 @@ Eine Runde für alle Signale, festgelegt nach der ersten Messung und der Diagnos
 
 - **Keine weitere Verbesserungsrunde.** Die Regeln bleiben so.
 - **Kontrolle:** `src/pruefe_fassung.py` vergleicht bei allen 50 Entwicklungsmails Label und Beleg jeder Regel mit ihrer gewählten Fassung. Ich starte das Programm selbst. Das Ergebnis ist noch offen.
+
+## 2026-12-28 – Sprachmodell: Wechsel zu OpenAI
+
+Ändert den Eintrag „Sprachmodell“ vom selben Tag. Bis dahin wurde nichts an ein Sprachmodell gesendet, außer den schon dokumentierten Eingaben bei ChatGPT.
+
+**Was sich ändert:**
+
+| Punkt | Vorher | Jetzt |
+|---|---|---|
+| Modell | Claude Opus 5.6 | `gpt-6.2-sol` von OpenAI, weiter über die Batch-API |
+| Kostenobergrenze | 15 US-Dollar | 20 US-Dollar |
+| Denkaufwand | mittel | wird für das neue Modell neu entschieden |
+
+- **Mein Grund für das Modell:** Der Wissensstand liegt vor dem Veröffentlichungszeitraum meiner Testmails. Dadurch möchte ich das Risiko reduzieren, dass das Modell die Texte bereits kennt. Außerdem möchte ich für den Vergleich ein anderes Modell verwenden als dasjenige, das mich hauptsächlich bei der Programmierung unterstützt hat.
+- **Geprüft in der Dokumentation (28.12.):** Wissensstand 1. Juni 2026. Die Phishing-Testmails stammen aus September und Oktober 2026. Das Modell unterstützt die Batch-API und ein erzwungenes JSON-Format. Eine Fassung mit festem Datum ist nicht aufgeführt.
+- **Einschränkungen (Hinweis von Claude Code):** Ähnliche Betrugstexte können schon vor Juni 2026 im Umlauf gewesen sein. ChatGPT, ebenfalls von OpenAI, hat bei einem Teil des Projekts geholfen (`AI_USAGE.md`).
+
+**Private Mails:**
+- Ich prüfe jede selbst auf persönliche Angaben und gebe sie einzeln frei.
+- **Mein Grund:** Ich möchte möglichst viele echte, legitime Nachrichten berücksichtigen, damit ich auch Fehlalarme zuverlässig untersuchen kann.
+- Nicht freigegebene Nachrichten werden bei beiden Verfahren ausgeschlossen. Der einzige Ausschlussgrund ist der Datenschutz, nie ein Ergebnis. Die Anzahl wird berichtet.
+- Das Programm sendet nur Kennungen, die auf meiner Freigabeliste stehen. Fehlt eine, wird sie nicht gesendet.
+- Die 19 Texte aus dem Vergleich mit ChatGPT (N01, N02, N04, N06–N18, N20, V04A, V04B) gelten als freigegeben. Ich habe dort auch die Betreffe geprüft.
+
+**Programm und Ablauf:**
+- Claude Code schreibt das Programm zum Senden, Speichern, Einlesen und zur Formatprüfung, mit Tests. Benutzt wird das offizielle Paket `openai`.
+- Meldet das Modell „vorhanden“ ohne Beleg, zählt das Label. Der Beleg gilt als nicht gefunden.
+- In der Prompt-Runde ändern sich nur meine eigenen Anweisungen. Das Codebuch bleibt fest.
+
+**Speicherung und Löschung:**
+- `store` steht auf false.
+- Hochgeladene Dateien und Ergebnisdateien laufen nach drei Tagen ab, gezählt ab dem Anlegen der jeweiligen Datei. Das ist länger als das Batch-Fenster von 24 Stunden. Ohne diese Angabe wären es 30 Tage.
+- Eingabe-, Ergebnis- und Fehlerdateien lösche ich mit `src.llm loeschen`. Der Befehl läuft erst, wenn die Antworten lokal gespeichert und geprüft sind, und fragt danach bei OpenAI nach, ob jede Datei wirklich weg ist.
+- **Was ich nicht löschen kann:** Sicherheitsprotokolle bei OpenAI können Eingaben und Antworten enthalten. Sie bleiben bis zu 30 Tage, in Ausnahmefällen länger, z. B. wenn ein Gesetz es verlangt. Ich kann sie nicht selbst löschen.
+- Laut Dokumentation werden Daten aus der API nicht zum Training benutzt, solange man dem nicht zustimmt.
+- **Quellen (gelesen am 28.12.):** [Modell](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [Preise](https://developers.openai.com/api/docs/pricing), [Batch-API](https://developers.openai.com/api/docs/guides/batch), [Umgang mit Daten](https://developers.openai.com/api/docs/guides/your-data)

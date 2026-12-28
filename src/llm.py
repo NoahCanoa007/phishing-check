@@ -1,0 +1,391 @@
+"""Schickt freigegebene Nachrichten an das Sprachmodell und speichert die Antworten.
+
+Benutzt wird die Batch-API von OpenAI: Alle Anfragen gehen in einer Datei hin, die
+Antworten kommen später in einer Datei zurück. Das kostet halb so viel.
+
+Ein „Lauf“ fragt jede freigegebene Nachricht einmal, z. B. prompt1. Alles zu einem
+Lauf liegt in data/raw/ki/<lauf>/ und kommt nie in Git.
+
+Befehle (davor immer .venv\\Scripts\\python.exe -m):
+    src.llm vorschau            zeigt Anzahl und Kosten, sendet nichts
+    src.llm probe               eine erfundene Nachricht direkt, prüft die Technik
+    src.llm senden prompt1      sendet nach einer Rückfrage
+    src.llm abholen prompt1     zeigt den Stand, speichert und prüft die Antworten
+    src.llm loeschen prompt1    löscht die Dateien bei OpenAI und prüft das nach
+
+Ausgegeben werden nur Zahlen und Kennungen, nie Mailtext.
+"""
+import datetime
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+import openai
+
+from src import prompt
+from src.freigabe import LISTE, freigabe_lesen
+from src.ki_antwort import AUSFALL, OK, antwort_einordnen, kurzer_grund, zeile_lesen
+from src.messung import ANZAHL_NACHRICHTEN, MAPPE, mappe_lesen
+
+# --- Einstellungen (ENTSCHEIDUNGEN.md, 2026-12-28) ---
+
+MODELL = "gpt-6.2-sol"
+DENKAUFWAND = None          # noch nicht entschieden, z. B. "medium"
+MAX_AUSGABE = 25_000        # Obergrenze je Antwort in Tokens, das „Nachdenken“ zählt mit
+LAEUFE = ("prompt1", "prompt2")                 # nur Entwicklungsmenge
+KOSTENGRENZE = 20.0         # US-Dollar für das ganze Projekt
+
+# Nach drei Tagen löscht OpenAI die Dateien von selbst. Ein Batch dauert höchstens
+# 24 Stunden, es bleibt also genug Zeit. Gezählt wird ab dem Anlegen der Datei.
+ABLAUF = {"anchor": "created_at", "seconds": 3 * 24 * 60 * 60}
+
+# Preise der Batch-API in US-Dollar je 1 Mio. Tokens (Stand 28.12.2026)
+PREIS_EINGABE = 1.00
+PREIS_ZWISCHENSPEICHER_LESEN = 0.05     # gleicher Textanfang wie bei einer früheren Anfrage
+PREIS_ZWISCHENSPEICHER_ANLEGEN = 1.25
+PREIS_AUSGABE = 5.00
+DIREKT_FAKTOR = 2                       # direkte Anfragen kosten doppelt so viel
+
+ORDNER = Path("data/raw/ki")
+FERTIG = ("completed", "expired", "cancelled", "failed")
+
+
+# --- Kleine Helfer ---
+
+
+def json_schreiben(pfad, daten):
+    pfad.parent.mkdir(parents=True, exist_ok=True)
+    pfad.write_text(json.dumps(daten, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def json_lesen(pfad):
+    return json.loads(pfad.read_text(encoding="utf-8"))
+
+
+def pruefsumme(pfad):
+    """SHA-256 einer Datei. Ändert sich die Datei, ändert sich auch die Prüfsumme."""
+    return hashlib.sha256(pfad.read_bytes()).hexdigest()
+
+
+def schluessel_lesen(pfad=Path(".env")):
+    """Liest OPENAI_API_KEY aus der Datei .env. Der Schlüssel wird nie ausgegeben."""
+    if pfad.exists():
+        for zeile in pfad.read_text(encoding="utf-8-sig").splitlines():
+            name, _, wert = zeile.partition("=")
+            wert = wert.strip().strip("\"'")
+            if name.strip() == "OPENAI_API_KEY" and wert and wert.isascii():
+                return wert
+    sys.exit("Abbruch: In der Datei .env fehlt OPENAI_API_KEY oder der Wert ist ungültig.")
+
+
+def verbindung():
+    # Keine automatischen Wiederholungen: Sonst könnte ein Batch doppelt entstehen
+    return openai.OpenAI(api_key=schluessel_lesen(), max_retries=0, timeout=600)
+
+
+# --- Kosten ---
+
+
+def kosten(verbrauch):
+    """Batch-Kosten einer Antwort in US-Dollar, berechnet aus den gezählten Tokens."""
+    if not verbrauch:
+        return 0.0
+    details = verbrauch.get("input_tokens_details") or {}
+    gelesen = details.get("cached_tokens") or 0
+    angelegt = details.get("cache_write_tokens") or 0
+    normal = verbrauch["input_tokens"] - gelesen - angelegt
+    summe = (normal * PREIS_EINGABE + gelesen * PREIS_ZWISCHENSPEICHER_LESEN
+             + angelegt * PREIS_ZWISCHENSPEICHER_ANLEGEN
+             + verbrauch["output_tokens"] * PREIS_AUSGABE)
+    return summe / 1_000_000
+
+
+def hoechstkosten(anfragen):
+    """Obergrenze: 1 Token je 2 Zeichen Eingabe, und jede Antwort wird so lang wie erlaubt."""
+    zeichen = sum(len(json.dumps(a["body"], ensure_ascii=False)) for a in anfragen)
+    return (zeichen / 2 * PREIS_ZWISCHENSPEICHER_ANLEGEN
+            + len(anfragen) * MAX_AUSGABE * PREIS_AUSGABE) / 1_000_000
+
+
+def kostenliste(ordner):
+    """{Name des Laufs: Betrag}. Bis zum Abholen steht dort die Obergrenze."""
+    pfad = ordner / "kosten.json"
+    return json_lesen(pfad) if pfad.exists() else {}
+
+
+def kosten_merken(ordner, name, betrag):
+    json_schreiben(ordner / "kosten.json", {**kostenliste(ordner), name: betrag})
+
+
+def kosten_pruefen(ordner, neu):
+    """Bricht ab, wenn die Grenze im schlimmsten Fall überschritten würde."""
+    bisher = sum(kostenliste(ordner).values())
+    print(f"Kosten bisher: {bisher:.2f} $, diesmal höchstens: {neu:.2f} $, "
+          f"Grenze: {KOSTENGRENZE:.2f} $")
+    if bisher + neu > KOSTENGRENZE:
+        sys.exit("Abbruch: Die Kostengrenze könnte überschritten werden. Nichts wurde gesendet.")
+
+
+# --- Anfragen bauen ---
+
+
+def koerper_bauen(betreff, text):
+    """Die eigentliche Anfrage an das Modell für eine Nachricht."""
+    if DENKAUFWAND is None:
+        sys.exit("Abbruch: Der Denkaufwand ist noch nicht entschieden (src/llm.py).")
+    if prompt.JSON_FORMAT is None:
+        sys.exit("Abbruch: Das JSON-Format fehlt noch (src/prompt.py).")
+    try:
+        eingabe = prompt.prompt_bauen(betreff, text)
+    except NotImplementedError as fehler:
+        sys.exit(f"Abbruch: {fehler}")
+    return {
+        "model": MODELL,
+        "input": eingabe,
+        "reasoning": {"effort": DENKAUFWAND},
+        "max_output_tokens": MAX_AUSGABE,
+        "store": False,                         # Antwort nicht bei OpenAI aufbewahren
+        "text": {"format": {
+            "type": "json_schema",
+            "name": "warnsignale",
+            "strict": True,                     # Das Format wird technisch erzwungen
+            "schema": prompt.JSON_FORMAT,
+        }},
+    }
+
+
+def anfragen_bauen(nachrichten, freigegeben):
+    """Eine Anfrage je freigegebener Nachricht. Alle anderen kommen nicht hinein."""
+    return [
+        {"custom_id": kennung, "method": "POST", "url": "/v1/responses",
+         "body": koerper_bauen(*nachrichten[kennung])}
+        for kennung in nachrichten if kennung in freigegeben
+    ]
+
+
+def uebersicht(nachrichten, anfragen, ordner):
+    gesendet = {a["custom_id"] for a in anfragen}
+    offen = [k for k in nachrichten if k not in gesendet]
+    print(f"Freigegeben: {len(anfragen)} von {len(nachrichten)} Nachrichten")
+    print("Nicht freigegeben, wird nicht gesendet:", " ".join(offen) or "keine")
+    if not anfragen:
+        sys.exit("Abbruch: Keine Nachricht ist freigegeben.")
+    kosten_pruefen(ordner, hoechstkosten(anfragen))
+
+
+# --- Die Befehle ---
+
+
+def senden(lauf, client, nachrichten, freigegeben, ordner=ORDNER, frage=input):
+    """Lädt die Anfragen hoch und startet den Batch, aber erst nach einer Rückfrage."""
+    ziel = ordner / lauf
+    if (ziel / "stand.json").exists():
+        sys.exit(f"Abbruch: Der Lauf {lauf} wurde schon gestartet. So wird nichts doppelt bezahlt.")
+    anfragen = anfragen_bauen(nachrichten, freigegeben)
+    uebersicht(nachrichten, anfragen, ordner)
+    if frage(f"Diese {len(anfragen)} Nachrichten an OpenAI senden? Tippe senden: ") != "senden":
+        sys.exit("Abgebrochen. Nichts wurde gesendet.")
+
+    ziel.mkdir(parents=True, exist_ok=True)
+    datei = ziel / "anfragen.jsonl"             # eine Anfrage je Zeile
+    datei.write_text("".join(json.dumps(a) + "\n" for a in anfragen),
+                     encoding="utf-8", newline="\n")
+    with open(datei, "rb") as inhalt:
+        hochgeladen = client.files.create(file=inhalt, purpose="batch", expires_after=ABLAUF)
+
+    # Sofort merken: Auch wenn danach etwas schiefgeht, kann die Datei gelöscht werden
+    stand = {"batch": None, "eingabe": hochgeladen.id, "ergebnis": None, "fehler": None,
+             "kennungen": [a["custom_id"] for a in anfragen], "geprueft": False,
+             "gesendet": datetime.datetime.now().isoformat(timespec="seconds")}
+    json_schreiben(ziel / "stand.json", stand)
+    kosten_merken(ordner, lauf, hoechstkosten(anfragen))
+
+    batch = client.batches.create(input_file_id=hochgeladen.id, endpoint="/v1/responses",
+                                  completion_window="24h", output_expires_after=ABLAUF)
+    stand["batch"] = batch.id
+    json_schreiben(ziel / "stand.json", stand)
+    print(f"Gesendet. Stand ansehen und abholen: src.llm abholen {lauf}")
+
+
+def stand_lesen(ziel):
+    if not (ziel / "stand.json").exists():
+        sys.exit("Abbruch: Dieser Lauf wurde noch nicht gesendet.")
+    return json_lesen(ziel / "stand.json")
+
+
+def batch_suchen(client, stand):
+    """Findet den Batch zur Datei, falls beim Senden die Verbindung abgebrochen ist."""
+    for batch in client.batches.list(limit=100):
+        if batch.input_file_id == stand["eingabe"]:
+            return batch.id
+    return None
+
+
+def abholen(lauf, client, ordner=ORDNER):
+    """Speichert die Antworten und prüft, ob sie vollständig sind. Ausgabe: True, wenn ja."""
+    ziel = ordner / lauf
+    stand = stand_lesen(ziel)
+    if stand["batch"] is None:
+        stand["batch"] = batch_suchen(client, stand)
+        if stand["batch"] is None:
+            sys.exit("Abbruch: Die Datei ist hochgeladen, aber es gibt keinen Batch dazu. "
+                     "Mit loeschen kannst du sie entfernen.")
+    batch = client.batches.retrieve(stand["batch"])
+    print(f"Stand bei OpenAI: {batch.status}")
+    if batch.status not in FERTIG:
+        print("Noch nicht fertig. Es kann bis zu 24 Stunden dauern.")
+        json_schreiben(ziel / "stand.json", stand)
+        return False
+
+    # Erst alles speichern, dann lesen
+    stand["ergebnis"], stand["fehler"] = batch.output_file_id, batch.error_file_id
+    json_schreiben(ziel / "stand.json", stand)
+    zeilen, summen = [], {}
+    for name in ("ergebnis", "fehler"):
+        if stand[name] is None:                 # z. B. keine Fehlerdatei, weil alles klappte
+            continue
+        inhalt = client.files.content(stand[name]).read()
+        datei = ziel / f"{name}.jsonl"
+        datei.write_bytes(inhalt)
+        if datei.read_bytes() != inhalt:
+            sys.exit("Abbruch: Eine Datei wurde nicht richtig gespeichert.")
+        summen[datei.name] = pruefsumme(datei)
+        zeilen += [z for z in inhalt.decode("utf-8").split("\n") if z.strip()]
+
+    antworten = {}
+    for zeile in zeilen:
+        kennung, eintrag = zeile_lesen(zeile)
+        if kennung not in stand["kennungen"] or kennung in antworten:
+            sys.exit("Abbruch: Eine Antwort ist doppelt oder gehört zu keiner gesendeten Nachricht.")
+        antworten[kennung] = eintrag
+    fehlend = [k for k in stand["kennungen"] if k not in antworten]
+    if fehlend and batch.status in ("completed", "expired"):
+        sys.exit("Abbruch: Antworten fehlen bei " + " ".join(fehlend) + ". Bitte nicht löschen.")
+    if batch.status == "failed":                # OpenAI hat die Datei nicht angenommen
+        gruende = {kurzer_grund(f.code) for f in (batch.errors.data if batch.errors else None) or []}
+        print("Der Batch wurde abgelehnt:", " ".join(sorted(gruende)) or "unbekannt")
+    for kennung in fehlend:                     # abgebrochener oder abgelehnter Batch
+        antworten[kennung] = {"art": AUSFALL, "grund": batch.status, "signale": None,
+                              "modell": None, "verbrauch": None}
+
+    json_schreiben(ziel / "antworten.json", antworten)
+    summen["antworten.json"] = pruefsumme(ziel / "antworten.json")
+    stand["pruefsummen"], stand["geprueft"] = summen, True
+    json_schreiben(ziel / "stand.json", stand)
+    betrag = sum(kosten(a["verbrauch"]) for a in antworten.values())
+    kosten_merken(ordner, lauf, betrag)
+
+    print(f"Gespeichert und geprüft: {len(antworten)} Antworten, Kosten {betrag:.2f} $")
+    modelle = sorted({a["modell"] for a in antworten.values() if a["modell"]})
+    print("Modell laut Antwort:", " ".join(modelle) or "keins")
+    print("In Ordnung:", sum(a["art"] == OK for a in antworten.values()))
+    for kennung, a in antworten.items():
+        if a["art"] != OK:
+            print(f"  {kennung}: {a['art']} ({a['grund']})")
+    return True
+
+
+def lokal_vollstaendig(ziel, stand):
+    """Sind alle gespeicherten Dateien noch da und unverändert?"""
+    return bool(stand["geprueft"]) and all(
+        (ziel / name).exists() and pruefsumme(ziel / name) == summe
+        for name, summe in stand["pruefsummen"].items())
+
+
+def noch_da(client, datei_id):
+    """Fragt bei OpenAI nach, ob es eine Datei noch gibt."""
+    try:
+        client.files.retrieve(datei_id)
+    except openai.NotFoundError:
+        return False
+    return True
+
+
+def loeschen(lauf, client, ordner=ORDNER):
+    """Löscht Eingabe-, Ergebnis- und Fehlerdatei bei OpenAI. Ausgabe: True, wenn alles weg ist.
+
+    Voraussetzung: Die Antworten sind lokal gespeichert und geprüft. Ausnahme: Es gibt
+    keinen Batch, dann kann es auch keine Antworten geben.
+    """
+    ziel = ordner / lauf
+    stand = stand_lesen(ziel)
+    ohne_batch = stand["batch"] is None and batch_suchen(client, stand) is None
+    if not ohne_batch and not lokal_vollstaendig(ziel, stand):
+        sys.exit("Abbruch: Die Antworten sind noch nicht vollständig gespeichert und geprüft. "
+                 "Starte zuerst abholen. Nichts wurde gelöscht.")
+
+    alles_weg = True
+    for name in ("eingabe", "ergebnis", "fehler"):
+        if stand[name] is None:
+            print(f"{name.capitalize()}datei: gab es nicht")
+            continue
+        try:
+            client.files.delete(stand[name])
+        except openai.NotFoundError:
+            pass                                # schon gelöscht oder abgelaufen
+        # Nicht auf die Antwort verlassen, sondern nachfragen
+        if noch_da(client, stand[name]):
+            alles_weg = False
+            print(f"{name.capitalize()}datei: NOCH DA")
+        else:
+            print(f"{name.capitalize()}datei: gelöscht")
+
+    uebrig = len(list(client.files.list()))
+    print(f"Dateien insgesamt noch bei OpenAI (auch von anderen Läufen): {uebrig}")
+    print("Alles gelöscht." if alles_weg else "Nicht alles gelöscht. Bitte noch einmal starten.")
+    print("Hinweis: Sicherheitsprotokolle bei OpenAI bleiben bis zu 30 Tage, in Ausnahmen länger.")
+    if alles_weg:
+        stand["geloescht"] = datetime.datetime.now().isoformat(timespec="seconds")
+        json_schreiben(ziel / "stand.json", stand)
+    return alles_weg
+
+
+def probe(client, ordner=ORDNER):
+    """Fragt das Modell einmal direkt mit einer erfundenen Nachricht. Prüft nur die Technik."""
+    koerper = koerper_bauen("Chorprobe am Freitag", "Hallo Mia, die Probe beginnt um 17 Uhr in der Aula.")
+    grenze = hoechstkosten([{"body": koerper}]) * DIREKT_FAKTOR
+    kosten_pruefen(ordner, grenze)
+    name = "probe " + datetime.datetime.now().isoformat(timespec="seconds")
+    kosten_merken(ordner, name, grenze)
+    antwort = client.responses.create(**koerper).model_dump()
+    art, grund, signale = antwort_einordnen(antwort)
+    betrag = kosten(antwort.get("usage")) * DIREKT_FAKTOR
+    kosten_merken(ordner, name, betrag)
+    print(f"Ergebnis: {art} {grund}".rstrip() + f", Kosten {betrag:.3f} $")
+    for signal in signale or {}:
+        print(f"  {signal}: {signale[signal][0]}")
+    return art == OK
+
+
+def main(angaben):
+    befehl = angaben[0] if angaben else ""
+    if befehl in ("senden", "abholen", "loeschen"):
+        if len(angaben) != 2 or angaben[1] not in LAEUFE:
+            sys.exit("Abbruch: Bitte einen Lauf angeben: " + " oder ".join(LAEUFE))
+    if befehl in ("vorschau", "senden"):
+        nachrichten, _labels = mappe_lesen(MAPPE, ANZAHL_NACHRICHTEN)
+        freigegeben = freigabe_lesen(LISTE, nachrichten)
+    if befehl == "vorschau":
+        uebersicht(nachrichten, anfragen_bauen(nachrichten, freigegeben), ORDNER)
+        print("Nichts wurde gesendet.")
+    elif befehl == "probe":
+        probe(verbindung())
+    elif befehl == "senden":
+        senden(angaben[1], verbindung(), nachrichten, freigegeben)
+    elif befehl == "abholen":
+        abholen(angaben[1], verbindung())
+    elif befehl == "loeschen":
+        if not loeschen(angaben[1], verbindung()):
+            sys.exit(1)
+    else:
+        sys.exit("Befehle: vorschau, probe, senden, abholen, loeschen")
+
+
+if __name__ == "__main__":
+    try:
+        main(sys.argv[1:])
+    except openai.APIStatusError as fehler:     # nur Art und Nummer, nie die ganze Meldung
+        sys.exit(f"Abbruch: OpenAI meldet {type(fehler).__name__} (Nummer {fehler.status_code}).")
+    except openai.OpenAIError as fehler:
+        sys.exit(f"Abbruch: Verbindung zu OpenAI gescheitert ({type(fehler).__name__}).")
