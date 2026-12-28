@@ -824,3 +824,11 @@ Die 18 von 19 gelten für meine Labels vor der Änderung an N15. Dieses Ergebnis
 - **Entscheidung:** „Ab sofort“ steht jetzt im Codebuch, Abschnitt 1, unter „Nicht vorhanden / Abgrenzung“. Ein anderes Zeitdruck-Merkmal in derselben Nachricht zählt weiterhin.
 - **Mein Grund:** Es gibt in diesem Fall nur an, ab wann eine Änderung gilt. Der Empfänger muss sich dabei nicht beeilen.
 - **Labels:** Vor der ersten Messung prüfe ich die Zeitdruck-Labels der Entwicklungsnachrichten mit „ab sofort“ am geänderten Codebuch.
+- **Ergebnis der Suche (28.12.):** „Ab sofort“ kommt in 0 von 50 Entwicklungsnachrichten vor. Es ändert sich kein Label.
+
+## 2026-12-28 – Phase 2: Welcher F1-Wert entscheidet
+
+Festgelegt vor der ersten Messung.
+
+- **Entscheidung:** Für Phase 2 entscheidet bei jedem Signal der F1-Wert über alle 50 Entwicklungsmails.
+- **Mein Grund:** Dadurch haben einzelne Fehler weniger Einfluss auf das Gesamtergebnis, und auch die selbst erstellten Vergleichspaare werden berücksichtigt.

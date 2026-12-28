@@ -741,3 +741,24 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Alle Tests: 346 grün, 7 bekannte Grenzen (`xfail`)
 
 **Dateien:** `src/rules.py`, `src/evaluate.py`, `tests/test_rules.py`, `tests/test_evaluate.py`, `tests/test_zaehlen.py`, `WARNSIGNALE.md`, `ENTSCHEIDUNGEN.md`, `REGELAENDERUNGEN.md`, `CLAUDE.md`, `.claude/skills/auswertung/SKILL.md`, `.claude/agents/geruest-bauer.md`, `AI_USAGE.md`
+
+## 2026-12-28 – Erste Messung vorbereitet
+
+**Tool:** Claude Code (Claude Opus 5.6); Claude im Browser-Chat
+**Dauer:** noch offen
+
+**Was die KI gemacht hat:**
+- Das Messprogramm für die Entwicklungsmappe und die Suche nach „ab sofort“ vollständig geschrieben. Beide geben nur Zahlen und Kennungen aus
+- 7 Tests mit einer erfundenen Excel-Mappe geschrieben. Die echte Mappe wurde dabei nicht geöffnet und nichts gemessen
+- Claude Code und Claude im Browser-Chat: empfohlen, dass in Phase 2 der F1-Wert über alle 50 Entwicklungsmails entscheidet
+
+**Meine Eigenleistung:**
+- Vorgegeben, was die Programme lesen und ausgeben dürfen, und dass sie nur mit erfundenen Daten getestet werden
+- Vor der ersten Messung entschieden und begründet, dass der F1-Wert über alle 50 Entwicklungsmails zählt
+- Die Suche nach „ab sofort“ selbst gestartet: 0 von 50 Mails, kein Label geändert
+
+**Geprüft / korrigiert:**
+- Alle Tests: 353 grün, 7 bekannte Grenzen (`xfail`)
+- Noch offen: Die 9 Tests zum Zählen und die 7 Tests zum Messen habe ich noch nicht geprüft
+
+**Dateien:** `src/messung.py`, `src/suche_ab_sofort.py`, `tests/test_messung.py`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
