@@ -677,6 +677,7 @@ Festgelegt vor dem Regel-Code.
 - Schwierige Grammatikfehler (R12) übersieht sie ebenfalls. Passende Tests bekommen ein begründetes `xfail`. Das richtige Label bleibt bestehen, und in der Auswertung zählt der Fehler weiterhin als übersehen.
 - R9 erkennt „ihre“ statt „Ihre“ nur an der einen festen Stelle.
 - Die Fälle aus R16, R17 und R18 bleiben ungeprüft.
+- Zwei unleserliche Sätze und dazu ein Fehler, den die Regel nicht erkennt („[unleserlich]. [unleserlich]. Die Notenhefte liegt im Raum.“): Die Regel meldet „nicht beurteilbar“, nach dem Codebuch wäre „vorhanden“ richtig.
 
 **Festgelegt am 28.12., vor dem Code:**
 - **„z.B.“ (R15):** zählt ohne Leerzeichen nicht als Fehler, weil diese Schreibweise in alltäglichen Nachrichten sehr häufig vorkommt und ich dadurch unnötige Fehlalarme vermeiden möchte.
@@ -689,6 +690,11 @@ Festgelegt vor dem Regel-Code.
 - **Verbformen (R8):** „du“ oder „wir“ direkt vor kann, hat, muss, will, ist, wird, darf. „Das Du ist üblich“ ist ausgenommen.
 - **Kein fehlendes Komma (R6)** am Zeilenanfang und nach: und, oder, aber, sondern, denn, als, auch, nur, selbst, außer, besonders, erst, immer, vor allem, so, ohne, statt, anstatt, bis, wie, nicht, gerade, sogar, kurz, egal, insbesondere, je nachdem. Damit möchte ich Fehlalarme bei Formulierungen wie „gerade weil“ vermeiden.
 - **Leerzeichen vor Satzzeichen (R5):** Smileys und Satzzeichen nach Platzhaltern sind ausgenommen.
+
+**Ergänzt beim Umsetzen am 28.12.:**
+- **„eben“ und „schon“ (zu R6):** Nach beiden Wörtern wird kein fehlendes Komma gemeldet, aber nur direkt vor „weil“. Diese Wörter können zusammen mit „weil“ stehen, und ich möchte Fehlalarme vermeiden. „Weißt du schon ob du kommst?“ soll dagegen als Fehler erkannt werden.
+
+**Labels geprüft (28.12.):** Von den Änderungen am Codebuch konnte nur das Label von N07 betroffen sein (großer Buchstabe nach dem Komma der Anrede). Das Wort ist ein Hauptwort und wird richtig großgeschrieben. Das Label bleibt deshalb unverändert.
 
 ## 2026-12-28 – Zeitdruck: drei Korrekturen
 

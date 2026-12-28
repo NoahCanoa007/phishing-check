@@ -37,7 +37,7 @@ Grundlage ist ein eigenes Codebuch ([`WARNSIGNALE.md`](WARNSIGNALE.md)). Es gilt
 | Methodik, Codebuch für 6 Warnsignale | ✅ fertig |
 | Beleg-Prüfer (`src/evidence.py`) mit Tests | ✅ fertig |
 | Datensatz (Auswahl, Anonymisierung, Labels) | 🔄 in Arbeit (Entwicklungsmenge gelabelt, Testmenge noch ungeöffnet) |
-| Regel-Engine (`src/rules.py`) | 🔄 in Arbeit (5 von 6 Signalen) |
+| Regel-Engine (`src/rules.py`) | 🔄 in Arbeit (alle 6 Signale umgesetzt, Verbesserungsrunde offen) |
 | Domain-Prüfung (`src/domains.py`) | ⏳ Ausblick (Testliste `data/domains.csv` fertig) |
 | Anbindung Sprachmodell (`src/llm.py`) | ⏳ geplant |
 | Auswertung (`src/evaluate.py`) | ⏳ geplant |

@@ -1,6 +1,9 @@
+import pytest
+
 from src.evidence import beleg_vorhanden
 from src.rules import (
     BETREFF_NICHT_SICHTBAR,
+    NICHT_BEURTEILBAR,
     NICHT_VORHANDEN,
     VORHANDEN,
     rechtschreibung,
@@ -14,8 +17,8 @@ def pruefe_vorhanden(betreff, text):
     """Hilfsfunktion für alle "vorhanden"-Fälle.
 
     Prüft: Label ist "vorhanden", der Beleg ist nicht leer und steht wörtlich
-    im Betreff oder im Text. Der genaue Beleg wird noch nicht verglichen,
-    weil die Belegwahl für dieses Signal noch nicht festgelegt ist.
+    im Betreff oder im Text. Den genauen Beleg vergleicht pruefe_beleg
+    (Abschnitt c).
     """
     label, beleg = rechtschreibung(betreff, text)
     assert label == VORHANDEN
@@ -31,9 +34,6 @@ def pruefe_nicht_vorhanden(betreff, text):
 
 
 # --- a) Vorhanden: eindeutige Fehler ---
-# Hinweis: Welche dieser Fehlerarten die Regel erkennen kann, entscheidest du.
-# Tests für Fehlerarten, die deine Regel nicht abdeckt, kannst du löschen
-# oder als bekannte Grenze markieren.
 
 
 def test_rechtschreibung_adrese_ist_vorhanden():
@@ -60,6 +60,7 @@ def test_grammatik_du_kann_ist_vorhanden():
     pruefe_vorhanden(BETREFF, text)
 
 
+@pytest.mark.xfail(reason="Schwierige Grammatik prüft die Regel nicht (R12).")
 def test_grammatik_notenhefte_liegt_ist_vorhanden():
     # Beispiel aus WARNSIGNALE.md, Abschnitt 6 (Beispiele, vorhanden)
     text = "Hallo [NAME], die Notenhefte liegt im Probenraum."
@@ -99,6 +100,7 @@ def test_fehler_im_betreff_ist_vorhanden():
     pruefe_vorhanden(betreff, text)
 
 
+@pytest.mark.xfail(reason="Schwierige Grammatik prüft die Regel nicht (R12).")
 def test_betreff_nicht_sichtbar_fehler_im_text_ist_vorhanden():
     # Betreff wird übersprungen, der Beleg kommt aus dem Text
     # Beispiel aus WARNSIGNALE.md, Abschnitt 6 (Beispiele, vorhanden)
@@ -197,5 +199,113 @@ def test_betreff_nicht_sichtbar_harmloser_text_ist_nicht_vorhanden():
     pruefe_nicht_vorhanden(BETREFF_NICHT_SICHTBAR, text)
 
 
-# Tests für "nicht beurteilbar" folgen, sobald das Kriterium in
-# ENTSCHEIDUNGEN.md dokumentiert ist.
+# --- c) Genauer Beleg (G1, G2) ---
+
+
+def pruefe_beleg(betreff, text, erwarteter_beleg):
+    """Prüft das Label "vorhanden" und den genauen Beleg."""
+    assert rechtschreibung(betreff, text) == (VORHANDEN, erwarteter_beleg)
+
+
+def test_fehlendes_leerzeichen_nach_komma_ist_vorhanden():
+    # R5
+    pruefe_beleg(BETREFF, "Hallo,wir proben am Montag.", "Hallo,wir")
+
+
+def test_leerzeichen_vor_satzzeichen_ist_vorhanden():
+    # R5
+    pruefe_beleg(BETREFF, "Hallo ! Die Probe beginnt um 17 Uhr.", "Hallo !")
+
+
+def test_betreff_nicht_sichtbar_adrese_im_text_ist_vorhanden():
+    # Der Betreff wird übersprungen, der Beleg kommt aus dem Text
+    text = "Hallo [NAME], bitte schick mir deine Adrese."
+    pruefe_beleg(BETREFF_NICHT_SICHTBAR, text, "Adrese")
+
+
+def test_fehler_in_beiden_feldern_beleg_aus_betreff():
+    # G1: Der Betreff kommt zuerst
+    pruefe_beleg("Deine Adrese", "Bitte bring die noten mit.", "Adrese")
+
+
+def test_sie_ihre_angaben_ist_vorhanden():
+    # R9
+    pruefe_beleg(BETREFF, "Bitte prüfen Sie ihre Angaben im Vereinsheft.", "Sie ihre Angaben")
+
+
+def test_komma_vor_weil_fehlt_ist_vorhanden():
+    # R6
+    pruefe_beleg(BETREFF, "Die Probe fällt aus weil der Raum belegt ist.", "aus weil")
+
+
+def test_komma_vor_ob_nach_schon_fehlt_ist_vorhanden():
+    # R6: "schon" ist nur direkt vor "weil" eine Ausnahme
+    pruefe_beleg(BETREFF, "Weißt du schon ob du kommst?", "schon ob")
+
+
+def test_du_hat_ist_vorhanden():
+    # R8
+    pruefe_beleg(BETREFF, "Du hat noch zwei Hefte aus der Bücherei.", "Du hat")
+
+
+def test_nr_ohne_punkt_ist_vorhanden():
+    # R14
+    pruefe_beleg(BETREFF, "Wir proben in Raum Nr 4.", "Nr")
+
+
+def test_alte_schreibweise_ist_vorhanden():
+    # R13
+    pruefe_beleg(BETREFF, "Ich denke, daß die Probe ausfällt.", "daß")
+
+
+# --- d) Ausnahmen der Regel ---
+
+
+def test_betrag_und_smiley_ist_nicht_vorhanden():
+    # R5: Das Komma in "10,50" und der Smiley sind keine Fehler
+    pruefe_nicht_vorhanden(BETREFF, "Das Heft kostet 10,50 Euro. Bis Montag :)")
+
+
+def test_als_ob_und_auch_wenn_ist_nicht_vorhanden():
+    # R6
+    text = "Er spielt, als ob er lange geübt hätte, und er kommt, auch wenn es regnet."
+    pruefe_nicht_vorhanden(BETREFF, text)
+
+
+def test_eben_weil_ist_nicht_vorhanden():
+    # R6: "eben weil" gehört zusammen, das Komma steht schon vor "eben"
+    pruefe_nicht_vorhanden(BETREFF, "Das Konzert war schön, eben weil alle geübt haben.")
+
+
+def test_schon_weil_ist_nicht_vorhanden():
+    # R6: wie "eben weil"
+    pruefe_nicht_vorhanden(BETREFF, "Wir proben drinnen, schon weil es draußen kalt ist.")
+
+
+def test_standarte_und_fuer_ist_nicht_vorhanden():
+    # R3 und R13: "Standarte" ist ein richtiges Wort, "fuer" zählt nicht
+    pruefe_nicht_vorhanden(BETREFF, "Die Standarte fuer den Umzug liegt im Vereinsheim.")
+
+
+def test_das_du_ist_ueblich_ist_nicht_vorhanden():
+    # R8: "Das Du" ist hier ein Hauptwort
+    pruefe_nicht_vorhanden(BETREFF, "Das Du ist bei uns im Verein üblich.")
+
+
+def test_zb_ohne_leerzeichen_ist_nicht_vorhanden():
+    # R15
+    pruefe_nicht_vorhanden(BETREFF, "Wir proben z.B. am Montag.")
+
+
+# --- e) Nicht beurteilbar (R19) ---
+
+
+def test_zwei_unleserliche_saetze_ist_nicht_beurteilbar():
+    text = "[unleserlich]. [unleserlich]. Die Probe beginnt um 17 Uhr."
+    assert rechtschreibung(BETREFF, text) == (NICHT_BEURTEILBAR, "")
+
+
+def test_fehler_trotz_unleserlicher_saetze_ist_vorhanden():
+    # Ein Fehler im sichtbaren Text zählt immer
+    text = "[unleserlich]. [unleserlich]. Bitte schick mir deine Adrese."
+    pruefe_beleg(BETREFF, text, "Adrese")

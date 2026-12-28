@@ -772,6 +772,68 @@ DROHUNG_ABBRUCH = suchmuster(DROHUNG_LUECKE + ABBRUCH)
 DROHUNG_TEXTENDE = suchmuster(DROHUNG_LUECKE + r"\s*$")
 
 
+# --- Wortlisten und Muster für Signal 6 (Rechtschreib- oder Grammatikfehler) ---
+
+# Hier wird suchmuster() nicht benutzt: "fuer" statt "für" ist kein Fehler (R13),
+# und bei "noten" kommt es auf die Kleinschreibung an.
+# (?<!\w) und (?!\w) bedeuten: Davor und danach steht kein Buchstabe.
+
+# R3: Bekannte Fehlschreibungen. \w* erlaubt Endungen, z. B. "seperate".
+FALSCHE_WOERTER = [
+    "Adresen?", "Addressen?", r"seperat\w*", "Standart", "vorraus", r"warscheinlich\w*",
+    r"entgültig\w*", "nähmlich", "vieleicht", r"interresant\w*", r"bestättig\w*",
+    "zurük", "Passswort", "Passswörter", "Wiederspruchs?", "Wiedersprüche",
+    r"Vorraussetzung\w*", r"vorraussichtlich\w*", "garnicht", "desweiteren",
+    "Reperatur", "Reperaturen", "Rythmus",
+]
+# R13: eindeutig alte Schreibweisen
+ALTE_WOERTER = ["daß", "muß", "mußt", "müßt", "läßt", "wußte", "bißchen", "Schluß"]
+# R10: Diese Hauptwörter müssen großgeschrieben sein
+HAUPTWOERTER = "noten|daten|adresse|konto|termin|rechnung|passwort|kurs"
+# R11: falsch getrennte Wörter
+GETRENNTE_WOERTER = "Mitglieds +konto|Mitglieds +nummer|Kunden +nummer|Kurs +portal|Noten +heft"
+
+# R6: Vor diesen Wörtern steht normalerweise ein Komma ...
+NEBENSATZ_WOERTER = "ob|dass|weil|wenn|obwohl"
+# ... außer direkt nach diesen Wörtern ("und dass", "auch wenn")
+KEIN_KOMMA_NACH = re.compile(
+    r"(?<!\w)(?:und|oder|aber|sondern|denn|als|auch|nur|selbst|außer|besonders|erst|immer"
+    r"|vor allem|so|ohne|statt|anstatt|bis|wie|nicht|gerade|sogar|kurz|egal"
+    r"|insbesondere|je nachdem)$", re.IGNORECASE)
+# ... und außer bei "eben weil" und "schon weil"
+AUSNAHME_VOR_WEIL = ["eben", "schon"]
+# Findet ein Wort und danach, in derselben Zeile, "ob", "dass" usw. ohne Komma
+KOMMA_FEHLT = re.compile(r"(?P<davor>\w+)[ \t]+(?P<wort>" + NEBENSATZ_WOERTER + r")(?!\w)")
+
+# Alle anderen Fehler: Jeder Fund eines dieser Muster ist direkt ein Beleg
+FEHLER_MUSTER = [
+    # R3 und R13: falsche und alte Schreibweisen, groß oder klein geschrieben
+    re.compile(r"(?<!\w)(?:" + "|".join(FALSCHE_WOERTER + ALTE_WOERTER) + r")(?!\w)", re.IGNORECASE),
+    # R5: kein Leerzeichen nach dem Komma, nur zwischen Buchstaben ("Hallo,wir")
+    re.compile(r"[^\W\d_]+,[^\W\d_]+"),
+    # R5: Leerzeichen vor einem Satzzeichen ("Hallo !"). Danach muss ein Leerzeichen,
+    # das Ende oder noch ein ! oder ? kommen, deshalb zählen ":)" und "..." nicht.
+    re.compile(r"\w+[ \t]+[.,;:!?](?=[\s!?]|$)(?!\s*\.)"),
+    # R7: zusammengeklebte Wörter ("prüfenSie")
+    re.compile(r"(?<!\w)\w*[a-zäöüß](?:Sie|Ihre?|Ihnen|Wir|Bitte)(?!\w)"),
+    # R8: falsche Verbform nach "du" oder "wir". Nicht nach "wie" oder "als"
+    # ("jemand wie du ist ...") und nicht, wenn "Du" ein Hauptwort ist ("Das Du ist ...").
+    re.compile(r"(?<!\w)(?<!wie )(?<!als )(?<![Dd]as )(?:[Dd]u|[Ww]ir)\s+"
+               r"(?:kann|hat|muss|will|ist|wird|darf)(?!\w)"),
+    # R9: "ihre" statt "Ihre", nur an dieser einen Stelle
+    re.compile(r"(?<!\w)Sie\s+ihre?\s+(?:Daten|Konto|Angaben)(?!\w)"),
+    # R10: kleingeschriebene Hauptwörter ("die noten")
+    re.compile(r"(?<!\w)(?:[Dd]er|[Dd]ie|[Dd]as|[Dd]eine?|Ihre?)\s+(?:" + HAUPTWOERTER + r")(?![\w-])"),
+    # R11: falsch getrennte Wörter ("Mitglieds konto")
+    re.compile(r"(?<!\w)(?:" + GETRENNTE_WOERTER + r")(?!\w)"),
+    # R14: Abkürzungen ohne Punkt
+    re.compile(r"(?<![\w.])(?:v a|zB)(?!\w)|(?<!\w)(?:Nr|usw|[Ii]nkl)(?![\w.])"),
+]
+
+# R19: Ein Satz, der nur aus [unleserlich] und Satzzeichen besteht
+NUR_UNLESERLICH = re.compile(r"(?:\[unleserlich\][\s.,;:!?…]*)+")
+
+
 ZAHLWOERTER = {"einer": 1, "einem": 1, "zwei": 2}
 
 
@@ -1370,28 +1432,50 @@ def gewinn(betreff, text):
     return NICHT_VORHANDEN, ""
 
 
+def fehler_stellen(feld):
+    """Sammelt alle gefundenen Fehler in einem Feld als (start, ende)."""
+    stellen = []
+    for muster in FEHLER_MUSTER:
+        for fund in muster.finditer(feld):
+            stellen.append(fund.span())
+    # R6: Beim fehlenden Komma kommt es auf das Wort davor an
+    for fund in KOMMA_FEHLT.finditer(feld):
+        if KEIN_KOMMA_NACH.search(feld[:fund.end("davor")]):
+            continue
+        if fund.group("wort") == "weil" and fund.group("davor").lower() in AUSNAHME_VOR_WEIL:
+            continue
+        stellen.append(fund.span())
+    return stellen
+
+
 def rechtschreibung(betreff, text):
     """Prüft das Warnsignal 6 (Rechtschreib- oder Grammatikfehler).
 
     Eingabe: betreff (Text), text (Nachrichtentext)
-    Ausgabe: Paar (label, beleg), z. B. (VORHANDEN, "die Notenhefte liegt")
+    Ausgabe: Paar (label, beleg), z. B. (VORHANDEN, "die noten")
+
+    Die Regel findet nur einen Teil der Fehler: die Wörter aus den Listen und
+    einige feste Muster. Schwierige Grammatikfehler übersieht sie (R12).
     """
-    # TODO(human): Schreibe die Regel für Rechtschreibung/Grammatik. Hinweise, keine Lösung:
-    # - Definition und Arten von Fehlern: WARNSIGNALE.md, Abschnitt 6.
-    # - Ehrlich: Eine Regel kann hier nur einen TEIL der Fehler erkennen. Du
-    #   entscheidest, welchen. Mögliche Optionen (keine Empfehlung):
-    #   (a) nur Rechtschreibung mit einer eigenen Liste bekannter Fehlschreibungen,
-    #   (b) nur Leerzeichen-Fehler im Wort und Zeichensetzung mit festen Mustern,
-    #   (c) mit einer Wörterbuch-Bibliothek (dann Nutzen und Grenzen erklären),
-    #   (d) Grammatik gar nicht abdecken und das offen als Grenze der Regeln
-    #   nennen. Was die Regel nicht erkennt, wird in der Auswertung ein Fehler
-    #   (verpasst); das gehört in die Arbeit.
-    # - Abgrenzungen: freiwillige Kommas, doppelte Leerzeichen, du/Sie-Wechsel,
-    #   Großbuchstaben zur Betonung, Anglizismen, Platzhalter wie [NAME].
-    # - Reihenfolge (ENTSCHEIDUNGEN.md, 2026-12-18): 1. Beleg -> "vorhanden",
-    #   2. sonst "nicht beurteilbar"-Kriterium prüfen, 3. sonst "nicht vorhanden".
-    # - Ist der Betreff nur BETREFF_NICHT_SICHTBAR, überspringst du ihn. Der Beleg
-    #   kommt aus genau einem Feld, in der Originalschreibweise.
-    # - Vorher in ENTSCHEIDUNGEN.md festlegen: welche Fehlerarten die Regel
-    #   erkennt, das Kriterium für "nicht beurteilbar" und die Belegwahl.
-    raise NotImplementedError
+    felder = []
+    if betreff != BETREFF_NICHT_SICHTBAR:
+        felder.append(betreff)
+    felder.append(text)
+
+    # 1. Beleg suchen: zuerst im Betreff, dann im Text (G1)
+    unleserliche_saetze = 0
+    for feld in felder:
+        stellen = fehler_stellen(feld)
+        if stellen:
+            start, ende = min(stellen)          # der erste Fehler im Feld
+            return VORHANDEN, feld[start:ende]
+        for satz in saetze_finden(feld):
+            if NUR_UNLESERLICH.fullmatch(satz):
+                unleserliche_saetze += 1
+
+    # 2. Ohne Beleg: Sind mindestens zwei ganze Sätze unleserlich? (R19)
+    if unleserliche_saetze >= 2:
+        return NICHT_BEURTEILBAR, ""
+
+    # 3. Sonst
+    return NICHT_VORHANDEN, ""

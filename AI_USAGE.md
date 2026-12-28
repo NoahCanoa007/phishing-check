@@ -646,3 +646,30 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Drohung: 42 Tests grün, 1 bekannte Grenze (`xfail`)
 
 **Dateien:** `src/rules.py`, `tests/test_drohung.py`, `WARNSIGNALE.md`, `ENTSCHEIDUNGEN.md`, `REGELAENDERUNGEN.md`, `AI_USAGE.md`, `CLAUDE.md`, `README.md`, `requirements.txt`, `.claude/skills/auswertung/SKILL.md`
+
+## 2026-12-28 – Regel für Rechtschreibung und Grammatik
+
+**Tool:** Claude Code (Claude Opus 5.6); Claude im Browser-Chat
+**Dauer:** noch offen
+
+**Was die KI gemacht hat:**
+- Claude Code: den Code der Regel `rechtschreibung` und alle neuen Tests geschrieben, dazu 79 erfundene Probesätze geprüft
+- Claude Code: Wortlisten vorgeschlagen, die ich bestätigt habe (12 falsche Schreibweisen stammen aus meinen Antworten), und kleine Details beim Umsetzen festgelegt, von mir bestätigt (siehe `REGELAENDERUNGEN.md`)
+- Claude Code: vorgeschlagen, „eben“ und „schon“ als Ausnahmen beim fehlenden Komma aufzunehmen
+- Claude Code: mit einem kleinen lokalen Programm in der Entwicklungsmenge nach Mails gesucht, deren Labels von den Änderungen am Codebuch betroffen sein könnten (Ausgabe nur Kennungen und Zahlen)
+- Claude im Browser-Chat: mir zu den drei Verständnisfragen Tipps gegeben
+- Claude im Browser-Chat: vorgeschlagen, „eben“ und „schon“ nur direkt vor „weil“ als Ausnahme zu behandeln und „Weißt du schon ob du kommst?“ als Test aufzunehmen
+- Testsätze (19 neue): 15 von Claude Code vorgeschlagen, 1 von Claude im Browser-Chat („z.B.“), 2 von Claude Code zu „eben weil“ und „schon weil“, 1 zu „schon ob“ (Satz von Claude Code, als Test von Claude im Browser-Chat vorgeschlagen)
+
+**Meine Eigenleistung:**
+- Entschieden, welche Fehler die Regel prüft und welche sie übersehen darf
+- 16 Testsätze freigegeben, bevor der Code geschrieben wurde
+- Drei Verständnisfragen mit Tipps beantwortet
+- Die Stelle in N07 selbst nachgesehen; das Label bleibt unverändert
+- Entschieden, „eben“ und „schon“ nur direkt vor „weil“ als Ausnahmen aufzunehmen; die Testsätze dazu bestätigt
+
+**Geprüft / korrigiert:**
+- Meine drei Antworten hat Claude Code mit der Regel verglichen, alle stimmen
+- Rechtschreibung: 41 Tests grün, 2 bekannte Grenzen (`xfail`)
+
+**Dateien:** `src/rules.py`, `tests/test_rechtschreibung.py`, `ENTSCHEIDUNGEN.md`, `REGELAENDERUNGEN.md`, `README.md`, `AI_USAGE.md`
