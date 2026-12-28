@@ -757,3 +757,20 @@ Festgelegt vor dem Start der beiden Vergleiche.
 - In A und B sind keine privaten Mails dabei. Die Ergebnisse sagen deshalb nichts darüber aus, wie ChatGPT echte legitime Mails beurteilt.
 - „Blind“ gilt nur zum Teil: ChatGPT hat die Texte schon am 27.12. gesehen, und ich habe das Label von N07 danach geändert.
 - Am 27.12. waren auch die neun privaten Mails dabei. Das lässt sich nicht rückgängig machen.
+- Nachgeprüft habe ich nur die Abweichung. Fehler, die ChatGPT und ich gleich gemacht haben, bleiben dadurch unbemerkt. (ergänzt nach dem Ergebnis)
+
+**Ergebnis (28.12.):** Modell in A und B: ChatGPT (GPT-6.3 Astra, Einstellung „High“). A und B liefen in zwei getrennten temporären Chats.
+
+| Vergleich | Übereinstimmungen | Abweichung |
+|---|---|---|
+| A mit meinen Labels | 18 von 19 | N15 |
+| B mit meinen Labels | 18 von 19 | N15 |
+| A mit B | 19 von 19 | keine |
+
+Die 18 von 19 gelten für meine Labels vor der Änderung an N15. Dieses Ergebnis bleibt so stehen und wird nicht mit dem neuen Label neu berechnet.
+
+**Label geändert (28.12.):** Die Abweichung von ChatGPT war der Anlass, N15 nach dem Codebuch selbst noch einmal zu prüfen. Claude im Browser-Chat hat mir dafür drei Prüffragen gestellt und meine Begründung bestätigt. Entschieden habe ich selbst. Bei der Prüfung der 28 Mails (Eintrag „Drohung“ vom 27.12.) war N15 noch unverändert geblieben.
+
+| Kennung | Änderung | Grund |
+|---|---|---|
+| N15 | „nicht vorhanden“ → „vorhanden“ | Ich werde zu einer Rückmeldung aufgefordert, und ohne sie wird der Vorgang nicht bearbeitet (Codebuch, Abschnitt 2, sechster Listenpunkt). Das ist eine Bedingung für die Bearbeitung und nicht nur eine Verzögerung. |
