@@ -49,7 +49,7 @@ def mappe_lesen(pfad, anzahl):
     try:
         mappe = load_workbook(pfad, read_only=True, data_only=True)
     except FileNotFoundError:
-        sys.exit("Abbruch: Die Entwicklungsmappe wurde nicht gefunden.")
+        sys.exit("Abbruch: Die Mappe wurde nicht gefunden.")
     except PermissionError:
         sys.exit("Abbruch: Bitte schließe die Mappe in Excel und starte noch einmal.")
 

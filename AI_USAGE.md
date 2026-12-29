@@ -923,8 +923,8 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 
 ## 2026-12-29 – prompt1 ausgewertet, Abweichungen geprüft, prompt1 bleibt
 
-**Tool:** Claude Code (Claude Opus 5.6)
-**Dauer:** noch nicht eingetragen
+**Tool:** Claude Code (Claude Opus 5.6), Claude (Projekt-Chat), ChatGPT
+**Dauer:** ca. 35 Minuten (12:06 bis 12:41 Uhr)
 
 **Was die KI gemacht hat:**
 - Claude Code: die Auswertung in `src/prompttest.py` ergänzt (Zahlen der Regeln, alle Abweichungen vom Label, nicht gefundene Belege, alles nur als Zahlen und Kennungen) und Tests mit erfundenen Daten geschrieben
@@ -933,11 +933,14 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Claude Code: beide Auswertungen nachgerechnet und dokumentiert und berechnet, dass die gültige Regelfassung bei Drohung gleich bleibt
 - Claude Code: bei K31 auf einen Satz im Codebuch hingewiesen, den meine erste Begründung nicht berücksichtigt hatte. Danach habe ich das Label geändert
 - Claude Code: Antwortlänge und gültige Fassung in `src/prompt.py` eingetragen
+- Claude (Projekt-Chat): die Auswertung erklärt, bei N06, N11 und K31 Rückfragen gestellt und Empfehlungen gegeben, zu prompt2 beide Möglichkeiten mit einer Empfehlung genannt, Aufträge an Claude Code formuliert und die Begründung zu N11 vorsichtiger formuliert
+- ChatGPT: mich bei der Auslegung des Codebuchs, bei Fragen zur Rechtschreibung, beim Formulieren meiner Begründungen und bei der Entscheidung zu prompt2 unterstützt. ChatGPT stammt vom selben Anbieter wie das getestete Modell (Einschränkung in `ENTSCHEIDUNGEN.md`, „Letzte Festlegungen vor dem Einfrieren“)
 
 **Meine Eigenleistung:**
 - Die Regeln für die Prompt-Runde vor der ersten Auswertung festgelegt und begründet
 - prompt1 abgeholt und beide Auswertungen selbst gestartet
-- Die fünf Abweichungen in den Mails selbst nach dem Codebuch geprüft, zwei Labels geändert (N06, K31) und drei behalten
+- Alle fünf Abweichungen selbst am Codebuch geprüft, zwei Labels geändert (N06, K31) und drei behalten
+- Alle endgültigen Entscheidungen getroffen
 - Entschieden und begründet, dass es kein prompt2 gibt
 
 **Geprüft / korrigiert:**
@@ -945,3 +948,25 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Der Prompt ist Zeichen für Zeichen gleich wie beim Senden (Commit `c897d68`)
 
 **Dateien:** `src/prompttest.py`, `src/prompt.py`, `src/probelauf.py`, `tests/test_prompttest.py`, `tests/test_llm.py`, `results/prompt1_entwicklung.md`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`
+
+## 2026-12-29 – Einfrieren vorbereitet
+
+**Tool:** Claude Code (Claude Opus 5.6)
+**Dauer:** noch nicht eingetragen
+
+**Was die KI gemacht hat:**
+- Claude Code: eine Liste der offenen Punkte vor dem Einfrieren erstellt und Lösungen vorgeschlagen
+- Claude Code: das Programm für die leere Testmappe und die Prüfung der fertigen Mappe geschrieben (`src/testmenge.py`), dazu das Skript für die Ziehung der zweiten Kontrolle (`src/kontrollziehung.py`) und Tests mit erfundenen Daten
+- Claude Code: den alten Aufgaben-Kommentar in `src/rules.py` entfernt, ohne den Code zu ändern
+- Claude Code: `data` und `privat` ein zweites Mal ungelesen gesichert und Anzahl, Größe und Datum der Dateien verglichen
+
+**Meine Eigenleistung:**
+- Über die vier Punkte entschieden und die Mails für den Ausschluss bei der zweiten Kontrolle festgelegt
+- Die Dateien von prompt1 bei OpenAI selbst gelöscht
+- Die Einschränkung zu ChatGPT festgelegt
+
+**Geprüft / korrigiert:**
+- Alle Tests: 716 grün, 17 bekannte Grenzen (`xfail`). Kompletter Probelauf mit einer Attrappe: bestanden
+- Der Prompt ist Zeichen für Zeichen gleich geblieben
+
+**Dateien:** `src/testmenge.py`, `src/kontrollziehung.py`, `src/rules.py`, `src/messung.py`, `tests/test_testmenge.py`, `tests/test_kontrollziehung.py`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`

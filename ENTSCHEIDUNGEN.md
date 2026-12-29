@@ -1110,3 +1110,29 @@ Bei den anderen Signalen ändert sich nichts, weil jedes Signal für sich entsch
 - **Umsetzung:** `GUELTIGE_FASSUNG = "prompt1"` in `src/prompt.py`. Diese Fassung benutzen die Marker-Messung und die Testmenge.
 
 **3. Antwortlänge:** Die Obergrenze steht jetzt auf 5.000 Tokens, wie am 29.12. festgelegt. Einen Vergleich mit prompt2, der vorher abgewartet werden sollte, gibt es nicht mehr. Der Prompt ist Zeichen für Zeichen gleich geblieben, auch Modell, Denkaufwand und JSON-Format (Prüfsummen mit Commit `c897d68` verglichen).
+
+## 2026-12-29 – Letzte Festlegungen vor dem Einfrieren
+
+Vorschläge und Umsetzung von Claude Code, entschieden habe ich. Alles ist nur mit erfundenen Daten getestet. Die Testmenge ist noch zu.
+
+| Nr. | Entscheidung | Umsetzung |
+|---|---|---|
+| 1 | Ein Programm legt die leere Testmappe an. Ich starte es erst nach dem Einfrieren und gebe die Kennungen in der gelosten Reihenfolge an. | `src.testmenge vorlage`. Der Aufbau passt zum Einlesen, eine vorhandene Mappe wird nie überschrieben. |
+| 2 | Vor dem Festhalten der Prüfsummen wird die Mappe geprüft. | `src.testmenge pruefen`, läuft auch automatisch vor `pruefsummen`. Geprüft werden Kennungen, Label-Wörter, Vollständigkeit, Paare und Freigabeliste. Bei einem Fehler wird nichts festgehalten. Ausgegeben werden nur Zahlen und Kennungen. |
+| 3 | Der alte Aufgaben-Kommentar bei der Regel Zeitdruck wird entfernt. | `src/rules.py`: nur 17 Kommentarzeilen weg. Der Code ist gleich geblieben (Programmaufbau vorher und nachher verglichen). |
+| 4 | Die zehn Mails der zweiten Kontrolle zieht ein Skript mit dem Startwert 1000492. | `src/kontrollziehung.py`. Es zieht erst, wenn es genau so auf GitHub steht, und nur einmal. |
+
+**Ziehung für die zweite Kontrolle:**
+- **Ausgeschlossen** sind die 28 Mails der Drohungs-Prüfung und zusätzlich K31, weil ich K31 heute noch einmal geprüft habe: R03 R06 R07 R08 R09 R10 K11 K27 K34 N01 N02 N04 N06 N07 N08 N09 N10 N11 N12 N13 N14 N15 N16 N17 N18 N20 V04A V04B K31.
+- Die Liste passt zu den früheren Einträgen: 17 aus dem Phishing-Radar, neun private und zwei selbst geschriebene.
+- **Übrig bleiben 13 Kandidaten** (40 echte Mails minus 27). Daraus werden zehn gezogen. Gezogen habe ich noch nicht, das mache ich nach dem Push.
+- **Einschränkung (Hinweis von Claude Code):** Nur drei der 13 Kandidaten sind Phishing-Mails. Die Kontrolle zeigt deshalb vor allem, wie einheitlich ich legitime Mails labele.
+
+**prompt1 bei OpenAI gelöscht:** am 29.12. um 12:17 Uhr. Das Programm meldete „Alles gelöscht“, es sind 0 Dateien übrig.
+
+**Methodische Einschränkung: ChatGPT und das getestete Modell**
+- ChatGPT hat mich bei der Auslegung des Codebuchs, bei Fragen zur Rechtschreibung, beim Formulieren meiner Begründungen und bei der Entscheidung zu prompt2 unterstützt. ChatGPT stammt vom selben Anbieter (OpenAI) wie das getestete Modell.
+- Die beiden geänderten Labels N06 und K31 stimmten anschließend mit dem Modell überein.
+- Das könnte das Entwicklungsergebnis beeinflusst haben. Die Werte vor den Änderungen bleiben in `results/prompt1_entwicklung.md` stehen.
+
+**Labels der Testmenge:** Es gilt weiterhin, dass ich alle Labels selbstständig und ohne KI-Unterstützung anhand des Codebuchs vergebe.
