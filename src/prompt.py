@@ -1,8 +1,10 @@
 """Alles, was die Anfrage an das Sprachmodell ausmacht: Prompt, JSON-Format, Einstellungen.
 
 Die Anweisungen hat Noah formuliert. Das Codebuch wird direkt aus WARNSIGNALE.md
-gelesen, so steht im Prompt genau die Fassung, die auch für die Labels gilt.
-Festlegungen: ENTSCHEIDUNGEN.md, 2026-12-28, „Prompt, JSON-Format und Vermutung“.
+gelesen. Nur Hinweise auf Phishing oder die Herkunft der Nachrichten werden für den
+Prompt entfernt (Liste NEUTRAL), alles andere ist wörtlich die Fassung der Labels.
+Festlegungen: ENTSCHEIDUNGEN.md, 2026-12-28, „Prompt, JSON-Format und Vermutung“,
+und 2026-12-29, „Codebuch im Prompt ohne Hinweise auf die Herkunft“.
 
 Prompt mit einer erfundenen Nachricht ansehen: .venv\\Scripts\\python.exe -m src.prompt
 """
@@ -20,6 +22,25 @@ CODEBUCH = Path("WARNSIGNALE.md")
 # Diese allgemeinen Regeln kommen mit in den Prompt. Einleitung und Arbeitshinweise nicht.
 ALLGEMEINE_HINWEISE = ("- **Webadressen:**", "- **Fehlender Betreff:**",
                        "- **Marker aus der Bearbeitung:**")
+
+# Diese Stellen im Codebuch verraten etwas über Phishing oder die Herkunft der Nachrichten.
+# Links steht der Text im Codebuch, rechts der Text im Prompt. WARNSIGNALE.md bleibt gleich.
+NEUTRAL = (
+    ("Ist der Betreff im Screenshot nicht abgebildet",
+     "Ist der Betreff nicht abgebildet"),
+    ("das Veröffentlichungsdatum des Radar-Beitrags",
+     "das Veröffentlichungsdatum der Nachricht"),
+    ("Auch legitime Mails können eine Drohung enthalten: „Bitte zahlen Sie",
+     "Auch „Bitte zahlen Sie"),
+    ("Auch legitime Mails können dieses Signal enthalten, z. B. echte Sicherheitshinweise "
+     "mit einer bedingten Aufforderung zum Passwortwechsel.",
+     "Auch Sicherheitshinweise mit einer bedingten Aufforderung zum Passwortwechsel "
+     "können dieses Signal enthalten."),
+    ("(ein Fehler reicht, auch in einer echten Mail)",
+     "(ein Fehler reicht)"),
+    ("Einzelne vom Stempel verdeckte Wörter",
+     "Einzelne verdeckte Wörter"),
+)
 
 # Wörtlich von Noah. prompt2 entsteht erst in der Verbesserungsrunde.
 ANWEISUNGEN = {
@@ -58,7 +79,10 @@ JSON_FORMAT = {
 
 
 def codebuch_lesen(pfad=CODEBUCH):
-    """Gibt die Hinweise zu Betreff und Platzhaltern und die Signale 1 bis 6 wörtlich zurück."""
+    """Gibt die Hinweise zu Betreff und Platzhaltern und die Signale 1 bis 6 zurück.
+
+    Bis auf die Stellen in NEUTRAL ist der Text wörtlich der aus dem Codebuch.
+    """
     text = pfad.read_text(encoding="utf-8")
     hinweise = []
     for anfang in ALLGEMEINE_HINWEISE:
@@ -67,7 +91,12 @@ def codebuch_lesen(pfad=CODEBUCH):
             sys.exit(f"Abbruch: Im Codebuch fehlt die Stelle „{anfang}“.")
         hinweise += zeilen
     signale = text[text.index("### 1. Zeitdruck"):text.index("## Getrennte Prüfpunkte")]
-    return "\n".join(hinweise) + "\n\n" + signale.strip()
+    auszug = "\n".join(hinweise) + "\n\n" + signale.strip()
+    for vorher, nachher in NEUTRAL:
+        if auszug.count(vorher) != 1:           # sonst bliebe ein Hinweis unbemerkt stehen
+            sys.exit(f"Abbruch: Im Codebuch steht die Stelle „{vorher}“ nicht genau einmal.")
+        auszug = auszug.replace(vorher, nachher)
+    return auszug
 
 
 def prompt_bauen(betreff, text, fassung):

@@ -989,10 +989,10 @@ Festgelegt, bevor irgendeine Anfrage an das Modell gesendet wurde.
 
 - **Anweisungen:** von mir formuliert, wörtlich in `src/prompt.py`. Aufbau und Leitfragen kamen von Claude.
 - **Reihenfolge:** Anweisungen, Codebuch, Nachricht. Betreff und Text sind klar gekennzeichnet und voneinander getrennt.
-- **Codebuch im Prompt:** die Signale 1 bis 6 vollständig und wörtlich aus `WARNSIGNALE.md`, dazu die allgemeinen Hinweise zu Webadressen ([LINK]), fehlendem Betreff und Markern. Weg bleiben die Einleitung, meine Arbeitshinweise und die Signale 7 und 8. Das ändert den Eintrag „Sprachmodell“, nach dem alle allgemeinen Regeln in den Prompt sollten.
+- **Codebuch im Prompt:** die Signale 1 bis 6 vollständig und wörtlich aus `WARNSIGNALE.md` (seit 29.12. bis auf sechs neutralisierte Stellen, siehe Eintrag 2026-12-29), dazu die allgemeinen Hinweise zu Webadressen ([LINK]), fehlendem Betreff und Markern. Weg bleiben die Einleitung, meine Arbeitshinweise und die Signale 7 und 8. Das ändert den Eintrag „Sprachmodell“, nach dem alle allgemeinen Regeln in den Prompt sollten.
 - **Neutraler Prompt:** Das Wort „Phishing“ kommt im gesendeten Text nicht vor, außer es steht in einer Nachricht selbst. Ein Test prüft das. Das Modell sieht auch keine Kennung, denn R, K, N und V könnten die Klasse verraten. Die Kennung steht nur außen an der Anfrage, damit die Antworten zugeordnet werden können.
 - **Mein Grund:** Ich möchte vermeiden, dass das Modell von Anfang an davon ausgeht, dass die Nachricht verdächtig ist und dadurch mehr Warnsignale erkennt, als tatsächlich vorhanden sind.
-- **Einschränkung (Hinweis von Claude Code):** Weil das Codebuch wörtlich im Prompt steht, kommen dort einmal „Radar-Beitrag“ und einige Hinweise auf „legitime“ oder „echte“ Mails vor. Auch das Wort „Warnsignale“ ist nicht neutral.
+- **Einschränkung (Hinweis von Claude Code, angepasst am 29.12.):** Zuerst stand das Codebuch ganz wörtlich im Prompt, mit „Radar-Beitrag“ und Hinweisen auf „legitime“ oder „echte“ Mails. Diese Hinweise sind seit dem 29.12. entfernt, noch vor dem Senden der ersten Mail (Eintrag 2026-12-29). Es bleibt: Das Wort „Warnsignale“ ist nicht neutral. Es steht in meinen Anweisungen, im Codebuch und als Name des JSON-Formats.
 - **JSON-Format:** für jedes der sechs Signale genau zwei Felder, Label (nur die drei erlaubten Werte) und Beleg (Text, sonst leer). Keine weiteren Felder. Technisch umgesetzt von Claude Code.
 - **Freigabe:** Alle 50 Entwicklungsmails sind geprüft und freigegeben. Nichts wurde ersetzt oder ausgeschlossen.
 
@@ -1012,3 +1012,28 @@ Von Claude Code umgesetzt und nur mit erfundenen Daten getestet. Die Testmappe w
 - **Freigabe und Prüfsummen:** Die Testmails haben eine eigene Freigabeliste. Vor dem Senden werden die Prüfsummen von Mappe und Liste festgehalten. Ändert sich danach eine der beiden Dateien, bricht das Programm ab.
 - **Reihenfolge:** test2 lässt sich erst nach test1 senden, test3 erst nach test2, und alle drei bekommen dieselben Nachrichten. Das Hauptergebnis kommt immer aus test1.
 - **Auswertung (`src/testlauf.py`):** nach dem Auswertungsplan. Echte Nachrichten sind das Hauptergebnis, Vergleichspaare stehen getrennt. Von einem Paar müssen beide Nachrichten freigegeben sein, sonst wird es nicht gewertet und genannt.
+
+## 2026-12-29 – Codebuch im Prompt ohne Hinweise auf die Herkunft
+
+**Zeitpunkt:** vor dem Senden von prompt1. Bis dahin ging nur ein Techniktest mit einer erfundenen Nachricht an das Modell, keine der 50 Entwicklungsmails.
+
+**Entscheidung:** Im Codebuch-Teil des Prompts kommen Formulierungen weg, die auf Phishing oder die Herkunft der Nachrichten hinweisen. Die Definitionen und Bewertungskriterien bleiben unverändert.
+
+**Mein Grund:** Ich möchte vermeiden, dass das Modell dadurch voreingenommen ist.
+
+**Alle Änderungen** (gesucht und umgesetzt von Claude Code, Liste `NEUTRAL` in `src/prompt.py`):
+
+| Stelle | Codebuch | Prompt |
+|---|---|---|
+| Fehlender Betreff | „Ist der Betreff im Screenshot nicht abgebildet“ | „Ist der Betreff nicht abgebildet“ |
+| 1. Zeitdruck | „das Veröffentlichungsdatum des Radar-Beitrags“ | „das Veröffentlichungsdatum der Nachricht“ |
+| 2. Drohung | „Auch legitime Mails können eine Drohung enthalten: „Bitte zahlen Sie bis 15.01., …“ zählt als vorhanden.“ | „Auch „Bitte zahlen Sie bis 15.01., …“ zählt als vorhanden.“ |
+| 3. Dateneingabe | „Auch legitime Mails können dieses Signal enthalten, z. B. echte Sicherheitshinweise mit einer bedingten Aufforderung zum Passwortwechsel.“ | „Auch Sicherheitshinweise mit einer bedingten Aufforderung zum Passwortwechsel können dieses Signal enthalten.“ |
+| 6. Rechtschreibung | „(ein Fehler reicht, auch in einer echten Mail)“ | „(ein Fehler reicht)“ |
+| 6. Rechtschreibung | „Einzelne vom Stempel verdeckte Wörter“ | „Einzelne verdeckte Wörter“ |
+
+- „Screenshot“ und „Stempel“ gehören dazu, weil beide Wörter auf die Bilder aus dem Phishing-Radar hindeuten.
+- `WARNSIGNALE.md` bleibt unverändert und gilt weiter für die Labels und die Regel-Engine. Auch meine Anweisungen im Prompt bleiben wörtlich gleich.
+- **Folge:** Der Codebuch-Teil des Prompts ist nicht mehr ganz wörtlich. Bis auf die sechs Stellen stimmt er Zeichen für Zeichen mit dem Codebuch überein, das prüft ein Test.
+- **Bewusst nicht geändert:** „Warnsignal“ (steht auch in meinen Anweisungen), „Testmenge“, „Entwicklung“, „Abtippen“, „Anonymisieren“, „Bearbeitung“ und „Original“. Diese Wörter zeigen, dass es eine Untersuchung ist, sagen aber nichts darüber, ob eine Nachricht Phishing ist oder woher sie kommt.
+- **Grenze (Hinweis von Claude Code):** Das Modell liest jetzt nicht mehr ausdrücklich, dass ein Signal auch in legitimen Mails vorkommen kann. Die Kriterien ändert das nicht, denn sie hängen nirgends davon ab, ob eine Mail legitim ist.

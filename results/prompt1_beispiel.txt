@@ -10,7 +10,7 @@ Gib für jedes der sechs Signale ausschließlich das Label und den dazugehörige
 CODEBUCH
 
 - **Webadressen:** Sichtbare Webadressen in Betreff und Nachrichtentext werden durch [LINK] ersetzt, mit oder ohne Protokoll (z. B. „https://…“, „www.beispiel.de“, „beispiel.de/hilfe“). Satzzeichen außerhalb der Adresse bleiben erhalten. Bei verlinkten Wörtern und Buttons wird nur die sichtbare Beschriftung übernommen.
-- **Fehlender Betreff:** Ist der Betreff im Screenshot nicht abgebildet, steht im Betrefffeld [nicht sichtbar]. Die Labels beschreiben die sichtbare Eingabe, die auch Regeln und Sprachmodell erhalten. Ist im sichtbaren Text kein Signal erkennbar, ist „nicht vorhanden“ zulässig; der fehlende Betreff allein führt nicht zu „nicht beurteilbar“. Die Sonderregeln der einzelnen Signale (z. B. abgeschnittener Anfang bei der Anrede, Sprachfehler) gelten weiter.
+- **Fehlender Betreff:** Ist der Betreff nicht abgebildet, steht im Betrefffeld [nicht sichtbar]. Die Labels beschreiben die sichtbare Eingabe, die auch Regeln und Sprachmodell erhalten. Ist im sichtbaren Text kein Signal erkennbar, ist „nicht vorhanden“ zulässig; der fehlende Betreff allein führt nicht zu „nicht beurteilbar“. Die Sonderregeln der einzelnen Signale (z. B. abgeschnittener Anfang bei der Anrede, Sprachfehler) gelten weiter.
 - **Marker aus der Bearbeitung:** [LINK] und [nicht sichtbar] zählen für sich allein nicht als Warnsignal.
 
 ### 1. Zeitdruck
@@ -22,7 +22,7 @@ CODEBUCH
   - „Letzte Erinnerung“ zählt, wenn damit an eine offene Handlung erinnert wird. Die Formulierung darf im Betreff stehen und die Handlung erst im Nachrichtentext.
 - **Nicht vorhanden / Abgrenzung:**
   - „Jetzt“ allein zählt nicht, weil „Jetzt bestätigen“ einfach die Beschriftung einer Schaltfläche sein kann. Bei „Jetzt sofort bestätigen“ zählt „sofort“, bei „Jetzt bestätigen, spätestens bis morgen“ zählt „bis morgen“.
-  - Ein festes Datum („zahlbar bis 15.01.“) oder ein Wochentag („bis Freitag“) reicht allein nicht aus, weil sich ohne Bezugsdatum keine kurze Frist ableiten lässt. Das Versanddatum oder das Veröffentlichungsdatum des Radar-Beitrags wird nicht herangezogen.
+  - Ein festes Datum („zahlbar bis 15.01.“) oder ein Wochentag („bis Freitag“) reicht allein nicht aus, weil sich ohne Bezugsdatum keine kurze Frist ableiten lässt. Das Versanddatum oder das Veröffentlichungsdatum der Nachricht wird nicht herangezogen.
   - Fristen über 48 Stunden („innerhalb von drei Tagen“) und „übermorgen“ reichen als alleiniger Hinweis nicht aus. „Übermorgen“ kann je nach Uhrzeit über 48 Stunden liegen (Montag 10 Uhr bis Mittwoch 12 Uhr = 50 Stunden).
   - Die Frist muss für den Empfänger gelten. Bei „Wir antworten Ihnen innerhalb von 24 Stunden“ muss der Empfänger nichts tun.
   - Eine Zeitangabe zu einer Wartung oder Lieferung erzeugt für sich genommen keinen Handlungsdruck.
@@ -70,7 +70,7 @@ CODEBUCH
   - Eine unbestimmte Folge zählt nicht, weil offen bleibt, welcher Nachteil droht („andernfalls müssen wir weitere Maßnahmen ergreifen“, „Konsequenzen“, „weitere Schritte“).
   - Ein genanntes Risiko durch Dritte ist kein Nachteil aus der Liste („um Ihr Konto vor Missbrauch zu schützen“). Auch „Entdeckst du in deinem Kurskonto eine Anmeldung, die du nicht kennst, wähle bitte ein neues Passwort“ beschreibt nur, wann der Empfänger handeln soll, nicht welcher Nachteil ihm sonst droht.
   - Eine Frist allein ist keine Drohung; das ist das Warnsignal Zeitdruck. Beide können gleichzeitig vorliegen.
-  - Auch legitime Mails können eine Drohung enthalten: „Bitte zahlen Sie bis 15.01., sonst berechnen wir Ihnen eine Mahngebühr von 5 €“ zählt als vorhanden.
+  - Auch „Bitte zahlen Sie bis 15.01., sonst berechnen wir Ihnen eine Mahngebühr von 5 €“ zählt als vorhanden.
 - **Nicht beurteilbar:** wenn eine entscheidende Textstelle fehlt oder unlesbar ist und der Rest der Nachricht keine Entscheidung erlaubt, z. B. wenn die Mail nach „Bitte bestätige deine Teilnahme, sonst …“ abbricht.
 - **Beispiele:**
   - vorhanden: „Hallo [NAME], bitte bestätige deine Teilnahme, sonst verfällt dein Anspruch auf den reservierten Kursplatz.“
@@ -107,7 +107,7 @@ CODEBUCH
   - Eine Verneinung hebt die Aufforderung auf („Wir werden Sie niemals auffordern, Ihr Passwort per E-Mail einzugeben“).
   - Das Bestätigen eines Wunsches oder eines Termins ohne Login oder Bestätigung eigener Angaben („Bestätige, dass du den Vereins-Newsletter erhalten möchtest“, „Bitte bestätige deinen Termin am Montag“).
   - Die Einladung zu einer Umfrage, in der nur eine Meinung gefragt ist („Wie hat dir der Kurs gefallen? Hier geht es zur Umfrage“). Fordert der Text zusätzlich persönliche Daten an („Bitte geben Sie Ihre E-Mail-Adresse an“), ist das Signal vorhanden.
-  - Auch legitime Mails können dieses Signal enthalten, z. B. echte Sicherheitshinweise mit einer bedingten Aufforderung zum Passwortwechsel.
+  - Auch Sicherheitshinweise mit einer bedingten Aufforderung zum Passwortwechsel können dieses Signal enthalten.
 - **Nicht beurteilbar:** wenn eine entscheidende Textstelle fehlt oder unlesbar ist und der übrige Text keine Entscheidung erlaubt, z. B. wenn die Mail nach „Bitte bestätige …“ abbricht und offenbleibt, ob die E-Mail-Adresse oder nur die Teilnahme am Kurs bestätigt werden soll. Ein Button, der allein in einer eigenen Zeile steht, gilt als vollständig und führt nicht zu „nicht beurteilbar“, auch nicht am Ende der Mail („Jetzt bestätigen“).
 - **Beispiele:**
   - vorhanden: „Hallo [NAME], bitte melde dich im Kursportal an, um deinen Stundenplan anzusehen.“
@@ -166,7 +166,7 @@ CODEBUCH
 ### 6. Rechtschreib- oder Grammatikfehler
 
 - **Definition:** Ein Rechtschreib- oder Grammatikfehler liegt vor, wenn sich in Betreff oder Nachrichtentext eine konkrete Stelle zeigen lässt, die gegen eine eindeutige Sprachregel verstößt. Maßstab ist für Rechtschreibung und Zeichensetzung das Amtliche Regelwerk der deutschen Rechtschreibung, für Grammatik die Regeln der deutschen Standardsprache, wie sie etwa die Duden-Grammatik beschreibt.
-- **Vorhanden, wenn** mindestens ein eindeutiger Fehler dieser Arten belegt werden kann (ein Fehler reicht, auch in einer echten Mail):
+- **Vorhanden, wenn** mindestens ein eindeutiger Fehler dieser Arten belegt werden kann (ein Fehler reicht):
   - **Rechtschreibung:** falsche Schreibweise eines Wortes („Adrese“ statt „Adresse“), auch eine eindeutig alte Schreibweise („daß“ statt „dass“), einschließlich eindeutiger Fehler bei der Groß- und Kleinschreibung („noten“ statt „Noten“; „ihre Daten“ statt „Ihre Daten“, wenn die Daten der angesprochenen Person gemeint sind). Versalien zur Betonung bleiben ausgenommen. Auch ein fehlender Pflichtbindestrich zählt („E-Mail Adresse“ statt „E-Mail-Adresse“).
   - **Grammatik:** z. B. falscher Fall, falsches Geschlecht oder fehlende Übereinstimmung von Subjekt und Verb in Person oder Numerus („Du kann dein Ticket morgen abholen“ statt „Du kannst …“)
   - **Zeichensetzung:** ein fehlendes oder falsches **Pflichtzeichen**, z. B. das Komma vor einem Nebensatz mit „ob“. Fehlt bei einer Abkürzung ein vorgeschriebener Punkt, zählt das als Fehler. Dazu gehören auch ein fehlendes Komma nach der Anrede („Hallo [NAME] die Probe beginnt …“), ein falscher Großbuchstabe danach („Hallo [NAME], Die Probe …“) und ein Komma nach dem Schlussgruß („Viele Grüße,“). Steht die Anrede ohne Satzzeichen allein in einer Zeile, zählt das nicht.
@@ -183,7 +183,7 @@ CODEBUCH
   - Platzhalter ([NAME], [EMAIL], [NUMMER], [PRODUKT], [BETRAG], [HÄNDLER], [ADRESSE], [KONTODATEN], [LINK], [ORT], [ZEITPUNKT], [unleserlich], [nicht sichtbar]) stammen aus der Bearbeitung; gewertet werden nur Fehler, die am Original erkennbar sind.
   - Eigennamen und absichtliche Eigenschreibweisen von Marken- und Produktnamen werden unverändert übernommen („VereinsApp+“); eine ungewohnte Schreibweise allein ist kein Fehlerbeleg.
   - Fehler, die erst beim Abtippen entstehen, zählen nicht.
-  - „Nicht vorhanden“ bedeutet: Im lesbaren Text ist kein eindeutiger Fehler erkennbar. Einzelne vom Stempel verdeckte Wörter ([unleserlich]) werden dabei ignoriert.
+  - „Nicht vorhanden“ bedeutet: Im lesbaren Text ist kein eindeutiger Fehler erkennbar. Einzelne verdeckte Wörter ([unleserlich]) werden dabei ignoriert.
 - **Nicht beurteilbar:** wenn mindestens zwei ganze Sätze unleserlich sind und im lesbaren Text kein eindeutiger Fehler steht. Ein belegter Fehler im sichtbaren Text reicht unabhängig von der Lücke für „vorhanden“.
 - **Beispiele:**
   - vorhanden: „Hallo [NAME], die Notenhefte liegt im Probenraum.“ (zum Plural „die Notenhefte“ gehört „liegen“)
