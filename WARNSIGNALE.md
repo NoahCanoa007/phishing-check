@@ -11,7 +11,7 @@ Grundlage: Warnsignal-Listen der Verbraucherzentrale. Diese Definitionen gelten 
 - **Webadressen:** Sichtbare Webadressen in Betreff und Nachrichtentext werden durch [LINK] ersetzt, mit oder ohne Protokoll (z. B. „https://…“, „www.beispiel.de“, „beispiel.de/hilfe“). Satzzeichen außerhalb der Adresse bleiben erhalten. Bei verlinkten Wörtern und Buttons wird nur die sichtbare Beschriftung übernommen.
 - **Fehlender Betreff:** Ist der Betreff im Screenshot nicht abgebildet, steht im Betrefffeld [nicht sichtbar]. Die Labels beschreiben die sichtbare Eingabe, die auch Regeln und Sprachmodell erhalten. Ist im sichtbaren Text kein Signal erkennbar, ist „nicht vorhanden“ zulässig; der fehlende Betreff allein führt nicht zu „nicht beurteilbar“. Die Sonderregeln der einzelnen Signale (z. B. abgeschnittener Anfang bei der Anrede, Sprachfehler) gelten weiter.
 - **Marker aus der Bearbeitung:** [LINK] und [nicht sichtbar] zählen für sich allein nicht als Warnsignal.
-- Beispiele in dieser Datei sind **selbst geschrieben** (keine Texte aus dem Phishing-Radar).
+- Beispiele in dieser Datei sind **frei erfunden**, einige wurden von KI-Werkzeugen vorgeschlagen (keine Texte aus dem Phishing-Radar).
 
 ## Warnsignale im Textvergleich (Regeln vs. Sprachmodell)
 

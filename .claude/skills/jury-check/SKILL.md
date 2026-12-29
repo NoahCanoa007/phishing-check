@@ -14,7 +14,7 @@ Im Jugend-forscht-Jurygespräch prüft die Jury meinen **Eigenanteil**, und das 
 3. **Stell mir 5 Fragen, eine nach der anderen.** Warte jeweils auf meine Antwort. Mische diese Arten:
    - **Verständnis:** „Was passiert in Zeile/Funktion X, wenn die Nachricht leer ist?"
    - **Entscheidung:** „Warum hast du hier eine Regex statt einer Wortliste benutzt?"
-   - **Grenzen:** „Welche Phishing-Nachricht würde deine Regel übersehen?"
+   - **Grenzen:** „Welches Warnsignal würde deine Regel übersehen?"
    - **Methode:** „Wie hast du sichergestellt, dass deine Labels nicht verzerrt sind?"
    - **KI-Nutzung:** „Welchen Teil hat die KI geschrieben, und wie hast du ihn geprüft?"
 4. **Nach jeder Antwort:** Sag knapp, ob die Antwort für eine Jury überzeugend wäre (✅ / ⚠️ / ❌), und warum. Bei ⚠️ oder ❌ erkläre den Punkt kurz und stelle eine einfachere Nachfrage.

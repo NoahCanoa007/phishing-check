@@ -901,15 +901,22 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 
 ## 2026-12-29 – README genauer gemacht
 
-**Tool:** Claude Code (Claude Opus 5.6)
-**Dauer:** noch nicht eingetragen
+**Tool:** Claude Code (Claude Opus 5.6); ChatGPT; Claude (Projekt-Chat)
+**Dauer:** ca. 30 Minuten
 
 **Was die KI gemacht hat:**
-- Claude Code: die README nach meinen fünf Punkten geändert, die Kennzahlen nach dem Auswertungsplan in `ENTSCHEIDUNGEN.md` kurz erklärt und zwei Zeilen der Tabelle „Stand“ genauer gemacht
+- ChatGPT: vier Hinweise zur Genauigkeit der README gegeben (einzelne Warnsignale statt Urteil über die ganze Nachricht, Grenze des Beleg-Prüfers, Kennzahlen, Herkunft der Beispiele)
+- Claude (Projekt-Chat): die vier Hinweise mit der README verglichen, den fünften Punkt zum Codebuch ergänzt und den Auftrag an Claude Code formuliert
+- Claude Code: die README nach diesen fünf Punkten geändert, die Kennzahlen nach dem Auswertungsplan in `ENTSCHEIDUNGEN.md` kurz erklärt und zwei Zeilen der Tabelle „Stand“ genauer gemacht
 - Claude Code: meine Angabe zur Herkunft der Beispiele mit diesem Protokoll verglichen, auf Abweichungen hingewiesen und eine genauere Fassung vorgeschlagen
+- Claude Code: sechs ungenaue Stellen in vier anderen Dateien gefunden, Änderungen vorgeschlagen und nach meiner Zustimmung eingetragen
 
 **Meine Eigenleistung:**
-- Vorgegeben, was genauer werden soll: einzelne Warnsignale statt Urteil über die ganze Nachricht, Grenze des Beleg-Prüfers, Kennzahlen, Herkunft der Beispiele, neutrale Stellen im Prompt
+- Über die Änderungen entschieden
 - Die Fassung zur Herkunft der Beispiele ausgewählt
 
-**Dateien:** `README.md`, `AI_USAGE.md`
+**Geprüft / korrigiert:**
+- Claude Code: Der Prompt ist nach der Änderung an `WARNSIGNALE.md` Zeichen für Zeichen gleich wie in Commit `c897d68`
+- Alle Tests: 688 grün, 17 bekannte Grenzen (`xfail`)
+
+**Dateien:** `README.md`, `WARNSIGNALE.md`, `CLAUDE.md`, `.claude/skills/auswertung/SKILL.md`, `.claude/skills/jury-check/SKILL.md`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`

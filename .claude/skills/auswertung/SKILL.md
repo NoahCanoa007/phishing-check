@@ -28,8 +28,8 @@ Beantwortet die Forschungsfrage: **Erkennt das Sprachmodell Warnsignale zuverlä
 
 **Tabelle 1: pro Warnsignal**
 
-| Warnsignal | Anzahl (Labels) | Regeln P | Regeln R | Regeln F1 | KI P | KI R | KI F1 |
-|---|---|---|---|---|---|---|---|
+| Warnsignal | Anzahl (Labels) | Regeln P | Regeln R | Regeln F1 | Regeln Enthaltungen | Regeln Abdeckung | KI P | KI R | KI F1 | KI Enthaltungen | KI Abdeckung |
+|---|---|---|---|---|---|---|---|---|---|---|---|
 
 **Tabelle 2: Gesamt** für beide Ansätze: Durchschnitt über die Signale, je Kennzahl nur über Signale, bei denen beide Ansätze einen Wert haben. Ausgeschlossene Signale nennen (`ENTSCHEIDUNGEN.md`, 2026-12-28, Auswertungsplan).
 

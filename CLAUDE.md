@@ -51,7 +51,7 @@ Für alle Agenten gilt: keine Testmails öffnen; Gmail nur mit meiner ausdrückl
 - **Keine echte Schadsoftware.** Für die Hash-Abfrage nur die EICAR-Testdatei.
 - **Anhänge echter Mails nie öffnen oder hochladen**, nur Dateiname und Hash prüfen. Keine privaten Dateien zu VirusTotal.
 - **HTML aus .eml-Dateien nie anzeigen oder ausführen**, externe Inhalte (Bilder, Tracking) nie laden. Echte .eml-Dateien nur in `data/raw/`.
-- **Keine kopierten Phishing-Texte** aus dem Phishing-Radar und **keine echten persönlichen Nachrichten** in öffentliche Dateien. Rohdaten liegen in `data/raw/` (gitignored). Öffentlich nur Quellen-Links, Labels oder anonymisierte bzw. selbst geschriebene Beispiele.
+- **Keine kopierten Phishing-Texte** aus dem Phishing-Radar und **keine echten persönlichen Nachrichten** in öffentliche Dateien. Rohdaten liegen in `data/raw/` (gitignored). Öffentlich nur Quellen-Links, Labels oder anonymisierte bzw. frei erfundene Beispiele.
 - `privat/` ist gitignored und enthält persönliche Infos. Nie daraus in öffentliche Dateien kopieren.
 - Bevor ich committe: prüfe auf Keys, persönliche Daten und Rohdaten.
 
@@ -63,7 +63,7 @@ src/
   domains.py      # Link-/Domain-Prüfung, Lookalikes
   llm.py          # Anbindung Sprachmodell, JSON-Antwort
   evidence.py     # Beleg-Prüfer: Zitat wirklich in der Nachricht?
-  evaluate.py     # Auswertung: Precision/Recall pro Warnsignal
+  evaluate.py     # Auswertung: Precision, Recall, F1 und Abdeckung pro Warnsignal
   links.py        # Stufe 2: sichtbarer Link-Text vs. Ziel
   files.py        # Stufe 3: gefährliche Dateiendungen, VirusTotal-Hash (Referenz)
   eml_reader.py   # Stufe 4: .eml-Dateien einlesen
@@ -90,7 +90,7 @@ Die Definitionen in `WARNSIGNALE.md` gelten gleichermaßen für meine Labels, di
 - **Textvergleich (6):** Zeitdruck · Drohung oder negative Konsequenzen · Aufforderung zur Dateneingabe oder zum Login · Unpersönliche Anrede · Gewinn- oder Belohnungsversprechen · Rechtschreib- oder Grammatikfehler
 - **Getrennt geprüft (2):** Verdächtiger Link/Domain · Ungewöhnlicher Absender. Im Textvergleich immer „nicht beurteilbar“.
 - Definitionen und feste Listen dürfen nur während der Entwicklung geändert werden; vor der Arbeit mit der Testmenge stehen sie fest.
-- **Beispiele im Codebuch sind selbst geschrieben.** Schlag mir nie Beispiele vor, die aus dem Phishing-Radar, meinem Postfach oder anderen Untersuchungsdaten stammen oder ihnen nachgebildet sind.
+- **Beispiele im Codebuch sind frei erfunden, einige wurden von KI-Werkzeugen vorgeschlagen.** Schlag mir nie Beispiele vor, die aus dem Phishing-Radar, meinem Postfach oder anderen Untersuchungsdaten stammen oder ihnen nachgebildet sind.
 
 ## Subagents
 In this project, use only the project subagents (repo-suche, geruest-bauer, pruefer, methodik-berater). Never use the global scout, coder or advisor here.
