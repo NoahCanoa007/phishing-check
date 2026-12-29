@@ -951,19 +951,21 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 
 ## 2026-12-29 – Einfrieren vorbereitet
 
-**Tool:** Claude Code (Claude Opus 5.6)
-**Dauer:** noch nicht eingetragen
+**Tool:** Claude Code (Claude Opus 5.6), Claude (Projekt-Chat)
+**Dauer:** ca. 30 Minuten
 
 **Was die KI gemacht hat:**
 - Claude Code: eine Liste der offenen Punkte vor dem Einfrieren erstellt und Lösungen vorgeschlagen
 - Claude Code: das Programm für die leere Testmappe und die Prüfung der fertigen Mappe geschrieben (`src/testmenge.py`), dazu das Skript für die Ziehung der zweiten Kontrolle (`src/kontrollziehung.py`) und Tests mit erfundenen Daten
 - Claude Code: den alten Aufgaben-Kommentar in `src/rules.py` entfernt, ohne den Code zu ändern
 - Claude Code: `data` und `privat` ein zweites Mal ungelesen gesichert und Anzahl, Größe und Datum der Dateien verglichen
+- Claude (Projekt-Chat): die Vorschläge zu den vier Entscheidungen erklärt, Aufträge formuliert und die Leseliste vor dem Einfrieren geordnet
 
 **Meine Eigenleistung:**
-- Über die vier Punkte entschieden und die Mails für den Ausschluss bei der zweiten Kontrolle festgelegt
+- Alle vier Entscheidungen getroffen und die Mails für den Ausschluss bei der zweiten Kontrolle festgelegt
 - Die Dateien von prompt1 bei OpenAI selbst gelöscht
 - Die Einschränkung zu ChatGPT festgelegt
+- Codebuch, Auswertungsplan, Marker-Ablauf und Vermutung selbst gelesen und geprüft. Keine Stelle war unklar, die Vermutung ist richtig übernommen
 
 **Geprüft / korrigiert:**
 - Alle Tests: 716 grün, 17 bekannte Grenzen (`xfail`). Kompletter Probelauf mit einer Attrappe: bestanden
