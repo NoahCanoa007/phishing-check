@@ -1039,3 +1039,18 @@ Von Claude Code umgesetzt und nur mit erfundenen Daten getestet. Die Testmappe w
 - **Grenze (Hinweis von Claude Code):** Das Modell liest jetzt nicht mehr ausdrücklich, dass ein Signal auch in legitimen Mails vorkommen kann. Die Kriterien ändert das nicht, denn sie hängen nirgends davon ab, ob eine Mail legitim ist.
 
 **Nachtrag 2026-12-29 – Herkunft der Beispiele im Codebuch:** Nach dem Senden von prompt1 wurde in `WARNSIGNALE.md` eine Zeile der Einleitung genauer gemacht. Statt „selbst geschrieben“ steht dort „frei erfunden, einige wurden von KI-Werkzeugen vorgeschlagen“. Die Zeile kommt nicht in den Prompt. Definitionen, Kriterien und Beispiele sind unverändert, und der Prompt ist Zeichen für Zeichen gleich geblieben (Prüfsummen verglichen).
+
+## 2026-12-29 – Festlegungen für die Prompt-Runde
+
+**Zeitpunkt:** eingetragen am 29.12.2026 um 12:11 Uhr. Die Antworten von prompt1 waren abgeholt, die Auswertung war aber noch nicht gestartet. Ich hatte noch kein Ergebnis gesehen.
+
+Meine Festlegungen im Wortlaut:
+
+> 1. FEHLER: Ich möchte nur Fehler verbessern, die auch bei anderen Nachrichten auftreten können. Mein Grund ist, dass ich vermeiden möchte, den Prompt zu stark an meine Entwicklungsmenge anzupassen und dadurch ein verfälschtes Ergebnis zu bekommen.
+>
+> 2. LABELS: Falls mir ein falsches Label auffällt, überprüfe ich es anhand des Codebuchs und dokumentiere die Änderung mit einer Begründung. Anschließend werden beide Promptfassungen und die Regeln mit denselben korrigierten Labels ausgewertet. Dadurch bleibt der Vergleich fair und nachvollziehbar.
+>
+> 3. ANTWORTLÄNGE: Ich bin mit der Reduzierung auf 5.000 Tokens einverstanden. Für prompt2 bleiben es noch 25.000 Tokens, damit sich zwischen den beiden Promptfassungen ausschließlich meine Anweisungen ändern. Nach dem Vergleich und vor dem Einfrieren reduzieren wir die Obergrenze auf 5.000 Tokens. Ändere sie also jetzt noch nicht.
+
+- **Vorschläge von Claude Code:** Punkt 1 und 2 nach dem Vorbild der Verbesserungsrunde für die Regeln, bei Punkt 3 die 5.000 Tokens. Dass die Obergrenze bei prompt2 noch gleich bleibt, habe ich selbst entschieden.
+- **Anlass für Punkt 3:** Die längste Antwort von prompt1 hatte 460 Tokens, das Nachdenken des Modells eingeschlossen. Das war die einzige Angabe über die Antworten, die schon bekannt war, neben der Zahl der gültigen Antworten (50 von 50) und den Kosten (0,54 $).
