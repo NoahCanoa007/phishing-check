@@ -126,8 +126,8 @@ def probelauf(ordner):
 
 
 def main():
-    # prompt2 und die gültige Fassung gibt es erst nach dem Prompt-Test. Für den Probelauf
-    # werden sie kurz ersetzt und danach zurückgestellt.
+    # prompt2 gibt es nur hier, damit auch der Vergleich zweier Fassungen geprüft wird.
+    # Für den Probelauf wird es kurz eingesetzt und danach zurückgestellt.
     alt = prompt.ANWEISUNGEN["prompt2"], prompt.GUELTIGE_FASSUNG
     if prompt.ANWEISUNGEN["prompt2"] is None:
         prompt.ANWEISUNGEN["prompt2"] = prompt.ANWEISUNGEN["prompt1"] + "\n(nur für den Probelauf)"

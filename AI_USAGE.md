@@ -920,3 +920,28 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Alle Tests: 688 grün, 17 bekannte Grenzen (`xfail`)
 
 **Dateien:** `README.md`, `WARNSIGNALE.md`, `CLAUDE.md`, `.claude/skills/auswertung/SKILL.md`, `.claude/skills/jury-check/SKILL.md`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
+
+## 2026-12-29 – prompt1 ausgewertet, Abweichungen geprüft, prompt1 bleibt
+
+**Tool:** Claude Code (Claude Opus 5.6)
+**Dauer:** noch nicht eingetragen
+
+**Was die KI gemacht hat:**
+- Claude Code: die Auswertung in `src/prompttest.py` ergänzt (Zahlen der Regeln, alle Abweichungen vom Label, nicht gefundene Belege, alles nur als Zahlen und Kennungen) und Tests mit erfundenen Daten geschrieben
+- Claude Code: für die Prompt-Runde zwei Regeln nach dem Vorbild von Phase 2 und die Obergrenze von 5.000 Tokens vorgeschlagen
+- Claude Code: die Ordner `data` und `privat` ungelesen gesichert und Anzahl, Größe und Datum der Dateien verglichen. Geprüft, dass der Löschbefehl nur Dateien bei OpenAI löscht
+- Claude Code: beide Auswertungen nachgerechnet und dokumentiert und berechnet, dass die gültige Regelfassung bei Drohung gleich bleibt
+- Claude Code: bei K31 auf einen Satz im Codebuch hingewiesen, den meine erste Begründung nicht berücksichtigt hatte. Danach habe ich das Label geändert
+- Claude Code: Antwortlänge und gültige Fassung in `src/prompt.py` eingetragen
+
+**Meine Eigenleistung:**
+- Die Regeln für die Prompt-Runde vor der ersten Auswertung festgelegt und begründet
+- prompt1 abgeholt und beide Auswertungen selbst gestartet
+- Die fünf Abweichungen in den Mails selbst nach dem Codebuch geprüft, zwei Labels geändert (N06, K31) und drei behalten
+- Entschieden und begründet, dass es kein prompt2 gibt
+
+**Geprüft / korrigiert:**
+- Alle Tests: 691 grün, 17 bekannte Grenzen (`xfail`). Kompletter Probelauf mit einer Attrappe: bestanden
+- Der Prompt ist Zeichen für Zeichen gleich wie beim Senden (Commit `c897d68`)
+
+**Dateien:** `src/prompttest.py`, `src/prompt.py`, `src/probelauf.py`, `tests/test_prompttest.py`, `tests/test_llm.py`, `results/prompt1_entwicklung.md`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`

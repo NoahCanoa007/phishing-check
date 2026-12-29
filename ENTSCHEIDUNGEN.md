@@ -1069,7 +1069,7 @@ Nach der Auswertung von prompt1 (`results/prompt1_entwicklung.md`) habe ich die 
 
 | Kennung | Signal | Grund |
 |---|---|---|
-| K31 | Drohung | Die Bestätigung ist eine Voraussetzung für die Aktivierung. Es wird kein konkreter Nachteil angekündigt. |
+| K31 | Drohung | Die Bestätigung ist eine Voraussetzung für die Aktivierung. Es wird kein konkreter Nachteil angekündigt. **(Später am selben Tag geändert zu „vorhanden“, siehe nächster Eintrag.)** |
 | N07 | Drohung | Die Einschränkung ist schon eingetreten. Es wird nicht ausdrücklich erklärt, dass die geforderte Handlung sie aufhebt. |
 | N11 | Rechtschreibung | Am Ende eines Aufzählungspunkts fehlt der Punkt, auch im Original. Ich habe keine eindeutige Regel gefunden, die ihn dort verlangt, und möchte nur klare Verstöße zählen. |
 | N17 | Rechtschreibung | Das ausgelassene Hilfsverb lässt sich aus dem Satzbau ergänzen, deshalb kein eindeutiger Fehler. |
@@ -1087,3 +1087,26 @@ Nach der Auswertung von prompt1 (`results/prompt1_entwicklung.md`) habe ich die 
 | neue | 6 | 0 | 10 → 11 | 34 → 33 | 0,55 | 0,52 |
 
 Bei den anderen Signalen ändert sich nichts, weil jedes Signal für sich entschieden wird.
+
+## 2026-12-29 – K31 doch „vorhanden“, prompt1 bleibt, Antwortlänge 5.000
+
+**Zeitpunkt:** nach der Auswertung von prompt1 und nach der Prüfung der fünf Abweichungen. Ich kannte das Ergebnis also schon.
+
+**1. Label K31, Drohung:** jetzt „vorhanden“. Das ersetzt meine Entscheidung im vorigen Eintrag.
+
+| Kennung | Signal | Änderung | Grund |
+|---|---|---|---|
+| K31 | Drohung | „nicht vorhanden“ → „vorhanden“ | Die Aktivierung des Kontos kann erst beginnen, nachdem ich meine E-Mail-Adresse bestätigt habe. Damit ist die Bedingung aus Listenpunkt 6 erfüllt. Ich möchte bei K31 und N06 denselben Maßstab anwenden. |
+
+- Der Hinweis auf den Codebuch-Satz („Es zählt auch, wenn ein Vorgang erst läuft, nachdem der Empfänger gehandelt hat“) kam von Claude Code. Entschieden habe ich selbst.
+- **Neuer Stand der fünf Abweichungen:** In zwei Fällen (N06, K31) habe ich mein Label geändert, beide stimmen jetzt mit dem Modell überein. In drei Fällen (N07, N11, N17) bleibt mein Label.
+- **Wirkung auf den Vergleich:** Auch diese Änderung verbessert den Wert des Modells und verschlechtert den der Regeln. Beide werden mit denselben Labels ausgewertet, alle früheren Werte bleiben stehen (`results/prompt1_entwicklung.md`).
+- **Regelfassung bei Drohung:** Es gilt weiter die neue Fassung (`c3da6eb`). Beide Fassungen haben auch K31 nicht gemeldet. Mit beiden Label-Änderungen hat die erste Fassung F1 = 0,20 und die neue F1 = 0,50 (berechnet).
+
+**2. prompt1 bleibt, es gibt kein prompt2.** Ich verzichte auf die ursprünglich geplante Verbesserungsrunde.
+
+- **Mein Grund:** Die wenigen verbleibenden Abweichungen betreffen hauptsächlich Grenzfälle, die bereits im Codebuch geregelt sind. Ich möchte vermeiden, den Prompt zu stark an einzelne Nachrichten der Entwicklungsmenge anzupassen.
+- **Hinweis von Claude Code:** Die Regeln hatten eine Verbesserungsrunde, der Prompt nicht. Ein Vorteil für das Modell entsteht dadurch nicht.
+- **Umsetzung:** `GUELTIGE_FASSUNG = "prompt1"` in `src/prompt.py`. Diese Fassung benutzen die Marker-Messung und die Testmenge.
+
+**3. Antwortlänge:** Die Obergrenze steht jetzt auf 5.000 Tokens, wie am 29.12. festgelegt. Einen Vergleich mit prompt2, der vorher abgewartet werden sollte, gibt es nicht mehr. Der Prompt ist Zeichen für Zeichen gleich geblieben, auch Modell, Denkaufwand und JSON-Format (Prüfsummen mit Commit `c897d68` verglichen).

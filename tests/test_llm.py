@@ -94,11 +94,17 @@ def test_nicht_doppelt_senden(gesendet):
 
 
 def test_kostengrenze(tmp_path):
-    llm.kosten_merken(tmp_path, "frueher", 19.95)
+    """Knapp über der Grenze wird nichts gesendet, knapp darunter schon."""
+    anfrage = llm.hoechstkosten(llm.anfragen_bauen(NACHRICHTEN, ["X01"], "prompt1"))
+    frei = llm.KOSTENGRENZE - anfrage           # so viel darf vorher ausgegeben sein
     client = Attrappe()
+    llm.kosten_merken(tmp_path, "frueher", frei + 0.001)
     with pytest.raises(SystemExit):
         llm.senden("prompt1", client, NACHRICHTEN, ["X01"], tmp_path, frage=lambda _: "senden")
     assert client.aufrufe == []
+    llm.kosten_merken(tmp_path, "frueher", frei - 0.001)
+    llm.senden("prompt1", client, NACHRICHTEN, ["X01"], tmp_path, frage=lambda _: "senden")
+    assert client.aufrufe != []
 
 
 def test_jeder_lauf_benutzt_die_richtige_fassung(monkeypatch):

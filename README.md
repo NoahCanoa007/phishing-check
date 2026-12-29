@@ -55,8 +55,8 @@ Fälle, die ich selbst als „nicht beurteilbar“ gelabelt habe, zählen nicht 
 | Datensatz (Auswahl, Anonymisierung, Labels) | 🔄 in Arbeit (Entwicklungsmenge gelabelt, Testmenge noch ungeöffnet) |
 | Regel-Engine (`src/rules.py`) | 🔄 alle 6 Signale umgesetzt, Verbesserungsrunde abgeschlossen, noch nicht eingefroren |
 | Domain-Prüfung (`src/domains.py`) | ⏳ Ausblick (Testliste `data/domains.csv` fertig) |
-| Anbindung Sprachmodell (`src/llm.py`) | 🔄 in Arbeit (Programm und erster Prompt fertig, prompt1 am 29.12.2026 um 11:43 Uhr mit 50 Entwicklungsmails gesendet, noch keine Ergebnisse) |
-| Auswertung (`src/evaluate.py`) | 🔄 in Arbeit (Programme fertig, Regeln an der Entwicklungsmenge gemessen: [`results/messung_entwicklung.md`](results/messung_entwicklung.md), Ergebnisse der Testmenge offen) |
+| Anbindung Sprachmodell (`src/llm.py`) | 🔄 in Arbeit (Programm und Prompt fertig, am 29.12.2026 mit 50 Entwicklungsmails getestet, noch nicht eingefroren, Testmenge noch nicht gesendet) |
+| Auswertung (`src/evaluate.py`) | 🔄 in Arbeit (Programme fertig, an der Entwicklungsmenge gemessen: [Regeln](results/messung_entwicklung.md), [Sprachmodell](results/prompt1_entwicklung.md). Das Hauptergebnis aus der Testmenge ist noch offen) |
 | Erweiterungen: Links, Dateianhänge, E-Mail-Dateien, Web-App | ⏳ Ausblick |
 
 ## Starten (Windows, PowerShell)

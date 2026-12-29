@@ -16,7 +16,7 @@ from src.ki_antwort import LABELS, SCHLUESSEL
 
 MODELL = "gpt-6.2-sol"
 DENKAUFWAND = "medium"      # mittel
-MAX_AUSGABE = 25_000        # Obergrenze je Antwort in Tokens, das „Nachdenken“ zählt mit
+MAX_AUSGABE = 5_000         # Obergrenze je Antwort in Tokens, das „Nachdenken“ zählt mit
 
 CODEBUCH = Path("WARNSIGNALE.md")
 # Diese allgemeinen Regeln kommen mit in den Prompt. Einleitung und Arbeitshinweise nicht.
@@ -42,7 +42,8 @@ NEUTRAL = (
      "Einzelne verdeckte Wörter"),
 )
 
-# Wörtlich von Noah. prompt2 entsteht erst in der Verbesserungsrunde.
+# Wörtlich von Noah. prompt2 gibt es nicht: Auf die Verbesserungsrunde wurde verzichtet
+# (ENTSCHEIDUNGEN.md, 2026-12-29).
 ANWEISUNGEN = {
     "prompt1": """\
 1. Untersuche die folgende Nachricht anhand des Codebuchs auf die sechs Warnsignale. Bewerte jedes Signal einzeln mit „vorhanden“, „nicht vorhanden“ oder „nicht beurteilbar“. Halte dich dabei ausschließlich an die Definitionen im Codebuch.
@@ -54,9 +55,9 @@ Gib für jedes der sechs Signale ausschließlich das Label und den dazugehörige
     "prompt2": None,
 }
 
-# Steht erst nach dem Prompt-Test fest: "prompt1" oder "prompt2". Diese Fassung
+# Festgelegt nach dem Prompt-Test (ENTSCHEIDUNGEN.md, 2026-12-29). Diese Fassung
 # benutzen die Marker-Messung und die Testmenge.
-GUELTIGE_FASSUNG = None
+GUELTIGE_FASSUNG = "prompt1"
 
 # Je Signal genau zwei Felder: das Label (drei erlaubte Wörter) und der Beleg
 JSON_FORMAT = {

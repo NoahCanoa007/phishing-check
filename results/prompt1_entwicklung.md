@@ -2,7 +2,7 @@
 
 **Das ist nicht das Hauptergebnis.** Die Werte stammen aus der Entwicklungsmenge, an der Codebuch und Regeln entwickelt wurden. Das Hauptergebnis kommt aus der Testmenge. Hier stehen nur Zahlen und Kennungen, keine Mailtexte und keine Zitate.
 
-**Stand: vor der Prüfung der fünf Abweichungen** (unten). Diese Werte bleiben stehen, auch wenn sich danach ein Label ändert.
+**Die Werte bis zum Abschnitt „Grenzen“ gelten vor der Prüfung der fünf Abweichungen** (unten). Sie bleiben stehen. Danach habe ich zwei Labels geändert, die neuen Werte stehen im letzten Abschnitt.
 
 - **Datum:** 29.12.2026, nach 12:11 Uhr von mir gestartet (nach meinen Festlegungen für die Prompt-Runde, `ENTSCHEIDUNGEN.md`, Commit `736399b`)
 - **Nachrichten:** alle 50 Entwicklungsmails, einschließlich der selbst geschriebenen
@@ -54,3 +54,25 @@ Bei den anderen vier Signalen gibt es keine Abweichung. Das Modell hat kein vorh
 - Es ist nur ein Durchlauf, die Antworten des Modells können schwanken.
 - Manche Signale kommen selten vor, Gewinn oder Belohnung nur sechsmal.
 - Die Labels stammen nur von mir.
+
+## Zweite Auswertung nach zwei Label-Änderungen (29.12.2026)
+
+Dieselben Antworten von prompt1, es wurde nichts neu gesendet. Auch das ist die **Entwicklungsmenge und nicht das Hauptergebnis**.
+
+- **Geändert:** N06 und K31, beide Drohung, von „nicht vorhanden“ zu „vorhanden“ (Gründe: `ENTSCHEIDUNGEN.md`, 2026-12-29)
+- **Geprüft wurden nur die fünf Fälle, in denen Modell und Label abwichen.** Beide Änderungen stimmen mit dem Modell überein. Sie verbessern den Wert des Modells und verschlechtern den der Regeln.
+- **Regeln, Prompt und Programm:** unverändert
+
+| Warnsignal | Verfahren | TP | FP | FN | TN | Precision | Recall | F1 | F1 vorher |
+|---|---|---|---|---|---|---|---|---|---|
+| 2 Drohung | Modell | 18 | 1 | 0 | 31 | 0,95 | 1,00 | 0,97 | 0,91 |
+| | Regeln | 6 | 0 | 12 | 32 | 1,00 | 0,33 | 0,50 | 0,55 |
+
+Bei den anderen fünf Signalen sind alle Werte gleich geblieben.
+
+| Mittlerer F1-Wert | vorher | nachher |
+|---|---|---|
+| Modell | 0,98 | 0,99 |
+| Regeln | 0,64 | 0,64 |
+
+**Verbleibende Abweichungen:** N07 (Drohung), N11 und N17 (Rechtschreibung), alle drei Fehlalarme des Modells. Belege (110 von 110), Enthaltungen (keine) und Probleme (keine) sind unverändert.
