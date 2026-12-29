@@ -6,6 +6,8 @@
 
 Erkennt ein KI-Sprachmodell Phishing-Warnsignale zuverlässiger als feste Regeln – und kann es seine Einschätzung mit echten Textstellen aus der Nachricht belegen?
 
+Untersucht wird die Erkennung einzelner Warnsignale. Das Programm entscheidet nicht, ob eine Nachricht insgesamt Phishing ist.
+
 ## Idee
 
 Phishing-Nachrichten werden immer schwerer zu erkennen, auch weil Betrüger selbst KI einsetzen. Dieses Projekt vergleicht zwei Ansätze an denselben Nachrichten:
@@ -13,11 +15,11 @@ Phishing-Nachrichten werden immer schwerer zu erkennen, auch weil Betrüger selb
 1. **Regel-Engine:** feste Regeln (reguläre Ausdrücke und Wortlisten) für einzelne Warnsignale.
 2. **Sprachmodell:** Ein KI-Modell bewertet dieselben Nachrichten und muss zu jedem erkannten Warnsignal eine **wörtliche Textstelle** als Beleg nennen.
 
-Ein **Beleg-Prüfer** kontrolliert danach, ob diese Textstelle wirklich in der Nachricht steht oder vom Modell erfunden wurde. Am Ende wird pro Warnsignal ausgewertet, wie oft beide Ansätze richtig liegen, etwas übersehen oder fälschlich anschlagen (Precision und Recall).
+Ein **Beleg-Prüfer** kontrolliert danach, ob das Zitat wörtlich in der Nachricht vorkommt. Er prüft nicht, ob es die Einschätzung inhaltlich begründet. Am Ende wird pro Warnsignal ausgewertet, wie oft beide Ansätze richtig liegen, etwas übersehen oder fälschlich anschlagen.
 
 ## Warnsignale
 
-Grundlage ist ein eigenes Codebuch ([`WARNSIGNALE.md`](WARNSIGNALE.md)). Es gilt gleichermaßen für die manuellen Labels, die Regel-Engine und den Prompt des Sprachmodells.
+Grundlage ist ein eigenes Codebuch ([`WARNSIGNALE.md`](WARNSIGNALE.md)). Es gilt gleichermaßen für die manuellen Labels, die Regel-Engine und den Prompt des Sprachmodells. Im Prompt sind sechs Hinweise auf Phishing oder die Herkunft der Nachrichten neutral formuliert, damit das Modell nicht voreingenommen ist. Die Definitionen und Kriterien sind dieselben.
 
 | Im Textvergleich | Getrennt geprüft |
 |---|---|
@@ -30,17 +32,31 @@ Grundlage ist ein eigenes Codebuch ([`WARNSIGNALE.md`](WARNSIGNALE.md)). Es gilt
 - **Einheitliche Eingabe:** Beide Ansätze bekommen nur Betreff und Nachrichtentext, anonymisiert nach denselben Regeln.
 - Alle Entscheidungen mit Datum und Begründung stehen in [`ENTSCHEIDUNGEN.md`](ENTSCHEIDUNGEN.md).
 
+## Auswertung
+
+Verglichen wird mit meinen eigenen Labels, für jedes Warnsignal und jedes Verfahren getrennt.
+
+| Kennzahl | Bedeutung |
+|---|---|
+| Precision | Anteil der gemeldeten Warnsignale, die richtig sind |
+| Recall | Anteil der vorhandenen Warnsignale, die erkannt wurden |
+| **F1** (Hauptmaß) | Fasst Precision und Recall zu einer Zahl zwischen 0 und 1 zusammen: F1 = 2·TP / (2·TP + FP + FN). TP = richtig erkannt, FP = Fehlalarm, FN = übersehen |
+| Enthaltungen | Das Verfahren antwortet „nicht beurteilbar“ oder das Modell liefert auch nach Wiederholung keine gültige Antwort. Sie werden getrennt gezählt. War das Signal vorhanden, gilt es als nicht erkannt. War es nicht vorhanden, ist die Enthaltung kein Fehlalarm |
+| Abdeckung | Anteil der Fälle ohne Enthaltung |
+
+Fälle, die ich selbst als „nicht beurteilbar“ gelabelt habe, zählen nicht in die Hauptauswertung. Ihre Anzahl wird genannt. Wörtlich gefundene Zitate werden getrennt gezählt und ändern nichts daran, ob ein Label als richtig gilt.
+
 ## Stand (Dezember 2026)
 
 | Baustein | Stand |
 |---|---|
-| Methodik, Codebuch für 6 Warnsignale | ✅ fertig |
+| Methodik, Codebuch für 6 Warnsignale | ✅ fertig, noch nicht eingefroren |
 | Beleg-Prüfer (`src/evidence.py`) mit Tests | ✅ fertig |
 | Datensatz (Auswahl, Anonymisierung, Labels) | 🔄 in Arbeit (Entwicklungsmenge gelabelt, Testmenge noch ungeöffnet) |
 | Regel-Engine (`src/rules.py`) | 🔄 alle 6 Signale umgesetzt, Verbesserungsrunde abgeschlossen, noch nicht eingefroren |
 | Domain-Prüfung (`src/domains.py`) | ⏳ Ausblick (Testliste `data/domains.csv` fertig) |
 | Anbindung Sprachmodell (`src/llm.py`) | 🔄 in Arbeit (Programm und erster Prompt fertig, prompt1 am 29.12.2026 um 11:43 Uhr mit 50 Entwicklungsmails gesendet, noch keine Ergebnisse) |
-| Auswertung (`src/evaluate.py`) | 🔄 in Arbeit (Programme fertig, Ergebnisse offen) |
+| Auswertung (`src/evaluate.py`) | 🔄 in Arbeit (Programme fertig, Regeln an der Entwicklungsmenge gemessen: [`results/messung_entwicklung.md`](results/messung_entwicklung.md), Ergebnisse der Testmenge offen) |
 | Erweiterungen: Links, Dateianhänge, E-Mail-Dateien, Web-App | ⏳ Ausblick |
 
 ## Starten (Windows, PowerShell)
@@ -56,7 +72,7 @@ python -m pytest
 
 ## Datenschutz
 
-Das Repository enthält **keine echten E-Mails** und keine kopierten Texte aus dem Phishing-Radar. Rohdaten und persönliche Angaben werden von Git ignoriert. An das Sprachmodell gehen nur Nachrichten, die ich einzeln auf persönliche Angaben geprüft und freigegeben habe. Alle Beispiele im Repository sind selbst geschrieben. API-Schlüssel stehen nur in einer lokalen `.env`-Datei.
+Das Repository enthält **keine echten E-Mails** und keine kopierten Texte aus dem Phishing-Radar. Rohdaten und persönliche Angaben werden von Git ignoriert. An das Sprachmodell gehen nur Nachrichten, die ich einzeln auf persönliche Angaben geprüft und freigegeben habe. Die Beispiel- und Testsätze sind frei erfunden. Viele Testsätze und einige Beispiele im Codebuch stammen von KI-Werkzeugen, vor allem von Claude Code. Einen großen Teil davon habe ich geprüft, Einzelheiten stehen in [`AI_USAGE.md`](AI_USAGE.md). Die Testliste `data/domains.csv` enthält auch echte Domains. API-Schlüssel stehen nur in einer lokalen `.env`-Datei.
 
 ## KI-Nutzung
 

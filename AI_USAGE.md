@@ -898,3 +898,18 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Kompletter Probelauf mit einer Attrappe: bestanden
 
 **Dateien:** `src/prompt.py`, `tests/test_prompt.py`, `results/prompt1_beispiel.txt`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`
+
+## 2026-12-29 – README genauer gemacht
+
+**Tool:** Claude Code (Claude Opus 5.6)
+**Dauer:** noch nicht eingetragen
+
+**Was die KI gemacht hat:**
+- Claude Code: die README nach meinen fünf Punkten geändert, die Kennzahlen nach dem Auswertungsplan in `ENTSCHEIDUNGEN.md` kurz erklärt und zwei Zeilen der Tabelle „Stand“ genauer gemacht
+- Claude Code: meine Angabe zur Herkunft der Beispiele mit diesem Protokoll verglichen, auf Abweichungen hingewiesen und eine genauere Fassung vorgeschlagen
+
+**Meine Eigenleistung:**
+- Vorgegeben, was genauer werden soll: einzelne Warnsignale statt Urteil über die ganze Nachricht, Grenze des Beleg-Prüfers, Kennzahlen, Herkunft der Beispiele, neutrale Stellen im Prompt
+- Die Fassung zur Herkunft der Beispiele ausgewählt
+
+**Dateien:** `README.md`, `AI_USAGE.md`
