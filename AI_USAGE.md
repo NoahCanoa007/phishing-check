@@ -857,7 +857,7 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 ## 2026-12-28 – Prompt, Vermutung und Testlauf
 
 **Tool:** Claude Code (Claude Opus 5.6); Claude (Aufbau und Leitfragen zum Prompt)
-**Dauer:** noch nicht eingetragen
+**Dauer:** ca. 45 Minuten (von mir geschätzt). Zusammen mit den ca. 45 Minuten im vorigen Eintrag war es nach der Verbesserungsrunde insgesamt ca. 1,5 Stunden am Abend, einschließlich Entscheidungen zum Sprachmodell, Freigabe der Mails, Prompt und Vermutung
 
 **Was die KI gemacht hat:**
 - Claude: Aufbau und Leitfragen für den Prompt
@@ -877,3 +877,24 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Kompletter Probelauf mit meinem Prompt und einer Attrappe: bestanden
 
 **Dateien:** `src/prompt.py`, `src/testmenge.py`, `src/testlauf.py`, `src/llm.py`, `src/marker.py`, `src/wiederholung.py`, `src/freigabe.py`, `src/messung.py`, `src/probelauf.py`, `tests/test_prompt.py`, `tests/test_testmenge.py`, `tests/test_llm.py`, `tests/test_wiederholung.py`, `tests/test_prompttest.py`, `results/prompt1_beispiel.txt`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`
+
+## 2026-12-29 – Prompt neutral gemacht, prompt1 gesendet
+
+**Tool:** Claude Code (Claude Opus 5.6); Claude (Projekt-Chat)
+**Dauer:** ca. 0,5 Stunden am Vormittag
+
+**Was die KI gemacht hat:**
+- Claude (Projekt-Chat): Anleitung für das OpenAI-Konto und den Schlüssel, Prüfung vor dem Senden
+- Claude (Projekt-Chat): auf verräterische Wörter im Codebuch-Teil des Prompts hingewiesen und den Auftrag an Claude Code vorformuliert
+- Claude Code: sechs Stellen im Codebuch-Teil des Prompts neutral gemacht und Tests dazu geschrieben (`c897d68`). Die Stellen mit „Screenshot“ und „Stempel“ hat Claude Code beim Durchsuchen selbst gefunden
+
+**Meine Eigenleistung:**
+- Entschieden und begründet, dass die Hinweise auf Phishing und die Herkunft der Nachrichten wegkommen
+- Den Techniktest mit einer erfundenen Nachricht selbst gestartet
+- prompt1 mit 50 Entwicklungsmails selbst gesendet (29.12.2026, 11:43 Uhr). Ergebnisse gibt es noch nicht
+
+**Geprüft / korrigiert:**
+- Alle Tests: 688 grün, 17 bekannte Grenzen (`xfail`). Zwei absichtlich eingebaute Fehler wurden bemerkt
+- Kompletter Probelauf mit einer Attrappe: bestanden
+
+**Dateien:** `src/prompt.py`, `tests/test_prompt.py`, `results/prompt1_beispiel.txt`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`
