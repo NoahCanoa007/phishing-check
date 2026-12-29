@@ -1054,3 +1054,36 @@ Meine Festlegungen im Wortlaut:
 
 - **Vorschläge von Claude Code:** Punkt 1 und 2 nach dem Vorbild der Verbesserungsrunde für die Regeln, bei Punkt 3 die 5.000 Tokens. Dass die Obergrenze bei prompt2 noch gleich bleibt, habe ich selbst entschieden.
 - **Anlass für Punkt 3:** Die längste Antwort von prompt1 hatte 460 Tokens, das Nachdenken des Modells eingeschlossen. Das war die einzige Angabe über die Antworten, die schon bekannt war, neben der Zahl der gültigen Antworten (50 von 50) und den Kosten (0,54 $).
+
+## 2026-12-29 – Die fünf Abweichungen von prompt1 geprüft
+
+Nach der Auswertung von prompt1 (`results/prompt1_entwicklung.md`) habe ich die fünf Fälle geprüft, bei denen Modell und Label abwichen. Entschieden habe ich nach dem Codebuch.
+
+**Label geändert:**
+
+| Kennung | Signal | Änderung | Grund |
+|---|---|---|---|
+| N06 | Drohung | „nicht vorhanden“ → „vorhanden“ | Die Rückerstattung steht mir bereits zu, aber die Auszahlung erfolgt laut Text erst nach meiner Bestätigung. Unterschied zu K31: Dort geht es nur darum, ein neues Konto zu aktivieren. |
+
+**Unverändert „nicht vorhanden“:**
+
+| Kennung | Signal | Grund |
+|---|---|---|
+| K31 | Drohung | Die Bestätigung ist eine Voraussetzung für die Aktivierung. Es wird kein konkreter Nachteil angekündigt. |
+| N07 | Drohung | Die Einschränkung ist schon eingetreten. Es wird nicht ausdrücklich erklärt, dass die geforderte Handlung sie aufhebt. |
+| N11 | Rechtschreibung | Am Ende eines Aufzählungspunkts fehlt der Punkt, auch im Original. Ich habe keine eindeutige Regel gefunden, die ihn dort verlangt, und möchte nur klare Verstöße zählen. |
+| N17 | Rechtschreibung | Das ausgelassene Hilfsverb lässt sich aus dem Satzbau ergänzen, deshalb kein eindeutiger Fehler. |
+
+**Offen vermerkt:**
+- Geprüft wurden nur die fünf Fälle, bei denen Modell und Label abwichen. Fehler, die Modell und Label gemeinsam haben, fallen so nicht auf.
+- In einem Fall (N06) habe ich mein Label geändert, es stimmt jetzt mit dem Modell überein. In vier Fällen bleibt mein Label.
+- **Wirkung auf den Vergleich (Hinweis von Claude Code):** Die Änderung an N06 verbessert den F1-Wert des Modells bei Drohung und verschlechtert den der Regeln, weil die Regel N06 nicht meldet. Ausgewertet werden beide mit denselben Labels. Die Werte vor der Änderung bleiben stehen.
+
+**Gültige Regelfassung bei Drohung:** bleibt die neue Fassung (`c3da6eb`). In der zweiten Messung hatten beide Fassungen bei Drohung keinen Fehlalarm und keine Enthaltung. Beide haben N06 also als „nicht vorhanden“ gewertet, und die Änderung wirkt bei beiden gleich: ein Signal mehr übersehen.
+
+| Fassung | TP | FP | FN | TN | F1 vorher | F1 nachher (berechnet) |
+|---|---|---|---|---|---|---|
+| erste | 2 | 0 | 14 → 15 | 34 → 33 | 0,22 | 0,21 |
+| neue | 6 | 0 | 10 → 11 | 34 → 33 | 0,55 | 0,52 |
+
+Bei den anderen Signalen ändert sich nichts, weil jedes Signal für sich entschieden wird.
