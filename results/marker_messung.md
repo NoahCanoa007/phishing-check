@@ -10,6 +10,7 @@
 - **Lauf marker:** Im Betreff steht [nicht sichtbar], sonst ist alles gleich
 - **Lauf kontrolle:** dieselben Mails mit unverändertem Betreff
 - **Programm:** `src/marker.py`
+- **Bei OpenAI gelöscht:** beide Läufe am 29.12.2026, 0 Dateien übrig
 
 ## Ergebnis
 

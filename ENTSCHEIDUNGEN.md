@@ -1166,3 +1166,4 @@ R11 R02 K14 R01 R04 R05 K28 K12 N03 N05
 - **Deutung (wie am 28.12. festgelegt):** Die Messung zeigt keinen Einfluss, bei dem der Marker Meldungen auslöst. Das beweist nicht, dass es keinen gibt.
 - **Grenzen (wie am 28.12. festgelegt):** Es sind wenige Mails, fast alle legitim. Mit dem Betreff fallen auch echte Informationen weg. Die Antworten des Modells schwanken auch ohne Änderung.
 - **Folgen:** Prompt, Regeln und Labels ändern sich nicht.
+- **Bei OpenAI gelöscht:** die Dateien beider Läufe am 29.12.2026, es sind 0 Dateien übrig.

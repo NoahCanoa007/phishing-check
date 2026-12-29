@@ -975,20 +975,23 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 
 ## 2026-12-29 – Eingefroren, zweite Kontrolle gezogen, Marker gemessen
 
-**Tool:** Claude Code (Claude Opus 5.6)
-**Dauer:** noch nicht eingetragen
+**Tool:** Claude Code (Claude Opus 5.6), Claude (Projekt-Chat)
+**Dauer:** ca. 25 Minuten
 
 **Was die KI gemacht hat:**
 - Claude Code: die Befehle zum Einfrieren und Veröffentlichen vorbereitet und danach geprüft, dass die Markierung auf GitHub zum richtigen Commit gehört
 - Claude Code: das Ergebnis der Ziehung nachgerechnet
 - Claude Code: das Ergebnis der Marker-Messung dokumentiert, mit der vorher festgelegten Deutung und den Grenzen
 - Claude Code: `data` und `privat` ein drittes Mal ungelesen gesichert und Anzahl, Größe und Datum der Dateien verglichen
+- Claude (Projekt-Chat): Schritte und Befehle einzeln angeleitet, die Markierung auf GitHub geprüft, das Ergebnis der Marker-Messung erklärt und Aufträge formuliert
+- ChatGPT: in diesem Teil nicht benutzt
 - `gpt-6.2-sol` (OpenAI): 21 Entwicklungsmails in zwei Läufen beantwortet (marker und kontrolle). Das gehört zur Untersuchung und ist keine Hilfe bei der Arbeit
 
 **Meine Eigenleistung:**
-- Selbst eingefroren und veröffentlicht
+- Einfrieren und Push selbst gestartet und bestätigt
 - Die zehn Mails für die zweite Kontrolle mit dem Skript gezogen
-- Beide Läufe gesendet und abgeholt und die Auswertung gestartet
+- Beide Läufe selbst gestartet und bestätigt, abgeholt und die Auswertung gestartet
+- Die Dateien beider Läufe bei OpenAI gelöscht
 
 **Geprüft / korrigiert:**
 - Alle Tests: 716 grün, 17 bekannte Grenzen (`xfail`). Probelauf bestanden. Alle sieben eingefrorenen Dateien sind unverändert
