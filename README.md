@@ -50,13 +50,13 @@ Fälle, die ich selbst als „nicht beurteilbar“ gelabelt habe, zählen nicht 
 
 | Baustein | Stand |
 |---|---|
-| Methodik, Codebuch für 6 Warnsignale | ✅ fertig, noch nicht eingefroren |
+| Methodik, Codebuch für 6 Warnsignale | ✅ fertig, am 29.12.2026 eingefroren (Markierung `eingefroren`, Commit `a4b1a87`) |
 | Beleg-Prüfer (`src/evidence.py`) mit Tests | ✅ fertig |
 | Datensatz (Auswahl, Anonymisierung, Labels) | 🔄 in Arbeit (Entwicklungsmenge gelabelt, Testmenge noch ungeöffnet) |
-| Regel-Engine (`src/rules.py`) | 🔄 alle 6 Signale umgesetzt, Verbesserungsrunde abgeschlossen, noch nicht eingefroren |
+| Regel-Engine (`src/rules.py`) | ✅ alle 6 Signale umgesetzt, Verbesserungsrunde abgeschlossen, eingefroren |
 | Domain-Prüfung (`src/domains.py`) | ⏳ Ausblick (Testliste `data/domains.csv` fertig) |
-| Anbindung Sprachmodell (`src/llm.py`) | 🔄 in Arbeit (Programm und Prompt fertig, am 29.12.2026 mit 50 Entwicklungsmails getestet, noch nicht eingefroren, Testmenge noch nicht gesendet) |
-| Auswertung (`src/evaluate.py`) | 🔄 in Arbeit (Programme fertig, an der Entwicklungsmenge gemessen: [Regeln](results/messung_entwicklung.md), [Sprachmodell](results/prompt1_entwicklung.md). Das Hauptergebnis aus der Testmenge ist noch offen) |
+| Anbindung Sprachmodell (`src/llm.py`) | 🔄 in Arbeit (Programm und Prompt fertig, am 29.12.2026 mit 50 Entwicklungsmails getestet und eingefroren, Testmenge noch nicht gesendet) |
+| Auswertung (`src/evaluate.py`) | 🔄 in Arbeit (Programme fertig, an der Entwicklungsmenge gemessen: [Regeln](results/messung_entwicklung.md), [Sprachmodell](results/prompt1_entwicklung.md), [Einfluss des Markers im Betreff](results/marker_messung.md). Das Hauptergebnis aus der Testmenge ist noch offen) |
 | Erweiterungen: Links, Dateianhänge, E-Mail-Dateien, Web-App | ⏳ Ausblick |
 
 ## Starten (Windows, PowerShell)

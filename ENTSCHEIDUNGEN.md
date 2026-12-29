@@ -1136,3 +1136,33 @@ Vorschläge und Umsetzung von Claude Code, entschieden habe ich. Alles ist nur m
 - Das könnte das Entwicklungsergebnis beeinflusst haben. Die Werte vor den Änderungen bleiben in `results/prompt1_entwicklung.md` stehen.
 
 **Labels der Testmenge:** Es gilt weiterhin, dass ich alle Labels selbstständig und ohne KI-Unterstützung anhand des Codebuchs vergebe.
+
+## 2026-12-29 – Eingefroren, zweite Kontrolle gezogen, Marker gemessen
+
+**1. Eingefroren am 29.12.2026** (einen Tag vor dem Termin 30.12.)
+
+| Schritt | Angabe |
+|---|---|
+| Commit | `a4b1a87` |
+| Markierung | `eingefroren`, gesetzt um 16:37 Uhr |
+| Veröffentlicht | gegen 16:39 Uhr, Commit und Markierung auf GitHub geprüft |
+
+Ab jetzt ändern sich Codebuch, Regeln, Prompt, Modelleinstellungen und Auswertungsplan nicht mehr. Der Stichtag für die Testmails bleibt der 03.01. abends.
+
+**2. Zweite Kontrolle gezogen** am 29.12. um 16:40 Uhr, nach der Veröffentlichung des Skripts (`src/kontrollziehung.py`, Startwert 1000492):
+
+R11 R02 K14 R01 R04 R05 K28 K12 N03 N05
+
+- Das sind acht legitime Mails und zwei aus dem Phishing-Radar. Das Ergebnis steht auch in `results/zweite_kontrolle.txt`.
+- Ich labele sie wie festgelegt am 04. und 05.01. noch einmal, ohne meine bisherigen Labels zu sehen. Die ursprünglichen Labels ändern sich dadurch nicht.
+
+**3. Marker-Messung** (Läufe marker und kontrolle, je 21 Antworten in Ordnung, je 0,23 $; alle Zahlen in `results/marker_messung.md`)
+
+| Lauf | neu | weg | neu minus weg | weg (Beleg im Betreff) | Fehlalarme vorher / nachher |
+|---|---|---|---|---|---|
+| marker | 0 | 0 | 0 | 1 (Rechtschreibung) | 0 / 0 |
+| kontrolle | 0 | 0 | 0 | 0 | 0 / 0 |
+
+- **Deutung (wie am 28.12. festgelegt):** Die Messung zeigt keinen Einfluss, bei dem der Marker Meldungen auslöst. Das beweist nicht, dass es keinen gibt.
+- **Grenzen (wie am 28.12. festgelegt):** Es sind wenige Mails, fast alle legitim. Mit dem Betreff fallen auch echte Informationen weg. Die Antworten des Modells schwanken auch ohne Änderung.
+- **Folgen:** Prompt, Regeln und Labels ändern sich nicht.

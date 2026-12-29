@@ -972,3 +972,25 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Der Prompt ist Zeichen für Zeichen gleich geblieben
 
 **Dateien:** `src/testmenge.py`, `src/kontrollziehung.py`, `src/rules.py`, `src/messung.py`, `tests/test_testmenge.py`, `tests/test_kontrollziehung.py`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
+
+## 2026-12-29 – Eingefroren, zweite Kontrolle gezogen, Marker gemessen
+
+**Tool:** Claude Code (Claude Opus 5.6)
+**Dauer:** noch nicht eingetragen
+
+**Was die KI gemacht hat:**
+- Claude Code: die Befehle zum Einfrieren und Veröffentlichen vorbereitet und danach geprüft, dass die Markierung auf GitHub zum richtigen Commit gehört
+- Claude Code: das Ergebnis der Ziehung nachgerechnet
+- Claude Code: das Ergebnis der Marker-Messung dokumentiert, mit der vorher festgelegten Deutung und den Grenzen
+- Claude Code: `data` und `privat` ein drittes Mal ungelesen gesichert und Anzahl, Größe und Datum der Dateien verglichen
+- `gpt-6.2-sol` (OpenAI): 21 Entwicklungsmails in zwei Läufen beantwortet (marker und kontrolle). Das gehört zur Untersuchung und ist keine Hilfe bei der Arbeit
+
+**Meine Eigenleistung:**
+- Selbst eingefroren und veröffentlicht
+- Die zehn Mails für die zweite Kontrolle mit dem Skript gezogen
+- Beide Läufe gesendet und abgeholt und die Auswertung gestartet
+
+**Geprüft / korrigiert:**
+- Alle Tests: 716 grün, 17 bekannte Grenzen (`xfail`). Probelauf bestanden. Alle sieben eingefrorenen Dateien sind unverändert
+
+**Dateien:** `results/marker_messung.md`, `results/zweite_kontrolle.txt`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`
