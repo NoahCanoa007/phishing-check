@@ -54,7 +54,7 @@ Fälle, die ich selbst als „nicht beurteilbar“ gelabelt habe, zählen nicht 
 | Beleg-Prüfer (`src/evidence.py`) mit Tests | ✅ fertig |
 | Datensatz (Auswahl, Anonymisierung, Labels) | 🔄 in Arbeit (Entwicklungs- und Testmenge abgetippt und gelabelt, zweite Kontrolle von zehn Labels noch offen) |
 | Regel-Engine (`src/rules.py`) | ✅ alle 6 Signale umgesetzt, Verbesserungsrunde abgeschlossen, eingefroren |
-| Domain-Prüfung (`src/domains.py`) | ⏳ Ausblick (Testliste `data/domains.csv` fertig) |
+| Domain-Prüfung (`src/domains.py`) | 🔄 in Arbeit (Regel fertig, [erste Messung](results/domains_messung.md) mit `data/domains.csv`, Messung mit einer zweiten, unabhängigen Liste noch offen) |
 | Anbindung Sprachmodell (`src/llm.py`) | ✅ fertig (am 29.12.2026 mit 50 Entwicklungsmails getestet und eingefroren, Testmenge am 30.12.2026 in drei Durchläufen gesendet) |
 | Auswertung (`src/evaluate.py`) | ✅ fertig ([**Hauptergebnis an der Testmenge**](results/testmenge.md): mittlerer F1-Wert Sprachmodell 0,97, Regeln 0,52, bei 40 echten Nachrichten. An der Entwicklungsmenge gemessen: [Regeln](results/messung_entwicklung.md), [Sprachmodell](results/prompt1_entwicklung.md), [Einfluss des Markers im Betreff](results/marker_messung.md)) |
 | Erweiterungen: Links, Dateianhänge, E-Mail-Dateien, Web-App | ⏳ Ausblick |

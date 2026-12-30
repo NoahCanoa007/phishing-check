@@ -1303,3 +1303,34 @@ Am 30.12.2026 um 16:19 Uhr habe ich die zweite Testliste geprüft und ihre Prüf
 - Ich habe alle 20 Domains selbst ausgedacht, ohne KI. Claude Code hat sie nicht gesehen.
 - Die Liste wird nicht mehr geändert. Claude Code öffnet sie erst, wenn der Regel-Code feststeht und ich es ausdrücklich sage.
 - **Grenze:** Die Mischung der Arten beeinflusst Precision und Recall. Die Werte gelten nur für diese Liste.
+
+## 2026-12-30 – Domain-Prüfung: Regel geschrieben, erste Messung
+
+**Regel:** `src/domains.py`, geschrieben von Claude Code nach meinen Entscheidungen 1B bis 8C, nach der Veröffentlichung der Prüfsumme der zweiten Liste. Commit `ef7736d`, vor der ersten Messung. Die Tests benutzen nur erfundene Domains, keine aus `domains.csv`.
+
+**Ablauf für eine Domain:**
+1. In Subdomains, Name und Endung zerlegen (3B).
+2. Steht die Hauptdomain auf der Liste der bekannten Domains: „echt“ (1B, 2A).
+3. Sonst mit jeder bekannten Domain vergleichen: gleicher Name mit anderer Endung, ähnliche Zeichen, Buchstabendreher, ein geänderter Buchstabe, Zusatzwort mit Bindestrich, bekannter Name als Subdomain. Passt eins davon: „lookalike“ (4B bis 7A).
+4. Passt nichts: „nicht beurteilbar“ (8C).
+
+**Von Claude Code bei der Umsetzung festgelegt,** weil es in den Entscheidungen offen war:
+
+| Punkt | Umsetzung |
+|---|---|
+| Länge bei 5C | Es zählt die Länge des bekannten Namens. |
+| Endung beim Namensvergleich | Sie ist egal, `muiskhaus.test` wird also auch erkannt. |
+| Ähnliche Zeichen | Es dürfen mehrere in einem Namen vorkommen. |
+| Zusatzwort und Subdomain | Der bekannte Name muss genau so dastehen, ohne Tippfehler. |
+| Zweiteilige Endungen | Kurze Liste mit 14 Endungen, sie ist nicht vollständig. |
+
+**Erste Messung mit `domains.csv`** (30.12.2026, 16:23 Uhr):
+
+| TP | FP | FN | TN | Precision | Recall | F1 | Enthaltungen | Abdeckung |
+|---|---|---|---|---|---|---|---|---|
+| 14 | 0 | 1 | 15 | 1,00 | 0,93 | 0,97 | 0 | 1,00 |
+
+- **Einziger Fehler:** `verwatlung.bund.de`, wie vor der Messung erwartet (Folge von 2A).
+- Alle Einzelergebnisse und Grenzen stehen in `results/domains_messung.md`. Fehlalarme waren mit dieser Liste gar nicht möglich, weil alle echten Domains zu bekannten Hauptdomains gehören.
+- **Verbesserungsrunde (10B):** noch offen. Nach der Messung wurde nichts geändert.
+- **Zweite Liste:** noch nicht geöffnet und nicht gemessen. Das Messprogramm lässt sie nur zu, wenn Regel, Messprogramm und Liste der bekannten Domains veröffentlicht sind und die Prüfsumme stimmt, und nur einmal.

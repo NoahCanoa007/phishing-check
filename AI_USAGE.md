@@ -1066,3 +1066,22 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Alle Tests: 739 grün, 17 bekannte Grenzen (`xfail`). Probelauf bestanden. `privat/domains_neu.csv` wird von Git ignoriert
 
 **Dateien:** `src/domainlisten.py`, `tests/test_domainlisten.py`, `data/bekannte_domains.csv`, `.gitattributes`, `CLAUDE.md`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
+
+## 2026-12-30 – Domain-Regel geschrieben und erste Messung
+
+**Tool:** Claude Code (Claude Opus 5.6)
+**Dauer:** noch nicht eingetragen
+
+**Was die KI gemacht hat:**
+- Claude Code: die Regel `src/domains.py` nach meinen Entscheidungen geschrieben und fünf offene Einzelheiten selbst festgelegt (Tabelle in `ENTSCHEIDUNGEN.md`)
+- Claude Code: das Messprogramm `src/domainmessung.py` und Tests mit erfundenen Domains geschrieben. Aus der Vorarbeit stammt nur die Idee, der Regel nie das Label zu geben, der Code ist neu
+- Claude Code: die erste Messung mit `domains.csv` gestartet und mit ihren Grenzen dokumentiert
+
+**Meine Eigenleistung:**
+- Alle Entscheidungen, nach denen die Regel arbeitet, und beide Listen (Einträge davor)
+
+**Geprüft / korrigiert:**
+- Alle Tests: 796 grün, 17 bekannte Grenzen (`xfail`). Probelauf bestanden
+- Keine Domain aus `domains.csv` steht in der Regel oder in den Tests
+
+**Dateien:** `src/domains.py`, `src/domainmessung.py`, `tests/test_domains.py`, `tests/test_domainmessung.py`, `results/domains_messung.md`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`
