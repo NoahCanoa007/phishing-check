@@ -1414,3 +1414,47 @@ Am 30.12.2026 um 16:33 Uhr genau einmal gemessen, nach der Veröffentlichung von
 - **Umfang:** Die zweite Liste hat nur 20 Domains, je Art sind es ein bis drei.
 
 Die weitere Deutung schreibe ich selbst.
+
+## 2026-12-30 – Links: Entscheidungen vor Code und Messung
+
+Festgelegt am 30.12.2026, bevor es Regel-Code, eine Testliste oder eine Messung gab. Die Möglichkeiten und Empfehlungen kamen von Claude Code, entschieden habe ich. In den Beispielen ist die erfundene Domain `musikhaus.example` die bekannte, echte.
+
+| Nr. | Frage | Entscheidung |
+|---|---|---|
+| 1B | Wann enthält der sichtbare Text eine Adresse? | Auch mitten im Satz, die erste Adresse zählt. Dateinamen wie `Plan.pdf` zählen nicht. |
+| 2A | Sichtbare Adresse und Ziel haben verschiedene Hauptdomains? | Immer verdächtig, z. B. `musikhaus.example` → `https://kasse.test`. |
+| 3B | Beide Hauptdomains sind gleich, aber unbekannt? | „nicht beurteilbar“ |
+| 4A | Der Text enthält keine Adresse? | Nur das Ziel prüfen: Lookalike ist verdächtig, bekannt ist harmlos, unbekannt ist „nicht beurteilbar“. |
+| 5A | Der Text nennt nur den bekannten Namen, das Ziel gehört nicht dazu? | Der Name wird nicht beachtet, es gilt 4A. |
+| 6B | Welche technischen Tricks sind immer verdächtig? | Eine Zahlenadresse statt einer Domain und ein `@` vor der Domain. |
+| 7A | Womit wird gemessen? | Mit einer Liste, die Claude Code erst nach der Messung sieht. Genau einmal messen, keine Verbesserungsrunde. Bis zur Messung liegt sie als `privat/links.csv`, danach kommt sie unverändert nach `data/links.csv`. |
+
+**Von der Domain-Prüfung übernommen:** Es gelten dieselbe Domain-Regel und dieselben 32 bekannten Domains. Verglichen wird die Hauptdomain, Subdomains und alles nach dem Schrägstrich sind egal. Ist das Ziel ein Lookalike, ist der Link verdächtig. Berichtet werden dieselben Zahlen, gesucht wird „verdächtig“. Kein Link wird geöffnet, und die Regel bekommt nie das Label. Ein Ziel ohne Webadresse, z. B. `mailto:`, ist „nicht beurteilbar“.
+
+**Mein Grund zu 2:**
+
+> Wenn mir im Text eine andere Hauptdomain angezeigt wird als die, zu der der Link tatsächlich führt, finde ich das grundsätzlich verdächtig. Dafür nehme ich auch einzelne Fehlalarme bei Newslettern in Kauf.
+
+**Mein Grund zu 5:**
+
+> Einige bekannte Domainnamen wie „mit“ oder „home“ kommen auch im normalen Sprachgebrauch vor. Deshalb möchte ich vermeiden, dass die Regel darin fälschlicherweise einen Hinweis auf eine bestimmte Website erkennt.
+
+**Meine Vermutung** (aufgeschrieben am 30.12.2026, vor Code und Messung):
+
+> Ich vermute, dass die Regel Links mit unterschiedlichen sichtbaren und tatsächlichen Hauptdomains besonders zuverlässig erkennt. Schwieriger wird es bei Links, bei denen nur ein Firmenname oder „Hier klicken“ steht. Die meisten Fehlalarme erwarte ich bei Newslettern, die ihre Links über andere Anbieter weiterleiten.
+
+**Schon vor der Messung bekannt (Hinweise von Claude Code):**
+- **Folge von 2A:** Leitet ein Newsletter eine sichtbare Adresse harmlos über einen Versanddienst um, wird das ein Fehlalarm.
+- **Folge von 5A:** Steht im Text nur der bekannte Name und führt der Link zu einer unbekannten Domain, enthält sich die Regel. Ist der Link eine Täuschung, wird er also übersehen.
+- **Zur Vermutung:** Beides steht durch die Entscheidungen schon weitgehend fest. Die Messung zeigt hier vor allem, ob die Regel sie richtig umsetzt.
+
+**Aufteilung der Testliste** (Vorschlag von Claude Code, 30 Paare):
+
+| Verdächtig (15) | Anzahl | Harmlos (15) | Anzahl |
+|---|---|---|---|
+| Text ist eine Adresse, Ziel ist eine andere | 4 | Adresse und Ziel gleich, bekannt | 3 |
+| Adresse mitten im Satz, anderes Ziel | 2 | gleiche bekannte Hauptdomain, andere Subdomain oder Unterseite | 3 |
+| Text ohne Adresse, Ziel ist ein Nachbau | 3 | Text ohne Adresse, bekanntes Ziel | 3 |
+| Text und Ziel zeigen denselben Nachbau | 2 | Adresse und Ziel gleich, unbekannt | 2 |
+| nur der bekannte Name im Text, fremdes Ziel | 2 | Text ohne Adresse, unbekanntes Ziel | 2 |
+| Zahlenadresse oder `@` | 2 | andere Adresse, aber harmloser Versanddienst | 2 |

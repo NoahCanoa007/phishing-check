@@ -1109,3 +1109,22 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Die dokumentierte Ausgabe stimmt mit der gespeicherten Datei und mit `data/domains_neu.csv` überein
 
 **Dateien:** `results/domains_messung.md`, `data/domains_neu.csv`, `.gitattributes`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`
+
+## 2026-12-30 – Stufe 2, Links: Entscheidungen und Prüfprogramm
+
+**Tool:** Claude Code (Claude Opus 5.6), Claude (Projekt-Chat)
+**Dauer:** ca. 20 Minuten
+
+**Was die KI gemacht hat:**
+- Claude Code: die Vorarbeit zu den Links angesehen und sieben Fragen mit Möglichkeiten, Beispielen und Empfehlungen zusammengestellt, dazu eine Aufteilung der Testliste nach Arten
+- Claude Code: das Prüfprogramm `src/linkliste.py` mit Tests aus erfundenen Links geschrieben. Es prüft nur Tippfehler und beurteilt keinen Link
+- Claude (Projekt-Chat): die Fragen kurz erklärt und den Empfehlungen zugestimmt
+
+**Meine Eigenleistung:**
+- Alle sieben Entscheidungen getroffen. Sie entsprechen den Empfehlungen
+- Die Gründe zu 2 und 5 und die Vermutung geschrieben
+
+**Geprüft / korrigiert:**
+- Alle Tests: 823 grün, 17 bekannte Grenzen (`xfail`). Probelauf bestanden. `privat/links.csv` wird von Git ignoriert
+
+**Dateien:** `src/linkliste.py`, `tests/test_linkliste.py`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
