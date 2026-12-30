@@ -1219,3 +1219,16 @@ Am 30.12.2026 gegen 11:38 Uhr habe ich die Prüfsummen von Testmappe und Freigab
 **Hinweis zu Satz 3:** Gewinn kam in den 40 echten Nachrichten nur zweimal vor. Der Unterschied dort beruht also auf zwei Fällen. Rechtschreibung kam 16-mal vor.
 
 Die weitere Deutung schreibe ich selbst.
+
+## 2026-12-30 – Planänderung: Domain-Prüfung und Stufen 2 bis 5 vorgezogen
+
+- **Entscheidung:** Ich ziehe die Domain-Prüfung und die Stufen 2 bis 5 vor. Ziel ist der 04.01.2027 abends.
+- **Mein Grund:** Die Auswertung von Stufe 1 ist früher fertig als geplant, und ich möchte die Erweiterungen schon in die Abgabe aufnehmen.
+- **Reihenfolge:** Domain-Prüfung, Stufe 2 Links, Stufe 3 Dateianhänge, Stufe 4 E-Mail-Dateien (.eml), Stufe 5 Web-App. Immer nur ein Teil auf einmal.
+- **Ende:** Was am 04.01. abends nicht fertig ist, kommt in den Ausblick. Ab dem 05.01. gibt es nur noch schriftliche Arbeit. Die zweite Kontrolle am 04. und 05.01. bleibt.
+- **Bedingungen für Stufe 4 und 5:** Die Bedingungen vom 30.11. (vor allem der vollständige Entwurf der Arbeit vorher) hebe ich damit bewusst auf.
+- **Unverändert bleiben** Regeln, Prompt, Codebuch, Testmenge und die Markierung `eingefroren`. Neuer Code kommt nur in neue Dateien.
+- **Wer macht was:** Ich entscheide und schreibe die Testlisten vor dem Code, Claude Code schreibt den Code.
+- **Beispiele:** Alle sind frei erfunden, nichts kommt aus dem Phishing-Radar, meinem Postfach oder anderen Untersuchungsdaten.
+
+**Ersetzt:** „Domain-Prüfung: kommt in den Ausblick“ (28.12., „Ablauf der Testmenge und neue Termine“), die Termine und Bedingungen für die Stufen 2 bis 5 (30.11., „Projekt in 5 Stufen“) und dort den Satz „Die Erkennung schreibe ich selbst“, soweit es um den Code geht.

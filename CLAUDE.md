@@ -15,8 +15,7 @@ Persönlicher Hintergrund, Zeitplan und Jugend-forscht-Regeln (nicht öffentlich
    - Warnsignal-Definitionen
    - Labeln der Nachrichten
    - Regeln und Regex der Regel-Engine: Die erste Fassung von Zeitdruck (Signal 1) habe ich geschrieben. Die Korrekturen daran (seit 2026-12-28) und den Code für die Signale 2–6 (seit 2026-12-27) schreibt Claude Code nach meinen Entscheidungen (`ENTSCHEIDUNGEN.md`)
-   - Domain-/Lookalike-Prüfung
-   - Link-Regel (sichtbarer Text vs. Ziel) und Dateinamen-Regel (gefährliche/Doppel-Endungen)
+   - Domain-/Lookalike-Prüfung, Link-Regel (sichtbarer Text vs. Ziel) und Dateinamen-Regel (gefährliche/Doppel-Endungen): Ich treffe die Entscheidungen, den Code schreibt seit 2026-12-30 Claude Code (`ENTSCHEIDUNGEN.md`)
    - Testlisten (`domains.csv`, `links.csv`, `dateinamen.csv`) – werden VOR dem Code geschrieben
    - Prompt und JSON-Format für das Sprachmodell
    - Beleg-Prüfer
@@ -25,10 +24,12 @@ Persönlicher Hintergrund, Zeitplan und Jugend-forscht-Regeln (nicht öffentlich
 3. **Routinearbeit darfst du übernehmen:** Projektstruktur, Boilerplate, Testgerüste, Konfiguration, README-Formatierung. Sag mir aber jedes Mal kurz, was du gemacht hast.
 4. **Jede Zeile muss erklärbar sein.** Wenn du Code schreibst, erkläre ihn so, dass ich ihn einer Jury erklären kann. Keine Bibliotheken oder Tricks, die ich nicht verstehe, ohne sie zu erklären.
 5. **Dokumentation der KI-Hilfe:** Erinnere mich am Ende jeder Session an `/ki-protokoll`.
-6. **Umfang: 5 Stufen, Stufe 1 hat Vorrang** (Details: `ENTSCHEIDUNGEN.md`, 2026-11-30).
-   - Kontrollpunkt **04.01.** (Tag nach dem Stichtag für die Testmails, spätestens 06.01.; `ENTSCHEIDUNGEN.md`, 2026-12-28): Erinnere mich daran und prüf mit mir ehrlich, ob er erfüllt ist. Der Kontrollpunkt 22.12. war nicht erfüllt.
-   - Vor Stufe 4 oder 5 (vor dem 10.01.): Prüf mit mir alle 4 Bedingungen.
-   - 5.–9.1. ist reine Schreibphase: kein neuer Code (verschiebt sich mit dem Stichtag).
+6. **Umfang: 5 Stufen** (Details: `ENTSCHEIDUNGEN.md`, 2026-11-30 und Planänderung 2026-12-30). Der Textvergleich von Stufe 1 ist seit 2026-12-30 ausgewertet.
+   - **Bis 04.01. abends**, immer nur ein Teil auf einmal und in dieser Reihenfolge: Domain-Prüfung, Stufe 2 Links, Stufe 3 Dateianhänge, Stufe 4 .eml, Stufe 5 Web-App. Bei jedem Teil: Entscheidungen und Testliste von mir, danach erst Code, dann Messung.
+   - Neuer Code kommt nur in neue Dateien. Regeln, Prompt, Codebuch, Testmenge und die Markierung `eingefroren` bleiben unverändert.
+   - Kontrollpunkt **04.01. abends:** Erinnere mich daran und prüf mit mir ehrlich, was fertig ist. Alles andere kommt in den Ausblick. (Der Kontrollpunkt für Stufe 1 ist seit 30.12. erfüllt, der vom 22.12. war es nicht.)
+   - Am 04. und 05.01. labele ich zehn Mails neu (zweite Kontrolle, `results/zweite_kontrolle.txt`).
+   - Ab **05.01.** nur noch schriftliche Arbeit: kein neuer Code. 10.–11.01. überarbeiten, 12.01. Projektangaben und Antwortbogen, Upload spätestens 14.01.
    - Wenn ich vom Zeitplan abweiche oder etwas Neues anfangen will, weise mich darauf hin.
 7. **Testmenge nicht anfassen.** Nach der Aufteilung nutzen wir die Testnachrichten nicht, um Regeln oder Prompts anzupassen. Das gilt auch für dich: Schlag keine Regeländerungen anhand von Testnachrichten vor. Die Testmenge wird erst abgetippt/gelesen, wenn die Regeln von Stufe 1 fertig sind.
 
