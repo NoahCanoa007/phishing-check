@@ -1540,3 +1540,57 @@ Am 30.12.2026 um 17:45 Uhr genau einmal gemessen, nach der Veröffentlichung von
 - **Umfang:** Es sind nur 30 selbst erfundene Links, je Art zwei bis vier. Wie oft solche Links in echten Mails vorkommen, sagt die Liste nicht.
 
 Die weitere Deutung schreibe ich selbst.
+
+## 2026-12-30 – Dateianhänge: Entscheidungen vor Code und Messung
+
+Festgelegt am 30.12.2026, bevor es Regel-Code, eine Testliste oder eine Messung gab. Die Möglichkeiten und Empfehlungen kamen von Claude Code, entschieden habe ich. Alle Dateinamen in den Beispielen sind erfunden.
+
+| Nr. | Frage | Entscheidung |
+|---|---|---|
+| 1A | Was bedeutet das Label „gefährlich“? | Es zählt nur, was der Name zeigt: Die Datei kann beim Öffnen Programmcode starten oder eine gefälschte Seite zeigen. |
+| 2B | Welche Endungen sind gefährlich? | Die 11 vom BSI genannten (`exe`, `scr`, `chm`, `bat`, `com`, `msi`, `jar`, `cmd`, `hta`, `pif`, `scf`) und 15 aus der Sperrliste von Outlook (`js`, `jse`, `vbs`, `vbe`, `wsf`, `wsh`, `ps1`, `lnk`, `reg`, `cpl`, `url`, `iso`, `img`, `vhd`, `vhdx`). |
+| 3B | Office-Dateien, die Makros enthalten können? | `docm`, `xlsm` und `pptm` sind gefährlich, die alten Formate `doc`, `xls` und `ppt` sind „nicht beurteilbar“. |
+| 4A | HTML-Dateien? | `html` und `htm` sind gefährlich, weil sie eine falsche Login-Seite zeigen können. |
+| 5B | Archive und doppelte Endungen? | Es zählt die letzte Endung. Archive (`zip`, `rar`, `7z`) sind „nicht beurteilbar“, außer direkt davor steht eine gefährliche Endung, z. B. `Chorplan.exe.zip`: gefährlich. |
+| 6B | Tricks im Namen? | Leerzeichen und Punkte am Ende werden entfernt. Das unsichtbare Zeichen, das die Schreibrichtung umdreht, ist immer gefährlich. |
+| 7A | Wann ist eine Datei harmlos? | Nur mit einer Endung aus dieser Liste: `pdf`, `docx`, `xlsx`, `pptx`, `odt`, `ods`, `odp`, `txt`, `csv`, `jpg`, `jpeg`, `png`, `gif`, `mp3`, `mp4`. Alles andere ist „nicht beurteilbar“. |
+| 8A | VirusTotal? | Weglassen, kommt in den Ausblick. |
+
+**Von Domains und Links übernommen:** Es gibt eine Liste, die Claude Code erst nach der Messung sieht. Ihre Prüfsumme wird vor dem Regel-Code veröffentlicht. Gemessen wird genau einmal, ohne Verbesserungsrunde. Bis dahin liegt sie als `privat/dateinamen.csv`, danach kommt sie unverändert nach `data/dateinamen.csv`. Berichtet werden dieselben Zahlen, gesucht wird „gefährlich“. Groß- und Kleinschreibung ist egal, die Regel bekommt nie das Label und nennt immer einen Grund. Geprüft wird nur der Name, keine Datei wird geöffnet.
+
+**Änderung am Plan vom 30.11.2026:** Dort war für Stufe 3 zusätzlich eine Hash-Abfrage bei VirusTotal als Referenz vorgesehen. Sie entfällt vor der Abgabe und kommt in den Ausblick.
+
+**Mein Grund zu 3:**
+
+> Bei älteren Office-Dateien wie .xls kann ich allein anhand der Endung nicht erkennen, ob sie Makros enthalten. Deshalb finde ich „nicht beurteilbar“ hier am sinnvollsten.
+
+**Mein Grund zu 8:**
+
+> VirusTotal würde mir bei der Beantwortung meiner Forschungsfrage kaum weiterhelfen. Die verbleibende Zeit möchte ich lieber für die Web-App und die Auswertung nutzen. Die Einbindung von VirusTotal nehme ich als mögliche Erweiterung in den Ausblick auf.
+
+**Meine Vermutung** (aufgeschrieben am 30.12.2026, vor Code und Messung):
+
+> Ich vermute, dass die Regel bekannte gefährliche Dateiendungen und doppelte Endungen besonders zuverlässig erkennt. Schwieriger wird es bei ungewöhnlichen Schreibweisen und unbekannten Dateiendungen. Fehlalarme erwarte ich vor allem bei harmlosen HTML-Dateien oder ungewöhnlich formatierten Dateinamen. Bei älteren Office-Dateien und unbekannten Endungen rechne ich mit den meisten Enthaltungen. Insgesamt erwarte ich einen relativ hohen F1-Wert, weil sowohl meine Labels als auch die Regel hauptsächlich auf dem Dateinamen beruhen.
+
+**Hinweis zur Vermutung (Claude Code):** Nach 1A und 4A bekommen HTML-Dateien immer das Label „gefährlich“. Fehlalarme sind dort also nicht möglich.
+
+**Schon vor der Messung bekannt (Hinweise von Claude Code):**
+- **Folge von 1A:** Regel und Label schauen beide auf die Endung. Ein hoher Wert ist deshalb leicht zu erreichen und sagt wenig darüber, wie gut die Regel bei echten Anhängen wäre.
+- **Folge von 2B und 7A:** Gefährliche Endungen, die nicht auf der Liste der Regel stehen, werden sicher übersehen. Zwei davon sind in der Testliste vorgesehen.
+- **Zu 3B und 4A:** Makro-Endungen und HTML stehen in keiner der beiden Listen aus 2B. Diese Einstufungen sind eigene Entscheidungen.
+
+**Aufteilung der Testliste** (Vorschlag von Claude Code, 30 Einträge):
+
+| Gefährlich (15) | Anzahl | Harmlos (15) | Anzahl |
+|---|---|---|---|
+| einfache gefährliche Endung | 4 | normales Dokument | 4 |
+| Doppel-Endung, die letzte ist gefährlich | 3 | Bild oder Ton | 2 |
+| Verknüpfung oder Datenträger-Abbild (`lnk`, `iso`) | 2 | mehrere Punkte, z. B. Datum oder Version | 3 |
+| Makro-Datei | 2 | harmlose Doppel-Endung | 2 |
+| HTML-Datei | 1 | Wort wie „exe“ oder „Setup“ nur im Namen | 2 |
+| gefährliche Endung im Archivnamen | 1 | normales Archiv | 1 |
+| seltene Endung aus der Outlook-Liste, die nicht in der Regel steht | 2 | unbekannte Endung | 1 |
+
+**Quellen für 2B** (abgerufen am 30.12.2026):
+- BSI, Empfehlungen zu Emotet: https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Cyber-Sicherheitslage/Analysen-und-Prognosen/Ransomware-Angriffe/Emotet/emotet_node.html
+- Microsoft, gesperrte Anhänge in Outlook: https://support.microsoft.com/en-us/office/blocked-attachments-in-outlook-434752e1-02d3-4e90-9124-8b81e49a8519

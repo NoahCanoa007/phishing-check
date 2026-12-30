@@ -1189,3 +1189,23 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Die gespeicherte Ausgabe passt zu `data/links.csv`, alle Zahlen wurden daraus nachgerechnet, ohne noch einmal zu messen
 
 **Dateien:** `results/links_messung.md`, `data/links.csv`, `.gitattributes`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`
+
+## 2026-12-30 – Stufe 3, Dateianhänge: Entscheidungen und Prüfprogramm
+
+**Tool:** Claude Code (Claude Opus 5.6), Claude (Projekt-Chat)
+**Dauer:** ca. 20 Minuten
+
+**Was die KI gemacht hat:**
+- Claude Code: die Vorarbeit zu den Dateianhängen angesehen und acht Fragen mit Möglichkeiten, Beispielen und Empfehlungen zusammengestellt, dazu eine Aufteilung der Testliste nach Arten
+- Claude Code: die Listen gefährlicher Endungen beim BSI und bei Microsoft nachgelesen
+- Claude Code: das Prüfprogramm `src/dateiliste.py` mit Tests aus erfundenen Dateinamen geschrieben. Es prüft nur Tippfehler und beurteilt keinen Namen
+- Claude (Projekt-Chat): die Fragen kurz erklärt und den Empfehlungen zugestimmt
+
+**Meine Eigenleistung:**
+- Alle acht Entscheidungen getroffen. Sie entsprechen den Empfehlungen
+- Die Gründe zu 3 und 8 und die Vermutung geschrieben
+
+**Geprüft / korrigiert:**
+- Alle Tests: 910 grün, 17 bekannte Grenzen (`xfail`). Probelauf bestanden. `privat/dateinamen.csv` wird von Git ignoriert
+
+**Dateien:** `src/dateiliste.py`, `tests/test_dateiliste.py`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
