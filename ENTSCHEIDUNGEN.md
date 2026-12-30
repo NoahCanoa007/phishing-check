@@ -1232,3 +1232,45 @@ Die weitere Deutung schreibe ich selbst.
 - **Beispiele:** Alle sind frei erfunden, nichts kommt aus dem Phishing-Radar, meinem Postfach oder anderen Untersuchungsdaten.
 
 **Ersetzt:** „Domain-Prüfung: kommt in den Ausblick“ (28.12., „Ablauf der Testmenge und neue Termine“), die Termine und Bedingungen für die Stufen 2 bis 5 (30.11., „Projekt in 5 Stufen“) und dort den Satz „Die Erkennung schreibe ich selbst“, soweit es um den Code geht.
+
+## 2026-12-30 – Domain-Prüfung: Entscheidungen vor Code und Messung
+
+Festgelegt am 30.12.2026, bevor es Regel-Code oder eine Messung gab. Die Möglichkeiten und Empfehlungen kamen von Claude Code, entschieden habe ich. In den Beispielen ist die erfundene Domain `musikhaus.example` die bekannte, echte. **Hauptdomain** heißt: Name plus Endung.
+
+**So arbeitet die Regel:**
+
+| Nr. | Frage | Entscheidung |
+|---|---|---|
+| 1B | Woher weiß das Programm, welche Domains echt sind? | Aus einer eigenen Liste `data/bekannte_domains.csv`: die Hauptdomains der 15 echten aus `domains.csv` und 15 bis 25 weitere, die ich vor dem Code auswähle. Dort dürfen echte Domains stehen. Ich wähle sie aus dem Kopf, nicht aus Postfach oder Radar. |
+| 2A | Subdomains einer bekannten Domain? | Alles vor einer bekannten Hauptdomain gilt als echt, z. B. `shop.musikhaus.example`. |
+| 3B | Wie wird die Hauptdomain gefunden? | Die letzten zwei Teile, dazu eine kurze Liste zweiteiliger Endungen wie `.co.uk`. |
+| 4B | Welche Täuschungen? | Buchstabendreher, Zusatzwort, andere Endung, dazu ein ersetzter, fehlender oder zusätzlicher Buchstabe, ähnliche Zeichen (0/o, 1/l, rn/m) und der bekannte Name als Subdomain, z. B. `musikhaus.kasse.test`. Fremde Schriftzeichen nicht. |
+| 5C | Wie ähnlich muss der Name sein? | Bis vier Buchstaben nur Buchstabendreher und ähnliche Zeichen, ab fünf Buchstaben eine Änderung. |
+| 6A | Wann zählt ein Zusatzwort? | Wenn der bekannte Name als ganzer Teil zwischen Bindestrichen steht, z. B. `musikhaus-kasse.example`. |
+| 7A | Bekannter Name, andere Endung? | Lookalike, außer die zweite Domain steht auch auf der Liste. |
+| 8C | Unbekannte Domain ohne Ähnlichkeit? | „nicht beurteilbar“, zählt als Enthaltung. |
+
+**So wird gemessen:**
+
+| Nr. | Frage | Entscheidung |
+|---|---|---|
+| 9B | Womit? | Mit `domains.csv` und einer zweiten Liste mit etwa 20 neuen Domains (`privat/domains_neu.csv`). Ich schreibe sie vor dem Code und veröffentliche nur ihre Prüfsumme. Claude Code sieht sie erst, wenn der Code feststeht. |
+| 10B | Verbesserung nach der Messung? | Eine Runde mit `domains.csv`, beide Ergebnisse werden genannt. Die zweite Liste läuft danach genau einmal. |
+| 11A | Welche Zahlen? | Wie beim Textvergleich: TP, FP, FN, TN, Precision, Recall, F1, Enthaltungen und Abdeckung. Gesucht wird „lookalike“. |
+| 12A | Vermutung? | Ja, sie steht unten. |
+
+**Außerdem festgelegt:** Groß- und Kleinschreibung ist egal. Die Regel bekommt nie das Label. Keine Domain wird aufgerufen, das Sprachmodell wird nicht gefragt. Zu jedem Ergebnis gibt es einen kurzen Grund. Die Endung `.example` gilt nicht als verdächtig, sonst wären fünf Lookalikes in `domains.csv` geschenkt.
+
+**Mein Grund zu 9:**
+
+> Ich möchte herausfinden, ob meine Regel auch bei Domains funktioniert, die bei der Entwicklung noch nicht bekannt waren. Sonst könnte das Ergebnis zu gut ausfallen.
+
+**Meine Vermutung** (aufgeschrieben am 30.12.2026, vor Code und Messung):
+
+> Ich vermute, dass die Regel einfache Buchstabenverwechslungen wie eine Null statt eines O relativ zuverlässig erkennt. Am schwierigsten werden wahrscheinlich zusätzliche Wörter ohne Bindestrich sein, weil die Regel dann schwer erkennen kann, wo der eigentliche Name aufhört. Die meisten Fehlalarme erwarte ich bei kurzen Domainnamen, die sich zufällig ähneln, und bei echten Domains mit einer anderen Endung, die nicht auf meiner Liste stehen.
+
+**Schon vor der Messung bekannt (Hinweise von Claude Code):**
+- **Folge von 2A:** `verwatlung.bund.de` steht in `domains.csv` als Lookalike. Vertauscht ist aber nur der vordere Teil, die Hauptdomain ist das echte `bund.de`. Die Regel stuft die Domain deshalb als echt ein, das zählt als übersehen. Das Label bleibt.
+- **Folge von 6A:** Zusatzwörter ohne Bindestrich gehören nicht zu den Täuschungen, die die Regel erkennen soll. Dass sie dort schlecht abschneidet, liegt also schon an dieser Entscheidung.
+- **Allgemeine Namen:** Von `home.cern` und `global.canon` bleiben als Namen „home“ und „global“. Nach 6A und 7A können deshalb auch harmlose Domains mit diesen Wörtern gemeldet werden.
+- **Grenze von `domains.csv`:** Claude Code und ich kannten diese Liste schon, bevor die Regel geschrieben wurde.
