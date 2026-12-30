@@ -20,7 +20,8 @@ from src.rules import NICHT_BEURTEILBAR, NICHT_VORHANDEN, VORHANDEN
 
 # Prüfsumme der zweiten Liste, festgehalten vor dem Regel-Code
 PRUEFSUMME_NEU = "8fc0e3ed4705bc360c0fb4969f9e4b7881dfd92155de9aa88e58128d81c1abbc"
-ERGEBNIS_NEU = Path("results") / "domains_neu_ausgabe.txt"
+# In privat/, weil die Ausgabe alle Domains der zweiten Liste enthält
+ERGEBNIS_NEU = Path("privat") / "domains_neu_ausgabe.txt"
 # Diese Dateien müssen vor der Messung mit „neu“ genau so auf GitHub stehen
 FEST = ("src/domains.py", "src/domainlisten.py", "src/domainmessung.py",
         "data/bekannte_domains.csv")

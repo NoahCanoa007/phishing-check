@@ -1334,3 +1334,39 @@ Am 30.12.2026 um 16:19 Uhr habe ich die zweite Testliste geprüft und ihre Prüf
 - Alle Einzelergebnisse und Grenzen stehen in `results/domains_messung.md`. Fehlalarme waren mit dieser Liste gar nicht möglich, weil alle echten Domains zu bekannten Hauptdomains gehören.
 - **Verbesserungsrunde (10B):** noch offen. Nach der Messung wurde nichts geändert.
 - **Zweite Liste:** noch nicht geöffnet und nicht gemessen. Das Messprogramm lässt sie nur zu, wenn Regel, Messprogramm und Liste der bekannten Domains veröffentlicht sind und die Prüfsumme stimmt, und nur einmal.
+
+## 2026-12-30 – Domain-Prüfung: Regel steht fest, keine Verbesserungsrunde
+
+Entschieden nach der ersten Messung mit `domains.csv` und vor der Messung mit der zweiten Liste.
+
+**1. Der Fehler `verwatlung.bund.de`:** Die Regel bleibt so.
+
+> Mein Grund: Ich habe vorher festgelegt, dass alle Subdomains einer bekannten Hauptdomain als echt gelten. Ich möchte die Regel jetzt nicht wegen eines einzelnen bekannten Falls anpassen, da ich sonst Gefahr laufe, sie zu stark auf meine Testliste zuzuschneiden.
+
+**2. Das falsche Vorbild bei `loc-home.gov`:**
+
+> Lassen. Die Domain wurde richtig eingestuft. Das falsch erkannte Vorbild ist eine bekannte Grenze.
+
+**3. Die fünf Einzelheiten, die Claude Code festgelegt hat:**
+
+> Ich bin mit allen fünf Punkten einverstanden. Die Einschränkungen bei d (Zusatzwort und Subdomain nur mit fehlerfreiem Namen) und e (nur 14 zweiteilige Endungen) sind ebenfalls bekannte Grenzen.
+
+**Die Verbesserungsrunde (10B) nutze ich damit nicht.**
+
+**Bekannte Grenzen der Regel:**
+- Ein Tippfehler in der Subdomain vor einer bekannten Hauptdomain wird nicht gemeldet (`verwatlung.bund.de`).
+- Passen mehrere bekannte Namen, kann das falsche Vorbild genannt werden (`loc-home.gov`).
+- Zusatzwort und Subdomain werden nur erkannt, wenn der bekannte Name fehlerfrei dasteht.
+- Die Liste zweiteiliger Endungen hat nur 14 Einträge.
+
+**Fester Stand für die Messung mit der zweiten Liste:**
+
+| Was | Commit der letzten Änderung |
+|---|---|
+| Regel `src/domains.py` | `ef7736d` |
+| Bekannte Domains `data/bekannte_domains.csv` | `7465e77` |
+| Einlesen `src/domainlisten.py` | `6d8bd04` |
+
+- Diese drei Dateien werden bis zur Messung nicht mehr geändert.
+- Das Messprogramm `src/domainmessung.py` vergleicht vorher die Prüfsumme der zweiten Liste mit dem festgehaltenen Wert und bricht bei einer Abweichung ab. Es misst genau einmal und erst, wenn alle vier Dateien so auf GitHub stehen.
+- **Änderung am Messprogramm (vor der Messung, Hinweis von Claude Code):** Die Ausgabe der zweiten Messung wird in `privat/` gespeichert statt in `results/`, weil sie alle Domains der zweiten Liste enthält. Regel und Rechnung bleiben gleich.

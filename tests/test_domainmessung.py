@@ -1,6 +1,7 @@
 """Alle Domains sind erfunden. Die echten Listen werden hier nie gemessen."""
 import hashlib
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -47,6 +48,25 @@ def test_zweite_liste_nur_einmal_und_nur_unveraendert(tmp_path):
     assert ziel.read_text(encoding="utf-8") == text + "\n"
     with pytest.raises(SystemExit, match="schon gemessen"):
         dm.neu_messen(BEKANNTE, liste, ziel, summe)
+
+
+def test_nachtraeglich_geaenderte_liste_wird_nicht_gemessen(tmp_path):
+    liste, ziel = tmp_path / "neu.csv", tmp_path / "ausgabe.txt"
+    liste.write_text("domain;label\nmuiskhaus.example;lookalike\n", encoding="utf-8")
+    summe = hashlib.sha256(liste.read_bytes()).hexdigest()
+    liste.write_text("domain;label\nmuiskhaus.example;echt\n", encoding="utf-8")    # nur ein Label
+    with pytest.raises(SystemExit) as abbruch:
+        dm.neu_messen(BEKANNTE, liste, ziel, summe)
+    assert "andere Prüfsumme" in str(abbruch.value)
+    assert "muiskhaus" not in str(abbruch.value)                # der Abbruch verrät keine Domain
+    assert not ziel.exists()
+
+
+def test_festgehaltene_pruefsumme_und_privater_ort():
+    # Dieselbe Prüfsumme muss auch in ENTSCHEIDUNGEN.md stehen
+    text = Path("ENTSCHEIDUNGEN.md").read_text(encoding="utf-8")
+    assert f"| SHA-256 | `{dm.PRUEFSUMME_NEU}` |" in text
+    assert dm.ERGEBNIS_NEU.parts[0] == "privat"                 # die Ausgabe enthält Domains
 
 
 def test_zweite_liste_erst_nach_dem_veroeffentlichen(tmp_path):

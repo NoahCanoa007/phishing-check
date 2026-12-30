@@ -1069,19 +1069,23 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 
 ## 2026-12-30 – Domain-Regel geschrieben und erste Messung
 
-**Tool:** Claude Code (Claude Opus 5.6)
-**Dauer:** noch nicht eingetragen
+**Tool:** Claude Code (Claude Opus 5.6), Claude (Projekt-Chat)
+**Dauer:** ca. 20 Minuten
 
 **Was die KI gemacht hat:**
 - Claude Code: die Regel `src/domains.py` nach meinen Entscheidungen geschrieben und fünf offene Einzelheiten selbst festgelegt (Tabelle in `ENTSCHEIDUNGEN.md`)
 - Claude Code: das Messprogramm `src/domainmessung.py` und Tests mit erfundenen Domains geschrieben. Aus der Vorarbeit stammt nur die Idee, der Regel nie das Label zu geben, der Code ist neu
-- Claude Code: die erste Messung mit `domains.csv` gestartet und mit ihren Grenzen dokumentiert
+- Claude Code: die erste Messung mit `domains.csv` gestartet und mit ihren Grenzen dokumentiert. Zu dem einen Fehler drei Möglichkeiten genannt und empfohlen, die Regel nicht zu ändern
+- Claude Code: nach der ersten Messung nur das Messprogramm geändert (Ausgabe der zweiten Messung in `privat/`) und zwei Tests zur Prüfsumme ergänzt
+- Claude (Projekt-Chat): Ergebnis und Möglichkeiten erklärt, die Empfehlung A geteilt
 
 **Meine Eigenleistung:**
 - Alle Entscheidungen, nach denen die Regel arbeitet, und beide Listen (Einträge davor)
+- Entschieden und begründet, dass die Regel so bleibt und ich die Verbesserungsrunde nicht nutze
+- Die fünf Einzelheiten von Claude Code geprüft und bestätigt
 
 **Geprüft / korrigiert:**
-- Alle Tests: 796 grün, 17 bekannte Grenzen (`xfail`). Probelauf bestanden
+- Alle Tests: 798 grün, 17 bekannte Grenzen (`xfail`). Probelauf bestanden
 - Keine Domain aus `domains.csv` steht in der Regel oder in den Tests
 
 **Dateien:** `src/domains.py`, `src/domainmessung.py`, `tests/test_domains.py`, `tests/test_domainmessung.py`, `results/domains_messung.md`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`

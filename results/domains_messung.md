@@ -57,3 +57,7 @@ Gesucht wird „lookalike“. Festlegungen: `ENTSCHEIDUNGEN.md`, 2026-12-30, „
 - Von den fünf Buchstabendrehern liegt nur einer im Namen (`open.spoitfy.com`). Drei liegen in der Endung und wurden als „andere Endung“ erkannt, einer liegt in der Subdomain und wurde übersehen.
 - Ersetzte, fehlende oder zusätzliche Buchstaben und ähnliche Zeichen kommen in dieser Liste nicht vor.
 - Bei `loc-home.gov` stimmt das Ergebnis, aber nicht das genannte Vorbild: Gemeint ist `loc.gov`, genannt wird `home.cern`, weil auch „home“ ein bekannter Name ist und weiter oben in der Liste steht.
+
+## Verbesserungsrunde
+
+Ich habe sie nicht genutzt (`ENTSCHEIDUNGEN.md`, 2026-12-30, „Regel steht fest“). Die Regel aus Commit `ef7736d` ist die endgültige.
