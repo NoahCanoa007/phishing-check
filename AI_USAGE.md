@@ -1010,7 +1010,7 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 **Meine Eigenleistung:**
 - Die legitimen Mails (K-Kennungen) mit den Listen auf meinem Laptop selbst im Postfach gesucht
 - Alle 40 Mails selbst abgetippt und alle Labels selbst vergeben, dabei keine KI für Text oder Labels benutzt
-- Jede Mail vor dem Labeln auf persönliche Angaben geprüft und freigegeben
+- Jede Mail vor dem Labeln auf persönliche Angaben geprüft und im Formular freigegeben. Alle 50 Kennungen am Ende gesammelt in die Freigabeliste eingetragen (29.12., 23:53 Uhr)
 
 **Geprüft / korrigiert:**
 - Am 30.12. habe ich alles noch einmal durchgelesen und nichts geändert
