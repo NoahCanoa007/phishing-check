@@ -1507,3 +1507,36 @@ Am 30.12.2026 um 17:21 Uhr habe ich die Linkliste geprüft und ihre Prüfsumme f
 **Messprogramm:** `src/linkmessung.py` misst erst, wenn Regel, Messprogramm, Domain-Regel und die Liste der bekannten Domains genau so auf GitHub stehen und die Prüfsumme der Testliste stimmt. Es misst nur einmal und speichert die Ausgabe in `privat/`. Eine Verbesserungsrunde gibt es nicht (7A).
 
 **Abweichung:** Ein Kontrollskript von Claude Code hat `privat/links.csv` am 30.12. schon vor dem Regel-Code eingelesen. Es hat nur eine Zahl ausgegeben, keinen Inhalt. Einzelheiten stehen in `AI_USAGE.md`.
+
+## 2026-12-30 – Links: Ergebnis, Veröffentlichung der Liste und Vergleich mit meiner Vermutung
+
+Am 30.12.2026 um 17:45 Uhr genau einmal gemessen, nach der Veröffentlichung von `b12c5be`. Die Prüfsumme stimmte. Ergebnisse je Art und alle Einzelergebnisse stehen in `results/links_messung.md`. **Die Regel ändert sich nicht mehr.**
+
+| Links | TP | FP | FN | TN | Precision | Recall | F1 | Enthaltungen | Abdeckung |
+|---|---|---|---|---|---|---|---|---|---|
+| 30 (15 verdächtig, 15 harmlos) | 13 | 2 | 2 | 9 | 0,87 | 0,87 | **0,87** | 6 | 0,80 |
+
+**Festlegungen a bis g:** Mit den sieben Einzelheiten, die Claude Code bei der Umsetzung festgelegt hat (Eintrag davor), war ich vor der Messung einverstanden. Die dort genannten Grenzen sind bekannte Grenzen der Regel.
+
+**Veröffentlichung:** Die Testliste steht nach der Messung unverändert in `data/links.csv`, wie in 7A festgelegt.
+
+> Mein Grund: Ich möchte, dass die Jury auch bei diesem Versuch meine Ergebnisse nachvollziehen und anhand der vorher veröffentlichten Prüfsumme überprüfen kann, ob die Testliste unverändert geblieben ist.
+
+- **SHA-256:** `8ae0e5ecdaf36ace126ed31784099b9db8548951b2726026fd5de8cc9dd3c8df`, derselbe Wert wie vor dem Regel-Code.
+- **Zeilenenden:** Git wandelt sie bei dieser Datei nicht um (`-text` in `.gitattributes`), sonst würde die Prüfsumme nicht mehr stimmen.
+
+**Vergleich mit meiner Vermutung** (Eintrag „Links: Entscheidungen vor Code und Messung“):
+
+| Satz | Vermutung | Ergebnis | Eingetroffen? |
+|---|---|---|---|
+| 1 | Links mit unterschiedlichen sichtbaren und tatsächlichen Hauptdomains erkennt die Regel besonders zuverlässig. | 6 von 6 verdächtigen erkannt. Nachbauten (5 von 5) und technische Tricks (2 von 2) wurden aber auch alle erkannt. | **ja**, aber nicht besser als bei diesen anderen Arten |
+| 2a | Schwieriger wird es bei Links, bei denen nur ein Firmenname im Text steht … | 0 von 2 erkannt, beide Male hat sich die Regel enthalten. | **ja** |
+| 2b | … oder „Hier klicken“. | Verdächtige Links mit einem Text ohne Adresse und ohne Firmennamen: 5 von 5 erkannt (3 Nachbauten, 2 technische Tricks). Harmlose: 3 von 5 richtig, 2 Enthaltungen bei unbekanntem Ziel. | **teilweise**: nichts übersehen, aber zwei Enthaltungen |
+| 3 | Die meisten Fehlalarme gibt es bei Newslettern, die ihre Links über andere Anbieter weiterleiten. | Beide Fehlalarme (2 von 2) sind harmlose Weiterleitungen über einen Versanddienst. Andere Fehlalarme gab es nicht. | **ja** |
+
+**Hinweise von Claude Code:**
+- **Zu Satz 1, 2a und 3:** Diese Ergebnisse standen durch die Entscheidungen 2A und 5A schon vorher weitgehend fest. Die Messung zeigt vor allem, dass die Regel sie richtig umsetzt.
+- **Zu Satz 2b:** Ein verdächtiger Link mit so einem Text und einem ganz unbekannten Ziel kommt in der Liste nicht vor. Die Regel hätte sich dort enthalten (4A).
+- **Umfang:** Es sind nur 30 selbst erfundene Links, je Art zwei bis vier. Wie oft solche Links in echten Mails vorkommen, sagt die Liste nicht.
+
+Die weitere Deutung schreibe ich selbst.

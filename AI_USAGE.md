@@ -1168,3 +1168,24 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Eingefrorene Dateien und Domain-Regel unverändert
 
 **Dateien:** `src/links.py`, `src/linkmessung.py`, `tests/test_links.py`, `tests/test_linkmessung.py`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`
+
+## 2026-12-30 – Stufe 2, Links: gemessen und abgeschlossen
+
+**Tool:** Claude Code (Claude Opus 5.6), Claude (Projekt-Chat)
+**Dauer:** ca. 15 Minuten ohne Wartezeit, zusammen mit dem Eintrag „Regel und Messprogramm“ davor
+
+**Was die KI gemacht hat:**
+- Claude Code: die Liste nach der Messung unverändert veröffentlicht und die Prüfsumme im Commit verglichen
+- Claude Code: das Ergebnis je Art dokumentiert und Satz für Satz mit meiner Vermutung verglichen, ohne weitere Deutung
+- Claude (Projekt-Chat): Festlegungen und Ergebnis erklärt, Aufträge formuliert
+- ChatGPT: in diesem Teil nicht benutzt
+
+**Meine Eigenleistung:**
+- Die Festlegungen a bis g von Claude Code vor der Messung geprüft und angenommen
+- Die Messung selbst gestartet, genau einmal
+- Entschieden und begründet, dass die Liste öffentlich wird
+
+**Geprüft / korrigiert:**
+- Die gespeicherte Ausgabe passt zu `data/links.csv`, alle Zahlen wurden daraus nachgerechnet, ohne noch einmal zu messen
+
+**Dateien:** `results/links_messung.md`, `data/links.csv`, `.gitattributes`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`
