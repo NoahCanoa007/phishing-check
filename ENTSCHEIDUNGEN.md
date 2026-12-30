@@ -1178,3 +1178,15 @@ R11 R02 K14 R01 R04 R05 K28 K12 N03 N05
 **Wie geplant durchgeführt:**
 - **Freigabe:** Ich habe jede Mail vor dem Labeln auf persönliche Angaben geprüft und freigegeben.
 - **Testpaare:** Die Labels der fünf Paare habe ich aus `paare.xlsx` übernommen und selbst noch einmal mit dem endgültigen Codebuch verglichen. Kein Label hat sich geändert.
+
+## 2026-12-30 – Prüfsummen der Testmenge festgehalten
+
+Am 30.12.2026 gegen 11:38 Uhr habe ich die Prüfsummen von Testmappe und Freigabeliste festgehalten (`src.testmenge pruefsummen`). Die Prüfung davor war in Ordnung: 40 echte Nachrichten, 5 Paare, 50 freigegeben.
+
+| Datei (nicht öffentlich) | SHA-256 |
+|---|---|
+| Testmappe | `34b4b36625dabd87d3441b1033eaf9753ecf9d3d2b9418cd1c44f1e2996b8623` |
+| Freigabeliste | `40c1286d61d5cbb9d592bae420091cc59379ca4f054465c4e67192755aa36fd4` |
+
+- Die Labels standen fest, bevor Regeln oder Sprachmodell auf die Testmenge angewendet wurden.
+- Beide Dateien werden ab jetzt nicht mehr verändert. Die Werte stehen auch in `results/testmenge_pruefsummen.json`. Weicht eine Datei davon ab, bricht das Programm ab.
