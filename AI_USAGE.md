@@ -1001,7 +1001,7 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 ## 2026-12-29 und 2026-12-30 – Testmenge abgetippt und gelabelt
 
 **Tool:** Claude (Projekt-Chat), Claude Code (Claude Opus 5.6)
-**Dauer:** am 29.12. ca. 4 Stunden, am 30.12. noch nicht eingetragen
+**Dauer:** am 29.12. ca. 4 Stunden, am 30.12. ca. 45 Minuten (Durchlesen und Vergleichen)
 
 **Was die KI gemacht hat:**
 - Claude (Projekt-Chat): das Excel-Formular und das Übertragungsprogramm `uebertragen.py` erstellt (beide nur lokal, nicht öffentlich) und die Schritte erklärt. Keine Testmails oder Labels gesehen
@@ -1010,8 +1010,10 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 **Meine Eigenleistung:**
 - Die legitimen Mails (K-Kennungen) mit den Listen auf meinem Laptop selbst im Postfach gesucht
 - Alle 40 Mails selbst abgetippt und alle Labels selbst vergeben, dabei keine KI für Text oder Labels benutzt
+- Jede Mail vor dem Labeln auf persönliche Angaben geprüft und freigegeben
 
 **Geprüft / korrigiert:**
 - Am 30.12. habe ich alles noch einmal durchgelesen und nichts geändert
+- Die Labels der fünf Testpaare habe ich selbst noch einmal mit dem endgültigen Codebuch verglichen, kein Label hat sich geändert
 
-**Dateien:** `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
+**Dateien:** `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`

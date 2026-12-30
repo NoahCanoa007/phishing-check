@@ -52,7 +52,7 @@ Fälle, die ich selbst als „nicht beurteilbar“ gelabelt habe, zählen nicht 
 |---|---|
 | Methodik, Codebuch für 6 Warnsignale | ✅ fertig, am 29.12.2026 eingefroren (Markierung `eingefroren`, Commit `a4b1a87`) |
 | Beleg-Prüfer (`src/evidence.py`) mit Tests | ✅ fertig |
-| Datensatz (Auswahl, Anonymisierung, Labels) | 🔄 in Arbeit (Entwicklungsmenge gelabelt, Testmenge noch ungeöffnet) |
+| Datensatz (Auswahl, Anonymisierung, Labels) | 🔄 in Arbeit (Entwicklungsmenge gelabelt, Testmenge abgetippt und gelabelt, noch nicht ausgewertet) |
 | Regel-Engine (`src/rules.py`) | ✅ alle 6 Signale umgesetzt, Verbesserungsrunde abgeschlossen, eingefroren |
 | Domain-Prüfung (`src/domains.py`) | ⏳ Ausblick (Testliste `data/domains.csv` fertig) |
 | Anbindung Sprachmodell (`src/llm.py`) | 🔄 in Arbeit (Programm und Prompt fertig, am 29.12.2026 mit 50 Entwicklungsmails getestet und eingefroren, Testmenge noch nicht gesendet) |

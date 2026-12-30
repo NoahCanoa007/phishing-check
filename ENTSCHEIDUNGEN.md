@@ -1174,3 +1174,7 @@ R11 R02 K14 R01 R04 R05 K28 K12 N03 N05
 - **Tatsächlich:** Ich habe zuerst alle 20 legitimen Mails abgetippt. Die Labels habe ich danach abwechselnd vergeben.
 - **Mein Grund:** Ich habe das Abwechseln vergessen. Die Anleitung begann mit einer legitimen Mail, ich hatte alle legitimen Mails auf einmal in einer Liste, und zwei Listen parallel zu führen wäre umständlich gewesen.
 - **Folge:** Die Auswahl der Mails hat sich dadurch nicht geändert, keine Mail ist ausgefallen.
+
+**Wie geplant durchgeführt:**
+- **Freigabe:** Ich habe jede Mail vor dem Labeln auf persönliche Angaben geprüft und freigegeben.
+- **Testpaare:** Die Labels der fünf Paare habe ich aus `paare.xlsx` übernommen und selbst noch einmal mit dem endgültigen Codebuch verglichen. Kein Label hat sich geändert.
