@@ -1017,3 +1017,25 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Die Labels der fünf Testpaare habe ich selbst noch einmal mit dem endgültigen Codebuch verglichen, kein Label hat sich geändert
 
 **Dateien:** `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`
+
+## 2026-12-30 – Testmenge gesendet und ausgewertet
+
+**Tool:** Claude Code (Claude Opus 5.6)
+**Dauer:** noch nicht eingetragen
+
+**Was die KI gemacht hat:**
+- Claude Code: die Prüfsummen von Testmappe und Freigabeliste nachgerechnet und die Commits vor der Veröffentlichung nach persönlichen Daten durchsucht
+- Claude Code: das Ergebnis in `results/testmenge.md` dokumentiert, alle Kennzahlen und Mittelwerte aus den Anzahlen nachgerechnet und das Ergebnis Satz für Satz mit meiner Vermutung verglichen, ohne weitere Deutung. Keine Testmails oder Labels gelesen
+- Claude Code: die Sicherung der Antworten nach Anzahl, Größe und Prüfsummen geprüft
+- `gpt-6.2-sol` (OpenAI): die 50 Testnachrichten in drei Durchläufen beantwortet. Das gehört zur Untersuchung und ist keine Hilfe bei der Arbeit
+
+**Meine Eigenleistung:**
+- Prüfsummen festgehalten und veröffentlicht, bevor ich test1 gesendet habe
+- Alle drei Durchläufe gesendet und abgeholt und die Auswertung gestartet
+- `data` und `privat` gesichert
+- Die Vermutung vor dem ersten Ergebnis aufgeschrieben, die weitere Deutung schreibe ich selbst
+
+**Geprüft / korrigiert:**
+- Alle Zahlen in `results/testmenge.md` stimmen mit der Ausgabe des Programms überein
+
+**Dateien:** `results/testmenge.md`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`

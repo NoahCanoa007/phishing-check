@@ -1190,3 +1190,31 @@ Am 30.12.2026 gegen 11:38 Uhr habe ich die Prüfsummen von Testmappe und Freigab
 
 - Die Labels standen fest, bevor Regeln oder Sprachmodell auf die Testmenge angewendet wurden.
 - Beide Dateien werden ab jetzt nicht mehr verändert. Die Werte stehen auch in `results/testmenge_pruefsummen.json`. Weicht eine Datei davon ab, bricht das Programm ab.
+
+## 2026-12-30 – Testmenge gesendet und ausgewertet, Vergleich mit meiner Vermutung
+
+**Durchläufe am 30.12.2026**, nach der Veröffentlichung der Prüfsummen (11:41 Uhr):
+
+| Durchlauf | Antworten in Ordnung | Kosten |
+|---|---|---|
+| test1 (Hauptergebnis) | 50 von 50 | 0,53 $ |
+| test2 | 50 von 50 | 0,08 $ |
+| test3 | 50 von 50 | 0,53 $ |
+
+- **Auswertung:** um 14:55 Uhr mit `src/testlauf.py`. Alle Tabellen stehen in `results/testmenge.md`.
+- **Ersatzfälle:** Das Ersatz-Protokoll ist leer, keine Testmail wurde ersetzt.
+- **Folgen:** Regeln, Prompt und Labels ändern sich durch das Ergebnis nicht.
+
+**Vergleich mit meiner Vermutung vom 28.12.** (Eintrag „Prompt, JSON-Format und Vermutung“). Verglichen wird mit dem Hauptergebnis: test1, 40 echte Nachrichten, F1.
+
+| Satz | Vermutung | Ergebnis | Eingetroffen? |
+|---|---|---|---|
+| 1 | Das Sprachmodell erreicht einen höheren durchschnittlichen F1-Wert als die Regeln. | Modell 0,97, Regeln 0,52 | **ja** |
+| 2 | Das liegt vor allem daran, dass das Modell Zusammenhänge und unterschiedliche Formulierungen erkennen kann. | Das ist eine Begründung. Die Auswertung misst nicht, warum ein Verfahren besser ist. | **mit diesen Zahlen nicht prüfbar** |
+| 3 | Der größte Unterschied ist bei Rechtschreibung und Grammatik. | Rechtschreibung: Modell 0,86, Regeln 0,00 (Unterschied 0,86). Größer ist er bei Gewinn: Modell 1,00, Regeln 0,00 (Unterschied 1,00). | **nein**, Rechtschreibung liegt an zweiter Stelle |
+| 4 | Auch bei Drohungen ist das Sprachmodell im Vorteil. | Modell 0,97, Regeln 0,48 | **ja** |
+| 5 | Bei der unpersönlichen Anrede sind die Regeln genauso gut oder sogar besser. | Modell 1,00, Regeln 1,00 | **ja**, genauso gut |
+
+**Hinweis zu Satz 3:** Gewinn kam in den 40 echten Nachrichten nur zweimal vor. Der Unterschied dort beruht also auf zwei Fällen. Rechtschreibung kam 16-mal vor.
+
+Die weitere Deutung schreibe ich selbst.
