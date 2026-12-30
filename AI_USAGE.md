@@ -1089,3 +1089,23 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Keine Domain aus `domains.csv` steht in der Regel oder in den Tests
 
 **Dateien:** `src/domains.py`, `src/domainmessung.py`, `tests/test_domains.py`, `tests/test_domainmessung.py`, `results/domains_messung.md`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`
+
+## 2026-12-30 – Domain-Prüfung mit der zweiten Liste gemessen
+
+**Tool:** Claude Code (Claude Opus 5.6), Claude (Projekt-Chat)
+**Dauer:** ca. 5 Minuten
+
+**Was die KI gemacht hat:**
+- Claude Code: die zweite Liste nach der Messung unverändert veröffentlicht und die Prüfsumme im Commit verglichen
+- Claude Code: das Ergebnis dokumentiert, beide Messungen nebeneinandergestellt und mit meiner Vermutung verglichen, ohne weitere Deutung
+- Claude (Projekt-Chat): das Ergebnis erklärt und Aufträge formuliert
+- ChatGPT: in diesem Teil nicht benutzt
+
+**Meine Eigenleistung:**
+- Die Messung selbst gestartet, genau einmal
+- Entschieden und begründet, dass die zweite Liste öffentlich wird
+
+**Geprüft / korrigiert:**
+- Die dokumentierte Ausgabe stimmt mit der gespeicherten Datei und mit `data/domains_neu.csv` überein
+
+**Dateien:** `results/domains_messung.md`, `data/domains_neu.csv`, `.gitattributes`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`

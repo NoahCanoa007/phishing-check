@@ -1379,3 +1379,38 @@ Die zweite Testliste steht nach der Messung (30.12.2026, 16:33 Uhr) unverändert
 
 - **SHA-256:** `8fc0e3ed4705bc360c0fb4969f9e4b7881dfd92155de9aa88e58128d81c1abbc`, derselbe Wert wie vor dem Regel-Code.
 - **Zeilenenden:** Git wandelt sie bei dieser Datei nicht um (`-text` in `.gitattributes`), sonst würde die Prüfsumme nicht mehr stimmen.
+
+## 2026-12-30 – Domain-Prüfung: Ergebnis mit der zweiten Liste, Vergleich mit meiner Vermutung
+
+Am 30.12.2026 um 16:33 Uhr genau einmal gemessen, nach der Veröffentlichung von `8897d6d`. Die Prüfsumme stimmte. Alle Einzelergebnisse stehen in `results/domains_messung.md`. **Regel und Listen ändern sich nicht mehr.**
+
+| | `domains.csv` | Liste 2 (`domains_neu.csv`) |
+|---|---|---|
+| Gemessen am 30.12.2026 | 16:23 Uhr | 16:33 Uhr |
+| Bei der Entwicklung bekannt | ja | nein |
+| Domains (lookalike / echt) | 30 (15 / 15) | 20 (10 / 10) |
+| TP | 14 | 8 |
+| FP | 0 | 2 |
+| FN | 1 | 2 |
+| TN | 15 | 2 |
+| Precision | 1,00 | 0,80 |
+| Recall | 0,93 | 0,80 |
+| **F1** | **0,97** | **0,80** |
+| Enthaltungen | 0 | 8 |
+| Abdeckung | 1,00 | 0,60 |
+
+**Vergleich mit meiner Vermutung** (Eintrag „Domain-Prüfung: Entscheidungen vor Code und Messung“). Verglichen wird mit der zweiten Liste.
+
+| Satz | Vermutung | Ergebnis | Eingetroffen? |
+|---|---|---|---|
+| 1 | Einfache Buchstabenverwechslungen wie eine Null statt eines O erkennt die Regel relativ zuverlässig. | `m0zilla.org` (Null statt O) wurde erkannt, ebenso `destat1s.de` (Eins statt i). | **ja**, aber nur zwei Fälle |
+| 2 | Am schwierigsten sind zusätzliche Wörter ohne Bindestrich, weil schwer zu erkennen ist, wo der Name aufhört. | 0 von 2 erkannt. Alle anderen Lookalikes (8 von 8) wurden erkannt. | **ja**, das stand aber schon vorher fest (siehe unten) |
+| 3a | Die meisten Fehlalarme gibt es bei kurzen Domainnamen, die sich zufällig ähneln … | `zdh.de`, `bmv.de` und `kit.edu`: kein Fehlalarm, die Regel hat sich enthalten. | **nein** |
+| 3b | … und bei echten Domains mit einer anderen Endung, die nicht auf meiner Liste stehen. | `bmw.com` und `nintendo.de`: 2 von 2 sind Fehlalarme. Andere Fehlalarme gab es nicht. | **ja** |
+
+**Hinweise von Claude Code:**
+- **Zu Satz 2:** Zusatzwörter ohne Bindestrich konnte die Regel nach Entscheidung 6A gar nicht erkennen. Das Ergebnis bestätigt also die Entscheidung und zeigt nicht, wie schwer solche Fälle für eine andere Regel wären. Die Begründung im Satz wurde nicht gemessen.
+- **Zu Satz 1:** `destat1s.de` wurde nicht als „ähnliches Zeichen“ erkannt, sondern als „ein Buchstabe geändert“. Die Regel kennt nur 1/l, nicht 1/i.
+- **Umfang:** Die zweite Liste hat nur 20 Domains, je Art sind es ein bis drei.
+
+Die weitere Deutung schreibe ich selbst.
