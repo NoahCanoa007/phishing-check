@@ -1370,3 +1370,12 @@ Entschieden nach der ersten Messung mit `domains.csv` und vor der Messung mit de
 - Diese drei Dateien werden bis zur Messung nicht mehr geändert.
 - Das Messprogramm `src/domainmessung.py` vergleicht vorher die Prüfsumme der zweiten Liste mit dem festgehaltenen Wert und bricht bei einer Abweichung ab. Es misst genau einmal und erst, wenn alle vier Dateien so auf GitHub stehen.
 - **Änderung am Messprogramm (vor der Messung, Hinweis von Claude Code):** Die Ausgabe der zweiten Messung wird in `privat/` gespeichert statt in `results/`, weil sie alle Domains der zweiten Liste enthält. Regel und Rechnung bleiben gleich.
+
+## 2026-12-30 – Domain-Prüfung: zweite Testliste veröffentlicht
+
+Die zweite Testliste steht nach der Messung (30.12.2026, 16:33 Uhr) unverändert in `data/domains_neu.csv`. Das ändert die Festlegung 9B, nach der nur die Prüfsumme veröffentlicht werden sollte.
+
+> Mein Grund: Mir ist wichtig, dass die Jury meine Ergebnisse nachvollziehen und anhand der vorher veröffentlichten Prüfsumme überprüfen kann, ob die Testliste unverändert geblieben ist.
+
+- **SHA-256:** `8fc0e3ed4705bc360c0fb4969f9e4b7881dfd92155de9aa88e58128d81c1abbc`, derselbe Wert wie vor dem Regel-Code.
+- **Zeilenenden:** Git wandelt sie bei dieser Datei nicht um (`-text` in `.gitattributes`), sonst würde die Prüfsumme nicht mehr stimmen.

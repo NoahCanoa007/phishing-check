@@ -1,2 +1,3 @@
 data/domains.csv text eol=lf
 data/bekannte_domains.csv text eol=lf
+data/domains_neu.csv -text
