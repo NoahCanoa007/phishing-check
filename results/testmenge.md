@@ -7,6 +7,7 @@
 - **Eingefrorener Stand:** Commit `a4b1a87` (Markierung `eingefroren`)
 - **Prüfsummen der Testmenge:** `results/testmenge_pruefsummen.json`
 - **Programm:** `src/testlauf.py`
+- **Bei OpenAI gelöscht:** alle drei Durchläufe am 30.12.2026, 0 Dateien übrig
 
 | Durchlauf | Datum | Antworten in Ordnung | Kosten |
 |---|---|---|---|

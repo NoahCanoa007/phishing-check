@@ -1020,18 +1020,21 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 
 ## 2026-12-30 – Testmenge gesendet und ausgewertet
 
-**Tool:** Claude Code (Claude Opus 5.6)
-**Dauer:** noch nicht eingetragen
+**Tool:** Claude Code (Claude Opus 5.6), Claude (Projekt-Chat)
+**Dauer:** ca. 25 Minuten, ohne die Wartezeit auf OpenAI
 
 **Was die KI gemacht hat:**
 - Claude Code: die Prüfsummen von Testmappe und Freigabeliste nachgerechnet und die Commits vor der Veröffentlichung nach persönlichen Daten durchsucht
 - Claude Code: das Ergebnis in `results/testmenge.md` dokumentiert, alle Kennzahlen und Mittelwerte aus den Anzahlen nachgerechnet und das Ergebnis Satz für Satz mit meiner Vermutung verglichen, ohne weitere Deutung. Keine Testmails oder Labels gelesen
 - Claude Code: die Sicherung der Antworten nach Anzahl, Größe und Prüfsummen geprüft
+- Claude (Projekt-Chat): Schritte und Befehle einzeln angeleitet, die Prüfsummen auf GitHub geprüft, Ausgaben kontrolliert, das Ergebnis erklärt und Aufträge formuliert
+- ChatGPT: in diesem Teil nicht benutzt
 - `gpt-6.2-sol` (OpenAI): die 50 Testnachrichten in drei Durchläufen beantwortet. Das gehört zur Untersuchung und ist keine Hilfe bei der Arbeit
 
 **Meine Eigenleistung:**
 - Prüfsummen festgehalten und veröffentlicht, bevor ich test1 gesendet habe
-- Alle drei Durchläufe gesendet und abgeholt und die Auswertung gestartet
+- Push, alle drei Durchläufe und die Auswertung selbst gestartet und bestätigt
+- Die Dateien aller drei Durchläufe bei OpenAI gelöscht
 - `data` und `privat` gesichert
 - Die Vermutung vor dem ersten Ergebnis aufgeschrieben, die weitere Deutung schreibe ich selbst
 

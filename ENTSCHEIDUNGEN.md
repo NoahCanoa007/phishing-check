@@ -1204,6 +1204,7 @@ Am 30.12.2026 gegen 11:38 Uhr habe ich die Prüfsummen von Testmappe und Freigab
 - **Auswertung:** um 14:55 Uhr mit `src/testlauf.py`. Alle Tabellen stehen in `results/testmenge.md`.
 - **Ersatzfälle:** Das Ersatz-Protokoll ist leer, keine Testmail wurde ersetzt.
 - **Folgen:** Regeln, Prompt und Labels ändern sich durch das Ergebnis nicht.
+- **Bei OpenAI gelöscht:** test1, test2 und test3 am 30.12.2026 gegen 15:32 Uhr, 0 Dateien übrig. Sicherheitsprotokolle bleiben laut Hinweis des Programms bis zu 30 Tage, in Ausnahmen länger.
 
 **Vergleich mit meiner Vermutung vom 28.12.** (Eintrag „Prompt, JSON-Format und Vermutung“). Verglichen wird mit dem Hauptergebnis: test1, 40 echte Nachrichten, F1.
 
