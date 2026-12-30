@@ -1046,7 +1046,7 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 ## 2026-12-30 – Planänderung und Entscheidungen zur Domain-Prüfung
 
 **Tool:** Claude Code (Claude Opus 5.6), Claude (Projekt-Chat)
-**Dauer:** noch nicht eingetragen
+**Dauer:** ca. 20 Minuten für Planänderung und Entscheidungen, ca. 5 Minuten für die Liste der bekannten Domains
 
 **Was die KI gemacht hat:**
 - Claude Code: die Vorarbeit zur Domain-Prüfung angesehen und zwölf Fragen mit Möglichkeiten, Beispielen und Empfehlungen zusammengestellt
@@ -1058,6 +1058,7 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Die Planänderung entschieden und begründet
 - Alle zwölf Entscheidungen getroffen. Sie entsprechen den Empfehlungen
 - Den Grund zu Frage 9 und die Vermutung selbst geschrieben
+- Die 17 weiteren Domains in `data/bekannte_domains.csv` selbst aus dem Kopf gewählt und die Liste mit dem Programm geprüft. Die ersten 15 hat Claude Code aus `domains.csv` übernommen
 
 **Geprüft / korrigiert:**
 - Alle Tests: 739 grün, 17 bekannte Grenzen (`xfail`). Probelauf bestanden. `privat/domains_neu.csv` wird von Git ignoriert

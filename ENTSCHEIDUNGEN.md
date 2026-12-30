@@ -1274,3 +1274,5 @@ Festgelegt am 30.12.2026, bevor es Regel-Code oder eine Messung gab. Die Möglic
 - **Folge von 6A:** Zusatzwörter ohne Bindestrich gehören nicht zu den Täuschungen, die die Regel erkennen soll. Dass sie dort schlecht abschneidet, liegt also schon an dieser Entscheidung.
 - **Allgemeine Namen:** Von `home.cern` und `global.canon` bleiben als Namen „home“ und „global“. Nach 6A und 7A können deshalb auch harmlose Domains mit diesen Wörtern gemeldet werden.
 - **Grenze von `domains.csv`:** Claude Code und ich kannten diese Liste schon, bevor die Regel geschrieben wurde.
+
+**Liste der bekannten Domains fertig (30.12.):** `data/bekannte_domains.csv` hat 32 Einträge, 15 aus `domains.csv` und 17 weitere, die ich aus dem Kopf gewählt habe, nicht aus Postfach oder Radar. Sie stand fest, bevor ich die zweite Testliste geschrieben habe und bevor es Regel-Code gab. Sie wird für diese Messung nicht mehr geändert.
