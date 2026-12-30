@@ -1128,3 +1128,22 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Alle Tests: 823 grün, 17 bekannte Grenzen (`xfail`). Probelauf bestanden. `privat/links.csv` wird von Git ignoriert
 
 **Dateien:** `src/linkliste.py`, `tests/test_linkliste.py`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
+
+## 2026-12-30 – Stufe 2, Links: Testliste geschrieben
+
+**Tool:** Claude Code (Claude Opus 5.6), Claude (Projekt-Chat)
+**Dauer:** ca. 20 Minuten
+
+**Was die KI gemacht hat:**
+- Claude Code: die Aufteilung nach Arten vorgeschlagen, die Prüfsumme eingetragen und die Liste gesichert, ohne ihren Inhalt anzusehen
+- Claude (Projekt-Chat): Beispiele zu jeder Art gegeben
+
+**Meine Eigenleistung:**
+- Alle 30 Link-Paare selbst ausgedacht und markiert, ohne KI
+- Die Liste mit dem Prüfprogramm kontrolliert und die Prüfsumme festgehalten, bevor es Regel-Code gab
+
+**Geprüft / korrigiert:**
+- Prüfprogramm: 30 gültige Einträge, 0 Fehler, 0 doppelt
+- Original und Sicherung haben die eingetragene Prüfsumme
+
+**Dateien:** `ENTSCHEIDUNGEN.md`, `AI_USAGE.md` (`privat/links.csv` ist nicht öffentlich)

@@ -1458,3 +1458,20 @@ Festgelegt am 30.12.2026, bevor es Regel-Code, eine Testliste oder eine Messung 
 | Text und Ziel zeigen denselben Nachbau | 2 | Adresse und Ziel gleich, unbekannt | 2 |
 | nur der bekannte Name im Text, fremdes Ziel | 2 | Text ohne Adresse, unbekanntes Ziel | 2 |
 | Zahlenadresse oder `@` | 2 | andere Adresse, aber harmloser Versanddienst | 2 |
+
+## 2026-12-30 – Links: Testliste festgehalten
+
+Am 30.12.2026 um 17:21 Uhr habe ich die Linkliste geprüft und ihre Prüfsumme festgehalten. Die Liste stand fest, bevor es Regel-Code gab.
+
+| Angabe | Wert |
+|---|---|
+| Datei (nicht öffentlich) | `privat/links.csv` |
+| SHA-256 | `8ae0e5ecdaf36ace126ed31784099b9db8548951b2726026fd5de8cc9dd3c8df` |
+| Einträge | 30, davon 15 verdächtig und 15 harmlos |
+| Prüfung mit `src/linkliste.py` | keine Formatfehler, nichts doppelt |
+| Dauer | ca. 20 Minuten |
+
+- Ich habe alle 30 Paare selbst ausgedacht, ohne KI. Claude Code hat sie nicht gesehen.
+- Die Aufteilung nach Arten war ein Vorschlag von Claude Code (Tabelle im Eintrag davor). Beispiele zu jeder Art kamen von Claude (Projekt-Chat). Das Prüfprogramm zählt nur die Labels, nicht die Arten.
+- Die Liste wird nicht mehr geändert. Claude Code öffnet sie erst, wenn der Regel-Code feststeht und gemessen ist.
+- **Grenze:** Die Mischung der Arten beeinflusst Precision und Recall. Die Werte gelten nur für diese Liste.
