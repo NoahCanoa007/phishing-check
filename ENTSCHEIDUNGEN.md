@@ -1167,3 +1167,10 @@ R11 R02 K14 R01 R04 R05 K28 K12 N03 N05
 - **Grenzen (wie am 28.12. festgelegt):** Es sind wenige Mails, fast alle legitim. Mit dem Betreff fallen auch echte Informationen weg. Die Antworten des Modells schwanken auch ohne Änderung.
 - **Folgen:** Prompt, Regeln und Labels ändern sich nicht.
 - **Bei OpenAI gelöscht:** die Dateien beider Läufe am 29.12.2026, es sind 0 Dateien übrig.
+
+## 2026-12-30 – Testmenge abgetippt und gelabelt: Abweichung bei der Reihenfolge
+
+- **Geplant** (Eintrag vom 28.12., „Ablauf der Testmenge und neue Termine“): schon beim Abtippen zwischen legitimen Mails und Phishing-Mails abwechseln.
+- **Tatsächlich:** Ich habe zuerst alle 20 legitimen Mails abgetippt. Die Labels habe ich danach abwechselnd vergeben.
+- **Mein Grund:** Ich habe das Abwechseln vergessen. Die Anleitung begann mit einer legitimen Mail, ich hatte alle legitimen Mails auf einmal in einer Liste, und zwei Listen parallel zu führen wäre umständlich gewesen.
+- **Folge:** Die Auswahl der Mails hat sich dadurch nicht geändert, keine Mail ist ausgefallen.

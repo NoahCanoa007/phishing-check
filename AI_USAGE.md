@@ -997,3 +997,21 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Alle Tests: 716 grün, 17 bekannte Grenzen (`xfail`). Probelauf bestanden. Alle sieben eingefrorenen Dateien sind unverändert
 
 **Dateien:** `results/marker_messung.md`, `results/zweite_kontrolle.txt`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`
+
+## 2026-12-29 und 2026-12-30 – Testmenge abgetippt und gelabelt
+
+**Tool:** Claude (Projekt-Chat), Claude Code (Claude Opus 5.6)
+**Dauer:** am 29.12. ca. 4 Stunden, am 30.12. noch nicht eingetragen
+
+**Was die KI gemacht hat:**
+- Claude (Projekt-Chat): das Excel-Formular und das Übertragungsprogramm `uebertragen.py` erstellt (beide nur lokal, nicht öffentlich) und die Schritte erklärt. Keine Testmails oder Labels gesehen
+- Claude Code: den Befehl für die leere Testmappe aus den gelosten Kennungen vorbereitet, `data` und `privat` ungelesen gesichert und die Abweichung bei der Reihenfolge dokumentiert. Keine Testmails oder Labels gesehen
+
+**Meine Eigenleistung:**
+- Die legitimen Mails (K-Kennungen) mit den Listen auf meinem Laptop selbst im Postfach gesucht
+- Alle 40 Mails selbst abgetippt und alle Labels selbst vergeben, dabei keine KI für Text oder Labels benutzt
+
+**Geprüft / korrigiert:**
+- Am 30.12. habe ich alles noch einmal durchgelesen und nichts geändert
+
+**Dateien:** `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
