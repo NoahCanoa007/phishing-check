@@ -1046,12 +1046,13 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 ## 2026-12-30 – Planänderung und Entscheidungen zur Domain-Prüfung
 
 **Tool:** Claude Code (Claude Opus 5.6), Claude (Projekt-Chat)
-**Dauer:** ca. 20 Minuten für Planänderung und Entscheidungen, ca. 5 Minuten für die Liste der bekannten Domains
+**Dauer:** ca. 20 Minuten für Planänderung und Entscheidungen, ca. 5 Minuten für die Liste der bekannten Domains, ca. 15 Minuten für die zweite Testliste
 
 **Was die KI gemacht hat:**
 - Claude Code: die Vorarbeit zur Domain-Prüfung angesehen und zwölf Fragen mit Möglichkeiten, Beispielen und Empfehlungen zusammengestellt
 - Claude Code: auf den Sonderfall `verwatlung.bund.de` und weitere Folgen der Entscheidungen hingewiesen
 - Claude Code: die Vorlagen für die zwei Listen angelegt und das Prüfprogramm `src/domainlisten.py` mit Tests aus erfundenen Domains geschrieben. Es prüft nur Tippfehler und beurteilt keine Domain
+- Claude Code: die Aufteilung der zweiten Testliste nach Arten vorgeschlagen, ohne Domains zu nennen. Die Liste selbst nicht gesehen
 - Claude (Projekt-Chat): die Möglichkeiten kurz erklärt und den Empfehlungen zugestimmt
 
 **Meine Eigenleistung:**
@@ -1059,6 +1060,7 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Alle zwölf Entscheidungen getroffen. Sie entsprechen den Empfehlungen
 - Den Grund zu Frage 9 und die Vermutung selbst geschrieben
 - Die 17 weiteren Domains in `data/bekannte_domains.csv` selbst aus dem Kopf gewählt und die Liste mit dem Programm geprüft. Die ersten 15 hat Claude Code aus `domains.csv` übernommen
+- Alle 20 Domains der zweiten Testliste selbst ausgedacht, ohne KI, und die Prüfsumme festgehalten
 
 **Geprüft / korrigiert:**
 - Alle Tests: 739 grün, 17 bekannte Grenzen (`xfail`). Probelauf bestanden. `privat/domains_neu.csv` wird von Git ignoriert

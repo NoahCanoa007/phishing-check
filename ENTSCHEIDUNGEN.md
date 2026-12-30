@@ -1276,3 +1276,30 @@ Festgelegt am 30.12.2026, bevor es Regel-Code oder eine Messung gab. Die Möglic
 - **Grenze von `domains.csv`:** Claude Code und ich kannten diese Liste schon, bevor die Regel geschrieben wurde.
 
 **Liste der bekannten Domains fertig (30.12.):** `data/bekannte_domains.csv` hat 32 Einträge, 15 aus `domains.csv` und 17 weitere, die ich aus dem Kopf gewählt habe, nicht aus Postfach oder Radar. Sie stand fest, bevor ich die zweite Testliste geschrieben habe und bevor es Regel-Code gab. Sie wird für diese Messung nicht mehr geändert.
+
+## 2026-12-30 – Domain-Prüfung: zweite Testliste festgehalten
+
+Am 30.12.2026 um 16:19 Uhr habe ich die zweite Testliste geprüft und ihre Prüfsumme festgehalten. Die Liste stand fest, bevor es Regel-Code gab.
+
+| Angabe | Wert |
+|---|---|
+| Datei (nicht öffentlich) | `privat/domains_neu.csv` |
+| SHA-256 | `8fc0e3ed4705bc360c0fb4969f9e4b7881dfd92155de9aa88e58128d81c1abbc` |
+| Einträge | 20, davon 10 echt und 10 lookalike |
+| Prüfung mit `src/domainlisten.py` | keine Formatfehler, nichts doppelt, keine Überschneidung mit `domains.csv`, kein Lookalike bei den bekannten Domains |
+
+**Aufteilung nach Arten** (Vorschlag von Claude Code):
+
+| Lookalikes | Anzahl | Echte | Anzahl |
+|---|---|---|---|
+| Buchstabendreher | 1 | Subdomain einer bekannten Domain | 2 |
+| Buchstabe ersetzt, fehlt oder ist zu viel | 2 | kurzer Name, der einem bekannten zufällig ähnelt | 3 |
+| ähnliche Zeichen (0/o, 1/l, rn/m) | 2 | bekannter Name mit anderer Endung, die zum Anbieter gehört | 2 |
+| Zusatzwort mit Bindestrich | 1 | ganz unbekannt, ohne Ähnlichkeit | 3 |
+| Zusatzwort ohne Bindestrich | 2 | | |
+| andere Endung | 1 | | |
+| bekannter Name als Subdomain | 1 | | |
+
+- Ich habe alle 20 Domains selbst ausgedacht, ohne KI. Claude Code hat sie nicht gesehen.
+- Die Liste wird nicht mehr geändert. Claude Code öffnet sie erst, wenn der Regel-Code feststeht und ich es ausdrücklich sage.
+- **Grenze:** Die Mischung der Arten beeinflusst Precision und Recall. Die Werte gelten nur für diese Liste.
