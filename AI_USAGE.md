@@ -1147,3 +1147,24 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Original und Sicherung haben die eingetragene Prüfsumme
 
 **Dateien:** `ENTSCHEIDUNGEN.md`, `AI_USAGE.md` (`privat/links.csv` ist nicht öffentlich)
+
+## 2026-12-30 – Stufe 2, Links: Regel und Messprogramm
+
+**Tool:** Claude Code (Claude Opus 5.6), Claude (Projekt-Chat)
+
+**Was die KI gemacht hat:**
+- Claude Code: die Regel `src/links.py` nach meinen Entscheidungen 1B bis 6B geschrieben, dazu Tests mit erfundenen Links
+- Claude Code: das Messprogramm `src/linkmessung.py` nach dem Vorbild der Domain-Messung geschrieben, aber nicht gestartet
+- Claude Code: sieben offene Einzelheiten selbst festgelegt und in `ENTSCHEIDUNGEN.md` aufgelistet
+
+**Fehler von Claude Code:**
+- Ich hatte festgelegt, dass `privat/links.csv` bis zur Messung nicht geöffnet wird. Ein Kontrollskript von Claude Code hat die Datei trotzdem vor der Messung eingelesen, noch bevor es Regel-Code gab. Es sollte zählen, ob Zeilen daraus in den Commits stehen. Es hat nur die Zahl 0 ausgegeben und keinen Inhalt angezeigt, und die Datei blieb unverändert. Claude Code hat mir das selbst gemeldet. Seitdem bleibt die Datei auch für Skripte zu
+
+**Meine Eigenleistung:**
+- Alle Entscheidungen, nach denen die Regel arbeitet, und die Testliste, beides vor dem Code
+
+**Geprüft / korrigiert:**
+- Alle Tests: 886 grün, 17 bekannte Grenzen (`xfail`). Probelauf bestanden
+- Eingefrorene Dateien und Domain-Regel unverändert
+
+**Dateien:** `src/links.py`, `src/linkmessung.py`, `tests/test_links.py`, `tests/test_linkmessung.py`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`

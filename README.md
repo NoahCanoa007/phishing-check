@@ -57,7 +57,8 @@ Fälle, die ich selbst als „nicht beurteilbar“ gelabelt habe, zählen nicht 
 | Domain-Prüfung (`src/domains.py`) | ✅ fertig ([beide Messungen](results/domains_messung.md): F1 0,97 mit der bekannten Liste und 0,80 mit 20 neuen Domains, die beim Schreiben der Regel nicht bekannt waren) |
 | Anbindung Sprachmodell (`src/llm.py`) | ✅ fertig (am 29.12.2026 mit 50 Entwicklungsmails getestet und eingefroren, Testmenge am 30.12.2026 in drei Durchläufen gesendet) |
 | Auswertung (`src/evaluate.py`) | ✅ fertig ([**Hauptergebnis an der Testmenge**](results/testmenge.md): mittlerer F1-Wert Sprachmodell 0,97, Regeln 0,52, bei 40 echten Nachrichten. An der Entwicklungsmenge gemessen: [Regeln](results/messung_entwicklung.md), [Sprachmodell](results/prompt1_entwicklung.md), [Einfluss des Markers im Betreff](results/marker_messung.md)) |
-| Erweiterungen: Links, Dateianhänge, E-Mail-Dateien, Web-App | ⏳ Ausblick |
+| Link-Prüfung (`src/links.py`) | 🔄 Regel geschrieben, Messung steht noch aus |
+| Erweiterungen: Dateianhänge, E-Mail-Dateien, Web-App | ⏳ Ausblick |
 
 ## Starten (Windows, PowerShell)
 

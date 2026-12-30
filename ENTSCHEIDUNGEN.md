@@ -1475,3 +1475,35 @@ Am 30.12.2026 um 17:21 Uhr habe ich die Linkliste geprüft und ihre Prüfsumme f
 - Die Aufteilung nach Arten war ein Vorschlag von Claude Code (Tabelle im Eintrag davor). Beispiele zu jeder Art kamen von Claude (Projekt-Chat). Das Prüfprogramm zählt nur die Labels, nicht die Arten.
 - Die Liste wird nicht mehr geändert. Claude Code öffnet sie erst, wenn der Regel-Code feststeht und gemessen ist.
 - **Grenze:** Die Mischung der Arten beeinflusst Precision und Recall. Die Werte gelten nur für diese Liste.
+
+## 2026-12-30 – Links: Regel geschrieben, noch nicht gemessen
+
+**Regel:** `src/links.py`, geschrieben von Claude Code nach meinen Entscheidungen 1B bis 6B, nachdem die Prüfsumme der Testliste veröffentlicht war (Commit `42d26d6`). Die Domain-Regel `src/domains.py` wird unverändert benutzt. Die Tests enthalten nur erfundene Links.
+
+**Ablauf für einen Link:**
+1. Ist das Ziel keine Webadresse, z. B. `mailto:`: „nicht beurteilbar“.
+2. Steht im Ziel ein `@` vor der Domain oder eine Zahlenadresse: „verdächtig“ (6B).
+3. Die erste Adresse im sichtbaren Text suchen (1B). Hat sie eine andere Hauptdomain als das Ziel: „verdächtig“ (2A).
+4. Sonst entscheidet die Domain-Regel über das Ziel: Lookalike ist „verdächtig“, bekannt ist „harmlos“, unbekannt ist „nicht beurteilbar“ (3B, 4A). Ein bekannter Name ohne Adresse im Text wird nicht beachtet (5A).
+
+**Von Claude Code bei der Umsetzung festgelegt,** weil es in den Entscheidungen offen war:
+
+| Nr. | Punkt | Umsetzung |
+|---|---|---|
+| a | Was ist eine Adresse im Text? | Wörter mit Punkt und einer Endung aus mindestens zwei Buchstaben. `https://` und `www.` dürfen fehlen. Ob es die Endung wirklich gibt, wird nicht geprüft. |
+| b | Was ist ein Dateiname? | Alles mit einer von 35 Dateiendungen wie `pdf`, `docx` oder `zip`. Mit `https://` oder `www.` davor zählt es trotzdem als Adresse. |
+| c | Mailadressen im Text | Sie zählen nicht als Adresse. Das gilt auch für sichtbare Adressen mit `@` vor der Domain. |
+| d | Zahlenadressen im Text | Sie zählen nicht als Adresse. 6B gilt nur für das Ziel. |
+| e | Reihenfolge | Erst „keine Webadresse“, dann 6B, dann 2A, dann die Domain-Regel. 6B gilt deshalb auch bei einer bekannten Domain. |
+| f | Was ist eine Zahlenadresse? | Nur Ziffern und Punkte, auch ohne Punkte, und Adressen mit Doppelpunkten (IPv6). |
+| g | Ziel ohne gültige Domain, aber mit sichtbarer Adresse | „verdächtig“ nach 2A, weil die Hauptdomains nicht gleich sind. |
+
+**Schon vor der Messung bekannte Grenzen:**
+- Fehlt nach einem Punkt das Leerzeichen („Danke.Hier klicken“) oder steht eine Abkürzung wie „z.Hd.“ im Text, hält die Regel das für eine Adresse. Das kann ein Fehlalarm werden.
+- Dieselbe Domain einmal mit Umlaut und einmal in der technischen Schreibweise (`xn--…`) gilt als verschieden.
+- Zahlenadressen in anderer Schreibweise, z. B. `0x…`, werden nicht erkannt.
+- Alle Grenzen der Domain-Regel gelten auch hier.
+
+**Messprogramm:** `src/linkmessung.py` misst erst, wenn Regel, Messprogramm, Domain-Regel und die Liste der bekannten Domains genau so auf GitHub stehen und die Prüfsumme der Testliste stimmt. Es misst nur einmal und speichert die Ausgabe in `privat/`. Eine Verbesserungsrunde gibt es nicht (7A).
+
+**Abweichung:** Ein Kontrollskript von Claude Code hat `privat/links.csv` am 30.12. schon vor dem Regel-Code eingelesen. Es hat nur eine Zahl ausgegeben, keinen Inhalt. Einzelheiten stehen in `AI_USAGE.md`.
