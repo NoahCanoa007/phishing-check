@@ -18,29 +18,34 @@ Länge: 3 bis 4 Sätze, mit Anrede (erfundener Name), mindestens zwei
 Umlauten und einer Adresse, die mit https:// beginnt.
 ==================================================================
 
->> Absender (Mailadresse):
->> Name des Empfängers:
->> Betreff:
+>> Absender (Mailadresse): beispiel-malwerkstatt-47@berlin.de
+>> Name des Empfängers: Juna
+>> Betreff: Pinsel für den Malkurs am Samstag
 >> Text:
+Hallo Juna,
 
+am Samstag malen wir im Werkraum einen Wald.
+Die Grüntöne mischen wir selbst aus Blau und Gelb.
+Unter https://de.wikipedia.org/wiki/Aquarell findest du mehr über die Technik.
+Im Anhang steht, welche Pinsel wir dafür brauchen.
 
->> Name des Anhangs:
+>> Name des Anhangs: Pinselliste.pdf
 -- Links: hier leer, die Adresse steht direkt im Text
 
 SOLL, richtig ausgelesen:
->> Anzahl Links:
->> Anzahl Anhänge:
+>> Anzahl Links: 1
+>> Anzahl Anhänge: 1
 
 SOLL, von den Regeln:
->> Zeitdruck (v/n/?):
->> Drohung (v/n/?):
->> Dateneingabe oder Login (v/n/?):
->> Unpersönliche Anrede (v/n/?):
->> Gewinn (v/n/?):
->> Rechtschreibfehler (v/n/?):
->> Absender (echt / lookalike / ?):
->> Link (harmlos / verdächtig / ?):
->> Anhang (harmlos / gefährlich / ?):
+>> Zeitdruck (v/n/?): n
+>> Drohung (v/n/?): n
+>> Dateneingabe oder Login (v/n/?): n
+>> Unpersönliche Anrede (v/n/?): n
+>> Gewinn (v/n/?): n
+>> Rechtschreibfehler (v/n/?): n
+>> Absender (echt / lookalike / ?): echt
+>> Link (harmlos / verdächtig / ?): harmlos
+>> Anhang (harmlos / gefährlich / ?): harmlos
 
 
 ==================================================================
@@ -54,35 +59,40 @@ Doppel-Endung.
 Schreib {1} und {2} in den Text, wo die Links stehen sollen.
 ==================================================================
 
->> Absender (Mailadresse):
+>> Absender (Mailadresse): kurs@blender.test
 >> Name des Empfängers (leer lassen, wenn keiner angegeben wird,
-   dann ist die Anrede immer ?):
->> Betreff:
+   dann ist die Anrede immer ?): Levin
+>> Betreff: Dein Platz im Töpferkurs
 >> Text:
+Guten Tag,
 
+für dich ist ein Platz im Töpferkurs reserviert.
+Bitte bestätige noch heute deine Teilnahme, sonst verfällt dein Kursplatz.
+Den Kursplan findest du auf {1}.
+Mehr über Keramik erfährst du bei {2}.
 
->> Link 1, sichtbarer Text:
->> Link 1, Ziel:
->> Link 2, sichtbarer Text:
->> Link 2, Ziel:
->> Name des Anhangs:
+>> Link 1, sichtbarer Text: berlin.de
+>> Link 1, Ziel: https://tonatelier.example/kurse
+>> Link 2, sichtbarer Text: Wikipedia
+>> Link 2, Ziel: https://de.wikipedia.org/wiki/Keramik
+>> Name des Anhangs: Kursplan.pdf.exe
 -- HTML-Gerüst
 
 SOLL, richtig ausgelesen:
->> Anzahl Links:
->> Anzahl Anhänge:
+>> Anzahl Links: 2
+>> Anzahl Anhänge: 1
 
 SOLL, von den Regeln:
->> Zeitdruck (v/n/?):
->> Drohung (v/n/?):
->> Dateneingabe oder Login (v/n/?):
->> Unpersönliche Anrede (v/n/?):
->> Gewinn (v/n/?):
->> Rechtschreibfehler (v/n/?):
->> Absender (echt / lookalike / ?):
->> Link 1 (harmlos / verdächtig / ?):
->> Link 2 (harmlos / verdächtig / ?):
->> Anhang (harmlos / gefährlich / ?):
+>> Zeitdruck (v/n/?): v
+>> Drohung (v/n/?): v
+>> Dateneingabe oder Login (v/n/?): n
+>> Unpersönliche Anrede (v/n/?): v
+>> Gewinn (v/n/?): n
+>> Rechtschreibfehler (v/n/?): n
+>> Absender (echt / lookalike / ?): lookalike
+>> Link 1 (harmlos / verdächtig / ?): verdächtig
+>> Link 2 (harmlos / verdächtig / ?): harmlos
+>> Anhang (harmlos / gefährlich / ?): gefährlich
 
 
 ==================================================================
@@ -94,33 +104,37 @@ Anrede und mindestens einem Warnsignal.
 Schreib {1} in den HTML-Text, wo der Link stehen soll.
 ==================================================================
 
->> Absender (Mailadresse):
->> Name des Empfängers:
->> Betreff:
+>> Absender (Mailadresse): fest@wiesenbogen.test
+>> Name des Empfängers: Liora
+>> Betreff: Unser Sommerfest auf der großen Wiese
 >> Schlichter Text:
+Das Sommerfest findet auf der Wiese hinter der Turnhalle statt.
 
 >> HTML-Text:
+Hallo Liora,
 
+bei der Tombola auf unserem Sommerfest kannst du ein Fahrrad gewinnen.
+Die Regeln für die Verlosung findest du unter {1}.
 
->> Link 1, sichtbarer Text (ohne Adresse):
->> Link 1, Ziel:
+>> Link 1, sichtbarer Text (ohne Adresse): Teilnahmebedingungen
+>> Link 1, Ziel: https://wiesenbogen.test/tombola
 -- Anhang: keiner
 -- Skript und Bild aus dem Internet
 
 SOLL, richtig ausgelesen:
->> Welcher Text (schlicht / HTML):
->> Anzahl Links:
->> Anzahl Anhänge:
+>> Welcher Text (schlicht / HTML): HTML
+>> Anzahl Links: 1
+>> Anzahl Anhänge: 0
 
 SOLL, von den Regeln:
->> Zeitdruck (v/n/?):
->> Drohung (v/n/?):
->> Dateneingabe oder Login (v/n/?):
->> Unpersönliche Anrede (v/n/?):
->> Gewinn (v/n/?):
->> Rechtschreibfehler (v/n/?):
->> Absender (echt / lookalike / ?):
->> Link 1 (harmlos / verdächtig / ?):
+>> Zeitdruck (v/n/?): n
+>> Drohung (v/n/?): n
+>> Dateneingabe oder Login (v/n/?): n
+>> Unpersönliche Anrede (v/n/?): n
+>> Gewinn (v/n/?): v
+>> Rechtschreibfehler (v/n/?): n
+>> Absender (echt / lookalike / ?): ?
+>> Link 1 (harmlos / verdächtig / ?): ?
 
 
 ==================================================================
