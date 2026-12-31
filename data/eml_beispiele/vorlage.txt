@@ -1,0 +1,135 @@
+VORLAGE FÜR DIE VIER BEISPIEL-MAILS (Stufe 4)
+
+>>  = ausfüllen          --  = nicht ausfüllen, das macht Claude Code
+
+Alles frei erfinden: keine echten Mails, keine echten Personen.
+Diese Datei wird öffentlich.
+Domains: erfundene mit der Endung .example oder .test, echte nur aus
+data/bekannte_domains.csv.
+Kürzel bei den Erwartungen: v = vorhanden, n = nicht vorhanden,
+? = nicht beurteilbar
+
+
+==================================================================
+MAIL 1: harmlos, nur schlichter Text
+Zeigt, dass Umlaute, eine Adresse im Text und ein normaler Anhang
+richtig gelesen werden.
+Länge: 3 bis 4 Sätze, mit Anrede (erfundener Name), mindestens zwei
+Umlauten und einer Adresse, die mit https:// beginnt.
+==================================================================
+
+>> Absender (Mailadresse):
+>> Name des Empfängers:
+>> Betreff:
+>> Text:
+
+
+>> Name des Anhangs:
+-- Links: hier leer, die Adresse steht direkt im Text
+
+SOLL, richtig ausgelesen:
+>> Anzahl Links:
+>> Anzahl Anhänge:
+
+SOLL, von den Regeln:
+>> Zeitdruck (v/n/?):
+>> Drohung (v/n/?):
+>> Dateneingabe oder Login (v/n/?):
+>> Unpersönliche Anrede (v/n/?):
+>> Gewinn (v/n/?):
+>> Rechtschreibfehler (v/n/?):
+>> Absender (echt / lookalike / ?):
+>> Link (harmlos / verdächtig / ?):
+>> Anhang (harmlos / gefährlich / ?):
+
+
+==================================================================
+MAIL 2: verdächtig, HTML
+Zeigt, dass mehrere Warnsignale aus einer Mail bei den richtigen
+Regeln ankommen.
+Länge: 4 bis 5 Sätze, mit Zeitdruck. Der Absender ist ein Nachbau
+einer bekannten Domain, Link 1 zeigt eine andere Adresse als sein
+Ziel, Link 2 darfst du frei wählen, der Anhang hat eine
+Doppel-Endung.
+Schreib {1} und {2} in den Text, wo die Links stehen sollen.
+==================================================================
+
+>> Absender (Mailadresse):
+>> Name des Empfängers (leer lassen, wenn keiner angegeben wird,
+   dann ist die Anrede immer ?):
+>> Betreff:
+>> Text:
+
+
+>> Link 1, sichtbarer Text:
+>> Link 1, Ziel:
+>> Link 2, sichtbarer Text:
+>> Link 2, Ziel:
+>> Name des Anhangs:
+-- HTML-Gerüst
+
+SOLL, richtig ausgelesen:
+>> Anzahl Links:
+>> Anzahl Anhänge:
+
+SOLL, von den Regeln:
+>> Zeitdruck (v/n/?):
+>> Drohung (v/n/?):
+>> Dateneingabe oder Login (v/n/?):
+>> Unpersönliche Anrede (v/n/?):
+>> Gewinn (v/n/?):
+>> Rechtschreibfehler (v/n/?):
+>> Absender (echt / lookalike / ?):
+>> Link 1 (harmlos / verdächtig / ?):
+>> Link 2 (harmlos / verdächtig / ?):
+>> Anhang (harmlos / gefährlich / ?):
+
+
+==================================================================
+MAIL 3: schlichter Text und HTML sind verschieden
+Zeigt, dass der HTML-Text geprüft wird und dass ein Skript und ein
+Bild aus dem Internet weder ausgeführt noch geladen werden.
+Länge: schlichter Text 1 harmloser Satz, HTML-Text 2 bis 3 Sätze mit
+Anrede und mindestens einem Warnsignal.
+Schreib {1} in den HTML-Text, wo der Link stehen soll.
+==================================================================
+
+>> Absender (Mailadresse):
+>> Name des Empfängers:
+>> Betreff:
+>> Schlichter Text:
+
+>> HTML-Text:
+
+
+>> Link 1, sichtbarer Text (ohne Adresse):
+>> Link 1, Ziel:
+-- Anhang: keiner
+-- Skript und Bild aus dem Internet
+
+SOLL, richtig ausgelesen:
+>> Welcher Text (schlicht / HTML):
+>> Anzahl Links:
+>> Anzahl Anhänge:
+
+SOLL, von den Regeln:
+>> Zeitdruck (v/n/?):
+>> Drohung (v/n/?):
+>> Dateneingabe oder Login (v/n/?):
+>> Unpersönliche Anrede (v/n/?):
+>> Gewinn (v/n/?):
+>> Rechtschreibfehler (v/n/?):
+>> Absender (echt / lookalike / ?):
+>> Link 1 (harmlos / verdächtig / ?):
+
+
+==================================================================
+MAIL 4: absichtlich kaputt
+Zeigt, dass eine beschädigte Datei eine verständliche Meldung ergibt
+und das Programm nicht abstürzt.
+HIER NICHTS AUSFÜLLEN.
+==================================================================
+
+-- Absender, Betreff, Text und der Fehler im Aufbau
+
+SOLL: Die Datei wird abgelehnt, mit einer Meldung ohne Mailtext.

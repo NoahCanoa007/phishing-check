@@ -1689,3 +1689,42 @@ Am 31.12.2026 um 18:02 Uhr genau einmal gemessen, nach der Veröffentlichung von
 - **Umfang:** Es sind nur 30 selbst erfundene Namen, und Regel und Label schauen beide auf die Endung.
 
 Die weitere Deutung schreibe ich selbst.
+
+## 2026-12-31 – E-Mail-Dateien: Entscheidungen vor dem Code
+
+Festgelegt am 31.12.2026, bevor es Programmcode für Stufe 4 gab. Die Möglichkeiten und Empfehlungen kamen von Claude Code, entschieden habe ich.
+
+**Stufe 4 ist ein Einleseprogramm und kein Versuch.** Deshalb gibt es keine Precision, keinen Recall und keinen F1-Wert.
+
+| Nr. | Frage | Entscheidung |
+|---|---|---|
+| 1B | Welcher Text wird geprüft, wenn eine Mail ihn schlicht und als HTML enthält? | Der HTML-Text. Ohne HTML der schlichte Text. |
+| 2A | Was passiert mit dem Namen in der Anrede? | Der Name des Empfängers wird beim Start angegeben und durch `[NAME]` ersetzt. Ohne Angabe ist „Unpersönliche Anrede“ immer „nicht beurteilbar“. |
+| 3B | Zählen Adressen im schlichten Text als Links? | Ja, wenn sie mit `http://` oder `https://` beginnen und die Mail kein HTML hat. |
+| 4B | Wird der Absender geprüft? | Ja, die Domain der Absenderadresse geht an die unveränderte Domain-Regel. |
+| 5A | Gibt es ein Gesamturteil? | Nein, nur jedes einzelne Ergebnis mit Beleg oder Grund. Das gilt auch für die Web-App. |
+| 6A | Bekommt das Sprachmodell die Mail? | Nein, es laufen nur die Regeln. Nichts verlässt den Rechner. |
+| 7A | Wer schreibt die Beispiel-Mails? | Ich schreibe die Inhalte und vorher die erwarteten Ergebnisse, Claude Code verpackt sie als `.eml`. |
+
+**Mein Grund zu 4:**
+
+> Die Überprüfung der Absender-Domain war bereits Teil meiner ursprünglichen Projektidee. Ich möchte herausfinden, ob sich damit zusätzliche Auffälligkeiten erkennen lassen. Dabei ist mir bewusst, dass eine echte Domain allein keine Garantie für eine vertrauenswürdige Mail ist.
+
+**Mein Grund zu 5:**
+
+> Ich habe untersucht, wie zuverlässig einzelne Warnsignale erkannt werden. Für ein Gesamturteil müsste ich zusätzlich festlegen und überprüfen, wie stark die einzelnen Signale gewichtet werden. Deshalb möchte ich dem Nutzer die einzelnen Ergebnisse mit Begründungen zeigen und ihm die endgültige Einschätzung selbst überlassen.
+
+**Schon vorher festgelegt und übernommen:**
+- Ausgelesen werden außerdem Betreff, Links und Anhang-Namen (Plan vom 30.11.). Alle Regeln bleiben unverändert.
+- HTML wird nie angezeigt oder ausgeführt, nichts wird aus dem Internet geladen, kein Link und kein Anhang wird geöffnet. Echte `.eml`-Dateien liegen nur in `data/raw/`.
+- Wie im Codebuch werden Webadressen im Text zu `[LINK]`, E-Mail-Adressen zu `[EMAIL]` und ein fehlender Betreff zu `[nicht sichtbar]`. Die Textregeln sind für solche Texte geschrieben. In einem Versuch von Claude Code mit erfundenen Sätzen wurde eine Login-Aufforderung mit `https://…` im Satz nicht erkannt, mit `[LINK]` schon.
+
+**Kleine Punkte** (Vorschlag von Claude Code, ich bin einverstanden):
+- Eingebettete Bilder und weitergeleitete Mails erscheinen nur mit ihrem Namen in der Anhangliste.
+- Zu große oder kaputte Dateien werden ganz abgelehnt.
+
+**Bekannte Grenze, versteckter HTML-Text:** Eine Mail kann im HTML Text enthalten, den man beim Lesen nicht sieht, z. B. weiße Schrift auf weißem Grund. Das Programm erkennt das nicht und prüft diesen Text mit. Es kann also ein Warnsignal mit einer Stelle belegen, die der Empfänger gar nicht sieht. Umgekehrt kann versteckter Text ein Ergebnis verändern, ohne dass es auffällt.
+
+**So wird gezeigt, dass es funktioniert:** mit vier erfundenen Mails in `data/eml_beispiele/`. Die Vorlage `vorlage.txt` fülle ich vor dem Code aus. Verglichen wird getrennt (Vorschlag von Claude Code):
+- **Auslesen:** Bei Mail 1 bis 3 je fünf Angaben (Absender, Betreff, Text, Links, Anhang-Namen), bei Mail 4 die Ablehnung. Das sind 16 Angaben, berichtet wird „x von 16 richtig ausgelesen“.
+- **Regeln:** Meine Erwartungen stehen neben den Ergebnissen. Weicht ein Ergebnis ab, wird es genannt. Die Regeln werden deshalb nicht geändert.

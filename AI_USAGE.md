@@ -1269,3 +1269,20 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Die gespeicherte Ausgabe passt zu `data/dateinamen.csv`, alle Zahlen wurden daraus nachgerechnet, ohne noch einmal zu messen
 
 **Dateien:** `results/dateinamen_messung.md`, `data/dateinamen.csv`, `.gitattributes`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`
+
+## 2026-12-31 – Stufe 4, E-Mail-Dateien: Entscheidungen und Vorlage
+
+**Tool:** Claude Code (Claude Opus 5.6), Claude (Projekt-Chat)
+**Dauer:** ca. 15 Minuten
+
+**Was die KI gemacht hat:**
+- Claude Code: die Vorarbeit zu den E-Mail-Dateien angesehen und sieben Fragen mit Möglichkeiten, Beispielen und Empfehlungen zusammengestellt
+- Claude Code: mit erfundenen Sätzen ausprobiert, wie die eingefrorenen Regeln mit echten Namen und Webadressen statt Platzhaltern umgehen
+- Claude Code: eine leere Vorlage für vier Beispiel-Mails geschrieben, ohne Beispieltexte
+- Claude (Projekt-Chat): die Fragen kurz erklärt und den Empfehlungen zugestimmt
+
+**Meine Eigenleistung:**
+- Alle sieben Entscheidungen getroffen. Sie entsprechen den Empfehlungen
+- Die Gründe zu 4 und 5 geschrieben
+
+**Dateien:** `data/eml_beispiele/vorlage.txt`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
