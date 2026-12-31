@@ -1594,3 +1594,25 @@ Festgelegt am 30.12.2026, bevor es Regel-Code, eine Testliste oder eine Messung 
 **Quellen für 2B** (abgerufen am 30.12.2026):
 - BSI, Empfehlungen zu Emotet: https://www.bsi.bund.de/DE/Themen/Unternehmen-und-Organisationen/Cyber-Sicherheitslage/Analysen-und-Prognosen/Ransomware-Angriffe/Emotet/emotet_node.html
 - Microsoft, gesperrte Anhänge in Outlook: https://support.microsoft.com/en-us/office/blocked-attachments-in-outlook-434752e1-02d3-4e90-9124-8b81e49a8519
+
+## 2026-12-31 – Dateianhänge: Testliste festgehalten
+
+Am 31.12.2026 habe ich die Testliste geprüft und ihre Prüfsumme festgehalten. Die Liste stand fest, bevor es Regel-Code gab.
+
+| Angabe | Wert |
+|---|---|
+| Datei (nicht öffentlich) | `privat/dateinamen.csv` |
+| SHA-256 | `0e47e272faec93e68a953d915732aa58a72410650266a9b1a0977fe01a563a51` |
+| Einträge | 30, davon 15 gefährlich und 15 harmlos |
+| Prüfung mit `src/dateiliste.py` | keine Formatfehler, nichts doppelt |
+| Dauer | ca. 20 Minuten |
+
+**Alte Office-Dateien wie `.xls`:** Ich habe sie in der Testliste weggelassen.
+
+> Mein Grund: Bei alten Office-Dateien lässt sich anhand der Endung allein nicht erkennen, ob sie Makros enthalten. Da meine Testliste nur die Labels „gefährlich“ und „harmlos“ enthält, habe ich sie weggelassen. Diese Einschränkung erwähne ich in meiner Arbeit.
+
+- **Folge:** Den Teil meiner Vermutung zu älteren Office-Dateien kann diese Messung nicht prüfen. Der Text der Vermutung bleibt unverändert. In der Regel bleiben diese Dateien „nicht beurteilbar“ (3B).
+- Die Namen und Labels sind von mir. Claude Code hat sie nicht gesehen.
+- Die Aufteilung nach Arten war ein Vorschlag von Claude Code (Tabelle im Eintrag davor). Claude (Projekt-Chat) hat sie mit erfundenen Beispielen erklärt und auf die fehlenden `.xls`-Dateien hingewiesen. Das Prüfprogramm zählt nur die Labels, nicht die Arten.
+- Die Liste wird nicht mehr geändert. Claude Code öffnet sie erst, wenn der Regel-Code feststeht und ich gemessen habe, auch nicht mit Skripten.
+- **Grenze:** Die Mischung der Arten beeinflusst Precision und Recall. Die Werte gelten nur für diese Liste.

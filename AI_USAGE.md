@@ -1209,3 +1209,22 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Alle Tests: 910 grün, 17 bekannte Grenzen (`xfail`). Probelauf bestanden. `privat/dateinamen.csv` wird von Git ignoriert
 
 **Dateien:** `src/dateiliste.py`, `tests/test_dateiliste.py`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
+
+## 2026-12-31 – Stufe 3, Dateianhänge: Testliste geschrieben
+
+**Tool:** Claude Code (Claude Opus 5.6), Claude (Projekt-Chat)
+**Dauer:** ca. 20 Minuten
+
+**Was die KI gemacht hat:**
+- Claude Code: die Aufteilung nach Arten vorgeschlagen und die Prüfsumme eingetragen, die Liste nicht geöffnet
+- Claude (Projekt-Chat): die Aufteilung mit erfundenen Beispielen erklärt und auf die fehlenden `.xls`-Dateien hingewiesen
+
+**Meine Eigenleistung:**
+- Alle 30 Namen und Labels geschrieben
+- Entschieden und begründet, dass alte Office-Dateien in der Liste fehlen
+- Die Liste mit dem Prüfprogramm kontrolliert und die Prüfsumme festgehalten, bevor es Regel-Code gab
+
+**Geprüft / korrigiert:**
+- Prüfprogramm: 30 gültige Einträge, 0 Fehler, 0 doppelt
+
+**Dateien:** `ENTSCHEIDUNGEN.md`, `AI_USAGE.md` (`privat/dateinamen.csv` ist nicht öffentlich)
