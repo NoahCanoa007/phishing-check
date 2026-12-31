@@ -1248,3 +1248,24 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - `privat/dateinamen.csv` wurde von Claude Code nicht geöffnet, auch nicht mit Skripten
 
 **Dateien:** `src/files.py`, `src/dateimessung.py`, `tests/test_files.py`, `tests/test_dateimessung.py`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`
+
+## 2026-12-31 – Stufe 3, Dateianhänge: gemessen und abgeschlossen
+
+**Tool:** Claude Code (Claude Opus 5.6), Claude (Projekt-Chat)
+**Dauer:** ca. 3 Minuten für Festlegungen und Messung, geschätzt nach den Uhrzeiten im Projekt-Chat
+
+**Was die KI gemacht hat:**
+- Claude Code: die Liste nach der Messung unverändert veröffentlicht und die Prüfsumme im Commit verglichen
+- Claude Code: das Ergebnis je Art dokumentiert und Satz für Satz mit meiner Vermutung verglichen, ohne weitere Deutung
+- Claude (Projekt-Chat): Festlegungen und Ergebnis erklärt, Aufträge formuliert
+- ChatGPT: in diesem Teil nicht benutzt
+
+**Meine Eigenleistung:**
+- Die Festlegungen a bis g von Claude Code vor der Messung angenommen
+- Die Messung selbst gestartet, genau einmal
+- Entschieden und begründet, dass die Liste öffentlich wird
+
+**Geprüft / korrigiert:**
+- Die gespeicherte Ausgabe passt zu `data/dateinamen.csv`, alle Zahlen wurden daraus nachgerechnet, ohne noch einmal zu messen
+
+**Dateien:** `results/dateinamen_messung.md`, `data/dateinamen.csv`, `.gitattributes`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`

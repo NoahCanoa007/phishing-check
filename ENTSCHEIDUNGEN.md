@@ -1650,3 +1650,42 @@ Am 31.12.2026 habe ich die Testliste geprüft und ihre Prüfsumme festgehalten. 
 **Messprogramm:** `src/dateimessung.py` misst erst, wenn Regel, Messprogramm und Einlesen genau so auf GitHub stehen und die Prüfsumme der Testliste stimmt. Es misst nur einmal und speichert die Ausgabe in `privat/`.
 
 **Abweichung:** Festgelegt war, dass die Prüfsumme vor dem Regel-Code veröffentlicht wird. Diesmal wurde sie vorher nur lokal committet. Als der Regel-Code geschrieben wurde, stand sie noch nicht auf GitHub. Vor der Messung ist sie veröffentlicht, das prüft das Messprogramm über seine eigene Datei mit.
+
+## 2026-12-31 – Dateianhänge: Ergebnis, Veröffentlichung der Liste und Vergleich mit meiner Vermutung
+
+Am 31.12.2026 um 18:02 Uhr genau einmal gemessen, nach der Veröffentlichung von `d6afd9b`. Die Prüfsumme stimmte. Ergebnisse je Art, alle Einzelergebnisse und die bekannten Grenzen stehen in `results/dateinamen_messung.md`. **Die Regel ändert sich nicht mehr.**
+
+| Dateinamen | TP | FP | FN | TN | Precision | Recall | F1 | Enthaltungen | Abdeckung |
+|---|---|---|---|---|---|---|---|---|---|
+| 30 (15 gefährlich, 15 harmlos) | 13 | 0 | 2 | 13 | 1,00 | 0,87 | **0,93** | 4 | 0,87 |
+
+**Festlegungen a bis g:** Mit den sieben Einzelheiten, die Claude Code bei der Umsetzung festgelegt hat (Eintrag davor), war ich vor der Messung einverstanden.
+
+**Veröffentlichung:** Die Testliste steht nach der Messung unverändert in `data/dateinamen.csv`.
+
+> Mein Grund: Alle Dateinamen sind frei erfunden und enthalten keine persönlichen Daten. Durch die Veröffentlichung kann die Jury meine Ergebnisse nachvollziehen und anhand der vorher veröffentlichten Prüfsumme überprüfen, ob die Liste unverändert geblieben ist.
+
+- **SHA-256:** `0e47e272faec93e68a953d915732aa58a72410650266a9b1a0977fe01a563a51`, derselbe Wert wie vor dem Regel-Code.
+- **Zeilenenden:** Git wandelt sie bei dieser Datei nicht um (`-text` in `.gitattributes`), sonst würde die Prüfsumme nicht mehr stimmen.
+
+**Vergleich mit meiner Vermutung** (Eintrag „Dateianhänge: Entscheidungen vor Code und Messung“):
+
+| Satz | Vermutung | Ergebnis | Eingetroffen? |
+|---|---|---|---|
+| 1 | Bekannte gefährliche Endungen und doppelte Endungen erkennt die Regel besonders zuverlässig. | Einzelne bekannte Endungen: 9 von 9. Doppel-Endungen: 3 von 3. Gefährliche Endung vor einem Archiv: 1 von 1. | **ja** |
+| 2a | Schwieriger wird es bei ungewöhnlichen Schreibweisen … | Keine in der Liste. | **nicht prüfbar** |
+| 2b | … und unbekannten Dateiendungen. | Gefährliche: 0 von 2 erkannt (`.msc`, `.msp`). Die harmlose (`.kra`) ist eine Enthaltung. | **ja** |
+| 3a | Fehlalarme gibt es vor allem bei harmlosen HTML-Dateien … | Die einzige HTML-Datei hat das Label „gefährlich“. Nach 1A und 4A ist das immer so. | **nicht prüfbar** |
+| 3b | … oder ungewöhnlich formatierten Dateinamen. | Am nächsten kommen dem Namen mit mehreren Punkten, harmlosen Doppel-Endungen und „exe“ oder „Setup“ im Namen: 7 von 7 richtig, kein Fehlalarm. | **nein**, soweit die Liste das prüft |
+| 4a | Die meisten Enthaltungen gibt es bei älteren Office-Dateien … | Keine in der Liste. | **nicht prüfbar** |
+| 4b | … und unbekannten Endungen. | 3 von 4 Enthaltungen sind unbekannte Endungen, die vierte ist ein Archiv. | **ja** |
+| 5 | Der F1-Wert ist insgesamt relativ hoch, weil Labels und Regel hauptsächlich auf dem Dateinamen beruhen. | F1 0,93. Was „relativ hoch“ heißt, war vorher nicht festgelegt. Die Begründung wurde nicht gemessen. | **ja** |
+
+**Das kann die Liste nicht prüfen:** alte Office-Dateien, Fehlalarme bei HTML-Dateien und ungewöhnliche Schreibweisen (mehrere Leerzeichen, Punkte am Ende, großgeschriebene Endungen, unsichtbare Zeichen).
+
+**Hinweise von Claude Code:**
+- **Zu Satz 1 und 2b:** Diese Ergebnisse standen durch die Entscheidungen 2B und 7A schon vorher weitgehend fest. Die Messung zeigt vor allem, dass die Regel sie richtig umsetzt.
+- **Zu Satz 3:** Fehlalarme waren kaum möglich, weil die Regel nur Endungen meldet, die auch nach der Label-Definition 1A gefährlich sind. Die Precision von 1,00 sagt deshalb wenig aus.
+- **Umfang:** Es sind nur 30 selbst erfundene Namen, und Regel und Label schauen beide auf die Endung.
+
+Die weitere Deutung schreibe ich selbst.
