@@ -1286,3 +1286,27 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Die Gründe zu 4 und 5 geschrieben
 
 **Dateien:** `data/eml_beispiele/vorlage.txt`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
+
+## 2026-12-31 – Stufe 4, E-Mail-Dateien: Beispiel-Mails, Einlesen und Prüfen
+
+**Tool:** Claude Code (Claude Opus 5.6), Claude (Projekt-Chat)
+**Dauer:** ca. 60 Minuten für das Ausfüllen der Vorlage
+
+**Was die KI gemacht hat:**
+- Claude Code: das Einlesen und das Prüfen geschrieben, zum Teil nach der eigenen Vorarbeit, dazu Tests mit erfundenen Mails
+- Claude Code: meine drei Mails als `.eml` verpackt, die technischen Teile und die kaputte Mail 4 gebaut, das Ergebnis mit meinen Erwartungen verglichen
+- Claude Code: neun offene Einzelheiten selbst festgelegt und in `ENTSCHEIDUNGEN.md` aufgelistet
+- Claude (Projekt-Chat): das Ausfüllen mit einem erfundenen Beispiel für Mail 1 erklärt, danach meine Erwartungen mit dem Codebuch verglichen, nichts geändert
+
+**Fehler von Claude Code:**
+- Beim ersten Lauf standen falsche Absender in den Beispiel-Mails, z. B. „echt“ statt der Adresse. Aufgefallen ist es, weil zwei Erwartungen nicht eintrafen. Einzelheiten in `results/eml_beispiele.md`
+
+**Meine Eigenleistung:**
+- Inhalte und Erwartungen zu den drei Mails geschrieben, vor dem Programmcode
+- Alle Entscheidungen, nach denen das Programm arbeitet
+
+**Geprüft / korrigiert:**
+- Alle Tests: 1055 grün, 17 bekannte Grenzen (`xfail`). Probelauf bestanden
+- Regeln, eingefrorene Dateien und meine Erwartungen unverändert
+
+**Dateien:** `src/eml_reader.py`, `src/mail_pruefen.py`, `src/eml_vergleich.py`, `tests/test_eml_reader.py`, `tests/test_mail_pruefen.py`, `tests/test_eml_vergleich.py`, `data/eml_beispiele/`, `results/eml_beispiele.md`, `.gitattributes`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`

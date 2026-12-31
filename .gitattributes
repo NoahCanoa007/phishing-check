@@ -3,3 +3,4 @@ data/bekannte_domains.csv text eol=lf
 data/domains_neu.csv -text
 data/links.csv -text
 data/dateinamen.csv -text
+data/eml_beispiele/*.eml -text

@@ -1,0 +1,33 @@
+From: kurs@blender.test
+To: empfang@postfach.test
+Subject: Dein Platz im =?utf-8?q?T=C3=B6pferkurs?=
+Date: Thu, 31 Dec 2026 12:00:00 +0100
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="teil-mail2"
+
+--teil-mail2
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><head><title>Mail</title></head>
+<body>
+<p>Guten Tag,</p>
+<p>f=C3=BCr dich ist ein Platz im T=C3=B6pferkurs reserviert.<br>
+Bitte best=C3=A4tige noch heute deine Teilnahme, sonst verf=C3=A4llt dein Kur=
+splatz.<br>
+Den Kursplan findest du auf <a href=3D"https://tonatelier.example/kurse">berl=
+in.de</a>.<br>
+Mehr =C3=BCber Keramik erf=C3=A4hrst du bei <a href=3D"https://de.wikipedia.o=
+rg/wiki/Keramik">Wikipedia</a>.</p>
+
+</body></html>
+
+--teil-mail2
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Kursplan.pdf.exe"
+MIME-Version: 1.0
+
+RGFzIGlzdCBlaW4gVGVzdA==
+
+--teil-mail2--

@@ -59,7 +59,8 @@ Fälle, die ich selbst als „nicht beurteilbar“ gelabelt habe, zählen nicht 
 | Auswertung (`src/evaluate.py`) | ✅ fertig ([**Hauptergebnis an der Testmenge**](results/testmenge.md): mittlerer F1-Wert Sprachmodell 0,97, Regeln 0,52, bei 40 echten Nachrichten. An der Entwicklungsmenge gemessen: [Regeln](results/messung_entwicklung.md), [Sprachmodell](results/prompt1_entwicklung.md), [Einfluss des Markers im Betreff](results/marker_messung.md)) |
 | Link-Prüfung (`src/links.py`) | ✅ fertig ([Messung](results/links_messung.md): F1 0,87 mit 30 selbst erfundenen Links, die beim Schreiben der Regel nicht bekannt waren) |
 | Dateinamen-Prüfung (`src/files.py`) | ✅ fertig ([Messung](results/dateinamen_messung.md): F1 0,93 mit 30 selbst erfundenen Dateinamen, die beim Schreiben der Regel nicht bekannt waren) |
-| Erweiterungen: E-Mail-Dateien, Web-App | ⏳ Ausblick |
+| E-Mail-Dateien einlesen und prüfen (`src/eml_reader.py`, `src/mail_pruefen.py`) | ✅ fertig ([mit vier erfundenen Mails gezeigt](results/eml_beispiele.md), kein Versuch, nur Regeln, kein Gesamturteil) |
+| Erweiterung: Web-App | ⏳ Ausblick |
 
 ## Starten (Windows, PowerShell)
 
@@ -74,7 +75,7 @@ python -m pytest
 
 ## Datenschutz
 
-Das Repository enthält **keine echten E-Mails** und keine kopierten Texte aus dem Phishing-Radar. Rohdaten und persönliche Angaben werden von Git ignoriert. An das Sprachmodell gehen nur Nachrichten, die ich einzeln auf persönliche Angaben geprüft und freigegeben habe. Die Beispiel- und Testsätze sind frei erfunden. Viele Testsätze und einige Beispiele im Codebuch stammen von KI-Werkzeugen, vor allem von Claude Code. Einen großen Teil davon habe ich geprüft, Einzelheiten stehen in [`AI_USAGE.md`](AI_USAGE.md). Die Domain- und Linklisten in `data/` enthalten auch echte Domains. Die Links selbst und alle Dateinamen sind erfunden. API-Schlüssel stehen nur in einer lokalen `.env`-Datei.
+Das Repository enthält **keine echten E-Mails** und keine kopierten Texte aus dem Phishing-Radar. Rohdaten und persönliche Angaben werden von Git ignoriert. An das Sprachmodell gehen nur Nachrichten, die ich einzeln auf persönliche Angaben geprüft und freigegeben habe. Die Beispiel- und Testsätze sind frei erfunden. Viele Testsätze und einige Beispiele im Codebuch stammen von KI-Werkzeugen, vor allem von Claude Code. Einen großen Teil davon habe ich geprüft, Einzelheiten stehen in [`AI_USAGE.md`](AI_USAGE.md). Die Domain- und Linklisten in `data/` enthalten auch echte Domains. Die Links selbst und alle Dateinamen sind erfunden. Auch die Beispiel-Mails in `data/eml_beispiele/` sind erfunden. API-Schlüssel stehen nur in einer lokalen `.env`-Datei.
 
 ## KI-Nutzung
 

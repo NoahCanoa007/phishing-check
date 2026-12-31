@@ -1728,3 +1728,27 @@ Festgelegt am 31.12.2026, bevor es Programmcode für Stufe 4 gab. Die Möglichke
 **So wird gezeigt, dass es funktioniert:** mit vier erfundenen Mails in `data/eml_beispiele/`. Die Vorlage `vorlage.txt` fülle ich vor dem Code aus. Verglichen wird getrennt (Vorschlag von Claude Code):
 - **Auslesen:** Bei Mail 1 bis 3 je fünf Angaben (Absender, Betreff, Text, Links, Anhang-Namen), bei Mail 4 die Ablehnung. Das sind 16 Angaben, berichtet wird „x von 16 richtig ausgelesen“.
 - **Regeln:** Meine Erwartungen stehen neben den Ergebnissen. Weicht ein Ergebnis ab, wird es genannt. Die Regeln werden deshalb nicht geändert.
+
+## 2026-12-31 – E-Mail-Dateien: Programm geschrieben und mit vier Beispiel-Mails gezeigt
+
+**Reihenfolge:** Meine Mails und Erwartungen standen vor dem Programmcode fest (Commit `0c55510`). Danach hat Claude Code die Programme geschrieben: `src/eml_reader.py` liest ein, `src/mail_pruefen.py` ruft die unveränderten Regeln auf. Dazu kommt `src/eml_vergleich.py`, das die Beispiel-Mails verpackt und vergleicht.
+
+**So wird gezählt:** Mit dem Vorschlag aus dem Eintrag davor bin ich einverstanden: 16 ausgelesene Angaben, die Erwartungen an die Regeln getrennt. Abweichungen werden genannt, Regeln deshalb nicht geändert.
+
+**Ergebnis:** 16 von 16 Angaben richtig gelesen, 27 von 27 Erwartungen an die Regeln eingetroffen. Beim ersten Lauf waren es nur 25 von 27, weil Claude Code die Absender falsch verpackt hatte. Alles dazu steht in `results/eml_beispiele.md`. **Stufe 4 ist kein Versuch,** deshalb gibt es keine Precision, keinen Recall und keinen F1-Wert.
+
+**Von Claude Code bei der Umsetzung festgelegt,** weil es in den Entscheidungen offen war:
+
+| Nr. | Punkt | Umsetzung |
+|---|---|---|
+| a | Mehrere HTML-Teile, HTML ohne Text | Alle HTML-Texte werden aneinandergehängt. Enthält das HTML gar keinen Text, zählt der schlichte Text. |
+| b | Was ist der Absender? | Nur die Mailadresse, nicht der Anzeigename davor. Ohne `@` gibt es keinen Absender: „nicht beurteilbar“. |
+| c | Textteil mit Dateinamen | Er gilt als Anhang und wird nicht als Text gelesen. |
+| d | Wann ist eine Datei kaputt? | Wenn der Aufbau Fehler hat, auch wenn nur das Ende fehlt, oder wenn es keine Kopfzeilen gibt. |
+| e | Grenzen | 10 Megabyte, 1 Million Zeichen HTML, 500 Teile, 5 Sekunden Lesezeit |
+| f | Adressen im schlichten Text | Sie enden beim nächsten Leerzeichen, Satzzeichen am Ende gehören nicht dazu. `www.` ohne `https://` ist kein Link. |
+| g | Name des Empfängers | Ganzer Name und jeder Namensteil, nur ganze Wörter, Groß- und Kleinschreibung muss stimmen. |
+| h | `[LINK]` für Adressen ohne `https://` | Nicht bei Dateinamen und nicht, wenn nur ein Leerzeichen fehlt („gesperrt.Bitte“). |
+| i | Anhang ohne Namen | Er heißt „[ohne Namen]“ und ist „nicht beurteilbar“. |
+
+**Bekannte Grenzen:** Versteckter HTML-Text wird mitgeprüft (Eintrag davor). Text in Bildern wird nicht gelesen. Ein Satz in Mail 2 ist einem Beispiel aus dem Codebuch sehr ähnlich. Die vollständige Liste steht in `results/eml_beispiele.md`.

@@ -1,0 +1,10 @@
+From: info@lesekreis.test
+To: empfang@postfach.test
+Subject: Treffen im Lesekreis
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="teil"
+
+--teil
+Content-Type: text/plain; charset="utf-8"
+
+Der Lesekreis trifft sich am Dien
