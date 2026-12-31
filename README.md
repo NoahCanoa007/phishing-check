@@ -58,7 +58,8 @@ Fälle, die ich selbst als „nicht beurteilbar“ gelabelt habe, zählen nicht 
 | Anbindung Sprachmodell (`src/llm.py`) | ✅ fertig (am 29.12.2026 mit 50 Entwicklungsmails getestet und eingefroren, Testmenge am 30.12.2026 in drei Durchläufen gesendet) |
 | Auswertung (`src/evaluate.py`) | ✅ fertig ([**Hauptergebnis an der Testmenge**](results/testmenge.md): mittlerer F1-Wert Sprachmodell 0,97, Regeln 0,52, bei 40 echten Nachrichten. An der Entwicklungsmenge gemessen: [Regeln](results/messung_entwicklung.md), [Sprachmodell](results/prompt1_entwicklung.md), [Einfluss des Markers im Betreff](results/marker_messung.md)) |
 | Link-Prüfung (`src/links.py`) | ✅ fertig ([Messung](results/links_messung.md): F1 0,87 mit 30 selbst erfundenen Links, die beim Schreiben der Regel nicht bekannt waren) |
-| Erweiterungen: Dateianhänge, E-Mail-Dateien, Web-App | ⏳ Ausblick |
+| Dateinamen-Prüfung (`src/files.py`) | 🔄 Regel geschrieben, Messung steht noch aus |
+| Erweiterungen: E-Mail-Dateien, Web-App | ⏳ Ausblick |
 
 ## Starten (Windows, PowerShell)
 

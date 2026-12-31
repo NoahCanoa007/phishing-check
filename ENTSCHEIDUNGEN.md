@@ -1616,3 +1616,37 @@ Am 31.12.2026 habe ich die Testliste geprüft und ihre Prüfsumme festgehalten. 
 - Die Aufteilung nach Arten war ein Vorschlag von Claude Code (Tabelle im Eintrag davor). Claude (Projekt-Chat) hat sie mit erfundenen Beispielen erklärt und auf die fehlenden `.xls`-Dateien hingewiesen. Das Prüfprogramm zählt nur die Labels, nicht die Arten.
 - Die Liste wird nicht mehr geändert. Claude Code öffnet sie erst, wenn der Regel-Code feststeht und ich gemessen habe, auch nicht mit Skripten.
 - **Grenze:** Die Mischung der Arten beeinflusst Precision und Recall. Die Werte gelten nur für diese Liste.
+
+## 2026-12-31 – Dateianhänge: Regel geschrieben, noch nicht gemessen
+
+**Regel:** `src/files.py`, geschrieben von Claude Code nach meinen Entscheidungen 1A bis 8A, nachdem die Prüfsumme der Testliste in einem eigenen Commit festgehalten war (`58648f4`). Die Tests enthalten nur erfundene Namen.
+
+**Ablauf für einen Dateinamen:**
+1. Enthält er das unsichtbare Zeichen, das die Schreibrichtung umdreht: „gefährlich“ (6B).
+2. Leerzeichen und Punkte am Ende entfernen, alles klein schreiben (6B).
+3. Die letzte Endung bestimmen (5B). Gibt es keine: „nicht beurteilbar“.
+4. Steht sie auf der Liste der gefährlichen Endungen: „gefährlich“ (2B, 3B, 4A).
+5. Ist es ein Archiv: „gefährlich“, wenn direkt davor eine gefährliche Endung steht, sonst „nicht beurteilbar“ (5B).
+6. Ist es ein altes Office-Format: „nicht beurteilbar“ (3B).
+7. Steht sie auf der Liste der harmlosen Endungen: „harmlos“, sonst „nicht beurteilbar“ (7A).
+
+**Von Claude Code bei der Umsetzung festgelegt,** weil es in den Entscheidungen offen war:
+
+| Nr. | Punkt | Umsetzung | Beispiel |
+|---|---|---|---|
+| a | Welches unsichtbare Zeichen? | Nur das Zeichen U+202E. Andere unsichtbare Zeichen werden nicht beachtet. | `Chorplan[U+202E]fdp.exe`: gefährlich |
+| b | Leerzeichen an anderen Stellen | Vor dem letzten Punkt stören sie nicht. Direkt nach dem letzten Punkt gehören sie zur Endung, die ist dann unbekannt. | `Chorplan. exe`: nicht beurteilbar |
+| c | Welche gefährlichen Endungen zählen vor einem Archiv? | Alle, auch Makro-Dateien und HTML. | `Kassenbuch.xlsm.zip`: gefährlich |
+| d | Archiv in einem Archiv | Es zählt nur der Teil direkt vor der letzten Endung. | `Chorplan.exe.zip.7z`: nicht beurteilbar |
+| e | Gar keine Endung | „nicht beurteilbar“ | `Chorplan`: nicht beurteilbar |
+| f | Nur ein Wort vor dem Archiv | Es gilt als Name, nicht als Endung. | `exe.zip`: nicht beurteilbar |
+| g | Doppel-Endung im Grund | Der Hinweis erscheint nur, wenn davor eine harmlose Endung steht. Das Ergebnis ändert er nicht. | `Notenblatt.pdf.exe`: „sieht aus wie .pdf, ist aber .exe“ |
+
+**Schon vor der Messung bekannte Grenzen:**
+- Gefährliche Endungen, die nicht auf der Liste stehen, werden nicht erkannt (2B). Das gilt auch für weitere Makro-Formate.
+- „harmlos“ heißt nur, dass die Endung auf der Liste harmloser Endungen steht. Auch eine PDF-Datei kann einen gefährlichen Link enthalten.
+- Die Regel sieht nur den Namen. Ob der Inhalt dazu passt, prüft sie nicht.
+
+**Messprogramm:** `src/dateimessung.py` misst erst, wenn Regel, Messprogramm und Einlesen genau so auf GitHub stehen und die Prüfsumme der Testliste stimmt. Es misst nur einmal und speichert die Ausgabe in `privat/`.
+
+**Abweichung:** Festgelegt war, dass die Prüfsumme vor dem Regel-Code veröffentlicht wird. Diesmal wurde sie vorher nur lokal committet. Als der Regel-Code geschrieben wurde, stand sie noch nicht auf GitHub. Vor der Messung ist sie veröffentlicht, das prüft das Messprogramm über seine eigene Datei mit.

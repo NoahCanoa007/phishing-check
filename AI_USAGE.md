@@ -1228,3 +1228,23 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Prüfprogramm: 30 gültige Einträge, 0 Fehler, 0 doppelt
 
 **Dateien:** `ENTSCHEIDUNGEN.md`, `AI_USAGE.md` (`privat/dateinamen.csv` ist nicht öffentlich)
+
+## 2026-12-31 – Stufe 3, Dateianhänge: Regel und Messprogramm
+
+**Tool:** Claude Code (Claude Opus 5.6), Claude (Projekt-Chat)
+
+**Was die KI gemacht hat:**
+- Claude Code: die Regel `src/files.py` nach meinen Entscheidungen 1A bis 8A geschrieben, dazu Tests mit erfundenen Namen
+- Claude Code: das Messprogramm `src/dateimessung.py` nach dem Vorbild der Link-Messung geschrieben, aber nicht gestartet
+- Claude Code: sieben offene Einzelheiten selbst festgelegt und in `ENTSCHEIDUNGEN.md` aufgelistet
+- Claude (Projekt-Chat): den Auftrag formuliert
+
+**Meine Eigenleistung:**
+- Alle Entscheidungen, nach denen die Regel arbeitet, und die Testliste, beides vor dem Code
+
+**Geprüft / korrigiert:**
+- Alle Tests: 997 grün, 17 bekannte Grenzen (`xfail`). Probelauf bestanden
+- Eingefrorene Dateien, Domain-Regel und Link-Regel unverändert
+- `privat/dateinamen.csv` wurde von Claude Code nicht geöffnet, auch nicht mit Skripten
+
+**Dateien:** `src/files.py`, `src/dateimessung.py`, `tests/test_files.py`, `tests/test_dateimessung.py`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`
