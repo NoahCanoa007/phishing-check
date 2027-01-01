@@ -1346,3 +1346,18 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Regeln, eingefrorene Dateien und das Programm aus Stufe 4 unverändert
 
 **Dateien:** `app/`, `app-starten.bat`, `tests/test_app.py`, `requirements.txt`, `.gitattributes`, `README.md`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
+
+## 2027-01-01 – Stufe 5, Web-App: selbst ausprobiert
+
+**Tool:** Claude Code (Claude Opus 5.6), Claude (Projekt-Chat)
+**Dauer:** ca. 10 Minuten für das Ausprobieren
+
+**Was die KI gemacht hat:**
+- Claude Code: die Liste zum Ausprobieren mit den erwarteten Ergebnissen geschrieben, danach das Ergebnis und zwei Grenzen dokumentiert
+- Claude (Projekt-Chat): die Liste und die Festlegungen erklärt, meine Bildschirmfotos mit den Erwartungen verglichen und erklärt, warum die App nur `.eml` annimmt
+
+**Meine Eigenleistung:**
+- Die App selbst ausprobiert, alle sechs Punkte waren wie erwartet
+- Die Festlegungen a bis k angenommen und entschieden, dass die falsche Markierung als Grenze dokumentiert und nicht geändert wird
+
+**Dateien:** `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`

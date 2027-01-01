@@ -1830,3 +1830,31 @@ Aus Stufe 4 gelten weiter: **kein Gesamturteil** (dort 5A) und **Mails gehen nie
 - Sehr lange Zeichenfolgen ohne Leerzeichen brauchen lange: 20.000 gleiche Buchstaben am Stück etwa elf Sekunden. Ein normaler Text mit 20.000 Zeichen braucht weniger als eine Sekunde.
 - Der Anzeigename des Absenders wird nicht geprüft.
 - Alle Grenzen der Regeln und des Einlesens gelten auch hier (`results/eml_beispiele.md`).
+
+## 2027-01-01 – Web-App: selbst ausprobiert, alle fünf Stufen programmiert
+
+**Ausprobiert:** Ich habe die App am 01.01.2027 selbst mit einer Liste aus sechs Punkten ausprobiert. Die Liste und die Erwartungen waren von Claude Code. Alle sechs Punkte waren wie erwartet:
+
+| Nr. | Eingabe | Was ich gesehen habe |
+|---|---|---|
+| 1 | Mail 1 | nichts auffällig, Absender „echt“, Link und Anhang „harmlos“ |
+| 2 | Mail 2 | 6-mal „Auffällig“, drei markierte Stellen im Text |
+| 3 | Mail 3 | nur Gewinn auffällig, Absender und Link „nicht beurteilbar“ |
+| 4 | Mail 4 | Fehlerseite „Der Aufbau der E-Mail ist beschädigt.“ |
+| 5 | eigener Text | Zeitdruck („noch heute“), Absender „lookalike“, Link „verdächtig“ |
+| 6 | `README.md` als Datei | Fehlerseite „Bitte wähle eine E-Mail-Datei mit der Endung .eml aus.“ |
+
+Auch das ist kein Versuch. Es zeigt nur, dass die App bei diesen sechs Eingaben so arbeitet wie geplant.
+
+**Festlegungen a bis k** (Eintrag davor): Ich bin mit allen einverstanden. An der App und an den eingefrorenen Regeln wird nichts geändert.
+
+**Die zwei neuen Grenzen mit Beispielen:**
+- **Falsche Stelle markiert (zu e):** Kommt ein Wort mehrfach vor, wird möglicherweise die falsche Stelle markiert. Beispiel: Bei „Du musst nicht sofort antworten. Melde dich sofort.“ meldet die Regel Zeitdruck wegen des zweiten „sofort“, markiert wird aber das erste. Das Ergebnis der Regel ändert sich dadurch nicht.
+- **Lange Zeichenketten:** Sehr lange Zeichenketten ohne Leerzeichen dauern mehrere Sekunden. Beispiel: 20.000-mal „a“ am Stück dauerte auf meinem Laptop etwa zwölf Sekunden.
+
+**Stand:** Damit sind alle fünf Stufen programmiert. Bei Stufe 3 fehlt die Abfrage bei VirusTotal, sie war schon am 31.12.2026 aus dem Umfang genommen worden (Entscheidung 8A).
+
+**Ausblick,** nicht mehr vor der Abgabe:
+- Hash-Abfrage bei VirusTotal
+- Web-App auf dem Handy
+- andere Mailformate, z. B. `.msg` von Outlook. Bisher liest das Programm nur `.eml`.
