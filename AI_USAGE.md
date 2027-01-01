@@ -1361,3 +1361,26 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Die Festlegungen a bis k angenommen und entschieden, dass die falsche Markierung als Grenze dokumentiert und nicht geändert wird
 
 **Dateien:** `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
+
+## 2027-01-01 – Web-App: Code durchgearbeitet
+
+**Tool:** Claude (Projekt-Chat), ChatGPT, Claude Code (Claude Opus 5.6)
+**Dauer:** ca. 15 Minuten
+
+Ich habe `app/server.py` im Projekt-Chat in sechs Stücken durchgearbeitet: Startseite und Beispiele, eigener Text und Datei, Ergebnisseite, Markierung, Datenschutz und Fehler, Start der App.
+
+**Was die KI gemacht hat:**
+- Claude (Projekt-Chat): den Code erklärt und zu den Stücken 1 bis 5 je zwei Verständnisfragen mit Tipp gestellt, zum Schluss eine Frage wie von der Jury
+- ChatGPT: mir bei den Antworten mit Schritt-für-Schritt-Erklärungen geholfen
+- Claude Code: nur diesen Eintrag geschrieben
+
+**Meine Eigenleistung:**
+- Die Antworten selbst geschrieben. Alle Fragen wurden richtig beantwortet
+
+**Meine Antwort** auf die Frage „Was passiert in deiner App, wenn ich einen Text einfüge und auf Prüfen klicke?“, wörtlich:
+
+> Wenn ich auf „Prüfen“ klicke, werden meine Eingaben an die App auf meinem Laptop übergeben. Zuerst wird geprüft, ob ein Text vorhanden ist und die Eingaben die erlaubte Länge einhalten. Danach untersuchen meine Regeln die Nachricht auf die sechs Warnsignale und prüfen zusätzlich vorhandene Links und die Absenderdomain. Auf der Ergebnisseite werden die auffälligen Textstellen orange markiert. Die App gibt aber kein Gesamturteil darüber ab, ob die Nachricht Phishing ist.
+
+Am Code wurde nichts geändert.
+
+**Dateien:** `AI_USAGE.md`
