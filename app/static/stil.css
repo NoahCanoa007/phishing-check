@@ -1,0 +1,30 @@
+/* Aussehen der Web-App. Auffälliges ist orange, es gibt absichtlich kein Grün (6A). */
+body { font-family: "Segoe UI", sans-serif; font-size: 1.1rem; line-height: 1.5; color: #1c2430; background: #f4f6f8; margin: 0; }
+main { max-width: 56rem; margin: 0 auto; padding: 1rem 1.25rem; }
+footer { max-width: 56rem; margin: 1rem auto; padding: 1rem 1.25rem; border-top: 1px solid #b8c2cc; }
+h1 { font-size: 1.9rem; margin: 0.5rem 0; }
+h2 { font-size: 1.35rem; margin: 2rem 0 0.5rem; }
+.einleitung { font-size: 1.2rem; }
+.hilfe { font-size: 0.95rem; color: #46525f; }
+
+/* Formulare und Knöpfe */
+label { display: block; margin-top: 0.8rem; font-weight: 600; }
+input, textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 0.5rem; border: 1px solid #7b8794; border-radius: 4px; background: white; }
+button, .knopf { display: inline-block; margin: 0.8rem 0.4rem 0 0; padding: 0.6rem 1.1rem; font: inherit; font-weight: 600; color: white; background: #24466b; border: 0; border-radius: 4px; text-decoration: none; cursor: pointer; }
+button:hover, .knopf:hover { background: #17314d; }
+:focus-visible { outline: 3px solid #24466b; outline-offset: 2px; }
+
+/* Tabellen: overflow-wrap bricht sehr lange Links um */
+table { width: 100%; table-layout: fixed; border-collapse: collapse; background: white; }
+.schmal { max-width: 26rem; }
+th, td { border: 1px solid #b8c2cc; padding: 0.5rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+th { background: #e4e9ee; }
+
+/* Ergebnisse: Das Wort steht immer dabei, die Farbe kommt nur dazu */
+.auffaellig, .offen { display: inline-block; }
+.auffaellig { background: #ffc27a; font-weight: 700; padding: 0.1rem 0.4rem; border-radius: 4px; }
+.offen { border: 2px dashed #46525f; font-style: italic; padding: 0 0.4rem; border-radius: 4px; }
+mark { background: #ffc27a; color: inherit; font-weight: 700; }
+
+/* pre-wrap behält die Zeilenumbrüche der Nachricht */
+.nachricht { white-space: pre-wrap; overflow-wrap: anywhere; background: white; border: 1px solid #b8c2cc; padding: 1rem; }

@@ -1,0 +1,72 @@
+{% extends "grund.html" %}
+{% block titel %}Ergebnis{% endblock %}
+
+{# Ein Baustein für eine Tabellenzeile: was geprüft wurde, Ergebnis, Beleg oder Grund #}
+{% macro zeile(was, paar) %}
+<tr>
+  <td>{{ was }}</td>
+  <td><span class="{{ paar[0]|art }}">{% if paar[0]|art == "auffaellig" %}Auffällig: {% endif %}{{ paar[0] }}</span></td>
+  <td>{{ paar[1]|lesbar or "–" }}</td>
+</tr>
+{% endmacro %}
+
+{# Zeigt Text und setzt <mark> um die markierten Stücke #}
+{% macro mit_markierung(stuecke) %}
+{%- for stueck, markiert in stuecke %}{% if markiert %}<mark>{{ stueck|lesbar }}</mark>{% else %}{{ stueck|lesbar }}{% endif %}{% endfor -%}
+{% endmacro %}
+
+{% block inhalt %}
+<h1>Ergebnis</h1>
+<p>Die App gibt kein Gesamturteil. Die Einschätzung triffst du selbst.</p>
+<p><span class="auffaellig">Auffällig</span> heißt: Eine Regel hat angeschlagen. <span class="offen">nicht beurteilbar</span> heißt <strong>nicht</strong> harmlos, sondern: Die Regeln können dazu nichts sagen.</p>
+
+<h2>Warnsignale im Text</h2>
+{% if not mail.text %}
+<p><strong>In dieser E-Mail wurde kein Text gefunden.</strong> Geprüft werden konnte nur der Betreff.</p>
+{% endif %}
+<table>
+  <tr><th>Warnsignal</th><th>Ergebnis</th><th>Beleg oder Grund</th></tr>
+  {% for signal, paar in ergebnis.text.items() %}{{ zeile(signal, paar) }}{% endfor %}
+</table>
+
+<h2>Geprüfter Text</h2>
+<p class="hilfe">So sehen die Regeln die Nachricht: Namen, Webadressen und Mailadressen sind ersetzt, z. B. durch [NAME]. Markiert ist die erste Stelle, an der ein Beleg vorkommt.</p>
+<div class="nachricht"><strong>Betreff: {{ mit_markierung(betreff) }}</strong>
+
+{{ mit_markierung(text) }}</div>
+
+<h2>Absender</h2>
+<table>
+  <tr><th>Adresse</th><th>Ergebnis</th><th>Grund</th></tr>
+  {{ zeile(mail.absender|lesbar or "[ohne Adresse]", ergebnis.absender) }}
+</table>
+<p class="hilfe">„lookalike“ heißt, dass die Domain einer bekannten ähnlich sieht. „echt“ heißt nur, dass sie in meiner Liste bekannter Domains steht. Absender lassen sich fälschen. Der Anzeigename vor der Adresse wird nicht geprüft.</p>
+
+<h2>Links ({{ mail.links|length }})</h2>
+{% if mail.links %}
+<table>
+  <tr><th>Sichtbarer Text und Ziel</th><th>Ergebnis</th><th>Grund</th></tr>
+  {% for (sichtbar, ziel), paar in zip(mail.links, ergebnis.links) %}
+  {{ zeile((sichtbar or "[ohne Text]")|lesbar ~ " → " ~ ziel|lesbar, paar) }}
+  {% endfor %}
+</table>
+<p class="hilfe">„harmlos“ heißt nur, dass das Ziel zu einer bekannten Domain gehört. Die App öffnet keine Links.</p>
+{% else %}
+<p>Keine gefunden.{% if mail.textart != "HTML" %} Gesucht wird nach Adressen, die mit https:// oder http:// beginnen.{% endif %}</p>
+{% endif %}
+
+{% if mail.textart != "eingefügt" %}
+<h2>Anhänge ({{ mail.anhaenge|length }})</h2>
+{% if mail.anhaenge %}
+<table>
+  <tr><th>Dateiname</th><th>Ergebnis</th><th>Grund</th></tr>
+  {% for name, paar in zip(mail.anhaenge, ergebnis.anhaenge) %}{{ zeile(name|lesbar, paar) }}{% endfor %}
+</table>
+<p class="hilfe">Geprüft wird nur der Name. Anhänge werden nie geöffnet.</p>
+{% else %}
+<p>Keine gefunden.</p>
+{% endif %}
+{% endif %}
+
+<p><a class="knopf" href="/">Zurück zum Start</a></p>
+{% endblock %}

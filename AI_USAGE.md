@@ -1326,3 +1326,23 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Die Festlegungen a bis i von Claude Code aus Stufe 4 angenommen
 
 **Dateien:** `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
+
+## 2027-01-01 – Stufe 5, Web-App: Programm
+
+**Tool:** Claude Code (Claude Opus 5.6)
+
+**Was die KI gemacht hat:**
+- Claude Code: die ganze App geschrieben (Programm, drei Seiten, Aussehen, Startdatei), zum Teil mit Ideen aus der eigenen Vorarbeit
+- Claude Code: Tests mit erfundenen Beispielen geschrieben und in Kopien geprüft, ob sie fehlende Schutzmaßnahmen bemerken
+- Claude Code: die App gestartet, alle drei Seiten angesehen und sie wieder beendet
+- Claude Code: elf offene Einzelheiten selbst festgelegt und in `ENTSCHEIDUNGEN.md` aufgelistet
+
+**Meine Eigenleistung:**
+- Alle Entscheidungen und Sicherheitsvorgaben, nach denen die App gebaut ist, und der Text auf der Startseite
+- Inhalte der Beispiel-Mails (Stufe 4)
+
+**Geprüft / korrigiert:**
+- Alle Tests: 1104 grün, 17 bekannte Grenzen (`xfail`). Probelauf bestanden
+- Regeln, eingefrorene Dateien und das Programm aus Stufe 4 unverändert
+
+**Dateien:** `app/`, `app-starten.bat`, `tests/test_app.py`, `requirements.txt`, `.gitattributes`, `README.md`, `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`

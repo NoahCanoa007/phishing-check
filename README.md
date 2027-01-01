@@ -46,7 +46,7 @@ Verglichen wird mit meinen eigenen Labels, für jedes Warnsignal und jedes Verfa
 
 Fälle, die ich selbst als „nicht beurteilbar“ gelabelt habe, zählen nicht in die Hauptauswertung. Ihre Anzahl wird genannt. Wörtlich gefundene Zitate werden getrennt gezählt und ändern nichts daran, ob ein Label als richtig gilt.
 
-## Stand (Dezember 2026)
+## Stand (Januar 2027)
 
 | Baustein | Stand |
 |---|---|
@@ -60,7 +60,7 @@ Fälle, die ich selbst als „nicht beurteilbar“ gelabelt habe, zählen nicht 
 | Link-Prüfung (`src/links.py`) | ✅ fertig ([Messung](results/links_messung.md): F1 0,87 mit 30 selbst erfundenen Links, die beim Schreiben der Regel nicht bekannt waren) |
 | Dateinamen-Prüfung (`src/files.py`) | ✅ fertig ([Messung](results/dateinamen_messung.md): F1 0,93 mit 30 selbst erfundenen Dateinamen, die beim Schreiben der Regel nicht bekannt waren) |
 | E-Mail-Dateien einlesen und prüfen (`src/eml_reader.py`, `src/mail_pruefen.py`) | ✅ fertig ([mit vier erfundenen Mails gezeigt](results/eml_beispiele.md), kein Versuch, nur Regeln, kein Gesamturteil) |
-| Erweiterung: Web-App | ⏳ Ausblick |
+| Web-App (`app/server.py`) | ✅ läuft auf dem Laptop ([Anleitung](#web-app)), kein Versuch, nur Regeln, kein Gesamturteil |
 
 ## Starten (Windows, PowerShell)
 
@@ -72,6 +72,18 @@ python -m venv .venv
 pip install -r requirements.txt
 python -m pytest
 ```
+
+## Web-App
+
+Die App zeigt, welche Warnsignale die Regeln in einer E-Mail finden und an welchen Stellen. Sie benutzt nur die Regeln, nicht das Sprachmodell.
+
+1. **Starten:** Doppelklick auf `app-starten.bat`. Nach etwa einer Sekunde öffnet sich der Browser. Falls nicht: `http://127.0.0.1:5000` eingeben.
+2. **Benutzen:** eine der vier Beispiel-Mails anklicken, einen Text einfügen oder eine `.eml`-Datei auswählen.
+3. **Beenden:** das schwarze Fenster schließen. Wurde die App zweimal gestartet, beide Fenster schließen.
+
+Wenn Pakete fehlen: `.venv\Scripts\python.exe -m pip install -r requirements.txt`
+
+Die App ist nur auf dem eigenen Rechner erreichbar. Sie speichert nichts, schickt nichts ins Internet und öffnet keine Links und Anhänge. Im Fenster steht beim Start eine Warnung von Flask („development server“). Sie bedeutet, dass dieser einfache Server nicht für das Internet gedacht ist.
 
 ## Datenschutz
 

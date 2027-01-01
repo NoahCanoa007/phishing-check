@@ -1798,3 +1798,35 @@ Aus Stufe 4 gelten weiter: **kein Gesamturteil** (dort 5A) und **Mails gehen nie
 **Umfang:** drei Seiten (Start, Ergebnis, Fehler). Die Prüfung aus Stufe 4 wird unverändert aufgerufen. Regeln und eingefrorene Dateien bleiben unverändert, neuer Code kommt nur in neue Dateien.
 
 **Nachtrag zu Stufe 4:** Mit den Festlegungen a bis i von Claude Code (Eintrag davor) bin ich einverstanden, soweit beschrieben. Aus Punkt b folgt eine Grenze, die auch für die App gilt: **Der Anzeigename des Absenders wird nicht geprüft.** Steht vor einer fremden Adresse ein bekannter Name, fällt das dem Programm nicht auf.
+
+## 2027-01-01 – Web-App: Programm geschrieben
+
+**Reihenfolge:** Die Entscheidungen standen vor dem Programmcode fest (Commit `144ab3e`). Danach hat Claude Code die App geschrieben: `app/server.py` (Programm), `app/templates/` (drei Seiten und ein gemeinsamer Rahmen), `app/static/stil.css` (Aussehen), `app-starten.bat` (Start per Doppelklick). Neues Paket: `flask==3.1.3`.
+
+**Umfang:** `app/server.py` hat 173 Zeilen, davon 131 ohne Leerzeilen und reine Kommentarzeilen. Geplant waren 100 bis 150.
+
+**Geprüft:** Die App wurde einmal wirklich gestartet. Alle drei Seiten wurden im Browser angesehen, danach wurde sie beendet. Die vier Beispiel-Mails zeigen dieselben Ergebnisse wie in Stufe 4. **Stufe 5 ist kein Versuch,** das sagt also nichts über die Zuverlässigkeit.
+
+**Dateien nur im Arbeitsspeicher:** Flask legt hochgeladene Dateien über 500 Kilobyte sonst kurz auf der Festplatte ab. Das ist in der App abgeschaltet und wird getestet.
+
+**Von Claude Code bei der Umsetzung festgelegt,** weil es in den Entscheidungen offen war:
+
+| Nr. | Punkt | Umsetzung |
+|---|---|---|
+| a | Grenzen | 20.000 Zeichen Text, je 300 Zeichen für Betreff, Name und Absender, 300 Links, Dateien bis 10 Megabyte. Die Zeichengrenzen gelten auch für hochgeladene Mails. |
+| b | Was ist Pflicht? | Nur der Nachrichtentext. Ohne Betreff steht dort `[nicht sichtbar]` wie in Stufe 4. |
+| c | Absender im Formular | Erlaubt ist nur eine einzelne Mailadresse, ein Name davor wird mit einer Meldung abgelehnt. |
+| d | Falsche Dateien | Die Datei muss auf `.eml` enden und sich als E-Mail lesen lassen. |
+| e | Welche Stelle wird markiert? | Die erste Stelle mit demselben Wortlaut, zuerst im Betreff. Die Anrede wird nur im Text markiert. |
+| f | Unsichtbare Steuerzeichen | Sie werden ausgeschrieben, z. B. als `\u202e`. |
+| g | Mail ohne Text | Es steht dabei, dass nur der Betreff geprüft werden konnte. |
+| h | Eingefügter Text | Der Abschnitt „Anhänge“ fehlt, weil es keine geben kann. |
+| i | Erklärungen auf der Seite | Kurze Sätze dazu, was „echt“, „lookalike“, „harmlos“ und „nicht beurteilbar“ bedeuten und was nicht. „Nicht beurteilbar“ hat einen gestrichelten Rahmen. |
+| j | Namen für die Beispiel-Mails | Die Empfängernamen aus der Vorlage sind im Programm eingetragen, damit die Anrede beurteilt werden kann. |
+| k | Zwischenspeicher | Der Browser wird angewiesen, keine Seite zu speichern. Nach „Zurück“ kann das Formular deshalb leer sein. |
+
+**Bekannte Grenzen:**
+- Die Markierung kann an der falschen Stelle stehen, wenn derselbe Wortlaut schon vorher vorkommt. Die Regeln geben nur den Wortlaut weiter, nicht die Stelle.
+- Sehr lange Zeichenfolgen ohne Leerzeichen brauchen lange: 20.000 gleiche Buchstaben am Stück etwa elf Sekunden. Ein normaler Text mit 20.000 Zeichen braucht weniger als eine Sekunde.
+- Der Anzeigename des Absenders wird nicht geprüft.
+- Alle Grenzen der Regeln und des Einlesens gelten auch hier (`results/eml_beispiele.md`).

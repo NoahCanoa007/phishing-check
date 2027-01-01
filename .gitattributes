@@ -4,3 +4,4 @@ data/domains_neu.csv -text
 data/links.csv -text
 data/dateinamen.csv -text
 data/eml_beispiele/*.eml -text
+*.bat text eol=crlf

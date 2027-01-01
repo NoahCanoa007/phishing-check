@@ -1,0 +1,47 @@
+{% extends "grund.html" %}
+{% block titel %}Start{% endblock %}
+{% block inhalt %}
+<h1>Phishing-Warnsignal-Check</h1>
+<p class="einleitung">Diese App erkennt mögliche Warnsignale für Phishing und zeigt dir, welche Stellen in einer E-Mail auffällig sind und warum. Auch wenn keine Warnsignale erkannt werden, kann eine E-Mail trotzdem gefährlich sein.</p>
+
+<h2>Beispiel ansehen</h2>
+<p>Alle vier E-Mails sind frei erfunden.</p>
+<p>
+  {% for nummer, (titel, name) in beispiele.items() %}
+  <a class="knopf" href="/beispiel/{{ nummer }}">Mail {{ nummer }}: {{ titel }}</a>
+  {% endfor %}
+</p>
+
+<h2>Eigenen Text prüfen</h2>
+<form method="post" action="/text" autocomplete="off">
+  <label for="betreff">Betreff (freiwillig)</label>
+  <input id="betreff" name="betreff">
+  <label for="text">Nachrichtentext</label>
+  <textarea id="text" name="text" rows="8" required></textarea>
+  <label for="name">Name des Empfängers, ohne Frau oder Herr (freiwillig)</label>
+  <input id="name" name="name">
+  <p class="hilfe">Nur mit dem Namen lässt sich die Anrede beurteilen.</p>
+  <label for="absender">Mailadresse des Absenders (freiwillig)</label>
+  <input id="absender" name="absender">
+  <button>Prüfen</button>
+</form>
+
+<h2>E-Mail-Datei prüfen</h2>
+<form method="post" action="/datei" enctype="multipart/form-data" autocomplete="off">
+  <label for="datei">Datei mit der Endung .eml, höchstens 10 Megabyte</label>
+  <input id="datei" name="datei" type="file" accept=".eml" required>
+  <label for="name2">Name des Empfängers, ohne Frau oder Herr (freiwillig)</label>
+  <input id="name2" name="name">
+  <button>Prüfen</button>
+</form>
+
+<h2>Was mein Versuch gezeigt hat</h2>
+<p>Ich habe feste Regeln und ein KI-Sprachmodell an 40 echten Nachrichten verglichen, bei sechs Warnsignalen im Text. Das Sprachmodell war <strong>im Mittel besser</strong>. Bei der unpersönlichen Anrede waren beide gleich gut (F1-Wert 1,00).</p>
+<table class="schmal">
+  <tr><th>Verfahren</th><th>Mittlerer F1-Wert</th></tr>
+  <tr><td>Regeln</td><td>0,52</td></tr>
+  <tr><td>Sprachmodell</td><td>0,97</td></tr>
+</table>
+<p class="hilfe">Der F1-Wert liegt zwischen 0 und 1. Er ist hoch, wenn wenige Warnsignale übersehen und wenige falsch gemeldet werden.</p>
+<p><strong>Diese App benutzt nur die Regeln</strong>, nicht das Sprachmodell. Absender, Links und Anhänge prüft sie zusätzlich, sie gehören nicht zu diesem Vergleich.</p>
+{% endblock %}

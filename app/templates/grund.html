@@ -1,0 +1,19 @@
+{# Rahmen für alle drei Seiten. Jede Seite füllt nur „titel“ und „inhalt“ aus.
+   {{ … }} setzt einen Wert ein. Flask macht dabei aus < immer &lt;, also nie HTML aus fremdem Text. #}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titel %}{% endblock %} – Phishing-Warnsignal-Check</title>
+  <link rel="stylesheet" href="/static/stil.css">
+</head>
+<body>
+  <main>
+    {% block inhalt %}{% endblock %}
+  </main>
+  <footer>
+    Die App kann Warnsignale übersehen oder falsch melden. Sie speichert nichts und schickt nichts ins Internet.
+  </footer>
+</body>
+</html>
