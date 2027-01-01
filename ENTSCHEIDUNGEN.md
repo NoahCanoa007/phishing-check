@@ -1752,3 +1752,49 @@ Festgelegt am 31.12.2026, bevor es Programmcode für Stufe 4 gab. Die Möglichke
 | i | Anhang ohne Namen | Er heißt „[ohne Namen]“ und ist „nicht beurteilbar“. |
 
 **Bekannte Grenzen:** Versteckter HTML-Text wird mitgeprüft (Eintrag davor). Text in Bildern wird nicht gelesen. Ein Satz in Mail 2 ist einem Beispiel aus dem Codebuch sehr ähnlich. Die vollständige Liste steht in `results/eml_beispiele.md`.
+
+## 2027-01-01 – Web-App: Entscheidungen vor dem Code
+
+Festgelegt am 01.01.2027, bevor es in diesem Repo Programmcode für Stufe 5 gab. Die Möglichkeiten und Empfehlungen kamen von Claude Code, entschieden habe ich.
+
+**Auch Stufe 5 ist kein Versuch.** Die App zeigt, was die fertigen Regeln melden. Deshalb gibt es keine Precision, keinen Recall und keinen F1-Wert für die App.
+
+| Nr. | Frage | Entscheidung |
+|---|---|---|
+| 1A | Womit wird die App gebaut? | Mit Flask, einem kleinen Python-Paket für Webseiten. |
+| 2A | Welcher Text wird mit Markierungen gezeigt? | Der geprüfte Text mit Platzhaltern, also genau das, was die Regeln sehen. |
+| 3A | Welche Beispiele gibt es? | Meine vier Beispiel-Mails aus Stufe 4 als Knöpfe. |
+| 4A | Kommt das Sprachmodell in der App vor? | Nur mein gemessenes Ergebnis als kurze Tabelle. Es wird nichts abgefragt. |
+| 5B | Welche Felder hat das Textformular? | Betreff, Text, Name des Empfängers und freiwillig die Absenderadresse. |
+| 6A | Welche Farben haben die Ergebnisse? | Auffälliges orange, alles andere neutral. Kein Grün, weil das nach „sicher“ aussähe. |
+
+Aus Stufe 4 gelten weiter: **kein Gesamturteil** (dort 5A) und **Mails gehen nie ans Sprachmodell** (dort 6A).
+
+**Mein Grund zu 1:**
+
+> Da ich mein bisheriges Projekt in Python geschrieben habe, möchte ich dabei bleiben. Flask ist für meinen Zweck ausreichend und ich kann den Aufbau der Web-App später auch der Jury verständlich erklären.
+
+**Mein Grund zu 4:**
+
+> Ich möchte die Ergebnisse meines Versuchs zeigen, ohne bei jeder neuen Nachricht Kosten zu verursachen oder persönliche Daten an einen externen Anbieter zu senden.
+
+**Mein Text für die Startseite, wörtlich:**
+
+> Diese App erkennt mögliche Warnsignale für Phishing und zeigt dir, welche Stellen in einer E-Mail auffällig sind und warum. Auch wenn keine Warnsignale erkannt werden, kann eine E-Mail trotzdem gefährlich sein.
+
+**Tabelle zum Versuch (zu 4):** Die Zahlen kommen aus der gespeicherten Auswertung `results/testmenge.md`: mittlerer F1-Wert Regeln 0,52, Sprachmodell 0,97, 40 echte Nachrichten, sechs Warnsignale. Dort steht „im Mittel besser“, denn bei der unpersönlichen Anrede hatten beide einen F1-Wert von 1,00. Dazu steht, dass die App selbst nur die Regeln benutzt und dass Absender, Links und Anhänge nicht zu diesem Vergleich gehören.
+
+**Sicherheit:**
+- Die App ist nur auf diesem Laptop erreichbar (`127.0.0.1`), der Debug-Modus ist aus.
+- Hochgeladene Dateien werden nur im Arbeitsspeicher gelesen und nie gespeichert, auch nicht in Protokollen.
+- Fremder Text wird immer nur als Text angezeigt, auch in den Markierungen. Links sind nie anklickbar. Die Seite lädt nichts aus dem Internet.
+
+**Kleine Punkte** (Vorschlag von Claude Code, ich bin einverstanden):
+- Auf jeder Seite steht, dass Warnsignale übersehen oder falsch gemeldet werden können.
+- Die App startet mit einem Doppelklick.
+- Eingefügter Text wird wie eine Mail ohne HTML behandelt: Adressen mit `https://` zählen als Links (Stufe 4, 3B).
+- Zu lange Eingaben werden mit einer Meldung abgelehnt.
+
+**Umfang:** drei Seiten (Start, Ergebnis, Fehler). Die Prüfung aus Stufe 4 wird unverändert aufgerufen. Regeln und eingefrorene Dateien bleiben unverändert, neuer Code kommt nur in neue Dateien.
+
+**Nachtrag zu Stufe 4:** Mit den Festlegungen a bis i von Claude Code (Eintrag davor) bin ich einverstanden, soweit beschrieben. Aus Punkt b folgt eine Grenze, die auch für die App gilt: **Der Anzeigename des Absenders wird nicht geprüft.** Steht vor einer fremden Adresse ein bekannter Name, fällt das dem Programm nicht auf.

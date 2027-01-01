@@ -1310,3 +1310,19 @@ Dieses Projekt entsteht für Jugend forscht 2027. Gemäß dem KI-Leitbild der St
 - Regeln, eingefrorene Dateien und meine Erwartungen unverändert
 
 **Dateien:** `src/eml_reader.py`, `src/mail_pruefen.py`, `src/eml_vergleich.py`, `tests/test_eml_reader.py`, `tests/test_mail_pruefen.py`, `tests/test_eml_vergleich.py`, `data/eml_beispiele/`, `results/eml_beispiele.md`, `.gitattributes`, `ENTSCHEIDUNGEN.md`, `README.md`, `AI_USAGE.md`
+
+## 2027-01-01 – Stufe 5, Web-App: Entscheidungen
+
+**Tool:** Claude Code (Claude Opus 5.6), Claude (Projekt-Chat)
+**Dauer:** ca. 15 Minuten
+
+**Was die KI gemacht hat:**
+- Claude Code: die Vorarbeit zur Web-App angesehen und sechs Fragen mit Möglichkeiten, Beispielen und Empfehlungen zusammengestellt
+- Claude (Projekt-Chat): die Fragen kurz erklärt, den Empfehlungen zugestimmt und bei Frage 4 auf die Formulierung „im Mittel“ hingewiesen
+
+**Meine Eigenleistung:**
+- Alle sechs Entscheidungen getroffen. Sie entsprechen den Empfehlungen
+- Die Gründe zu 1 und 4 und den Text für die Startseite geschrieben
+- Die Festlegungen a bis i von Claude Code aus Stufe 4 angenommen
+
+**Dateien:** `ENTSCHEIDUNGEN.md`, `AI_USAGE.md`
